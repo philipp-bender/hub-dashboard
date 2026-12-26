@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<!--
+  PROTOTYPE – throwaway. Answers: "Wie fühlt sich der Bearbeitungsmodus im Hub-Layout an?"
+  (Wayfinder-Ticket „Bearbeitungsmodus im Hub-Layout“, philipp-bender/hub-dashboard#11)
+  Drei strukturell verschiedene Varianten, umschaltbar per ?variant=A|B|C, Pfeiltasten oder Leiste unten.
+  Kein Speicher, kein HA: alles im Speicher des Browsers. Öffnen: Datei per Doppelklick im Browser.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PROTOTYPE – Bearbeitungsmodus</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: sans-serif; color: #fff; background: linear-gradient(90deg, #0a090d 0%, #201f25 100%); overflow: hidden; -webkit-user-select: none; user-select: none; }
+  button { font: inherit; color: inherit; }
+  .layout { display: flex; height: 100vh; }
+  .sidebar { width: 104px; flex: none; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 16px 0; }
+  .nav { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .round { width: 56px; height: 56px; border-radius: 999px; border: 0; background: #363640; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; cursor: pointer; position: relative; }
+  .round:hover { background: #4a4a57; }
+  .round.active { outline: 2px solid #ffd300; }
+  .round.edit-on { background: #ffd300; color: #17161c; }
+  .navsep { width: 28px; height: 1px; background: #4a4a57; }
+  .body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  header { padding: 20px 20px 0 0; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 1.5rem; margin: 0; }
+  .headvals { opacity: .7; font-size: .9rem; }
+  .spacer { flex: 1; }
+  main { flex: 1; overflow: auto hidden; padding: 12px 40px 12px 0; }
+  .inner { display: flex; gap: 40px; height: 100%; align-items: flex-start; }
+  .section { flex: none; display: flex; flex-direction: column; gap: 10px; }
+  .section.hidden-sec { opacity: .35; }
+  .sechead { min-height: 40px; display: flex; align-items: center; gap: 8px; font-weight: bold; white-space: nowrap; }
+  .grid { display: grid; grid-auto-flow: column dense; grid-template-rows: repeat(4, 76px); grid-auto-columns: 76px; gap: 14px; }
+  .card { position: relative; border-radius: 24px; background: #2b2a33; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; overflow: hidden; touch-action: none; }
+  .card.on { background: #3a3940; }
+  .card .ico { width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: #363640; font-size: 20px; }
+  .card.on .ico { background: #ffd300; color: #17161c; }
+  .card .nm { font-size: .85rem; line-height: 1.15; }
+  .card .st { font-size: .75rem; opacity: .6; }
+  .s-1x1 { grid-column: span 1; grid-row: span 1; padding: 8px; }
+  .s-1x1 .nm, .s-1x1 .st { display: none; }
+  .s-1x1 .ico { width: 36px; height: 36px; margin: auto; }
+  .s-2x1 { grid-column: span 2; grid-row: span 1; flex-direction: row; align-items: center; gap: 10px; justify-content: flex-start; }
+  .s-2x2 { grid-column: span 2; grid-row: span 2; }
+  .card.ghost { background: transparent; border: 2px dashed #4a4a57; opacity: .55; }
+  .card.selected { outline: 3px solid #ffd300; }
+  .card.dragging { opacity: .4; }
+  .card.addtile { background: transparent; border: 2px dashed #4a4a57; align-items: center; justify-content: center; font-size: 28px; opacity: .8; }
+  footer { height: 64px; padding: 12px 20px 12px 0; display: flex; align-items: center; gap: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; background: #363640; border-radius: 999px; padding: 6px 18px 6px 6px; font-size: .9rem; }
+  .chip i { font-style: normal; width: 32px; height: 32px; border-radius: 999px; background: #ffd300; color: #17161c; display: flex; align-items: center; justify-content: center; }
+
+  /* edit affordances */
+  .wiggle .card:not(.addtile):not(.ghost) { animation: wig .35s infinite alternate ease-in-out; }
+  @keyframes wig { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
+  .handles { position: absolute; inset: 0; pointer-events: none; }
+  .handles button { pointer-events: auto; position: absolute; width: 28px; height: 28px; border-radius: 999px; border: 0; background: #17161c; color: #fff; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px #000a; }
+  .h-hide { top: 4px; right: 4px; }
+  .h-size { bottom: 4px; right: 4px; }
+  .h-gear { bottom: 4px; left: 4px; }
+  .s-1x1 .h-gear { display: none !important; }
+  .pill { border: 0; border-radius: 999px; background: #363640; padding: 6px 12px; font-size: .8rem; cursor: pointer; }
+  .pill.yellow { background: #ffd300; color: #17161c; font-weight: bold; }
+  .topbar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); background: #ffd300; color: #17161c; border-radius: 999px; padding: 6px 8px 6px 18px; display: flex; gap: 12px; align-items: center; font-weight: bold; z-index: 20; box-shadow: 0 4px 16px #000a; }
+  .topbar button { border: 0; border-radius: 999px; padding: 6px 14px; background: #17161c; color: #fff; cursor: pointer; }
+
+  /* drawer (B) */
+  .drawer { width: 380px; flex: none; background: #17161c; border-left: 1px solid #333; display: flex; flex-direction: column; height: 100vh; }
+  .drawer h2 { margin: 0; padding: 18px 18px 8px; font-size: 1.1rem; display: flex; align-items: center; justify-content: space-between; }
+  .drawer .scrollbox { overflow: auto; padding: 0 12px 80px; flex: 1; }
+  .dsec { margin: 10px 0 16px; }
+  .dsechead { display: flex; align-items: center; gap: 8px; padding: 8px 6px; font-weight: bold; border-bottom: 1px solid #333; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 8px 6px; border-radius: 12px; touch-action: none; }
+  .row:hover { background: #222129; }
+  .row.off { opacity: .4; }
+  .row.dragging { background: #2b2a33; outline: 1px dashed #ffd300; }
+  .grip { cursor: grab; opacity: .6; padding: 0 4px; font-size: 18px; }
+  .row .nm { flex: 1; }
+  .seg { display: inline-flex; border-radius: 999px; overflow: hidden; border: 1px solid #4a4a57; }
+  .seg button { border: 0; background: transparent; padding: 3px 7px; font-size: .72rem; cursor: pointer; }
+  .seg button.on { background: #ffd300; color: #17161c; }
+  .iconbtn { border: 0; background: transparent; cursor: pointer; font-size: 16px; padding: 4px; }
+
+  /* action bar (C) */
+  .actionbar { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #17161c; border: 1px solid #4a4a57; border-radius: 22px; padding: 8px; display: flex; gap: 6px; align-items: center; z-index: 20; box-shadow: 0 8px 24px #000c; }
+  .actionbar button { border: 0; border-radius: 14px; background: #2b2a33; padding: 8px 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .72rem; min-width: 64px; }
+  .actionbar button b { font-size: 18px; font-weight: normal; }
+  .actionbar .lbl { padding: 0 10px; font-weight: bold; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fab { position: fixed; right: 24px; bottom: 84px; width: 60px; height: 60px; border-radius: 999px; border: 0; background: #ffd300; color: #17161c; font-size: 28px; cursor: pointer; z-index: 15; box-shadow: 0 6px 18px #000a; }
+
+  /* dialogs */
+  .backdrop { position: fixed; inset: 0; background: #000a; display: flex; align-items: center; justify-content: center; z-index: 40; }
+  .dialog { background: #201f25; border-radius: 28px; padding: 22px; width: min(460px, 92vw); max-height: 80vh; overflow: auto; }
+  .dialog h3 { margin: 0 0 14px; }
+  .dialog label { display: block; font-size: .8rem; opacity: .7; margin: 12px 0 4px; }
+  .dialog input, .dialog select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #4a4a57; background: #17161c; color: #fff; font: inherit; }
+  .dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+  .dialog .folder { margin-top: 10px; font-weight: bold; opacity: .8; }
+  .dialog .pick { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; cursor: pointer; }
+  .dialog .pick:hover { background: #2b2a33; }
+  .icons { display: flex; flex-wrap: wrap; gap: 6px; }
+  .icons button { border: 1px solid #4a4a57; background: #17161c; border-radius: 10px; font-size: 20px; width: 40px; height: 40px; cursor: pointer; }
+  .icons button.on { border-color: #ffd300; }
+
+  /* prototype chrome */
+  .switcher { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: #fff; color: #000; border-radius: 999px; display: flex; align-items: center; gap: 6px; padding: 4px; z-index: 50; box-shadow: 0 4px 18px #0008; font-size: .85rem; }
+  .switcher button { border: 0; background: #eee; color: #000; border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 16px; }
+  .switcher span { padding: 0 10px; font-weight: bold; }
+  .statebtn { position: fixed; top: 10px; right: 10px; z-index: 50; background: #fff; color: #000; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: .75rem; }
+  .state { position: fixed; top: 44px; right: 10px; width: 330px; max-height: 70vh; overflow: auto; background: #fff; color: #000; font: 11px/1.4 monospace; padding: 10px; border-radius: 10px; z-index: 50; white-space: pre; box-shadow: 0 4px 18px #0008; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ---------- Daten (aus der bestehenden Lovelace-Konfiguration, Raum Wohnzimmer) ----------
+const ENT = {
+  "scene.fernsehabend":           { name: "Fernsehabend", icon: "🎬", room: "wohnzimmer", type: "scenes" },
+  "scene.lesen":                  { name: "Lesen", icon: "📖", room: "wohnzimmer", type: "scenes" },
+  "light.wohnzimmer_spots":       { name: "Spots", icon: "💡", room: "wohnzimmer", type: "lights", on: true, st: "80 %" },
+  "light.durchgang_licht":        { name: "Durchgang", icon: "💡", room: "wohnzimmer", type: "lights", on: false, st: "Aus" },
+  "light.stehlampe":              { name: "Stehlampe", icon: "💡", room: "wohnzimmer", type: "lights", on: true, st: "40 %" },
+  "switch.wohnzimmer_ambiente_lampe": { name: "Ambiente Lampe", icon: "🔌", room: "wohnzimmer", type: "lights", on: false, st: "Aus" },
+  "switch.tv":                    { name: "TV", icon: "📺", room: "wohnzimmer", type: "lights", on: true, st: "An" },
+  "cover.wohnzimmer_jalousie":    { name: "Jalousie", icon: "🪟", room: "wohnzimmer", type: "covers", st: "Offen 100 %" },
+  "climate.wohnzimmer_thermostat":{ name: "Thermostat", icon: "🌡️", room: "wohnzimmer", type: "climate", on: true, st: "Heizt · 21,5 °C" },
+  "media_player.esszimmer":       { name: "Esszimmer Lautsprecher", icon: "🔊", room: "kueche", type: "media", st: "Pause" },
+  "light.esszimmer_licht":        { name: "Esszimmer", icon: "💡", room: "kueche", type: "lights", st: "Aus" },
+  "cover.essen_garten_jalousie":  { name: "Essen Garten", icon: "🪟", room: "kueche", type: "covers", st: "Zu" },
+  "light.terrasse_licht":         { name: "Terrasse", icon: "💡", room: "aussen", type: "lights", st: "Aus" },
+  "sensor.wohnzimmer_taupunkt":   { name: "Taupunkt", icon: "💧", room: "wohnzimmer", type: null, st: "11,2 °C", value: true },
+  "sensor.wohnzimmer_luftfeuchtigkeit": { name: "Luftfeuchtigkeit", icon: "💦", room: "wohnzimmer", type: null, st: "48 %", value: true },
+};
+const SECTIONS = { scenes: "Szenen", lights: "Licht & Schalter", covers: "Rollos", climate: "Klima", media: "Medien", cameras: "Kameras", locks: "Schloss" };
+const SECTION_ORDER = Object.keys(SECTIONS);
+const ROOMS = { wohnzimmer: "Wohnzimmer", kueche: "Küche & Esszimmer", aussen: "Außen" };
+const DEFAULT_SIZE = { scenes: "2x1", lights: "2x2", covers: "2x2", climate: "2x2", media: "2x2" };
+const ICON_CHOICES = ["💡","🔌","📺","🪟","🌡️","🔊","🎬","📖","💧","💦","🛋️","🪴","⭐"];
+const SIZES = ["1x1", "2x1", "2x2"];
+
+// ---------- Anpassungen (das, was gespeichert würde) ----------
+const fresh = () => ({ sectionOrder: [], hiddenSections: [], order: {}, hidden: [], added: {}, size: {}, name: {}, icon: {} });
+let C = fresh();
+let ui = { variant: new URLSearchParams(location.search).get("variant") || "A", edit: false, selected: null, dialog: null, showState: true, drag: null };
+
+// ---------- Ableitung: Raumansicht = automatisch + Anpassungen ----------
+function sectionItems(sec, includeHidden) {
+  const auto = Object.keys(ENT).filter(id => ENT[id].room === "wohnzimmer" && ENT[id].type === sec)
+    .sort((a, b) => ENT[a].name.localeCompare(ENT[b].name, "de"));
+  const added = Object.keys(C.added).filter(id => C.added[id] === sec);
+  const cands = [...auto, ...added.filter(id => !auto.includes(id))];
+  const stored = (C.order[sec] || []).filter(id => cands.includes(id));
+  const rest = cands.filter(id => !stored.includes(id));
+  const all = [...stored, ...rest];
+  return includeHidden ? all : all.filter(id => !C.hidden.includes(id));
+}
+function sections(includeHidden) {
+  const present = SECTION_ORDER.filter(s => sectionItems(s, true).length);
+  const stored = C.sectionOrder.filter(s => present.includes(s));
+  const all = [...stored, ...present.filter(s => !stored.includes(s))];
+  return includeHidden ? all : all.filter(s => !C.hiddenSections.includes(s));
+}
+const sizeOf = id => C.size[id] || DEFAULT_SIZE[ENT[id].type] || DEFAULT_SIZE[C.added[id]] || "2x1";
+const nameOf = id => C.name[id] || ENT[id].name;
+const iconOf = id => C.icon[id] || ENT[id].icon;
+function setSize(id, s) { if (s === (DEFAULT_SIZE[ENT[id].type] || DEFAULT_SIZE[C.added[id]] || "2x1")) delete C.size[id]; else C.size[id] = s; }
+function cycleSize(id) { setSize(id, SIZES[(SIZES.indexOf(sizeOf(id)) + 1) % SIZES.length]); }
+function hide(id) { if (C.added[id] && ENT[id].room !== "wohnzimmer") { delete C.added[id]; } else if (!C.hidden.includes(id)) C.hidden.push(id); if (ui.selected === id) ui.selected = null; }
+function unhide(id) { C.hidden = C.hidden.filter(x => x !== id); }
+function secOf(id) { return ENT[id].type && ENT[id].room === "wohnzimmer" ? ENT[id].type : C.added[id]; }
+function move(id, delta) {
+  const sec = secOf(id); const list = sectionItems(sec, true); const i = list.indexOf(id); const j = i + delta;
+  if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; C.order[sec] = list;
+}
+function moveSection(sec, delta) {
+  const list = sections(true); const i = list.indexOf(sec); const j = i + delta;
+  if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; C.sectionOrder = list;
+}
+function toggleSection(sec) { C.hiddenSections = C.hiddenSections.includes(sec) ? C.hiddenSections.filter(s => s !== sec) : [...C.hiddenSections, sec]; }
+function resetOrder() { C.order = {}; C.sectionOrder = []; }
+function addEntity(id, sec) { unhide(id); if (!(ENT[id].room === "wohnzimmer" && ENT[id].type)) C.added[id] = sec || ENT[id].type; const s = secOf(id); C.order[s] = [...sectionItems(s, true).filter(x => x !== id), id]; }
+
+// ---------- Rendering ----------
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function card(id, opts = {}) {
+  const e = ENT[id]; const sz = sizeOf(id);
+  const cls = ["card", "s-" + sz, e.on ? "on" : "", opts.ghost ? "ghost" : "", ui.selected === id ? "selected" : "", ui.drag && ui.drag.id === id ? "dragging" : ""].join(" ");
+  return `<div class="${cls}" data-id="${id}" title="${esc(nameOf(id))}">
+    <div class="ico">${iconOf(id)}</div>
+    <div><div class="nm">${esc(nameOf(id))}</div><div class="st">${esc(e.st || "")}</div></div>
+    ${opts.handles || ""}
+  </div>`;
+}
+function sidebar(extraBottom) {
+  return `<aside class="sidebar">
+    <nav class="nav">
+      <button class="round" title="Menü">☰</button>
+      <button class="round" title="Startseite">🏠</button>
+      <div class="navsep"></div>
+      <button class="round active" title="Wohnzimmer">🛋️</button>
+      <button class="round" title="Küche">🍳</button>
+      <button class="round" title="Büro">🪑</button>
+      <div class="navsep"></div>
+      <button class="round" title="Lüftung">🌀</button>
+    </nav>
+    <nav class="nav">${extraBottom || ""}</nav>
+  </aside>`;
+}
+function footer() {
+  return `<footer>
+    <span class="chip"><i>💡</i><span>3 Lichter an</span></span>
+    <span class="chip"><i>🌡️</i><span>1 heizt</span></span>
+    <span class="chip"><i>⛅</i><span>7 °C</span></span>
+  </footer>`;
+}
+function headerBar(extra) {
+  return `<header><h1>Wohnzimmer</h1><span class="headvals">21,5 °C · 48 %</span><span class="spacer"></span>${extra || ""}</header>`;
+}
+function hiddenCount() { return C.hidden.length + C.hiddenSections.length; }
+
+// ----- Variante A: direkt auf der Seite („Wackel-Modus“) -----
+function renderA() {
+  const edit = ui.edit;
+  const secs = sections(edit);
+  const body = secs.map(sec => {
+    const items = sectionItems(sec, false);
+    const secHidden = C.hiddenSections.includes(sec);
+    const head = edit
+      ? `<button class="pill" data-act="secleft" data-sec="${sec}">◀</button><span>${SECTIONS[sec]}</span><button class="pill" data-act="secright" data-sec="${sec}">▶</button>
+         <button class="pill" data-act="sectoggle" data-sec="${sec}">${secHidden ? "👁 einblenden" : "🚫 ausblenden"}</button>`
+      : `<span>${SECTIONS[sec]}</span>`;
+    const handles = id => edit ? `<div class="handles">
+        <button class="h-hide" data-act="hide" data-id="${id}" title="Ausblenden">✕</button>
+        <button class="h-size" data-act="size" data-id="${id}" title="Größe">⤡</button>
+        <button class="h-gear" data-act="gear" data-id="${id}" title="Einstellungen">⚙</button></div>` : "";
+    const cards = secHidden ? "" : items.map(id => card(id, { handles: handles(id) })).join("") + (edit ? `<div class="card addtile s-1x1" data-act="add" data-sec="${sec}" title="Hinzufügen">＋</div>` : "");
+    return `<section class="section ${secHidden ? "hidden-sec" : ""}"><div class="sechead">${head}</div><div class="grid" data-sec="${sec}">${cards}</div></section>`;
+  }).join("");
+  const top = edit ? `<div class="topbar">Bearbeiten · Ziehen zum Sortieren
+      ${hiddenCount() ? `<button data-act="hiddenlist">${hiddenCount()} ausgeblendet</button>` : ""}
+      <button data-act="reset">Standard-Reihenfolge</button>
+      <button data-act="done">Fertig</button></div>` : "";
+  return `<div class="layout">${sidebar(`<button class="round ${edit ? "edit-on" : ""}" data-act="toggleedit" title="Bearbeiten">✏️</button>`)}
+    <div class="body ${edit ? "wiggle" : ""}">${headerBar()}<main><div class="inner">${body}</div></main>${footer()}</div></div>${top}`;
+}
+
+// ----- Variante B: Seitenleiste mit Liste, Seite als Live-Vorschau -----
+function renderB() {
+  const edit = ui.edit;
+  const page = sections(false).map(sec => `<section class="section"><div class="sechead"><span>${SECTIONS[sec]}</span></div>
+      <div class="grid">${sectionItems(sec, false).map(id => card(id)).join("")}</div></section>`).join("");
+  const drawer = edit ? `<aside class="drawer">
+      <h2>Wohnzimmer bearbeiten <button class="pill yellow" data-act="done">Fertig</button></h2>
+      <div style="padding:0 18px 8px;display:flex;gap:8px"><button class="pill" data-act="add">＋ Entität hinzufügen</button><button class="pill" data-act="reset">Standard-Reihenfolge</button></div>
+      <div class="scrollbox">${sections(true).map(sec => {
+        const off = C.hiddenSections.includes(sec);
+        return `<div class="dsec"><div class="dsechead ${off ? "off" : ""}">
+            <button class="iconbtn" data-act="secleft" data-sec="${sec}" title="nach oben">▲</button><button class="iconbtn" data-act="secright" data-sec="${sec}" title="nach unten">▼</button>
+            <span style="flex:1">${SECTIONS[sec]}</span>
+            <button class="iconbtn" data-act="sectoggle" data-sec="${sec}" title="Section ein/aus">${off ? "🚫" : "👁"}</button></div>
+          ${sectionItems(sec, true).map(id => { const h = C.hidden.includes(id); return `<div class="row ${h ? "off" : ""} ${ui.drag && ui.drag.id === id ? "dragging" : ""}" data-id="${id}" data-sec="${sec}">
+              <span class="grip" data-grip="${id}">⠿</span><span>${iconOf(id)}</span><span class="nm">${esc(nameOf(id))}</span>
+              <span class="seg">${SIZES.map(s => `<button class="${sizeOf(id) === s ? "on" : ""}" data-act="setsize" data-id="${id}" data-size="${s}">${s.replace("x", "×")}</button>`).join("")}</span>
+              <button class="iconbtn" data-act="gear" data-id="${id}" title="Einstellungen">⚙</button>
+              <button class="iconbtn" data-act="${h ? "unhide" : "hide"}" data-id="${id}" title="${h ? "Einblenden" : "Ausblenden"}">${h ? "🚫" : "👁"}</button></div>`; }).join("")}
+          </div>`; }).join("")}</div></aside>` : "";
+  return `<div class="layout">${sidebar(`<button class="round ${edit ? "edit-on" : ""}" data-act="toggleedit" title="Bearbeiten">✏️</button>`)}
+    <div class="body">${headerBar()}<main><div class="inner">${page}</div></main>${footer()}</div>${drawer}</div>`;
+}
+
+// ----- Variante C: Antippen wählt aus, Aktionsleiste handelt; Ausgeblendetes bleibt als Geist sichtbar -----
+function renderC() {
+  const edit = ui.edit;
+  const body = sections(edit).map(sec => {
+    const secHidden = C.hiddenSections.includes(sec);
+    const items = sectionItems(sec, edit);
+    const head = `<span>${SECTIONS[sec]}</span>${edit ? `<button class="pill" data-act="selsec" data-sec="${sec}">${ui.selected === "sec:" + sec ? "● ausgewählt" : "auswählen"}</button>` : ""}`;
+    const cards = items.map(id => card(id, { ghost: C.hidden.includes(id) || secHidden })).join("");
+    return `<section class="section"><div class="sechead">${head}</div><div class="grid">${cards}</div></section>`;
+  }).join("");
+  let bar = "";
+  if (edit) {
+    const sel = ui.selected;
+    if (!sel) bar = `<div class="actionbar"><span class="lbl">Card oder Section antippen</span><button data-act="reset"><b>↺</b>Standard</button><button data-act="done"><b>✓</b>Fertig</button></div>`;
+    else if (sel.startsWith("sec:")) { const sec = sel.slice(4); const off = C.hiddenSections.includes(sec);
+      bar = `<div class="actionbar"><span class="lbl">${SECTIONS[sec]}</span>
+        <button data-act="secleft" data-sec="${sec}"><b>◀</b>Links</button><button data-act="secright" data-sec="${sec}"><b>▶</b>Rechts</button>
+        <button data-act="sectoggle" data-sec="${sec}"><b>${off ? "👁" : "🚫"}</b>${off ? "Einblenden" : "Ausblenden"}</button>
+        <button data-act="desel"><b>✓</b>Fertig</button></div>`; }
+    else { const h = C.hidden.includes(sel);
+      bar = `<div class="actionbar"><span class="lbl">${iconOf(sel)} ${esc(nameOf(sel))}</span>
+        <button data-act="left" data-id="${sel}"><b>◀</b>Davor</button><button data-act="right" data-id="${sel}"><b>▶</b>Danach</button>
+        <button data-act="size" data-id="${sel}"><b>⤡</b>${sizeOf(sel).replace("x", "×")}</button>
+        <button data-act="gear" data-id="${sel}"><b>⚙</b>Einstellen</button>
+        <button data-act="${h ? "unhide" : "hide"}" data-id="${sel}"><b>${h ? "👁" : "🚫"}</b>${h ? "Einblenden" : "Ausblenden"}</button>
+        <button data-act="desel"><b>✓</b>Fertig</button></div>`; }
+  }
+  return `<div class="layout">${sidebar(`<button class="round ${edit ? "edit-on" : ""}" data-act="toggleedit" title="Bearbeiten (oder Card lange drücken)">✏️</button>`)}
+    <div class="body">${headerBar(edit ? `<span class="pill yellow">Bearbeiten</span>` : `<span class="headvals">Tipp: Card lange drücken</span>`)}<main><div class="inner">${body}</div></main>${footer()}</div></div>
+    ${bar}${edit ? `<button class="fab" data-act="add" title="Hinzufügen">＋</button>` : ""}`;
+}
+
+// ----- Dialoge (gemeinsam) -----
+function renderDialog() {
+  const d = ui.dialog; if (!d) return "";
+  if (d.kind === "gear") { const id = d.id;
+    return `<div class="backdrop" data-act="close"><div class="dialog" data-stop>
+      <h3>${iconOf(id)} ${esc(ENT[id].name)} <span style="opacity:.5;font-size:.8rem">${id}</span></h3>
+      <label>Name (nur hier)</label><input id="f-name" value="${esc(C.name[id] || "")}" placeholder="${esc(ENT[id].name)}">
+      <label>Icon (nur hier)</label><div class="icons">${ICON_CHOICES.map(i => `<button class="${iconOf(id) === i ? "on" : ""}" data-act="seticon" data-id="${id}" data-icon="${i}">${i}</button>`).join("")}</div>
+      <label>Größe</label><span class="seg">${SIZES.map(s => `<button class="${sizeOf(id) === s ? "on" : ""}" data-act="setsize" data-id="${id}" data-size="${s}">${s.replace("x", "×")}</button>`).join("")}</span>
+      ${ENT[id].type === "lights" ? `<label>Ausschalt-Timer anbieten</label><select><option>15 min · 30 min · 1 h · 2 h</option></select>` : ""}
+      <div class="actions"><button class="pill" data-act="resetent" data-id="${id}">Zurücksetzen</button><button class="pill" data-act="hide" data-id="${id}">Ausblenden</button><button class="pill yellow" data-act="savegear" data-id="${id}">Übernehmen</button></div>
+    </div></div>`; }
+  if (d.kind === "add") {
+    const q = (d.q || "").toLowerCase();
+    const list = Object.keys(ENT).filter(id => (C.hidden.includes(id) || !(ENT[id].room === "wohnzimmer" && ENT[id].type)) && !C.added[id])
+      .filter(id => !q || (ENT[id].name + id).toLowerCase().includes(q));
+    const byRoom = {}; list.forEach(id => (byRoom[ENT[id].room] = byRoom[ENT[id].room] || []).push(id));
+    const pickSec = d.pick ? `<label>Section wählen (Wert-Card hat keine eigene)</label>${sections(true).map(s => `<div class="pick" data-act="addto" data-id="${d.pick}" data-sec="${s}">→ ${SECTIONS[s]}</div>`).join("")}` : "";
+    return `<div class="backdrop" data-act="close"><div class="dialog" data-stop>
+      <h3>Hinzufügen${d.sec ? ` zu „${SECTIONS[d.sec]}“` : ""}</h3>
+      <input id="f-q" placeholder="Suchen …" value="${esc(d.q || "")}">
+      ${pickSec || Object.keys(byRoom).map(r => `<div class="folder">${ROOMS[r]}${r === "wohnzimmer" ? " (ausgeblendet / Werte)" : ""}</div>` +
+        byRoom[r].map(id => `<div class="pick" data-act="addpick" data-id="${id}">${iconOf(id)} ${esc(ENT[id].name)} <span style="opacity:.5;font-size:.75rem">${ENT[id].value ? "Wert-Card" : SECTIONS[ENT[id].type] || ""}</span></div>`).join("")).join("") || "<p>Nichts gefunden.</p>"}
+      <div class="actions"><button class="pill" data-act="close">Schließen</button></div></div></div>`; }
+  if (d.kind === "hiddenlist") {
+    return `<div class="backdrop" data-act="close"><div class="dialog" data-stop><h3>Ausgeblendet</h3>
+      ${C.hiddenSections.map(s => `<div class="pick" data-act="sectoggle" data-sec="${s}">👁 Section „${SECTIONS[s]}“ einblenden</div>`).join("")}
+      ${C.hidden.map(id => `<div class="pick" data-act="unhide" data-id="${id}">👁 ${iconOf(id)} ${esc(nameOf(id))} einblenden</div>`).join("") || ""}
+      <div class="actions"><button class="pill" data-act="close">Schließen</button></div></div></div>`; }
+  return "";
+}
+
+const NAMES = { A: "Wackel-Modus direkt auf der Seite", B: "Bearbeitungs-Seitenleiste mit Liste", C: "Auswählen + Aktionsleiste" };
+function render() {
+  const v = ui.variant;
+  const page = v === "B" ? renderB() : v === "C" ? renderC() : renderA();
+  const keys = Object.keys(NAMES);
+  const stateView = JSON.stringify(Object.fromEntries(Object.entries(C).filter(([, val]) => Array.isArray(val) ? val.length : Object.keys(val).length)), null, 2);
+  document.getElementById("app").innerHTML = page + renderDialog() +
+    `<div class="switcher"><button data-act="prev">←</button><span>${v} · ${NAMES[v]}</span><button data-act="next">→</button></div>
+     <button class="statebtn" data-act="togglestate">${ui.showState ? "Gespeicherte Anpassungen ausblenden" : "Gespeicherte Anpassungen zeigen"}</button>
+     ${ui.showState ? `<div class="state">// Das würde gespeichert (nur Abweichungen)\n// Bearbeiten: ${ui.edit ? "an" : "aus"}\n${stateView === "{}" ? "{}  (keine Anpassungen)" : stateView}</div>` : ""}`;
+  const q = document.getElementById("f-q"); if (q) { q.oninput = e => { ui.dialog.q = e.target.value; render(); const n = document.getElementById("f-q"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }; }
+}
+function setVariant(v) { ui.variant = v; ui.edit = false; ui.selected = null; ui.dialog = null; const u = new URL(location); u.searchParams.set("variant", v); history.replaceState(null, "", u); render(); }
+
+// ---------- Interaktion ----------
+document.addEventListener("click", e => {
+  if (ui.suppressClick) { ui.suppressClick = false; return; }
+  const stop = e.target.closest("[data-stop]"); const t = e.target.closest("[data-act]");
+  if (!t) {
+    // C: Card antippen im Bearbeitungsmodus = auswählen; A/B: Card antippen = normal schalten (hier: an/aus)
+    const c = e.target.closest(".card[data-id]");
+    if (c && ui.variant === "C" && ui.edit) { ui.selected = c.dataset.id; render(); }
+    else if (c && !(ui.variant === "A" && ui.edit)) { const en = ENT[c.dataset.id]; if (en.type === "lights") { en.on = !en.on; en.st = en.on ? "An" : "Aus"; } render(); }
+    return;
+  }
+  if (t.dataset.act === "close" && stop && t === t.closest(".backdrop")) return;
+  if (t.classList.contains("backdrop") && e.target !== t) return;
+  const { act, id, sec } = t.dataset; const keys = Object.keys(NAMES);
+  switch (act) {
+    case "prev": return setVariant(keys[(keys.indexOf(ui.variant) + keys.length - 1) % keys.length]);
+    case "next": return setVariant(keys[(keys.indexOf(ui.variant) + 1) % keys.length]);
+    case "togglestate": ui.showState = !ui.showState; break;
+    case "toggleedit": ui.edit = !ui.edit; ui.selected = null; break;
+    case "done": ui.edit = false; ui.selected = null; break;
+    case "desel": ui.selected = null; break;
+    case "hide": hide(id); if (ui.dialog) ui.dialog = null; break;
+    case "unhide": unhide(id); break;
+    case "size": cycleSize(id); break;
+    case "setsize": setSize(id, t.dataset.size); break;
+    case "left": move(id, -1); break;
+    case "right": move(id, 1); break;
+    case "secleft": moveSection(sec, -1); break;
+    case "secright": moveSection(sec, 1); break;
+    case "sectoggle": toggleSection(sec); break;
+    case "selsec": ui.selected = "sec:" + sec; break;
+    case "reset": resetOrder(); break;
+    case "gear": ui.dialog = { kind: "gear", id }; break;
+    case "seticon": C.icon[id] = t.dataset.icon; if (C.icon[id] === ENT[id].icon) delete C.icon[id]; break;
+    case "savegear": { const v = document.getElementById("f-name").value.trim(); if (v && v !== ENT[id].name) C.name[id] = v; else delete C.name[id]; ui.dialog = null; break; }
+    case "resetent": delete C.name[id]; delete C.icon[id]; delete C.size[id]; ui.dialog = null; break;
+    case "add": ui.dialog = { kind: "add", sec }; break;
+    case "addpick": if (ENT[id].value) { ui.dialog.pick = id; } else { addEntity(id); ui.dialog = null; } break;
+    case "addto": addEntity(id, sec); ui.dialog = null; break;
+    case "hiddenlist": ui.dialog = { kind: "hiddenlist" }; break;
+    case "close": ui.dialog = null; break;
+  }
+  render();
+});
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, textarea, [contenteditable]")) return;
+  const keys = Object.keys(NAMES);
+  if (e.key === "ArrowLeft") setVariant(keys[(keys.indexOf(ui.variant) + keys.length - 1) % keys.length]);
+  if (e.key === "ArrowRight") setVariant(keys[(keys.indexOf(ui.variant) + 1) % keys.length]);
+  if (e.key === "Escape") { ui.dialog = null; ui.selected = null; render(); }
+});
+
+// Ziehen (Maus + Touch über Pointer Events): A = Card ziehen; B = Griff ⠿ ziehen. C: langes Drücken startet Bearbeiten.
+let pressTimer = null;
+document.addEventListener("pointerdown", e => {
+  if (e.target.closest("[data-act]")) return;
+  if (ui.variant === "A" && ui.edit) { const c = e.target.closest(".card[data-id]"); if (c) ui.drag = { id: c.dataset.id, sx: e.clientX, sy: e.clientY, moved: false }; }
+  if (ui.variant === "B" && ui.edit) { const g = e.target.closest("[data-grip]"); if (g) { ui.drag = { id: g.dataset.grip, moved: true, list: true }; render(); } }
+  if (ui.variant === "C" && !ui.edit) { const c = e.target.closest(".card[data-id]"); if (c) { const id = c.dataset.id; pressTimer = setTimeout(() => { ui.edit = true; ui.selected = id; ui.suppressClick = true; render(); }, 550); } }
+});
+document.addEventListener("pointermove", e => {
+  if (pressTimer && (Math.abs(e.movementX) + Math.abs(e.movementY) > 6)) { clearTimeout(pressTimer); pressTimer = null; }
+  const d = ui.drag; if (!d) return;
+  if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 8) { d.moved = true; render(); }
+  if (!d.moved) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const over = el && (d.list ? el.closest(".row[data-id]") : el.closest(".card[data-id]"));
+  if (!over || over.dataset.id === d.id) return;
+  const sec = secOf(d.id); if (secOf(over.dataset.id) !== sec) return; // nur innerhalb der eigenen Section
+  const list = sectionItems(sec, true); const from = list.indexOf(d.id), to = list.indexOf(over.dataset.id);
+  list.splice(from, 1); list.splice(to, 0, d.id); C.order[sec] = list; render();
+});
+document.addEventListener("pointerup", () => { clearTimeout(pressTimer); pressTimer = null; if (ui.drag) { if (ui.drag.moved) ui.suppressClick = true; ui.drag = null; render(); } });
+
+render();
+</script>
+</body>
+</html>
