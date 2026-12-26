@@ -1,0 +1,36 @@
+{
+  "state": {
+    "on": "On",
+    "off": "Off"
+  },
+  "layout": {
+    "default_title": "Dashboard",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "card": {
+    "light": {
+      "brightness": "Brightness",
+      "color_temp": "Color temperature"
+    },
+    "cover": {
+      "position": "Position",
+      "tilt_position": "Tilt position",
+      "open": "Open",
+      "closed": "Closed - {position}%"
+    }
+  },
+  "chip": {
+    "light": {
+      "title": "Lights on",
+      "count_one": "1 light on",
+      "count_other": "{count} lights on",
+      "all_off": "All off"
+    },
+    "binary_sensor": {
+      "title": "Active sensors",
+      "count_one": "1 sensor on",
+      "count_other": "{count} sensors on"
+    }
+  }
+}
