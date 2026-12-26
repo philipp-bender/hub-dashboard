@@ -1,0 +1,6 @@
+pytest-homeassistant-custom-component==0.13.375
+# Must match homeassistant/package_constraints.txt of the Home Assistant
+# version above: the frontend component needs the frontend package, and
+# the test fixtures patch habluetooth internals.
+home-assistant-frontend==20260930.5
+habluetooth==7.1.2
