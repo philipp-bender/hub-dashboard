@@ -13,8 +13,12 @@ The full page that shows one Raum in the hub layout. There is one Raumansicht pe
 _Avoid_: Panel, Raum-Panel, Seite
 
 **Themenseite** (topic page):
-A page about one topic that spans several Räume, such as automations, ventilation or energy, rather than about a single Raum.
+A page about one topic that spans several Räume, such as automations, ventilation or energy, rather than about a single Raum. It is either built in, with content that fills itself (energy), or free, put together by the user.
 _Avoid_: Sonderseite, Spezialseite
+
+**Startseite** (start page):
+The free Themenseite the user has marked to open first.
+_Avoid_: Home, Übersicht, Dashboard (for this page)
 
 **Schnellnavigation** (quick navigation):
 The row of room buttons in the sidebar that jumps straight to a Raumansicht.
