@@ -16,6 +16,18 @@ _Avoid_: Panel, Raum-Panel, Seite
 A page about one topic that spans several Räume, such as automations, ventilation or energy, rather than about a single Raum.
 _Avoid_: Sonderseite, Spezialseite
 
+**Schnellnavigation** (quick navigation):
+The row of room buttons in the sidebar that jumps straight to a Raumansicht.
+_Avoid_: Quick-Nav, Sidebar-Navigation
+
+**Navigationsmenü** (navigation menu):
+The menu opened from the sidebar's menu button, listing every Raumansicht by floor and every Themenseite.
+_Avoid_: Navigations-Modal, Menü-Modal
+
+**Status-Chip** (status chip):
+A small summary of one state of the whole house, such as lights on or windows open, shown in the footer.
+_Avoid_: Haus-Status-Chip, Badge
+
 **Ausschalt-Timer** (off timer):
 A chosen time after which a light or switch turns itself off.
 _Avoid_: Timer (that is a Home Assistant timer helper), Sleep-Timer
