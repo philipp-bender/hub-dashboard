@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Hub Dashboard",
+        "description": "Adds the Hub Dashboard panel to the sidebar. It builds its room views from your areas."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Hub Dashboard is already set up."
+    }
+  }
+}

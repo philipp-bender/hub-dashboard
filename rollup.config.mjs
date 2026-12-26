@@ -6,6 +6,8 @@ import terser from "@rollup/plugin-terser";
 import typescript from "@rollup/plugin-typescript";
 import serve from "rollup-plugin-serve";
 import ignore from "./rollup-plugins/rollup-ignore-plugin.js";
+import removeStaleBuilds from "./rollup-plugins/rollup-remove-stale-builds-plugin.js";
+import pkg from "./package.json";
 
 const IGNORED_FILES = [
   "@material/mwc-notched-outline/mwc-notched-outline.js",
@@ -29,12 +31,13 @@ const serveOptions = {
   },
 };
 
-const plugins = [
+const createPlugins = ({ serveDist, outDir = "dist" }) => [
   ignore({
     files: IGNORED_FILES.map((file) => require.resolve(file)),
   }),
   typescript({
     declaration: false,
+    outDir,
   }),
   nodeResolve(),
   json(),
@@ -53,10 +56,26 @@ const plugins = [
     ],
     compact: true,
   }),
-  ...(dev ? [serve(serveOptions)] : [terser()]),
+  ...(dev ? (serveDist ? [serve(serveOptions)] : []) : [terser()]),
 ];
 
+const PANEL_DIR = "custom_components/hub_dashboard/frontend";
+const PANEL_FILE = `hub-dashboard-${pkg.version}.js`;
+
 export default [
+  {
+    input: "src/panel/hd-panel.ts",
+    output: {
+      dir: PANEL_DIR,
+      entryFileNames: PANEL_FILE,
+      format: "es",
+      inlineDynamicImports: true,
+    },
+    plugins: [
+      removeStaleBuilds({ dir: PANEL_DIR, pattern: /^hub-dashboard-.*\.js$/, keep: PANEL_FILE }),
+      ...createPlugins({ serveDist: false, outDir: PANEL_DIR }),
+    ],
+  },
   {
     input: "src/hub.ts",
     output: {
@@ -64,7 +83,7 @@ export default [
       format: "es",
       inlineDynamicImports: true,
     },
-    plugins,
+    plugins: createPlugins({ serveDist: true }),
     moduleContext: (id) => {
       const thisAsWindowForModules = [
         "node_modules/@formatjs/intl-utils/lib/src/diff.js",
