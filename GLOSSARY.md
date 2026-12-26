@@ -15,3 +15,7 @@ _Avoid_: Panel, Raum-Panel, Seite
 **Themenseite** (topic page):
 A page about one topic that spans several Räume, such as automations, ventilation or energy, rather than about a single Raum.
 _Avoid_: Sonderseite, Spezialseite
+
+**Ausschalt-Timer** (off timer):
+A chosen time after which a light or switch turns itself off.
+_Avoid_: Timer (that is a Home Assistant timer helper), Sleep-Timer
