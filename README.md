@@ -32,19 +32,19 @@ npm run start:hass-cmd
 
 ### Development
 
-In another terminal, install dependencies and run development server:
+In another terminal, install dependencies and rebuild the panel on every change:
 
 ```sh
 npm install
 npm start
 ```
 
-Server will start on port `4000`.
+The panel's source is in `src/panel`. Home Assistant serves the build from `custom_components/hub_dashboard/frontend` with long cache headers, so hard-reload the browser (or disable the cache in the developer tools) to load a new build.
 
 ### Build
-
-You can build the `hub.js` file in `dist` folder by running the build command.
 
 ```sh
 npm run build
 ```
+
+This writes `custom_components/hub_dashboard/frontend/hub-dashboard-<version>.js`. The build is committed; CI checks that it is up to date.

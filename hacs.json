@@ -1,6 +1,5 @@
 {
   "name": "Hub Dashboard",
-  "filename": "hub.js",
   "homeassistant": "2026.7",
   "render_readme": true
 }
