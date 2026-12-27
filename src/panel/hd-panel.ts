@@ -36,7 +36,7 @@ export class HdPanel extends LitElement {
   private _configSync?: ConfigSync;
 
   private _navigation: NavigationFloor[] = [];
-  private _navigationSource?: [unknown, unknown, unknown];
+  private _navigationSource?: unknown[];
 
   constructor() {
     super();
@@ -80,11 +80,16 @@ export class HdPanel extends LitElement {
     super.willUpdate(changed);
     if (changed.has("hass") && this.hass && this.isConnected) this._connectConfig();
     if (this._editMode && !this._isAdmin) this._editMode = false;
-    // The navigation only changes with the area and floor registries, not with every state.
-    const source: [unknown, unknown, unknown] = [this.hass?.areas, this.hass?.floors, this.hass?.locale?.language];
+    // The navigation only changes with the area and floor registries and the user's changes, not with every state.
+    const source = [this.hass?.areas, this.hass?.floors, this.hass?.locale?.language, this._config?.navigation];
     if (!this._navigationSource || source.some((part, i) => part !== this._navigationSource![i])) {
       this._navigationSource = source;
-      this._navigation = deriveNavigation(this.hass?.areas ?? {}, this.hass?.floors ?? {}, this.hass?.locale?.language);
+      this._navigation = deriveNavigation(
+        this.hass?.areas ?? {},
+        this.hass?.floors ?? {},
+        this.hass?.locale?.language,
+        this._config?.navigation,
+      );
     }
   }
 

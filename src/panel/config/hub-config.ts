@@ -23,6 +23,15 @@ export interface RoomViewConfig {
   placements?: Record<string, Placement>;
 }
 
+/** The user's changes to the navigation (spec section 6). */
+export interface NavigationConfig {
+  /** Area ids of the Raumansichten left out of the Schnellnavigation and the Navigationsmenü. */
+  hidden_rooms?: string[];
+  /** Area ids per floor, keyed by floor id, `_none` for the Räume without a floor. */
+  room_order?: Record<string, string[]>;
+  page_order?: string[];
+}
+
 export interface HubConfig {
   /** Raised by the backend on every save; a save must name the revision it is based on. */
   revision: number;
@@ -30,7 +39,7 @@ export interface HubConfig {
   room_views?: Record<string, RoomViewConfig>;
   topic_pages?: unknown[];
   energy_page?: { hidden?: boolean };
-  navigation?: { hidden_rooms?: string[]; room_order?: Record<string, string[]>; page_order?: string[] };
+  navigation?: NavigationConfig;
   chips?: { order?: string[]; hidden?: string[] };
 }
 
@@ -321,5 +330,53 @@ export function resetChipOrder(): ConfigUpdate {
   return (config) => {
     if (!hasCustomChipOrder(config)) return config;
     return setChips(config, { ...config.chips, order: undefined });
+  };
+}
+
+/** Replaces the stored changes to the navigation; empty entries are left out. */
+function setNavigation(config: HubConfig, navigation: NavigationConfig): HubConfig {
+  const room_order = withoutEmpty(navigation.room_order ?? {}) as Record<string, string[]>;
+  return withoutEmpty({ ...config, navigation: withoutEmpty({ ...navigation, room_order }) }) as HubConfig;
+}
+
+/** Leaves a Raumansicht out of the Schnellnavigation and the Navigationsmenü. */
+export function hideRoom(areaId: string): ConfigUpdate {
+  return (config) => {
+    const navigation = config.navigation ?? {};
+    if (navigation.hidden_rooms?.includes(areaId)) return config;
+    return setNavigation(config, { ...navigation, hidden_rooms: [...(navigation.hidden_rooms ?? []), areaId] });
+  };
+}
+
+/** Brings a hidden Raumansicht back into the navigation. */
+export function unhideRoom(areaId: string): ConfigUpdate {
+  return (config) => {
+    const navigation = config.navigation ?? {};
+    if (!navigation.hidden_rooms?.includes(areaId)) return config;
+    return setNavigation(config, {
+      ...navigation,
+      hidden_rooms: navigation.hidden_rooms.filter((id) => id !== areaId),
+    });
+  };
+}
+
+/**
+ * Moves a Raumansicht to the place of another one of the same floor; the
+ * order of the floors comes from HA.
+ *
+ * `floor` is the key of the floor, as `floorKey` gives it, and `order` the
+ * floor's current order, hidden Räume included, as `NavigationFloor.rooms`
+ * gives it. Stored Räume that moved to another floor are kept, so they are
+ * back in place when they return.
+ */
+export function moveRoom(floor: string, order: readonly string[], areaId: string, targetId: string): ConfigUpdate {
+  return (config) => {
+    const moved = moveItem(order, areaId, targetId);
+    if (moved === order) return config;
+    const navigation = config.navigation ?? {};
+    return setNavigation(config, {
+      ...navigation,
+      room_order: { ...navigation.room_order, [floor]: keepAbsent(moved, navigation.room_order?.[floor]) },
+    });
   };
 }

@@ -17,6 +17,12 @@ describe("roomFromRoute", () => {
     expect(roomFromRoute("/attic", navigation)).toBe("bathroom");
   });
 
+  it("still shows a hidden Raum named in the path, but does not fall back to one", () => {
+    const withHidden = deriveNavigation(house().areas, floors, "de", { hidden_rooms: ["bathroom"] });
+    expect(roomFromRoute("/bathroom", withHidden)).toBe("bathroom");
+    expect(roomFromRoute("", withHidden)).toBe("child_1");
+  });
+
   it("is undefined without any Raum", () => {
     expect(roomFromRoute("/office", [])).toBeUndefined();
   });
