@@ -12,5 +12,6 @@ import "./cards/scene-card/scene-card";
 import "./cards/light-card/light-card";
 import "./cards/switch-card/switch-card";
 import "./cards/cover-card/cover-card";
+import "./cards/media-card/media-card";
 import "./cards/lock-card/lock-card";
 import "./chips/hd-status-chips";

@@ -25,6 +25,7 @@ export const ROOMS = [
       "cover.demo_wohnzimmer_rollo_fenster",
       "scene.fernsehabend",
       "scene.alles_hell",
+      "media_player.demo_wohnzimmer_fernseher",
       "sensor.demo_wohnzimmer_temperatur",
       "sensor.demo_wohnzimmer_luftfeuchte",
     ],
@@ -33,7 +34,12 @@ export const ROOMS = [
     name: "Küche",
     icon: "mdi:stove",
     floor: "Erdgeschoss",
-    entities: ["light.demo_kueche_arbeitslicht", "light.demo_kueche_esstisch"],
+    entities: [
+      "light.demo_kueche_arbeitslicht",
+      "light.demo_kueche_esstisch",
+      "switch.demo_kueche_radio_steckdose",
+      "media_player.demo_kueche_radio",
+    ],
   },
   {
     name: "Büro",
@@ -104,6 +110,13 @@ export const START_STATES = [
   ["cover", "set_cover_position", { entity_id: "cover.demo_garten_markise", position: 0 }],
   ["lock", "lock", { entity_id: "lock.demo_flur_haustuer" }],
   ["lock", "unlock", { entity_id: "lock.demo_garten_gartentor" }],
+  ["switch", "turn_on", { entity_id: "switch.demo_kueche_radio_steckdose" }],
+  ["media_player", "media_play", { entity_id: "media_player.demo_kueche_radio" }],
+  ["media_player", "volume_set", { entity_id: "media_player.demo_kueche_radio", volume_level: 0.4 }],
+  ["media_player", "turn_on", { entity_id: "media_player.demo_wohnzimmer_fernseher" }],
+  ["media_player", "select_source", { entity_id: "media_player.demo_wohnzimmer_fernseher", source: "TV" }],
+  ["media_player", "volume_set", { entity_id: "media_player.demo_wohnzimmer_fernseher", volume_level: 0.25 }],
+  ["media_player", "media_pause", { entity_id: "media_player.demo_wohnzimmer_fernseher" }],
 ];
 
 /**

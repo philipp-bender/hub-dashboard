@@ -21,6 +21,14 @@
       "open": "Open",
       "closed": "Closed - {position}%"
     },
+    "media": {
+      "previous": "Previous",
+      "next": "Next",
+      "play": "Play",
+      "pause": "Pause",
+      "volume": "Volume",
+      "source": "Source"
+    },
     "lock": {
       "state": {
         "locked": "Locked",
@@ -74,6 +82,13 @@
       "count_one": "1 unlocked",
       "count_other": "{count} unlocked",
       "none": "All locked"
+    },
+    "media": {
+      "name": "Media",
+      "title": "Now playing",
+      "count_one": "1 playing",
+      "count_other": "{count} playing",
+      "none": "Nothing playing"
     }
   },
   "navigation": {
@@ -86,6 +101,7 @@
       "scenes": "Scenes",
       "lights": "Lights & switches",
       "covers": "Shades",
+      "media": "Media",
       "locks": "Locks"
     },
     "temperature": "Temperature",

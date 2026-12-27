@@ -16,6 +16,8 @@ export class HdBaseActionCard extends LitElement {
    * instead of `click`, so the card can open its modal apart from its main action.
    */
   @property({ type: String }) chevronLabel = "";
+  /** An image that fills the card behind its content, such as the cover of what a media player plays. */
+  @property({ type: String }) image = "";
   @property({ type: Boolean }) locked = false;
   @property({ type: Boolean }) editMode = false;
 
@@ -46,10 +48,14 @@ export class HdBaseActionCard extends LitElement {
           ${this.active && !this.editMode ? "base-action-card--active" : ""}
           ${this.chevron ? "base-action-card--chevron" : ""}
           ${this.editMode ? "base-action-card--edit-mode" : ""}
-          ${this.unavailable && !this.editMode ? "base-action-card--unavailable" : ""}"
+          ${this.unavailable && !this.editMode ? "base-action-card--unavailable" : ""}
+          ${this.image && !this.editMode ? "base-action-card--image" : ""}"
         title=${this.label}
         @click=${this.handleClick}
       >
+        ${this.image && !this.editMode
+          ? html`<img class="base-action-card__image" src=${this.image} alt="" draggable="false" />`
+          : null}
         ${this.locked ? html`<div class="base-action-card__locked"><ha-icon icon="mdi:lock"></ha-icon></div>` : null}
 
         <div class="base-action-card__inner">
@@ -119,6 +125,38 @@ export class HdBaseActionCard extends LitElement {
     .base-action-card--active .base-action-card__text {
       color: var(--base-action-card-active-color, #23232a);
     }
+    /* With an image the card keeps light text on a dark veil; active shows as a ring. */
+    .base-action-card__image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    /* Comes after the image, so it lies over it. */
+    .base-action-card--image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(0deg, rgba(23, 22, 28, 0.85) 0%, rgba(23, 22, 28, 0.45) 100%);
+      pointer-events: none;
+    }
+    .base-action-card--image.base-action-card--active {
+      color: var(--base-action-card-color, #fff);
+    }
+    .base-action-card--image.base-action-card--active::after {
+      box-shadow: inset 0 0 0 3px var(--base-action-card-active-background, #ffd300);
+    }
+    .base-action-card--image.base-action-card--active .base-action-card__subline,
+    .base-action-card--image.base-action-card--active .base-action-card__text {
+      color: inherit;
+    }
+    .base-action-card--image .base-action-card__text {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
     .base-action-card--unavailable {
       opacity: 0.4;
       pointer-events: none;

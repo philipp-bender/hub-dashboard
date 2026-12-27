@@ -2,7 +2,7 @@
 
 Ein erfundenes Haus für die Dev-Instanz, damit Raumansichten, Schnellnavigation
 und Navigationsmenü echte Daten zeigen: drei Etagen, neun Räume, Szenen, Lichter,
-Schalter, Rollos, Schlösser und Sensoren. Alle Entitäten sind Template-Entitäten,
+Schalter, Rollos, Schlösser, Medienplayer und Sensoren. Alle Entitäten sind Template-Entitäten,
 die optimistisch schalten; Hardware braucht es nicht.
 
 | Etage        | Räume                                     |
@@ -23,8 +23,13 @@ Was es zeigt:
 - Ein Garagentor im Garten, das keine Karte bekommt
 - Schlösser: die Haustür im Flur (verriegelt, mit Türöffner) und das Gartentor
   (entriegelt, ohne Türöffner)
+- Medien: der Fernseher im Wohnzimmer (pausiert, mit Quellen, Zurück und Weiter)
+  und das Radio in der Küche (spielt, mit Cover). Schaltet man die
+  Radio-Steckdose aus, wird das Radio nicht verfügbar und seine Karte
+  verschwindet, bis die Steckdose wieder an ist
 - Status-Chips im Footer: Licht, Offen (Haustür offen, Badfenster zu), Klima
-  mit der Spanne der Raumtemperaturen, Rollos, Schloss (Gartentor entriegelt)
+  mit der Spanne der Raumtemperaturen, Rollos, Schloss (Gartentor entriegelt),
+  Medien (das Radio)
 
 ## Einrichten
 

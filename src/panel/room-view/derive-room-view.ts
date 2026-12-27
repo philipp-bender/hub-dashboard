@@ -13,9 +13,9 @@ export interface Registries {
 }
 
 /** Section ids, also the keys stored in the configuration (spec section 10). */
-export type SectionId = "scenes" | "lights" | "covers" | "locks";
+export type SectionId = "scenes" | "lights" | "covers" | "media" | "locks";
 
-export type CardType = "scene" | "light" | "switch" | "cover" | "lock";
+export type CardType = "scene" | "light" | "switch" | "cover" | "media" | "lock";
 
 export interface RoomViewCard {
   entity: string;
@@ -53,7 +53,7 @@ export interface RoomView {
   hidden: RoomViewCard[];
 }
 
-const SECTION_ORDER: SectionId[] = ["scenes", "lights", "covers", "locks"];
+const SECTION_ORDER: SectionId[] = ["scenes", "lights", "covers", "media", "locks"];
 
 type CardTarget = { section: SectionId; card: CardType };
 
@@ -64,8 +64,17 @@ const CARD_BY_DOMAIN: Record<string, CardTarget> = {
   input_boolean: { section: "lights", card: "switch" },
   fan: { section: "lights", card: "switch" },
   cover: { section: "covers", card: "cover" },
+  media_player: { section: "media", card: "media" },
   lock: { section: "locks", card: "lock" },
 };
+
+/**
+ * A media player that is unavailable, or that HA has no state for: its card is
+ * left out until it is back (spec section 3), where other cards are greyed out.
+ */
+function isAbsentMediaPlayer(entityId: string, stateObj: HassEntity | undefined): boolean {
+  return computeDomain(entityId) === "media_player" && (!stateObj || stateObj.state === "unavailable");
+}
 
 /** Covers that are not roller shades or blinds get no automatic card. */
 const NON_SHADE_COVER_CLASSES = ["damper", "door", "garage", "gate", "window"];
@@ -192,7 +201,8 @@ function addedCards(registries: Registries, customization: RoomViewConfig): Map<
  * (spec section 3). Returns `undefined` for an unknown area.
  *
  * - The cards are those of `automaticCards`, plus those the user added.
- * - Unavailable entities stay; the cards grey them out.
+ * - Unavailable entities stay; the cards grey them out. Unavailable media
+ *   players are left out until they are back.
  * - Cards are sorted by name within a section, empty sections are left out.
  *
  * `customization` holds the user's stored changes to this Raumansicht (spec
@@ -218,6 +228,9 @@ export function deriveRoomView(
   const candidates: Map<string, CardTarget & { added?: true }> = automaticCards(registries, areaId);
   for (const [entityId, target] of addedCards(registries, customization)) {
     if (!candidates.has(entityId)) candidates.set(entityId, { ...target, added: true });
+  }
+  for (const entityId of [...candidates.keys()]) {
+    if (isAbsentMediaPlayer(entityId, registries.states.get(entityId))) candidates.delete(entityId);
   }
 
   const collator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
@@ -272,10 +285,14 @@ const DERIVATION_ATTRIBUTES = ["friendly_name", "device_class", "entity_id"];
 
 /**
  * Whether a state change can change a Raumansicht: the entity was added or
- * removed, or its name, device class or group members changed.
+ * removed, its name, device class or group members changed, or a media player
+ * went away or came back.
  */
 export function affectsRoomView(previous: HassEntity | undefined, current: HassEntity | undefined): boolean {
   if (!previous || !current) return previous !== current;
+  if (isAbsentMediaPlayer(current.entity_id, previous) !== isAbsentMediaPlayer(current.entity_id, current)) {
+    return true;
+  }
   return DERIVATION_ATTRIBUTES.some(
     (attribute) => JSON.stringify(previous.attributes[attribute]) !== JSON.stringify(current.attributes[attribute]),
   );

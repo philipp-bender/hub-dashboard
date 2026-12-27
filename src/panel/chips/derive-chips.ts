@@ -4,10 +4,10 @@ import { isActive } from "../ha/data/entity";
 import { cardFor, isShownAutomatically, type Registries } from "../room-view/derive-room-view";
 
 /** Chip ids, also the keys stored in the configuration (spec section 10). */
-export type ChipId = "lights" | "openings" | "climate" | "covers" | "locks";
+export type ChipId = "lights" | "openings" | "climate" | "covers" | "locks" | "media";
 
 /** The order of the chips the user did not sort (spec section 7). */
-export const CHIP_ORDER: readonly ChipId[] = ["lights", "openings", "climate", "covers", "locks"];
+export const CHIP_ORDER: readonly ChipId[] = ["lights", "openings", "climate", "covers", "locks", "media"];
 
 /** Device classes of binary sensors the Offen chip counts. */
 const OPENING_CLASSES = ["door", "window", "opening", "garage_door"];
@@ -58,7 +58,15 @@ export interface LocksChip extends ChipBase {
   count: number;
 }
 
-export type StatusChip = LightsChip | OpeningsChip | ClimateChip | CoversChip | LocksChip;
+export interface MediaChip extends ChipBase {
+  id: "media";
+  /** Media players that are playing. */
+  count: number;
+  /** What the only playing player plays: its title, otherwise its app or its name. */
+  nowPlaying?: string;
+}
+
+export type StatusChip = LightsChip | OpeningsChip | ClimateChip | CoversChip | LocksChip | MediaChip;
 
 export interface StatusChips {
   /** Chips with matching entities that the user did not hide, in order. */
@@ -205,6 +213,25 @@ function locksChip(states: HassEntity[]): LocksChip | undefined {
   return { id: "locks", count: unlocked.length, reports: unlocked.length > 0, entities: unlocked.map(toChipEntity) };
 }
 
+/** What a media player plays, in a few words: the title, otherwise the app, otherwise the player's name. */
+function nowPlaying(stateObj: HassEntity): string {
+  const { media_title, app_name, friendly_name } = stateObj.attributes;
+  return media_title || app_name || friendly_name || stateObj.entity_id;
+}
+
+function mediaChip(states: HassEntity[]): MediaChip | undefined {
+  const players = withoutGroups(ofDomain(states, "media_player"));
+  if (!players.length) return undefined;
+  const playing = players.filter((stateObj) => stateObj.state === "playing");
+  return {
+    id: "media",
+    count: playing.length,
+    ...(playing.length === 1 ? { nowPlaying: nowPlaying(playing[0]) } : {}),
+    reports: playing.length > 0,
+    entities: playing.map(toChipEntity),
+  };
+}
+
 /** `CHIP_ORDER` in the stored order: the ids it names first, then the rest. Unknown ids are skipped. */
 export function chipOrder(stored: readonly string[] = []): ChipId[] {
   const named = stored.filter((id): id is ChipId => (CHIP_ORDER as readonly string[]).includes(id));
@@ -221,6 +248,7 @@ export function chipOrder(stored: readonly string[] = []): ChipId[] {
  *   room temperatures.
  * - Rollos: open covers of all those that get a Rollo card.
  * - Schloss: locks that are not locked.
+ * - Medien: media players that are playing, and what plays if it is one.
  *
  * A chip exists only if there are matching entities. A group helper is not
  * counted when its members are. `stored` holds the user's order and hidden
@@ -234,6 +262,7 @@ export function deriveChips(registries: Registries, stored: { order?: string[]; 
     climate: climateChip(registries, states),
     covers: coversChip(states),
     locks: locksChip(states),
+    media: mediaChip(states),
   };
   const order = chipOrder(stored.order);
   const existing = order.map((id) => chips[id]).filter((chip): chip is StatusChip => !!chip);
@@ -257,4 +286,4 @@ export function formatTemperatureRange(
 }
 
 /** Domains whose states the chips read; a change to any other entity leaves them as they are. */
-export const CHIP_DOMAINS = ["light", "binary_sensor", "climate", "cover", "lock", "sensor"];
+export const CHIP_DOMAINS = ["light", "binary_sensor", "climate", "cover", "lock", "media_player", "sensor"];

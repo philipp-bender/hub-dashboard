@@ -112,6 +112,13 @@ template:
         unique_id: hub_demo_garten_brunnen
         turn_on: *noop
         turn_off: *noop
+      # Ausgeschaltet nimmt sie dem Radio den Strom: es verschwindet.
+      - name: Radio-Steckdose
+        default_entity_id: switch.demo_kueche_radio_steckdose
+        unique_id: hub_demo_kueche_radio_steckdose
+        icon: mdi:power-socket-de
+        turn_on: *noop
+        turn_off: *noop
 
     fan:
       - name: Lüfter
@@ -174,6 +181,36 @@ template:
         unique_id: hub_demo_garten_gartentor
         lock: *noop
         unlock: *noop
+
+    # Der Fernseher kann alles, was die Medien-Card zeigt; das Radio hat keine
+    # Quellen und hängt an der Radio-Steckdose.
+    media_player:
+      - name: Fernseher
+        default_entity_id: media_player.demo_wohnzimmer_fernseher
+        unique_id: hub_demo_wohnzimmer_fernseher
+        device_class: tv
+        media_title: "Tatort"
+        media_series_title: "Das Erste"
+        source_list: "{{ ['TV', 'HDMI 1', 'HDMI 2'] }}"
+        turn_on: *noop
+        turn_off: *noop
+        media_play: *noop
+        media_pause: *noop
+        media_previous_track: *noop
+        media_next_track: *noop
+        volume_set: *noop
+        select_source: *noop
+      - name: Radio
+        default_entity_id: media_player.demo_kueche_radio
+        unique_id: hub_demo_kueche_radio
+        device_class: speaker
+        availability: "{{ is_state('switch.demo_kueche_radio_steckdose', 'on') }}"
+        media_title: "Morgenmagazin"
+        media_artist: "Radio Pfalz"
+        media_image_url: "http://localhost:8123/static/icons/favicon-192x192.png"
+        media_play: *noop
+        media_pause: *noop
+        volume_set: *noop
 
     sensor:
       - name: Temperatur

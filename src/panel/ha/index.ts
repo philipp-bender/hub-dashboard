@@ -5,4 +5,5 @@ export * from "./data/climate";
 export * from "./data/cover";
 export * from "./data/entity";
 export * from "./data/light";
+export * from "./data/media-player";
 export * from "./types";

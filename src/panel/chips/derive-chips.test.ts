@@ -43,9 +43,9 @@ function chip<T extends StatusChip["id"]>(registries: Registries, id: T) {
 describe("deriveChips", () => {
   it("derives the chips of the whole house in the default order", () => {
     const chips = deriveChips(house());
-    expect(chips.shown.map((c) => c.id)).toEqual(["lights", "climate", "covers", "locks"]);
+    expect(chips.shown.map((c) => c.id)).toEqual(["lights", "climate", "covers", "locks", "media"]);
     expect(chips.hidden).toEqual([]);
-    expect(chips.order).toEqual(["lights", "openings", "climate", "covers", "locks"]);
+    expect(chips.order).toEqual(["lights", "openings", "climate", "covers", "locks", "media"]);
   });
 
   describe("Licht", () => {
@@ -268,17 +268,78 @@ describe("deriveChips", () => {
     });
   });
 
+  describe("Medien", () => {
+    it("names what the only playing player plays", () => {
+      expect(chip(house(), "media")).toEqual({
+        id: "media",
+        count: 1,
+        nowPlaying: "Tagesschau",
+        reports: true,
+        entities: [{ entity: "media_player.living_room_tv" }],
+      });
+    });
+
+    it("falls back to the app and then the name of the player", () => {
+      const app = houseWith({}, (registries) => {
+        const states = registries.states as Map<string, HassEntity>;
+        const tv = states.get("media_player.living_room_tv")!;
+        states.set(tv.entity_id, { ...tv, attributes: { friendly_name: "Fernseher", app_name: "Netflix" } });
+      });
+      expect(chip(app, "media")?.nowPlaying).toBe("Netflix");
+
+      const named = houseWith({}, (registries) => {
+        const states = registries.states as Map<string, HassEntity>;
+        const tv = states.get("media_player.living_room_tv")!;
+        states.set(tv.entity_id, { ...tv, attributes: { friendly_name: "Fernseher" } });
+      });
+      expect(chip(named, "media")?.nowPlaying).toBe("Fernseher");
+    });
+
+    it("counts several playing players without naming what they play, and not paused ones", () => {
+      const registries = houseWith({
+        "media_player.radio": { state: "playing", attributes: { media_title: "Nachrichten" } },
+        "media_player.paused": { state: "paused", attributes: { media_title: "Hörbuch" } },
+      });
+      const media = chip(registries, "media");
+      expect(media).toMatchObject({ count: 2, reports: true });
+      expect(media?.nowPlaying).toBeUndefined();
+      expect(media?.entities.map((e) => e.entity)).toEqual(["media_player.living_room_tv", "media_player.radio"]);
+    });
+
+    it("has nothing to report while nothing plays, and exists only with media players", () => {
+      const paused = houseWith({}, (registries) => {
+        const states = registries.states as Map<string, HassEntity>;
+        const tv = states.get("media_player.living_room_tv")!;
+        states.set(tv.entity_id, { ...tv, state: "paused" });
+      });
+      expect(chip(paused, "media")).toMatchObject({ count: 0, reports: false, entities: [] });
+
+      const none = houseWith({}, (registries) => {
+        const states = registries.states as Map<string, HassEntity>;
+        for (const id of [...states.keys()]) if (id.startsWith("media_player.")) states.delete(id);
+      });
+      expect(chip(none, "media")).toBeUndefined();
+    });
+  });
+
   it("follows the stored order and moves hidden chips aside", () => {
     const chips = deriveChips(house(), { order: ["covers", "lights"], hidden: ["climate"] });
-    expect(chips.order).toEqual(["covers", "lights", "openings", "climate", "locks"]);
-    expect(chips.shown.map((c) => c.id)).toEqual(["covers", "lights", "locks"]);
+    expect(chips.order).toEqual(["covers", "lights", "openings", "climate", "locks", "media"]);
+    expect(chips.shown.map((c) => c.id)).toEqual(["covers", "lights", "locks", "media"]);
     expect(chips.hidden.map((c) => c.id)).toEqual(["climate"]);
   });
 });
 
 describe("chipOrder", () => {
   it("puts the stored ids first and skips unknown ones", () => {
-    expect(chipOrder(["climate", "weather", "climate"])).toEqual(["climate", "lights", "openings", "covers", "locks"]);
+    expect(chipOrder(["climate", "weather", "climate"])).toEqual([
+      "climate",
+      "lights",
+      "openings",
+      "covers",
+      "locks",
+      "media",
+    ]);
   });
 });
 
