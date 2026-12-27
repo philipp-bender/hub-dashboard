@@ -39,7 +39,12 @@ export const ROOMS = [
     floor: "Erdgeschoss",
     entities: ["light.demo_buero_schreibtisch", "switch.demo_buero_drucker"],
   },
-  { name: "Flur", icon: null, floor: "Erdgeschoss", entities: ["light.demo_flur_decke", "binary_sensor.demo_flur_haustuer"] },
+  {
+    name: "Flur",
+    icon: null,
+    floor: "Erdgeschoss",
+    entities: ["light.demo_flur_decke", "binary_sensor.demo_flur_haustuer"],
+  },
   {
     name: "Schlafzimmer",
     icon: "mdi:bed",
