@@ -1,0 +1,48 @@
+# Demo-Haus
+
+Ein erfundenes Haus für die Dev-Instanz, damit Raumansichten, Schnellnavigation
+und Navigationsmenü echte Daten zeigen: drei Etagen, neun Räume, Lichter,
+Schalter, Rollos und Sensoren. Alle Entitäten sind Template-Entitäten, die
+optimistisch schalten; Hardware braucht es nicht.
+
+| Etage        | Räume                                     |
+| ------------ | ----------------------------------------- |
+| Obergeschoss | Bad, Kinderzimmer, Schlafzimmer           |
+| Erdgeschoss  | Büro, Flur (ohne Icon), Küche, Wohnzimmer |
+| Keller       | Waschküche                                |
+| ohne Etage   | Garten                                    |
+
+Was es zeigt:
+
+- Etagen in HA-Reihenfolge (oben nach unten), nicht nach Ebene oder Name
+- Ersatz-Icon `mdi:home-outline` (Flur) und „Weitere Räume“ (Garten)
+- Licht-Zähler im Menü; im Schlafzimmer zählt die Lichtgruppe nicht mit, weil
+  ihre Mitglieder eigene Karten haben
+- Temperatur und Luftfeuchte im Kopf des Wohnzimmers
+- Ein Garagentor im Garten, das keine Karte bekommt
+
+## Einrichten
+
+1. In `.hass_dev/configuration.yaml` Pakete einbinden:
+
+   ```yaml
+   homeassistant:
+     packages: !include_dir_named packages
+   ```
+
+2. Home Assistant mit `npm run start:hass` starten (oder neu starten). Das
+   Skript bindet `demo/packages` als `/config/packages` ein.
+
+3. Im HA-Profil unter **Sicherheit** einen langlebigen Zugriffstoken anlegen und
+   das Haus einrichten:
+
+   ```sh
+   HASS_TOKEN=<token> npm run demo:setup
+   ```
+
+   `HASS_URL` ist standardmäßig `http://localhost:8123`.
+
+Das Skript legt fehlende Etagen und Räume an, ordnet die Entitäten zu und setzt
+die Anfangszustände. Es lässt sich jederzeit erneut ausführen, um das Haus
+zurückzusetzen; schon vorhandene Räume mit gleichem Namen werden übernommen.
+Achtung: Es schaltet dabei **alle** Lichter und Schalter der Instanz aus.

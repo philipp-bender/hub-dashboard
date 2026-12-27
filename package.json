@@ -9,9 +9,10 @@
     "test": "vitest run",
     "typecheck": "tsc -p .",
     "format": "prettier --write .",
-    "start:hass-stable": "docker run --rm -p8123:8123 -v ./.hass_dev:/config -v ./custom_components:/config/custom_components homeassistant/home-assistant:stable",
-    "start:hass": "docker run --rm -p8123:8123 -v ./.hass_dev:/config -v ./custom_components:/config/custom_components homeassistant/home-assistant:beta",
-    "start:hass-dev": "docker run --rm -p8123:8123 -v ./.hass_dev:/config -v ./custom_components:/config/custom_components homeassistant/home-assistant:dev"
+    "demo:setup": "node demo/setup.mjs",
+    "start:hass-stable": "docker run --rm -p8123:8123 -v ./.hass_dev:/config -v ./custom_components:/config/custom_components -v ./demo/packages:/config/packages:ro homeassistant/home-assistant:stable",
+    "start:hass": "docker run --rm -p8123:8123 -v ./.hass_dev:/config -v ./custom_components:/config/custom_components -v ./demo/packages:/config/packages:ro homeassistant/home-assistant:beta",
+    "start:hass-dev": "docker run --rm -p8123:8123 -v ./.hass_dev:/config -v ./custom_components:/config/custom_components -v ./demo/packages:/config/packages:ro homeassistant/home-assistant:dev"
   },
   "author": "Philipp Bender",
   "repository": {
