@@ -53,6 +53,7 @@ declare global {
 export interface EntityRegistryDisplayEntry {
   entity_id: string;
   name?: string;
+  icon?: string;
   device_id?: string;
   area_id?: string;
   hidden?: boolean;
@@ -83,7 +84,11 @@ export interface DeviceRegistryEntry {
 export interface AreaRegistryEntry {
   area_id: string;
   name: string;
-  picture: string | null;
+  icon?: string | null;
+  floor_id?: string | null;
+  picture?: string | null;
+  temperature_entity_id?: string | null;
+  humidity_entity_id?: string | null;
 }
 
 export interface ThemeSettings {

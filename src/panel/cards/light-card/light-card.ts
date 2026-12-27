@@ -13,7 +13,6 @@ import "../../shared/modal/modal";
 import "../../shared/progress-overlay/progress-overlay";
 import "../../shared/toggle-switch/toggle-switch";
 import { HdBaseCard } from "../base-card/base-card";
-import { setupLocalize } from "../../localize";
 
 @customElement("hd-light-card")
 export class HdLightCard extends HdBaseCard<LightCardConfig, LightEntity> {
@@ -99,9 +98,8 @@ export class HdLightCard extends HdBaseCard<LightCardConfig, LightEntity> {
       return html``;
     }
 
-    const localize = setupLocalize(this.hass);
     const name = this.displayName;
-    const icon = this.config.icon || "mdi:lightbulb";
+    const icon = this.icon;
     const isOn = this.entity?.state === "on";
 
     return html`
@@ -109,9 +107,10 @@ export class HdLightCard extends HdBaseCard<LightCardConfig, LightEntity> {
         class="light-card"
         @click="${this.handleCardClick}"
         .active=${isOn}
+        .unavailable=${this.unavailable}
         .icon=${icon}
         .label=${name}
-        .subline=${isOn ? localize("state.on") : localize("state.off")}
+        .subline=${this.stateText}
         .chevron=${this.supportsColorTemp}
       >
         ${this.config?.quick_action

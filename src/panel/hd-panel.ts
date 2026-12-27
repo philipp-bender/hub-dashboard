@@ -2,6 +2,7 @@ import { LitElement, css, html } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { version } from "../../package.json";
 import { HomeAssistant } from "./ha";
+import { roomFromRoute } from "./room-view/room-from-route";
 import "./elements";
 
 /**
@@ -15,7 +16,7 @@ export class HdPanel extends LitElement {
 
   @property({ type: Boolean, reflect: true }) public narrow = false;
 
-  @property({ attribute: false }) public route?: unknown;
+  @property({ attribute: false }) public route?: { prefix?: string; path?: string };
 
   @property({ attribute: false }) public panel?: unknown;
 
@@ -36,7 +37,8 @@ export class HdPanel extends LitElement {
       return html`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;
     }
 
-    return html`<hd-layout .hass=${this.hass}></hd-layout>`;
+    const areaId = roomFromRoute(this.route?.path, this.hass?.areas ?? {}, this.hass?.locale?.language);
+    return html`<hd-room-view .hass=${this.hass} .areaId=${areaId}></hd-room-view>`;
   }
 
   static styles = css`

@@ -88,17 +88,22 @@ export class HdCoverCard extends HdBaseCard<CoverCardConfig, CoverEntity> {
 
     const localize = setupLocalize(this.hass);
     const name = this.displayName;
-    const icon = this.config.icon || "mdi:roller-shade";
+    const icon = this.icon;
     const minPosition = this.config?.min_position || 5
     const isClose = this.position > minPosition;
 
     return html`
       <hd-base-action-card
         class="cover-card"
-        .active=${isClose}
+        .active=${isClose && !this.unavailable}
+        .unavailable=${this.unavailable}
         .icon=${icon}
         .label=${name}
-        .subline=${isClose ? localize("card.cover.closed", { position: this.position }) : localize("card.cover.open")}
+        .subline=${this.unavailable
+          ? this.stateText
+          : isClose
+            ? localize("card.cover.closed", { position: this.position })
+            : localize("card.cover.open")}
         .chevron=${this.supportsTilt}
       >
         <hd-progress-overlay 

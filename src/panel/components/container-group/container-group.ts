@@ -13,7 +13,8 @@ export class HdContainerGroup extends LitElement {
     this.config = config;
   }
 
-  protected firstUpdated() {
+  protected updated(changed: Map<string, unknown>) {
+    if (!changed.has("config")) return;
     const el = this.renderRoot.querySelector(".container-group__inner") as HTMLElement;
     if (!el) return;
 

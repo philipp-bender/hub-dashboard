@@ -7,6 +7,8 @@ export class HdBaseActionCard extends LitElement {
   @property({ type: String }) subline = "";
   @property({ type: String }) text = "";
   @property({ type: Boolean }) active = false;
+  /** Greys the card out and ignores taps. */
+  @property({ type: Boolean }) unavailable = false;
   @property({ type: String }) icon = "emoji_objects";
   @property({ type: Boolean }) chevron = false;
   @property({ type: Boolean }) locked = false;
@@ -33,7 +35,8 @@ export class HdBaseActionCard extends LitElement {
         class="base-action-card
           ${this.active && !this.editMode ? "base-action-card--active" : ""}
           ${this.chevron ? "base-action-card--chevron" : ""}
-          ${this.editMode ? "base-action-card--edit-mode" : ""}"
+          ${this.editMode ? "base-action-card--edit-mode" : ""}
+          ${this.unavailable && !this.editMode ? "base-action-card--unavailable" : ""}"
         @click=${this.handleClick}
       >
         ${this.locked ? html`<div class="base-action-card__locked"><ha-icon icon="mdi:lock"></ha-icon></div>` : null}
@@ -96,6 +99,10 @@ export class HdBaseActionCard extends LitElement {
     .base-action-card--active .base-action-card__subline,
     .base-action-card--active .base-action-card__text {
       color: var(--base-action-card-active-color, #23232a);
+    }
+    .base-action-card--unavailable {
+      opacity: 0.4;
+      pointer-events: none;
     }
     .base-action-card--chevron {
       border-radius: 24px 24px 0 24px;
