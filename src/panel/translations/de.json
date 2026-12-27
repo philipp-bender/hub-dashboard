@@ -1,7 +1,8 @@
 {
   "state": {
     "on": "An",
-    "off": "Aus"
+    "off": "Aus",
+    "unavailable": "Nicht verfügbar"
   },
   "layout": {
     "default_title": "Dashboard",
@@ -32,5 +33,15 @@
       "count_one": "1 Sensor an",
       "count_other": "{count} Sensoren an"
     }
+  },
+  "room_view": {
+    "section": {
+      "lights": "Licht & Schalter",
+      "covers": "Rollos"
+    },
+    "temperature": "Temperatur",
+    "humidity": "Luftfeuchte",
+    "no_rooms": "Es gibt noch keine Räume. Lege in Home Assistant Bereiche an.",
+    "empty": "In diesem Raum gibt es nichts anzuzeigen."
   }
 }

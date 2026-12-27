@@ -11,6 +11,7 @@ import "../shared/modal/modal";
  *
  * Content comes in through slots:
  * - `quick-navigation`: buttons below the menu button
+ * - `header`: shown next to the heading
  * - default slot: the sections
  * - `chips`: the status chips in the footer
  * - `navigation`: the content of the navigation menu
@@ -84,6 +85,7 @@ export class HdLayout extends LitElement {
         <div class="body">
           <header>
             <div>${this.heading || localize("layout.default_title")}</div>
+            <slot name="header"></slot>
           </header>
 
           <main>

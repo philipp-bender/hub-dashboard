@@ -1,0 +1,151 @@
+import { describe, expect, it } from "vitest";
+import { affectsRoomView, deriveRoomView, displayName, entityAreaId, RoomView } from "./derive-room-view";
+import { house } from "./fixtures/house";
+
+function cards(view: RoomView | undefined) {
+  return Object.fromEntries(view?.sections.map((s) => [s.id, s.cards.map((c) => c.entity)]) ?? []);
+}
+
+describe("deriveRoomView", () => {
+  it("builds the Raumansicht of a Raum from the registries", () => {
+    expect(deriveRoomView(house(), "living_room", "de")).toEqual({
+      areaId: "living_room",
+      name: "Wohnzimmer",
+      icon: "mdi:sofa",
+      temperatureEntity: "sensor.living_room_climate_temperature",
+      humidityEntity: "sensor.living_room_climate_humidity",
+      sections: [
+        {
+          id: "lights",
+          cards: [
+            { entity: "light.living_room_ceiling", card: "light" },
+            { entity: "light.living_room_spots", card: "light" },
+            { entity: "light.living_room_floor_lamp", card: "light" },
+            { entity: "switch.living_room_christmas_tree", card: "switch" },
+          ],
+        },
+        {
+          id: "covers",
+          cards: [
+            { entity: "cover.living_room_shutter_2", card: "cover" },
+            { entity: "cover.living_room_shutter_1", card: "cover" },
+          ],
+        },
+      ],
+    });
+  });
+
+  it("returns undefined for an unknown area", () => {
+    expect(deriveRoomView(house(), "attic")).toBeUndefined();
+  });
+
+  it("assigns an entity by its own area before its device's area", () => {
+    expect(cards(deriveRoomView(house(), "office")).lights).not.toContain("light.living_room_floor_lamp");
+    expect(cards(deriveRoomView(house(), "living_room")).lights).toContain("light.living_room_floor_lamp");
+  });
+
+  it("never shows entities hidden in HA or with an entity category", () => {
+    expect(cards(deriveRoomView(house(), "office"))).toEqual({
+      lights: ["input_boolean.office_presence", "light.office_desk"],
+    });
+  });
+
+  it("shows the members of a group helper instead of the group", () => {
+    expect(cards(deriveRoomView(house(), "living_room")).lights).not.toContain("light.living_room_all");
+  });
+
+  it("shows a group helper when none of its members appears in the Raum", () => {
+    expect(cards(deriveRoomView(house(), "kitchen"))).toEqual({
+      lights: ["light.kitchen_dining_table", "light.kitchen_island"],
+    });
+  });
+
+  it("puts lights, switches, input booleans and fans together, each with its card", () => {
+    const office = deriveRoomView(house(), "office");
+    expect(office?.sections[0].cards).toEqual([
+      { entity: "input_boolean.office_presence", card: "switch" },
+      { entity: "light.office_desk", card: "light" },
+    ]);
+    expect(deriveRoomView(house(), "bathroom")?.sections[0].cards).toContainEqual({
+      entity: "fan.bathroom_fan",
+      card: "switch",
+    });
+  });
+
+  it("shows only roller shades and blinds among covers", () => {
+    expect(cards(deriveRoomView(house(), "child_1")).covers).toEqual(["cover.child_1_shade"]);
+    expect(cards(deriveRoomView(house(), "outside"))).toEqual({ covers: ["cover.terrace_awning"] });
+  });
+
+  it("keeps unavailable entities and entities without a state", () => {
+    expect(cards(deriveRoomView(house(), "living_room")).lights).toContain("switch.living_room_christmas_tree");
+    expect(cards(deriveRoomView(house(), "bathroom")).lights).toContain("light.bathroom_mirror");
+  });
+
+  it("sorts by name, ignoring case and comparing numbers by value", () => {
+    expect(cards(deriveRoomView(house(), "child_1")).lights).toEqual([
+      "light.child_1_lights_2",
+      "light.child_1_lights_10",
+    ]);
+    expect(cards(deriveRoomView(house(), "kitchen")).lights[0]).toBe("light.kitchen_dining_table");
+  });
+
+  it("leaves out empty sections", () => {
+    expect(deriveRoomView(house(), "basement")?.sections).toEqual([]);
+    expect(Object.keys(cards(deriveRoomView(house(), "office")))).toEqual(["lights"]);
+  });
+
+  it("has no temperature or humidity when the area settings have none", () => {
+    const office = deriveRoomView(house(), "office");
+    expect(office?.temperatureEntity).toBeUndefined();
+    expect(office?.humidityEntity).toBeUndefined();
+  });
+
+  it("does not show entities without a Raum anywhere", () => {
+    const registries = house();
+    const shown = Object.keys(registries.areas).flatMap((areaId) =>
+      Object.values(cards(deriveRoomView(registries, areaId))).flat(),
+    );
+    expect(shown).not.toContain("light.unassigned_lamp");
+    expect(shown).not.toContain("switch.no_device");
+  });
+});
+
+describe("entityAreaId", () => {
+  it("falls back to the device's area and is undefined without one", () => {
+    const { entities, devices } = house();
+    expect(entityAreaId(entities["light.office_desk"], devices)).toBe("office");
+    expect(entityAreaId(entities["light.unassigned_lamp"], devices)).toBeUndefined();
+    expect(entityAreaId(entities["switch.no_device"], devices)).toBeUndefined();
+  });
+});
+
+describe("displayName", () => {
+  it("uses the friendly name, then the registry name, then the entity id", () => {
+    const registries = house();
+    expect(displayName("light.office_desk", registries)).toBe("Schreibtisch");
+    expect(displayName("light.bathroom_mirror", registries)).toBe("Spiegel");
+    expect(displayName("light.missing", registries)).toBe("light.missing");
+  });
+});
+
+describe("affectsRoomView", () => {
+  const lamp = house().states.get("light.office_desk")!;
+
+  it("ignores changes of state and other attributes", () => {
+    expect(affectsRoomView(lamp, { ...lamp, state: "on", attributes: { ...lamp.attributes, brightness: 9 } })).toBe(
+      false,
+    );
+  });
+
+  it("reacts to added and removed entities and to renamed entities", () => {
+    expect(affectsRoomView(undefined, lamp)).toBe(true);
+    expect(affectsRoomView(lamp, undefined)).toBe(true);
+    expect(affectsRoomView(lamp, { ...lamp, attributes: { ...lamp.attributes, friendly_name: "Neu" } })).toBe(true);
+  });
+
+  it("reacts to changed group members", () => {
+    const group = house().states.get("light.kitchen_island")!;
+    expect(affectsRoomView(group, { ...group, attributes: { ...group.attributes, entity_id: [] } })).toBe(true);
+  });
+});

@@ -1,0 +1,159 @@
+import type { HassEntityState as HassEntity } from "home-assistant-js-websocket";
+import type { AreaRegistryEntry, DeviceRegistryEntry, EntityRegistryDisplayEntry } from "../ha/types";
+import { computeDomain } from "../ha/common/entity/compute_domain";
+
+/** The parts of `hass` a Raumansicht is derived from. */
+export interface Registries {
+  areas: Record<string, AreaRegistryEntry>;
+  devices: Record<string, Pick<DeviceRegistryEntry, "area_id">>;
+  entities: Record<string, EntityRegistryDisplayEntry>;
+  /** Entity states, as the frontend SDK gives them. */
+  states: ReadonlyMap<string, HassEntity>;
+}
+
+/** Section ids, also the keys stored in the configuration (spec section 10). */
+export type SectionId = "lights" | "covers";
+
+export type CardType = "light" | "switch" | "cover";
+
+export interface RoomViewCard {
+  entity: string;
+  card: CardType;
+}
+
+export interface RoomViewSection {
+  id: SectionId;
+  cards: RoomViewCard[];
+}
+
+export interface RoomView {
+  areaId: string;
+  name: string;
+  icon?: string;
+  /** Temperature and humidity entities from the area settings in HA. */
+  temperatureEntity?: string;
+  humidityEntity?: string;
+  /** Non-empty sections, in their fixed order. */
+  sections: RoomViewSection[];
+}
+
+const SECTION_ORDER: SectionId[] = ["lights", "covers"];
+
+const CARD_BY_DOMAIN: Record<string, { section: SectionId; card: CardType }> = {
+  light: { section: "lights", card: "light" },
+  switch: { section: "lights", card: "switch" },
+  input_boolean: { section: "lights", card: "switch" },
+  fan: { section: "lights", card: "switch" },
+  cover: { section: "covers", card: "cover" },
+};
+
+/** Covers that are not roller shades or blinds get no automatic card. */
+const NON_SHADE_COVER_CLASSES = ["damper", "door", "garage", "gate", "window"];
+
+/** The Raum of an entity: its own area, otherwise the area of its device. */
+export function entityAreaId(
+  entry: EntityRegistryDisplayEntry,
+  devices: Registries["devices"],
+): string | undefined {
+  if (entry.area_id) return entry.area_id;
+  if (!entry.device_id) return undefined;
+  return devices[entry.device_id]?.area_id ?? undefined;
+}
+
+/** Shown automatically at all: neither hidden in HA nor a config or diagnostic entity. */
+function isShownAutomatically(entry: EntityRegistryDisplayEntry): boolean {
+  return !entry.hidden && !entry.entity_category;
+}
+
+function cardFor(entityId: string, stateObj: HassEntity | undefined) {
+  const domain = computeDomain(entityId);
+  const target = CARD_BY_DOMAIN[domain];
+  if (!target) return undefined;
+  if (domain === "cover" && NON_SHADE_COVER_CLASSES.includes(stateObj?.attributes.device_class ?? "")) {
+    return undefined;
+  }
+  return target;
+}
+
+/** Members of a group helper, or `undefined` if the entity is no group. */
+function groupMembers(stateObj: HassEntity | undefined): string[] | undefined {
+  const members = stateObj?.attributes.entity_id;
+  return Array.isArray(members) ? members : undefined;
+}
+
+/** The name the user sees: HA's friendly name, otherwise the registry name, otherwise the id. */
+export function displayName(entityId: string, registries: Pick<Registries, "entities" | "states">): string {
+  return (
+    registries.states.get(entityId)?.attributes.friendly_name ||
+    registries.entities[entityId]?.name ||
+    entityId
+  );
+}
+
+/**
+ * Derives the Raumansicht of one Raum from Home Assistant's registries
+ * (spec section 3). Returns `undefined` for an unknown area.
+ *
+ * - An entity belongs to the Raum of its own area, otherwise of its device.
+ * - Entities hidden in HA and config or diagnostic entities never appear.
+ * - A group helper is replaced by its members: it appears only if none of
+ *   its members appears in this Raum.
+ * - Unavailable entities stay; the cards grey them out.
+ * - Cards are sorted by name within a section, empty sections are left out.
+ */
+export function deriveRoomView(
+  registries: Registries,
+  areaId: string,
+  language?: string,
+): RoomView | undefined {
+  const area = registries.areas[areaId];
+  if (!area) return undefined;
+
+  const candidates = new Map<string, { section: SectionId; card: CardType }>();
+  for (const entry of Object.values(registries.entities)) {
+    if (!isShownAutomatically(entry)) continue;
+    if (entityAreaId(entry, registries.devices) !== areaId) continue;
+    const target = cardFor(entry.entity_id, registries.states.get(entry.entity_id));
+    if (target) candidates.set(entry.entity_id, target);
+  }
+
+  for (const entityId of [...candidates.keys()]) {
+    const members = groupMembers(registries.states.get(entityId));
+    if (members?.some((member) => member !== entityId && candidates.has(member))) {
+      candidates.delete(entityId);
+    }
+  }
+
+  const collator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
+  const sections = SECTION_ORDER.map((id) => ({
+    id,
+    cards: [...candidates]
+      .filter(([, target]) => target.section === id)
+      .map(([entity, target]) => ({ entity, card: target.card, name: displayName(entity, registries) }))
+      .sort((a, b) => collator.compare(a.name, b.name) || a.entity.localeCompare(b.entity))
+      .map(({ entity, card }) => ({ entity, card })),
+  })).filter((section) => section.cards.length > 0);
+
+  return {
+    areaId,
+    name: area.name,
+    icon: area.icon ?? undefined,
+    temperatureEntity: area.temperature_entity_id ?? undefined,
+    humidityEntity: area.humidity_entity_id ?? undefined,
+    sections,
+  };
+}
+
+/** State attributes the derivation reads; a change to any other part of a state leaves the Raumansicht as it is. */
+const DERIVATION_ATTRIBUTES = ["friendly_name", "device_class", "entity_id"];
+
+/**
+ * Whether a state change can change a Raumansicht: the entity was added or
+ * removed, or its name, device class or group members changed.
+ */
+export function affectsRoomView(previous: HassEntity | undefined, current: HassEntity | undefined): boolean {
+  if (!previous || !current) return previous !== current;
+  return DERIVATION_ATTRIBUTES.some(
+    (attribute) => JSON.stringify(previous.attributes[attribute]) !== JSON.stringify(current.attributes[attribute]),
+  );
+}

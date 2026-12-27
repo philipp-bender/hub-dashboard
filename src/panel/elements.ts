@@ -1,6 +1,7 @@
 // Registers every hd-* element the panel uses. The climate card joins once it
 // has its own circular slider (#20).
 import "./layout/hd-layout";
+import "./room-view/hd-room-view";
 import "./shared/spinner/spinner";
 import "./components/button-card/button-card";
 import "./components/container-group/container-group";

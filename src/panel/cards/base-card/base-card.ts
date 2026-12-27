@@ -2,7 +2,9 @@ import { LitElement } from "lit";
 import { property, state } from "lit/decorators.js";
 import { consumeEntityState } from "@home-assistant/frontend-sdk/lit";
 import type { HassEntity } from "home-assistant-js-websocket";
-import { HomeAssistant } from "../../ha";
+import { HomeAssistant, UNAVAILABLE } from "../../ha";
+import { setupLocalize } from "../../localize";
+import { stateIcon } from "../../state-icon";
 
 export interface HdCardConfig {
   entity: string;
@@ -39,6 +41,34 @@ export abstract class HdBaseCard<
   }
 
   protected get displayName(): string {
-    return this.config.name || this.entity?.attributes.friendly_name || this.config.entity;
+    return (
+      this.config.name ||
+      this.entity?.attributes.friendly_name ||
+      this.hass?.entities?.[this.config.entity]?.name ||
+      this.config.entity
+    );
+  }
+
+  /** The icon set for this card, otherwise the entity's state icon. */
+  protected get icon(): string {
+    return (
+      this.config.icon ||
+      stateIcon(this.config.entity, this.stateObj, this.hass?.entities?.[this.config.entity]?.icon)
+    );
+  }
+
+  /**
+   * Unavailable, or HA has no state for the entity: the card is greyed out.
+   * While the states are still loading (`null`), it is not.
+   */
+  protected get unavailable(): boolean {
+    return this.stateObj === undefined || this.stateObj?.state === UNAVAILABLE;
+  }
+
+  /** The state as Home Assistant words it, in the user's language. */
+  protected get stateText(): string {
+    if (this.stateObj === null) return "";
+    if (!this.stateObj) return setupLocalize(this.hass)("state.unavailable");
+    return this.hass.formatEntityState(this.stateObj);
   }
 }
