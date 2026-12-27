@@ -1,8 +1,10 @@
-import { LitElement, css, html } from "lit";
+import { LitElement, PropertyValues, css, html } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { version } from "../../package.json";
 import { HomeAssistant } from "./ha";
-import { roomFromRoute } from "./room-view/room-from-route";
+import { roomFromRoute, roomPath } from "./room-view/room-from-route";
+import { deriveNavigation, NavigationFloor } from "./navigation/derive-navigation";
+import { NAVIGATE_EVENT, NavigateDetail } from "./navigation/navigate";
 import "./elements";
 
 /**
@@ -23,6 +25,14 @@ export class HdPanel extends LitElement {
   /** `ha-icon` is the only Home Assistant element the panel uses (ADR 0003). */
   @state() private _iconsReady = !!customElements.get("ha-icon");
 
+  private _navigation: NavigationFloor[] = [];
+  private _navigationSource?: [unknown, unknown, unknown];
+
+  constructor() {
+    super();
+    this.addEventListener(NAVIGATE_EVENT, (ev) => this._navigate(ev.detail));
+  }
+
   public connectedCallback() {
     super.connectedCallback();
     if (!this._iconsReady) {
@@ -32,13 +42,31 @@ export class HdPanel extends LitElement {
     }
   }
 
+  protected willUpdate(changed: PropertyValues<this>) {
+    super.willUpdate(changed);
+    // The navigation only changes with the area and floor registries, not with every state.
+    const source: [unknown, unknown, unknown] = [this.hass?.areas, this.hass?.floors, this.hass?.locale?.language];
+    if (!this._navigationSource || source.some((part, i) => part !== this._navigationSource![i])) {
+      this._navigationSource = source;
+      this._navigation = deriveNavigation(this.hass?.areas ?? {}, this.hass?.floors ?? {}, this.hass?.locale?.language);
+    }
+  }
+
+  /** Every navigation goes to a whole page below the panel's own route (spec section 6). */
+  private _navigate({ areaId }: NavigateDetail) {
+    const path = roomPath(this.route?.prefix ?? `/${this.hass?.panelUrl ?? "hub-dashboard"}`, areaId);
+    if (path === window.location.pathname) return;
+    history.pushState(null, "", path);
+    window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
+  }
+
   protected render() {
     if (!this._iconsReady) {
       return html`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;
     }
 
-    const areaId = roomFromRoute(this.route?.path, this.hass?.areas ?? {}, this.hass?.locale?.language);
-    return html`<hd-room-view .hass=${this.hass} .areaId=${areaId}></hd-room-view>`;
+    const areaId = roomFromRoute(this.route?.path, this._navigation);
+    return html`<hd-room-view .hass=${this.hass} .areaId=${areaId} .navigation=${this._navigation}></hd-room-view>`;
   }
 
   static styles = css`

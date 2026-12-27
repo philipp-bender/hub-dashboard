@@ -6,6 +6,7 @@ import type { EntityStates } from "@home-assistant/frontend-sdk";
 import type { HomeAssistant } from "../ha";
 import type { HdCardConfig } from "../cards/base-card/base-card";
 import { setupLocalize } from "../localize";
+import type { NavigationFloor } from "../navigation/derive-navigation";
 import { affectsRoomView, deriveRoomView, RoomView, RoomViewCard, RoomViewSection } from "./derive-room-view";
 import "./hd-room-header";
 
@@ -17,6 +18,7 @@ const SECTION_ROWS = 4;
 export class HdRoomView extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
   @property({ attribute: false }) public areaId?: string;
+  @property({ attribute: false }) public navigation: NavigationFloor[] = [];
 
   @consumeAllEntityStates({
     shouldUpdate: (states, change) =>
@@ -101,6 +103,12 @@ export class HdRoomView extends LitElement {
 
     return html`
       <hd-layout .hass=${this.hass} .heading=${view?.name ?? ""}>
+        <hd-quick-navigation
+          slot="quick-navigation"
+          .navigation=${this.navigation}
+          .activeAreaId=${this.areaId}
+        ></hd-quick-navigation>
+        <hd-navigation-menu slot="navigation" .hass=${this.hass} .navigation=${this.navigation}></hd-navigation-menu>
         ${view
           ? html`<hd-room-header
               slot="header"

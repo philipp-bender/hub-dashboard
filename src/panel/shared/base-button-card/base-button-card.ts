@@ -7,6 +7,8 @@ export class HdBaseButtonCard extends LitElement {
   @property({ type: String }) subline = "";
   @property({ type: String }) icon = "";
   @property({ type: Boolean }) chevron = false;
+  /** Fills the width of its container, as in a grid of buttons. */
+  @property({ type: Boolean, reflect: true }) wide = false;
 
   render() {
     return html`
@@ -33,6 +35,13 @@ export class HdBaseButtonCard extends LitElement {
   }
 
   static styles = css`
+    :host([wide]) {
+      display: block;
+    }
+    :host([wide]) .hd-base-button-card {
+      width: 100%;
+      text-align: left;
+    }
     .hd-base-button-card {
       position: relative;
       display: inline-flex;

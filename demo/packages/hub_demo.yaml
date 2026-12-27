@@ -1,0 +1,193 @@
+# Demo-Haus für Hub Dashboard: Template-Entitäten ohne echte Geräte.
+#
+# Sie arbeiten optimistisch, also schalten und fahren sie ohne Hardware.
+# Etagen, Räume und die Zuordnung legt `npm run demo:setup` an (demo/README.md).
+
+template:
+  - light:
+      # Wohnzimmer
+      - name: Decke
+        default_entity_id: light.demo_wohnzimmer_decke
+        unique_id: hub_demo_wohnzimmer_decke
+        turn_on: &noop
+          - delay: 0
+        turn_off: *noop
+        set_level: *noop
+        set_temperature: *noop
+      - name: Spots
+        default_entity_id: light.demo_wohnzimmer_spots
+        unique_id: hub_demo_wohnzimmer_spots
+        turn_on: *noop
+        turn_off: *noop
+        set_level: *noop
+      - name: Stehlampe
+        default_entity_id: light.demo_wohnzimmer_stehlampe
+        unique_id: hub_demo_wohnzimmer_stehlampe
+        turn_on: *noop
+        turn_off: *noop
+      # Küche
+      - name: Arbeitslicht
+        default_entity_id: light.demo_kueche_arbeitslicht
+        unique_id: hub_demo_kueche_arbeitslicht
+        turn_on: *noop
+        turn_off: *noop
+        set_level: *noop
+      - name: Esstisch
+        default_entity_id: light.demo_kueche_esstisch
+        unique_id: hub_demo_kueche_esstisch
+        turn_on: *noop
+        turn_off: *noop
+        set_level: *noop
+      # Büro
+      - name: Schreibtisch
+        default_entity_id: light.demo_buero_schreibtisch
+        unique_id: hub_demo_buero_schreibtisch
+        turn_on: *noop
+        turn_off: *noop
+        set_level: *noop
+        set_temperature: *noop
+      # Flur (Raum ohne Icon)
+      - name: Deckenlicht
+        default_entity_id: light.demo_flur_decke
+        unique_id: hub_demo_flur_decke
+        turn_on: *noop
+        turn_off: *noop
+      # Schlafzimmer: zwei Lampen und ihre Gruppe (die Gruppe erscheint nicht)
+      - name: Nachttisch links
+        default_entity_id: light.demo_schlafzimmer_nachttisch_links
+        unique_id: hub_demo_schlafzimmer_nachttisch_links
+        turn_on: *noop
+        turn_off: *noop
+        set_level: *noop
+      - name: Nachttisch rechts
+        default_entity_id: light.demo_schlafzimmer_nachttisch_rechts
+        unique_id: hub_demo_schlafzimmer_nachttisch_rechts
+        turn_on: *noop
+        turn_off: *noop
+        set_level: *noop
+      # Kinderzimmer
+      - name: Decke
+        default_entity_id: light.demo_kinderzimmer_decke
+        unique_id: hub_demo_kinderzimmer_decke
+        turn_on: *noop
+        turn_off: *noop
+        set_level: *noop
+      - name: Sternenhimmel
+        default_entity_id: light.demo_kinderzimmer_sternenhimmel
+        unique_id: hub_demo_kinderzimmer_sternenhimmel
+        turn_on: *noop
+        turn_off: *noop
+      # Bad
+      - name: Spiegel
+        default_entity_id: light.demo_bad_spiegel
+        unique_id: hub_demo_bad_spiegel
+        turn_on: *noop
+        turn_off: *noop
+      # Waschküche
+      - name: Deckenlicht
+        default_entity_id: light.demo_waschkueche_decke
+        unique_id: hub_demo_waschkueche_decke
+        turn_on: *noop
+        turn_off: *noop
+      # Garten (Raum ohne Etage)
+      - name: Wegbeleuchtung
+        default_entity_id: light.demo_garten_weg
+        unique_id: hub_demo_garten_weg
+        turn_on: *noop
+        turn_off: *noop
+
+    switch:
+      - name: Weihnachtsbaum
+        default_entity_id: switch.demo_wohnzimmer_weihnachtsbaum
+        unique_id: hub_demo_wohnzimmer_weihnachtsbaum
+        turn_on: *noop
+        turn_off: *noop
+      - name: Drucker
+        default_entity_id: switch.demo_buero_drucker
+        unique_id: hub_demo_buero_drucker
+        turn_on: *noop
+        turn_off: *noop
+      - name: Brunnen
+        default_entity_id: switch.demo_garten_brunnen
+        unique_id: hub_demo_garten_brunnen
+        turn_on: *noop
+        turn_off: *noop
+
+    fan:
+      - name: Lüfter
+        default_entity_id: fan.demo_bad_luefter
+        unique_id: hub_demo_bad_luefter
+        turn_on: *noop
+        turn_off: *noop
+
+    cover:
+      - name: Rollo Terrasse
+        default_entity_id: cover.demo_wohnzimmer_rollo_terrasse
+        unique_id: hub_demo_wohnzimmer_rollo_terrasse
+        device_class: shutter
+        open_cover: *noop
+        close_cover: *noop
+        stop_cover: *noop
+        set_cover_position: *noop
+      - name: Rollo Fenster
+        default_entity_id: cover.demo_wohnzimmer_rollo_fenster
+        unique_id: hub_demo_wohnzimmer_rollo_fenster
+        device_class: shutter
+        open_cover: *noop
+        close_cover: *noop
+        stop_cover: *noop
+        set_cover_position: *noop
+      - name: Rollo
+        default_entity_id: cover.demo_schlafzimmer_rollo
+        unique_id: hub_demo_schlafzimmer_rollo
+        device_class: shutter
+        open_cover: *noop
+        close_cover: *noop
+        stop_cover: *noop
+        set_cover_position: *noop
+      - name: Markise
+        default_entity_id: cover.demo_garten_markise
+        unique_id: hub_demo_garten_markise
+        device_class: awning
+        open_cover: *noop
+        close_cover: *noop
+        stop_cover: *noop
+        set_cover_position: *noop
+      # Bekommt keine Karte: Garagentore sind keine Rollos.
+      - name: Garagentor
+        default_entity_id: cover.demo_garten_garagentor
+        unique_id: hub_demo_garten_garagentor
+        device_class: garage
+        open_cover: *noop
+        close_cover: *noop
+
+    sensor:
+      - name: Temperatur
+        default_entity_id: sensor.demo_wohnzimmer_temperatur
+        unique_id: hub_demo_wohnzimmer_temperatur
+        state: "21.4"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+      - name: Luftfeuchte
+        default_entity_id: sensor.demo_wohnzimmer_luftfeuchte
+        unique_id: hub_demo_wohnzimmer_luftfeuchte
+        state: "47"
+        unit_of_measurement: "%"
+        device_class: humidity
+        state_class: measurement
+      - name: Temperatur
+        default_entity_id: sensor.demo_schlafzimmer_temperatur
+        unique_id: hub_demo_schlafzimmer_temperatur
+        state: "18.9"
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+
+light:
+  - platform: group
+    name: Alle Lichter Schlafzimmer
+    unique_id: hub_demo_schlafzimmer_alle
+    entities:
+      - light.demo_schlafzimmer_nachttisch_links
+      - light.demo_schlafzimmer_nachttisch_rechts
