@@ -273,3 +273,53 @@ export function cycleCardSize(areaId: string, entityId: string): ConfigUpdate {
 export function resetPlacement(areaId: string, entityId: string): ConfigUpdate {
   return setPlacement(areaId, entityId, {});
 }
+
+/** Replaces the stored state of the Status-Chips; empty lists are left out. */
+function setChips(config: HubConfig, chips: NonNullable<HubConfig["chips"]>): HubConfig {
+  return withoutEmpty({ ...config, chips: withoutEmpty(chips) }) as HubConfig;
+}
+
+/** Hides a Status-Chip on every page. */
+export function hideChip(chipId: string): ConfigUpdate {
+  return (config) => {
+    const chips = config.chips ?? {};
+    if (chips.hidden?.includes(chipId)) return config;
+    return setChips(config, { ...chips, hidden: [...(chips.hidden ?? []), chipId] });
+  };
+}
+
+/** Brings a hidden Status-Chip back. */
+export function unhideChip(chipId: string): ConfigUpdate {
+  return (config) => {
+    const chips = config.chips ?? {};
+    if (!chips.hidden?.includes(chipId)) return config;
+    return setChips(config, { ...chips, hidden: chips.hidden.filter((id) => id !== chipId) });
+  };
+}
+
+/**
+ * Moves a Status-Chip to the place of another one.
+ *
+ * `order` is the current order of every chip, as `StatusChips.order` gives it.
+ */
+export function moveChip(order: readonly string[], chipId: string, targetId: string): ConfigUpdate {
+  return (config) => {
+    const moved = moveItem(order, chipId, targetId);
+    if (moved === order) return config;
+    const chips = config.chips ?? {};
+    return setChips(config, { ...chips, order: keepAbsent(moved, chips.order) });
+  };
+}
+
+/** Whether the Status-Chips have an order of their own that „Standard-Reihenfolge“ would reset. */
+export function hasCustomChipOrder(config: HubConfig | undefined): boolean {
+  return !!config?.chips?.order?.length;
+}
+
+/** Restores the default order of the Status-Chips; hidden chips stay hidden. */
+export function resetChipOrder(): ConfigUpdate {
+  return (config) => {
+    if (!hasCustomChipOrder(config)) return config;
+    return setChips(config, { ...config.chips, order: undefined });
+  };
+}

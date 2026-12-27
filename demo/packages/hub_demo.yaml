@@ -184,6 +184,19 @@ template:
         device_class: temperature
         state_class: measurement
 
+    # Für den Offen-Chip: die Haustür steht offen, das Badfenster ist zu.
+    binary_sensor:
+      - name: Haustür
+        default_entity_id: binary_sensor.demo_flur_haustuer
+        unique_id: hub_demo_flur_haustuer
+        state: "on"
+        device_class: door
+      - name: Fenster
+        default_entity_id: binary_sensor.demo_bad_fenster
+        unique_id: hub_demo_bad_fenster
+        state: "off"
+        device_class: window
+
 light:
   - platform: group
     name: Alle Lichter Schlafzimmer

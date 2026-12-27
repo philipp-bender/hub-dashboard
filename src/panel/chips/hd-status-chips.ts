@@ -1,0 +1,368 @@
+import { LitElement, css, html, nothing, PropertyValues, TemplateResult } from "lit";
+import { customElement, property, query, state } from "lit/decorators.js";
+import { repeat } from "lit/directives/repeat.js";
+import { consumeAllEntityStates } from "@home-assistant/frontend-sdk/lit";
+import type { EntityStates } from "@home-assistant/frontend-sdk";
+import type { HomeAssistant } from "../ha";
+import { computeDomain } from "../ha/common/entity/compute_domain";
+import { isActive } from "../ha/data/entity";
+import type { HdCardConfig } from "../cards/base-card/base-card";
+import { hideChip, moveChip, type HubConfig } from "../config/hub-config";
+import { fireConfigUpdate } from "../config/events";
+import { setupLocalize, type LocalizeFunc } from "../localize";
+import type { HdModal } from "../shared/modal/modal";
+import {
+  CHIP_DOMAINS,
+  ChipEntity,
+  ChipId,
+  deriveChips,
+  formatTemperatureRange,
+  StatusChip,
+  StatusChips,
+} from "./derive-chips";
+import "../shared/base-action-card/base-action-card";
+import "../shared/base-button-card/base-button-card";
+import "../shared/modal/modal";
+import "../cards/light-card/light-card";
+import "../cards/cover-card/cover-card";
+
+/** The icon of a chip, also in the list of hidden chips. */
+export function chipIcon(chip: StatusChip): string {
+  switch (chip.id) {
+    case "lights":
+      return "mdi:lightbulb-group";
+    case "openings":
+      return "mdi:door-open";
+    case "climate":
+      return chip.heating ? "mdi:radiator" : "mdi:thermometer";
+    case "covers":
+      return "mdi:window-shutter-open";
+  }
+}
+
+/** What a chip says, such as „3 Lichter an“ or „2 von 5 offen“. */
+export function chipLabel(chip: StatusChip, localize: LocalizeFunc, language?: string): string {
+  const count = (key: string, value: number) =>
+    localize(`chip.${chip.id}.${key}_${value === 1 ? "one" : "other"}`, { count: value });
+  switch (chip.id) {
+    case "lights":
+    case "openings":
+      return chip.count ? count("count", chip.count) : localize(`chip.${chip.id}.none`);
+    case "climate":
+      if (chip.heating) return count("heating", chip.heating);
+      return chip.temperatures ? formatTemperatureRange(chip.temperatures, language) : localize("chip.climate.none");
+    case "covers":
+      return chip.open
+        ? localize("chip.covers.count", { open: chip.open, total: chip.total })
+        : localize("chip.covers.none");
+  }
+}
+
+const OPENING_ICONS: Record<string, string> = {
+  door: "mdi:door-open",
+  window: "mdi:window-open-variant",
+  garage_door: "mdi:garage-open",
+  opening: "mdi:square-outline",
+};
+
+/**
+ * The Status-Chips in the footer (spec section 7): they hold for the whole
+ * house. Tapping one opens a modal with the affected entities as cards. In
+ * the Bearbeitungsmodus every chip that exists is shown, with handles to
+ * hide it and to move it left or right.
+ */
+@customElement("hd-status-chips")
+export class HdStatusChips extends LitElement {
+  @property({ attribute: false }) public hass?: HomeAssistant;
+  @property({ attribute: false }) public config?: HubConfig;
+  @property({ type: Boolean, reflect: true, attribute: "edit-mode" }) public editMode = false;
+
+  @consumeAllEntityStates({
+    shouldUpdate: (_states, change) =>
+      change.replace || [...change.changed.keys()].some((id) => CHIP_DOMAINS.includes(computeDomain(id))),
+  })
+  private _states?: EntityStates | null;
+
+  /** The chip whose modal is open. */
+  @state() private _open?: ChipId;
+
+  @query("hd-modal") private _modal?: HdModal;
+
+  private _chips?: StatusChips;
+  private _chipsKey?: string;
+
+  /** Card configs stay the same objects, so cards only update when their entity changes. */
+  private _cardConfigs = new Map<string, HdCardConfig>();
+
+  protected willUpdate(changed: PropertyValues<this>) {
+    super.willUpdate(changed);
+    if (!this.hass || !this._states) {
+      this._chips = undefined;
+      this._chipsKey = undefined;
+      return;
+    }
+    const chips = deriveChips(
+      { areas: this.hass.areas, devices: this.hass.devices, entities: this.hass.entities, states: this._states },
+      this.config?.chips,
+    );
+    // Keep the previous object while nothing changed, so the chips do not re-render.
+    const key = JSON.stringify(chips);
+    if (key !== this._chipsKey) {
+      this._chips = chips;
+      this._chipsKey = key;
+    }
+  }
+
+  protected updated(changed: PropertyValues<this>) {
+    super.updated(changed);
+    // A chip that is gone or hidden takes its modal with it.
+    if (this._open && !this.visibleChips.some((chip) => chip.id === this._open)) this._modal?.hideModal();
+    if (changed.has("editMode") && this.editMode) this._modal?.hideModal();
+  }
+
+  /** The chips in the footer: in the Bearbeitungsmodus also those with nothing to report. */
+  private get visibleChips(): StatusChip[] {
+    const shown = this._chips?.shown ?? [];
+    return this.editMode ? shown : shown.filter((chip) => chip.reports);
+  }
+
+  private _openChip(chip: StatusChip) {
+    if (this.editMode) return;
+    this._open = chip.id;
+    this._modal?.showModal();
+  }
+
+  private _move(chip: StatusChip, target: StatusChip | undefined) {
+    if (!target || !this._chips) return;
+    fireConfigUpdate(this, moveChip(this._chips.order, chip.id, target.id));
+  }
+
+  private _turnLightsOff(chip: StatusChip) {
+    const entity_id = chip.entities.map((entity) => entity.entity);
+    if (entity_id.length) this.hass?.callService("light", "turn_off", { entity_id });
+    this._modal?.hideModal();
+  }
+
+  private cardConfig(entity: string): HdCardConfig {
+    let config = this._cardConfigs.get(entity);
+    if (!config) {
+      config = { entity };
+      this._cardConfigs.set(entity, config);
+    }
+    return config;
+  }
+
+  private renderChip(chip: StatusChip, index: number, chips: StatusChip[], localize: LocalizeFunc) {
+    const handle = (className: string, icon: string, label: string, onClick: () => void, disabled = false) =>
+      html`<button
+        class="handle ${className}"
+        title=${label}
+        aria-label=${label}
+        ?disabled=${disabled}
+        @click=${onClick}
+      >
+        <ha-icon icon=${icon}></ha-icon>
+      </button>`;
+    const previous = chips[index - 1];
+    const next = chips[index + 1];
+    return html`<div class="chip" data-chip=${chip.id}>
+      <hd-base-button-card
+        .icon=${chipIcon(chip)}
+        .label=${chipLabel(chip, localize, this.hass?.locale?.language)}
+        title=${localize(`chip.${chip.id}.name`)}
+        @click=${() => this._openChip(chip)}
+      ></hd-base-button-card>
+      ${this.editMode
+        ? html`<div class="chip-handles">
+            ${handle("handle--hide", "mdi:close", localize("edit.hide"), () =>
+              fireConfigUpdate(this, hideChip(chip.id)),
+            )}
+            ${handle(
+              "handle--left",
+              "mdi:chevron-left",
+              localize("edit.move_left"),
+              () => this._move(chip, previous),
+              !previous,
+            )}
+            ${handle(
+              "handle--right",
+              "mdi:chevron-right",
+              localize("edit.move_right"),
+              () => this._move(chip, next),
+              !next,
+            )}
+          </div>`
+        : nothing}
+    </div>`;
+  }
+
+  /** A card for an entity: lights and covers get their own, anything else a card with its state. */
+  private renderEntity({ entity, label }: ChipEntity): TemplateResult {
+    const domain = computeDomain(entity);
+    if (domain === "light") {
+      return html`<hd-light-card .hass=${this.hass} .config=${this.cardConfig(entity)}></hd-light-card>`;
+    }
+    if (domain === "cover") {
+      return html`<hd-cover-card .hass=${this.hass} .config=${this.cardConfig(entity)}></hd-cover-card>`;
+    }
+    const stateObj = this._states?.get(entity);
+    if (!stateObj || !this.hass) return html``;
+    let subline = this.hass.formatEntityState(stateObj);
+    if (domain === "climate" && stateObj.attributes.current_temperature != null) {
+      subline += ` · ${this.hass.formatEntityAttributeValue(stateObj, "current_temperature")}`;
+    }
+    const icon =
+      this.hass.entities[entity]?.icon ||
+      (domain === "binary_sensor"
+        ? (OPENING_ICONS[stateObj.attributes.device_class ?? ""] ?? "mdi:door-open")
+        : domain === "climate"
+          ? "mdi:thermostat"
+          : "mdi:thermometer");
+    return html`<hd-base-action-card
+      .active=${domain === "binary_sensor" || (domain === "climate" && isActive(stateObj))}
+      .icon=${icon}
+      .label=${label ?? stateObj.attributes.friendly_name ?? entity}
+      .subline=${subline}
+    ></hd-base-action-card>`;
+  }
+
+  private renderModal(localize: LocalizeFunc) {
+    const chip = this._chips?.shown.find((candidate) => candidate.id === this._open);
+    return html`<hd-modal
+      .hass=${this.hass}
+      title=${chip ? localize(`chip.${chip.id}.title`) : ""}
+      @modal-closed=${() => (this._open = undefined)}
+    >
+      ${chip
+        ? html`<div class="entities">
+            ${repeat(
+              chip.entities,
+              (entity) => entity.entity,
+              (entity) => this.renderEntity(entity),
+            )}
+          </div>`
+        : nothing}
+      ${chip?.id === "lights"
+        ? html`<div slot="actions">
+            <hd-base-button-card
+              icon="mdi:light-switch-off"
+              label=${localize("chip.lights.all_off")}
+              @click=${() => this._turnLightsOff(chip)}
+            ></hd-base-button-card>
+          </div>`
+        : nothing}
+    </hd-modal>`;
+  }
+
+  protected render() {
+    const localize = setupLocalize(this.hass);
+    const chips = this.visibleChips;
+    return html`
+      ${repeat(
+        chips,
+        (chip) => chip.id,
+        (chip, index) => this.renderChip(chip, index, chips, localize),
+      )}
+      ${this.renderModal(localize)}
+    `;
+  }
+
+  static styles = css`
+    :host {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .chip {
+      position: relative;
+    }
+
+    :host([edit-mode]) .chip {
+      animation: wiggle 0.35s infinite alternate ease-in-out;
+    }
+
+    :host([edit-mode]) .chip:nth-child(even) {
+      animation-delay: -0.17s;
+    }
+
+    @keyframes wiggle {
+      from {
+        transform: rotate(-0.6deg);
+      }
+      to {
+        transform: rotate(0.6deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :host([edit-mode]) .chip {
+        animation: none;
+      }
+    }
+
+    /* In the Bearbeitungsmodus the handles take the taps. */
+    .chip-handles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .handle {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background-color: #17161c;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+    }
+
+    .handle ha-icon {
+      --mdc-icon-size: 16px;
+      width: 16px;
+      height: 16px;
+      color: #ffffff;
+    }
+
+    .handle:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .handle--hide {
+      top: -8px;
+      right: -8px;
+    }
+
+    .handle--left {
+      bottom: -8px;
+      left: -8px;
+    }
+
+    .handle--right {
+      bottom: -8px;
+      right: 24px;
+    }
+
+    .entities {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 160px;
+      width: 100%;
+      gap: 20px;
+    }
+  `;
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "hd-status-chips": HdStatusChips;
+  }
+}

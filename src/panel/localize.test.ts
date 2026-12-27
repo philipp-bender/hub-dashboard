@@ -30,7 +30,7 @@ describe("createLocalize", () => {
   });
 
   it("fills in placeholders", () => {
-    expect(createLocalize("de")("chip.light.count_other", { count: 3 })).toBe("3 Lichter an");
+    expect(createLocalize("de")("chip.lights.count_other", { count: 3 })).toBe("3 Lichter an");
     expect(createLocalize("en")("card.cover.closed", { position: 40 })).toBe("Closed - 40%");
   });
 });
