@@ -3,6 +3,12 @@ import { customElement, property } from "lit/decorators.js";
 import { ContainerGroupConfig } from "./container-group.types";
 import { HomeAssistant } from "../../ha";
 
+/**
+ * Space left free below the grid, so the cards do not run into the footer.
+ * Four rows with the former `height / rows - 20` and gaps of 12px left 44px.
+ */
+const FREE_SPACE = 44;
+
 @customElement("hd-container-group")
 export class HdContainerGroup extends LitElement {
   @property({ attribute: false }) public hass!: HomeAssistant;
@@ -20,7 +26,9 @@ export class HdContainerGroup extends LitElement {
 
     const height = el.offsetHeight;
     const rows = this.config?.rows || 4;
-    const rowHeight = rows ? height / rows - 20 : 100;
+    const gap = parseFloat(getComputedStyle(el).rowGap) || 0;
+    // Rows and the gaps between them leave FREE_SPACE below the grid.
+    const rowHeight = (height - FREE_SPACE - (rows - 1) * gap) / rows;
     el.style.setProperty("--grid-size", `${rowHeight}px`);
     el.style.setProperty("--grid-rows", `${rows}`);
     el.style.setProperty("--grid-columns", `${this.config?.columns || 4}`);

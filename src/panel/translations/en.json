@@ -60,6 +60,18 @@
     "move_left": "Move left",
     "move_right": "Move right",
     "hide_section": "Hide section",
-    "reset_order": "Default order"
+    "reset_order": "Default order",
+    "next_size": "Change size",
+    "card_settings": "Card settings",
+    "card_settings_scope": "Applies to this page only.",
+    "name": "Name",
+    "icon": "Icon",
+    "icon_hint": "An MDI icon, such as mdi:lamp. Leave empty for the default icon.",
+    "size": "Size",
+    "reset_card": "Reset",
+    "apply": "Apply",
+    "optional": "Optional",
+    "more_info": "More information",
+    "clear": "Clear"
   }
 }

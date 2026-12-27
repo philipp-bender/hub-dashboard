@@ -157,6 +157,50 @@ describe("deriveRoomView", () => {
     expect(view?.hidden.map((card) => card.entity)).toEqual(["cover.living_room_shutter_1"]);
   });
 
+  it("gives cards the size, name and icon stored for their placement", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      placements: {
+        "light.living_room_spots": { size: "2x2", name: "Strahler", icon: "mdi:spotlight" },
+        "cover.living_room_shutter_1": { size: "2x1", name: null },
+      },
+    });
+    const all = view?.sections.flatMap((section) => section.cards);
+    expect(all?.find((card) => card.entity === "light.living_room_spots")).toEqual({
+      entity: "light.living_room_spots",
+      card: "light",
+      size: "2x2",
+      name: "Strahler",
+      icon: "mdi:spotlight",
+    });
+    expect(all?.find((card) => card.entity === "cover.living_room_shutter_1")).toEqual({
+      entity: "cover.living_room_shutter_1",
+      card: "cover",
+      size: "2x1",
+    });
+  });
+
+  it("applies placements of another Raumansicht nowhere else", () => {
+    const view = deriveRoomView(house(), "kitchen", "de", {
+      placements: { "light.living_room_spots": { size: "2x2" } },
+    });
+    expect(view?.sections.flatMap((section) => section.cards).some((card) => card.size)).toBe(false);
+  });
+
+  it("sorts a card by the name the user gave it", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      placements: { "switch.living_room_christmas_tree": { name: "Adventsbaum" } },
+    });
+    expect(cards(view).lights[0]).toBe("switch.living_room_christmas_tree");
+  });
+
+  it("keeps the placement of a hidden card", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      hidden: ["light.living_room_spots"],
+      placements: { "light.living_room_spots": { icon: "mdi:spotlight" } },
+    });
+    expect(view?.hidden).toEqual([{ entity: "light.living_room_spots", card: "light", icon: "mdi:spotlight" }]);
+  });
+
   it("returns undefined for an unknown area", () => {
     expect(deriveRoomView(house(), "attic")).toBeUndefined();
   });
