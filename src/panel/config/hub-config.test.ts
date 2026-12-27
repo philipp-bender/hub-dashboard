@@ -175,7 +175,7 @@ describe("setPlacement", () => {
   it("stores only deviations: the default size and empty texts are left out", () => {
     expect(
       roomViewConfig(
-        setPlacement("living_room", "light.a", { size: "1x1", name: "  ", icon: "mdi:lamp" })({ revision: 1 }),
+        setPlacement("living_room", "light.a", { size: "2x2", name: "  ", icon: "mdi:lamp" })({ revision: 1 }),
         "living_room",
       ),
     ).toEqual({ placements: { "light.a": { icon: "mdi:lamp" } } });
@@ -193,24 +193,24 @@ describe("setPlacement", () => {
   it("removes the entry once nothing deviates, and the Raumansicht with it", () => {
     const config: HubConfig = {
       revision: 1,
-      room_views: { living_room: { placements: { "light.a": { size: "2x2" } } } },
+      room_views: { living_room: { placements: { "light.a": { size: "1x1" } } } },
     };
-    expect(setPlacement("living_room", "light.a", { size: "1x1", name: null })(config)).toEqual({ revision: 1 });
+    expect(setPlacement("living_room", "light.a", { size: "2x2", name: null })(config)).toEqual({ revision: 1 });
   });
 
   it("leaves the configuration as it is when nothing changes", () => {
     const config: HubConfig = {
       revision: 1,
-      room_views: { living_room: { placements: { "light.a": { size: "2x2" } } } },
+      room_views: { living_room: { placements: { "light.a": { size: "1x1" } } } },
     };
-    expect(setPlacement("living_room", "light.a", { size: "2x2", name: "" })(config)).toBe(config);
+    expect(setPlacement("living_room", "light.a", { size: "1x1", name: "" })(config)).toBe(config);
     const empty: HubConfig = { revision: 1 };
     expect(setPlacement("living_room", "light.a", {})(empty)).toBe(empty);
   });
 });
 
 describe("cycleCardSize", () => {
-  it("steps from 1×1 to 2×1 to 2×2 and back, keeping name and icon", () => {
+  it("steps from the default 2×2 to 1×1 to 2×1 and back, keeping name and icon", () => {
     let config: HubConfig = {
       revision: 1,
       room_views: { living_room: { placements: { "light.a": { name: "Spots" } } } },
@@ -220,14 +220,14 @@ describe("cycleCardSize", () => {
       config = cycleCardSize("living_room", "light.a")(config);
       sizes.push(roomViewConfig(config, "living_room").placements?.["light.a"]);
     }
-    expect(sizes).toEqual([{ name: "Spots", size: "2x1" }, { name: "Spots", size: "2x2" }, { name: "Spots" }]);
+    expect(sizes).toEqual([{ name: "Spots", size: "1x1" }, { name: "Spots", size: "2x1" }, { name: "Spots" }]);
   });
 
   it("changes the card in one Raumansicht only", () => {
-    const config: HubConfig = { revision: 1, room_views: { office: { placements: { "light.a": { size: "2x2" } } } } };
+    const config: HubConfig = { revision: 1, room_views: { office: { placements: { "light.a": { size: "2x1" } } } } };
     expect(cycleCardSize("living_room", "light.a")(config).room_views).toEqual({
-      office: { placements: { "light.a": { size: "2x2" } } },
-      living_room: { placements: { "light.a": { size: "2x1" } } },
+      office: { placements: { "light.a": { size: "2x1" } } },
+      living_room: { placements: { "light.a": { size: "1x1" } } },
     });
   });
 });
@@ -251,10 +251,13 @@ describe("resetPlacement", () => {
 });
 
 describe("nextCardSize and cardSpan", () => {
-  it("start at 1×1 and give columns by rows", () => {
-    expect(nextCardSize(undefined)).toBe("2x1");
+  it("start at the default 2×2 and give columns by rows", () => {
+    expect(cardSpan(undefined)).toEqual({ columns: 2, rows: 2 });
+    expect(cardSpan("1x1")).toEqual({ columns: 1, rows: 1 });
+    expect(nextCardSize(undefined)).toBe("1x1");
     expect(nextCardSize("2x2")).toBe("1x1");
-    expect(cardSpan(undefined)).toEqual({ columns: 1, rows: 1 });
+    expect(nextCardSize("1x1")).toBe("2x1");
+    expect(nextCardSize("2x1")).toBe("2x2");
     expect(cardSpan("2x1")).toEqual({ columns: 2, rows: 1 });
     expect(cardSpan("2x2")).toEqual({ columns: 2, rows: 2 });
   });

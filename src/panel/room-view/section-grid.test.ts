@@ -2,17 +2,18 @@ import { describe, expect, it } from "vitest";
 import { rowsUsed, sectionColumns } from "./section-grid";
 
 describe("sectionColumns", () => {
-  it("gives 1×1 cards one column per four cards, as before", () => {
-    expect(sectionColumns(["1x1"], 4)).toBe(1);
-    expect(sectionColumns(Array(4).fill(undefined), 4)).toBe(1);
-    expect(sectionColumns(Array(5).fill("1x1"), 4)).toBe(2);
-    expect(sectionColumns(Array(9).fill("1x1"), 4)).toBe(3);
+  it("gives cards of the default size 2×2 two columns per four cards in eight rows", () => {
+    expect(sectionColumns([undefined], 8)).toBe(2);
+    expect(sectionColumns(Array(4).fill(undefined), 8)).toBe(2);
+    expect(sectionColumns(Array(5).fill("2x2"), 8)).toBe(4);
+    expect(sectionColumns(Array(9).fill("2x2"), 8)).toBe(6);
   });
 
-  it("makes room for wide and big cards", () => {
-    expect(sectionColumns(["2x1"], 4)).toBe(2);
-    expect(sectionColumns(["2x2", "2x2"], 4)).toBe(2);
-    expect(sectionColumns(["2x2", "2x2", "1x1"], 4)).toBe(3);
+  it("needs less room for small and low cards", () => {
+    expect(sectionColumns(["1x1"], 8)).toBe(1);
+    expect(sectionColumns(Array(8).fill("1x1"), 8)).toBe(1);
+    expect(sectionColumns(Array(8).fill("2x1"), 8)).toBe(2);
+    expect(sectionColumns(["2x2", "2x2", "2x2", "2x2", "1x1"], 8)).toBe(3);
   });
 
   it("adds columns while the cards leave gaps, so nothing spills below the section", () => {
@@ -22,7 +23,7 @@ describe("sectionColumns", () => {
   });
 
   it("is 0 without cards", () => {
-    expect(sectionColumns([], 4)).toBe(0);
+    expect(sectionColumns([], 8)).toBe(0);
   });
 });
 

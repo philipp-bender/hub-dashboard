@@ -37,6 +37,7 @@ export class HdBaseActionCard extends LitElement {
           ${this.chevron ? "base-action-card--chevron" : ""}
           ${this.editMode ? "base-action-card--edit-mode" : ""}
           ${this.unavailable && !this.editMode ? "base-action-card--unavailable" : ""}"
+        title=${this.label}
         @click=${this.handleClick}
       >
         ${this.locked ? html`<div class="base-action-card__locked"><ha-icon icon="mdi:lock"></ha-icon></div>` : null}
@@ -183,6 +184,43 @@ export class HdBaseActionCard extends LitElement {
       left: auto;
       width: 9px;
       height: 9px;
+    }
+
+    /* Low cards (2×1): icon beside the labels. */
+    @container (max-height: 120px) {
+      .base-action-card__inner {
+        align-items: flex-start;
+        padding: 8px 12px;
+      }
+      .base-action-card__content {
+        flex-direction: row;
+        gap: 8px;
+        text-align: left;
+      }
+      .base-action-card__icon {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        --mdc-icon-size: 28px;
+      }
+      .base-action-card__headline {
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+      }
+      .base-action-card__actions {
+        display: none;
+      }
+    }
+
+    /* Small cards (1×1): the icon only; the name stays in the title. */
+    @container (max-width: 120px) and (max-height: 120px) {
+      .base-action-card__inner {
+        align-items: center;
+        padding: 0;
+      }
+      .base-action-card__labels {
+        display: none;
+      }
     }
   `;
 }

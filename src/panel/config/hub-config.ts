@@ -179,10 +179,14 @@ export function unhideSection(areaId: string, sectionId: string): ConfigUpdate {
   };
 }
 
-/** Card sizes, wide by high, in the order ⤡ steps through them. The first is the default. */
+/**
+ * Card sizes in grid cells, wide by high, in the order ⤡ steps through them.
+ * A 1×1 card has room for its icon only.
+ */
 export const CARD_SIZES: readonly CardSize[] = ["1x1", "2x1", "2x2"];
 
-export const DEFAULT_CARD_SIZE: CardSize = CARD_SIZES[0];
+/** The size of a card the user did not resize. */
+export const DEFAULT_CARD_SIZE: CardSize = "2x2";
 
 /** Columns and rows a card of `size` takes in its section. */
 export function cardSpan(size: CardSize = DEFAULT_CARD_SIZE): { columns: number; rows: number } {
@@ -190,7 +194,7 @@ export function cardSpan(size: CardSize = DEFAULT_CARD_SIZE): { columns: number;
   return { columns, rows };
 }
 
-/** The size after `size` that ⤡ switches to, starting over after the last. */
+/** The size after `size` that ⤡ switches to, starting over after the last (2×2 → 1×1 → 2×1 → 2×2). */
 export function nextCardSize(size: CardSize = DEFAULT_CARD_SIZE): CardSize {
   return CARD_SIZES[(CARD_SIZES.indexOf(size) + 1) % CARD_SIZES.length];
 }
@@ -224,7 +228,7 @@ export function setPlacement(areaId: string, entityId: string, placement: Placem
   };
 }
 
-/** Switches a card to the next size (1×1 → 2×1 → 2×2 → 1×1); name and icon stay. */
+/** Switches a card to the next size (2×2 → 1×1 → 2×1 → 2×2); name and icon stay. */
 export function cycleCardSize(areaId: string, entityId: string): ConfigUpdate {
   return (config) => {
     const placement = roomViewConfig(config, areaId).placements?.[entityId] ?? {};

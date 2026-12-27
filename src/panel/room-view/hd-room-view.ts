@@ -44,8 +44,8 @@ import "../shared/modal/modal";
 import "../shared/base-button-card/base-button-card";
 import "./hd-room-header";
 
-/** Rows of 1×1 cards in a section; it grows by columns. */
-const SECTION_ROWS = 4;
+/** Rows of grid cells in a section, four cards of the default size 2×2 high; it grows by columns. */
+const SECTION_ROWS = 8;
 
 /** How far a pointer moves before a press on a card becomes a drag. */
 const DRAG_THRESHOLD = 6;
