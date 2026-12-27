@@ -14,8 +14,20 @@ import {
   RoomView,
   RoomViewCard,
   RoomViewSection,
+  SectionId,
 } from "./derive-room-view";
-import { hideCard, HubConfig, roomViewConfig, unhideCard } from "../config/hub-config";
+import {
+  hasCustomOrder,
+  hideCard,
+  hideSection,
+  HubConfig,
+  moveCard,
+  moveSection,
+  resetOrder,
+  roomViewConfig,
+  unhideCard,
+  unhideSection,
+} from "../config/hub-config";
 import { fireConfigUpdate, fireEditMode } from "../config/events";
 import { stateIcon } from "../state-icon";
 import { roundButtonStyles } from "../styles/index";
@@ -26,6 +38,28 @@ import "./hd-room-header";
 
 /** Rows of 1×1 cards in a section; it grows by columns. */
 const SECTION_ROWS = 4;
+
+/** How far a pointer moves before a press on a card becomes a drag. */
+const DRAG_THRESHOLD = 6;
+
+const SECTION_ICONS: Record<SectionId, string> = {
+  lights: "mdi:lightbulb-group-outline",
+  covers: "mdi:window-shutter",
+};
+
+/** A card being dragged in the Bearbeitungsmodus. */
+interface CardDrag {
+  pointerId: number;
+  section: RoomViewSection;
+  entity: string;
+  card: HTMLElement;
+  startX: number;
+  startY: number;
+  /** Set once the pointer moved far enough. */
+  active: boolean;
+  /** The card of the same section the dragged card would take the place of. */
+  target?: HTMLElement;
+}
 
 /** The Raumansicht of one Raum, derived from Home Assistant's registries. */
 @customElement("hd-room-view")
@@ -48,6 +82,8 @@ export class HdRoomView extends LitElement {
 
   private _view?: RoomView;
   private _viewKey?: string;
+
+  private _drag?: CardDrag;
 
   /** Card configs stay the same objects, so cards only update when their entity changes. */
   private _cardConfigs = new Map<string, HdCardConfig>();
@@ -100,7 +136,7 @@ export class HdRoomView extends LitElement {
     }
   }
 
-  private renderSection(section: RoomViewSection, localize: ReturnType<typeof setupLocalize>) {
+  private renderSection(section: RoomViewSection, index: number, localize: ReturnType<typeof setupLocalize>) {
     const config = {
       heading: localize(`room_view.section.${section.id}`),
       rows: SECTION_ROWS,
@@ -109,14 +145,18 @@ export class HdRoomView extends LitElement {
     };
     return html`
       <hd-container-group .hass=${this.hass} .config=${config}>
+        ${this.editMode ? this.renderSectionActions(section, index, localize) : nothing}
         ${repeat(
           section.cards,
           (card) => card.entity,
           (card) =>
-            html`<div class="card">
+            html`<div class="card" data-section=${section.id} data-entity=${card.entity}>
               ${this.renderCard(card)}
               ${this.editMode
-                ? html`<div class="card-handles">
+                ? html`<div
+                    class="card-handles"
+                    @pointerdown=${(ev: PointerEvent) => this._dragStart(ev, section, card.entity)}
+                  >
                     <button
                       class="handle handle--hide"
                       title=${localize("edit.hide")}
@@ -133,13 +173,132 @@ export class HdRoomView extends LitElement {
     `;
   }
 
+  /** ◀ ▶ move the section past its visible neighbour; the third button hides it. */
+  private renderSectionActions(section: RoomViewSection, index: number, localize: ReturnType<typeof setupLocalize>) {
+    const sections = this._view?.sections ?? [];
+    const previous = sections[index - 1];
+    const next = sections[index + 1];
+    const button = (icon: string, label: string, onClick: () => void, disabled = false) =>
+      html`<button
+        class="handle handle--inline"
+        title=${label}
+        aria-label=${label}
+        ?disabled=${disabled}
+        @click=${onClick}
+      >
+        <ha-icon icon=${icon}></ha-icon>
+      </button>`;
+    return html`<div slot="actions" class="section-actions">
+      ${button(
+        "mdi:chevron-left",
+        localize("edit.move_left"),
+        () => this._moveSection(section.id, previous?.id),
+        !previous,
+      )}
+      ${button("mdi:chevron-right", localize("edit.move_right"), () => this._moveSection(section.id, next?.id), !next)}
+      ${button("mdi:eye-off-outline", localize("edit.hide_section"), () => this._hideSection(section.id))}
+    </div>`;
+  }
+
+  private _moveSection(sectionId: SectionId, targetId: SectionId | undefined) {
+    if (!this.areaId || !this._view || !targetId) return;
+    fireConfigUpdate(this, moveSection(this.areaId, this._view.sectionOrder, sectionId, targetId));
+  }
+
+  private _hideSection(sectionId: SectionId) {
+    if (this.areaId) fireConfigUpdate(this, hideSection(this.areaId, sectionId));
+  }
+
+  private _unhideSection(sectionId: SectionId) {
+    if (!this.areaId) return;
+    if (this.hiddenCount === 1) this._hiddenModal?.hideModal();
+    fireConfigUpdate(this, unhideSection(this.areaId, sectionId));
+  }
+
+  /** Hidden cards and sections, as „n ausgeblendet“ counts them. */
+  private get hiddenCount(): number {
+    return (this._view?.hidden.length ?? 0) + (this._view?.hiddenSections.length ?? 0);
+  }
+
+  /**
+   * Dragging a card: Pointer Events cover mouse and touch alike. The card
+   * follows the pointer and takes the place of the card of its own section
+   * it is dropped on; cards of other sections are no target.
+   */
+  private _dragStart(ev: PointerEvent, section: RoomViewSection, entity: string) {
+    if (!ev.isPrimary || ev.button !== 0 || this._drag) return;
+    if ((ev.target as Element).closest("button")) return;
+    const handles = ev.currentTarget as HTMLElement;
+    const card = handles.parentElement as HTMLElement;
+    this._drag = {
+      pointerId: ev.pointerId,
+      section,
+      entity,
+      card,
+      startX: ev.clientX,
+      startY: ev.clientY,
+      active: false,
+    };
+    handles.setPointerCapture(ev.pointerId);
+    handles.addEventListener("pointermove", this._dragMove);
+    handles.addEventListener("pointerup", this._dragEnd);
+    handles.addEventListener("pointercancel", this._dragEnd);
+    handles.addEventListener("lostpointercapture", this._dragEnd);
+  }
+
+  private _dragMove = (ev: PointerEvent) => {
+    const drag = this._drag;
+    if (!drag || ev.pointerId !== drag.pointerId) return;
+    const dx = ev.clientX - drag.startX;
+    const dy = ev.clientY - drag.startY;
+    if (!drag.active) {
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+      drag.active = true;
+      drag.card.classList.add("dragging");
+    }
+    drag.card.style.setProperty("--drag-x", `${dx}px`);
+    drag.card.style.setProperty("--drag-y", `${dy}px`);
+
+    const target =
+      this.shadowRoot
+        ?.elementsFromPoint(ev.clientX, ev.clientY)
+        .map((element) => element.closest<HTMLElement>(".card"))
+        .find((element) => element && element !== drag.card && element.dataset.section === drag.section.id) ??
+      undefined;
+    if (target === drag.target) return;
+    drag.target?.classList.remove("drop-target");
+    target?.classList.add("drop-target");
+    drag.target = target;
+  };
+
+  private _dragEnd = (ev: PointerEvent) => {
+    const drag = this._drag;
+    if (!drag || ev.pointerId !== drag.pointerId) return;
+    this._drag = undefined;
+    const handles = ev.currentTarget as HTMLElement;
+    handles.removeEventListener("pointermove", this._dragMove);
+    handles.removeEventListener("pointerup", this._dragEnd);
+    handles.removeEventListener("pointercancel", this._dragEnd);
+    handles.removeEventListener("lostpointercapture", this._dragEnd);
+    if (handles.hasPointerCapture(ev.pointerId)) handles.releasePointerCapture(ev.pointerId);
+    drag.card.classList.remove("dragging");
+    drag.card.style.removeProperty("--drag-x");
+    drag.card.style.removeProperty("--drag-y");
+    drag.target?.classList.remove("drop-target");
+
+    const targetEntity = drag.target?.dataset.entity;
+    if (ev.type === "pointerup" && drag.active && targetEntity && this.areaId) {
+      fireConfigUpdate(this, moveCard(this.areaId, drag.section.id, drag.section.order, drag.entity, targetEntity));
+    }
+  };
+
   private _hide(entity: string) {
     if (this.areaId) fireConfigUpdate(this, hideCard(this.areaId, entity));
   }
 
   private _unhide(entity: string) {
     if (!this.areaId) return;
-    if (this._view?.hidden.length === 1) this._hiddenModal?.hideModal();
+    if (this.hiddenCount === 1) this._hiddenModal?.hideModal();
     fireConfigUpdate(this, unhideCard(this.areaId, entity));
   }
 
@@ -165,7 +324,8 @@ export class HdRoomView extends LitElement {
 
   private renderEditBar(localize: ReturnType<typeof setupLocalize>) {
     if (!this.editMode) return nothing;
-    const hiddenCount = this._view?.hidden.length ?? 0;
+    const hiddenCount = this.hiddenCount;
+    const customOrder = !!this.areaId && hasCustomOrder(roomViewConfig(this.config, this.areaId));
     return html`<div slot="edit-bar" class="edit-bar" role="toolbar" aria-label=${localize("edit.title")}>
       <span class="edit-bar__title">${localize("edit.title")}</span>
       ${hiddenCount
@@ -173,14 +333,34 @@ export class HdRoomView extends LitElement {
             ${localize(hiddenCount === 1 ? "edit.hidden_count_one" : "edit.hidden_count_other", { count: hiddenCount })}
           </button>`
         : nothing}
+      <button
+        class="edit-bar__button"
+        ?disabled=${!customOrder}
+        @click=${() => this.areaId && fireConfigUpdate(this, resetOrder(this.areaId))}
+      >
+        ${localize("edit.reset_order")}
+      </button>
       <button class="edit-bar__button" @click=${() => fireEditMode(this, false)}>${localize("edit.done")}</button>
     </div>`;
   }
 
   private renderHiddenModal(localize: ReturnType<typeof setupLocalize>) {
     const hidden = this._view?.hidden ?? [];
+    const hiddenSections = this._view?.hiddenSections ?? [];
     return html`<hd-modal id="hiddenModal" .hass=${this.hass} title=${localize("edit.hidden_title")}>
       <div class="hidden-list">
+        ${repeat(
+          hiddenSections,
+          (id) => id,
+          (id) =>
+            html`<hd-base-button-card
+              wide
+              .icon=${SECTION_ICONS[id]}
+              .label=${localize(`room_view.section.${id}`)}
+              .subline=${localize("edit.unhide")}
+              @click=${() => this._unhideSection(id)}
+            ></hd-base-button-card>`,
+        )}
         ${repeat(
           hidden,
           (card) => card.entity,
@@ -224,7 +404,7 @@ export class HdRoomView extends LitElement {
           ? repeat(
               view.sections,
               (section) => section.id,
-              (section) => this.renderSection(section, localize),
+              (section, index) => this.renderSection(section, index, localize),
             )
           : this._states
             ? html`<p class="empty">${localize(this.areaId ? "room_view.empty" : "room_view.no_rooms")}</p>`
@@ -313,6 +493,40 @@ export class HdRoomView extends LitElement {
         right: -8px;
       }
 
+      .handle--inline {
+        position: static;
+      }
+
+      .handle:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      .section-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      /* Dragging: the handles take the touch, so the page does not scroll under the finger. */
+      .card-handles {
+        touch-action: none;
+        cursor: grab;
+      }
+
+      :host([edit-mode]) .card.dragging {
+        z-index: 3;
+        animation: none;
+        transform: translate(var(--drag-x, 0), var(--drag-y, 0)) scale(1.05);
+        cursor: grabbing;
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+      }
+
+      .card.drop-target {
+        outline: 2px dashed #ffd300;
+        outline-offset: 4px;
+        border-radius: 28px;
+      }
+
       .edit-bar {
         display: flex;
         align-items: center;
@@ -323,6 +537,11 @@ export class HdRoomView extends LitElement {
         color: #17161c;
         font-weight: bold;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      }
+
+      .edit-bar__button:disabled {
+        opacity: 0.5;
+        cursor: default;
       }
 
       .edit-bar__button {

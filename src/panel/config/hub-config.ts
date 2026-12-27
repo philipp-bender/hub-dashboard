@@ -79,3 +79,102 @@ export function unhideCard(areaId: string, entityId: string): ConfigUpdate {
     return setRoomView(config, areaId, { ...view, hidden: view.hidden.filter((id) => id !== entityId) });
   };
 }
+
+/**
+ * `order` with `item` moved to the place of `target`, so it lands right
+ * before a target further ahead and right after one further back. Returns
+ * `order` itself when there is nothing to move.
+ */
+export function moveItem<T>(order: readonly T[], item: T, target: T): readonly T[] {
+  const from = order.indexOf(item);
+  const to = order.indexOf(target);
+  if (from < 0 || to < 0 || from === to) return order;
+  const moved = order.filter((entry) => entry !== item);
+  moved.splice(to, 0, item);
+  return moved;
+}
+
+/** `order`, followed by the stored entries it does not name, so entries of entities that moved away are kept. */
+function keepAbsent(order: readonly string[], stored: readonly string[] = []): string[] {
+  return [...order, ...stored.filter((entry) => !order.includes(entry))];
+}
+
+/**
+ * Moves a card to the place of another card of the same section.
+ *
+ * `order` is the section's current order, hidden cards included, as
+ * `RoomViewSection.order` gives it. The whole order is stored, so the
+ * section counts as sorted by hand from then on.
+ */
+export function moveCard(
+  areaId: string,
+  sectionId: string,
+  order: readonly string[],
+  entityId: string,
+  targetId: string,
+): ConfigUpdate {
+  return (config) => {
+    const moved = moveItem(order, entityId, targetId);
+    if (moved === order) return config;
+    const view = roomViewConfig(config, areaId);
+    return setRoomView(config, areaId, {
+      ...view,
+      order: { ...view.order, [sectionId]: keepAbsent(moved, view.order?.[sectionId]) },
+    });
+  };
+}
+
+/**
+ * Moves a section to the place of another section.
+ *
+ * `order` is the current order of every section, as `RoomView.sectionOrder`
+ * gives it.
+ */
+export function moveSection(
+  areaId: string,
+  order: readonly string[],
+  sectionId: string,
+  targetId: string,
+): ConfigUpdate {
+  return (config) => {
+    const moved = moveItem(order, sectionId, targetId);
+    if (moved === order) return config;
+    const view = roomViewConfig(config, areaId);
+    return setRoomView(config, areaId, { ...view, section_order: keepAbsent(moved, view.section_order) });
+  };
+}
+
+/** Whether a Raumansicht has an order of its own that „Standard-Reihenfolge“ would reset. */
+export function hasCustomOrder(view: RoomViewConfig): boolean {
+  return !!view.section_order?.length || Object.values(view.order ?? {}).some((order) => order.length > 0);
+}
+
+/** Restores the automatic order of sections and cards; hidden and added cards stay. */
+export function resetOrder(areaId: string): ConfigUpdate {
+  return (config) => {
+    const view = roomViewConfig(config, areaId);
+    if (!hasCustomOrder(view)) return config;
+    return setRoomView(config, areaId, { ...view, section_order: undefined, order: undefined });
+  };
+}
+
+/** Hides a whole section of a Raumansicht. */
+export function hideSection(areaId: string, sectionId: string): ConfigUpdate {
+  return (config) => {
+    const view = roomViewConfig(config, areaId);
+    if (view.hidden_sections?.includes(sectionId)) return config;
+    return setRoomView(config, areaId, { ...view, hidden_sections: [...(view.hidden_sections ?? []), sectionId] });
+  };
+}
+
+/** Brings a hidden section back. */
+export function unhideSection(areaId: string, sectionId: string): ConfigUpdate {
+  return (config) => {
+    const view = roomViewConfig(config, areaId);
+    if (!view.hidden_sections?.includes(sectionId)) return config;
+    return setRoomView(config, areaId, {
+      ...view,
+      hidden_sections: view.hidden_sections.filter((id) => id !== sectionId),
+    });
+  };
+}

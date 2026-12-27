@@ -56,6 +56,10 @@
     "unhide": "Show again",
     "hidden_title": "Hidden",
     "hidden_count_one": "1 hidden",
-    "hidden_count_other": "{count} hidden"
+    "hidden_count_other": "{count} hidden",
+    "move_left": "Move left",
+    "move_right": "Move right",
+    "hide_section": "Hide section",
+    "reset_order": "Default order"
   }
 }
