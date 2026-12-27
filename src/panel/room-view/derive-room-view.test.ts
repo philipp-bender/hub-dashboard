@@ -47,7 +47,7 @@ describe("deriveRoomView", () => {
           order: ["cover.living_room_shutter_2", "cover.living_room_shutter_1"],
         },
       ],
-      sectionOrder: ["scenes", "lights", "covers"],
+      sectionOrder: ["scenes", "lights", "covers", "locks"],
       hiddenSections: [],
       hidden: [],
     });
@@ -160,12 +160,12 @@ describe("deriveRoomView", () => {
   it("orders sections as the user sorted them", () => {
     const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers", "lights", "scenes"] });
     expect(view?.sections.map((section) => section.id)).toEqual(["covers", "lights", "scenes"]);
-    expect(view?.sectionOrder).toEqual(["covers", "lights", "scenes"]);
+    expect(view?.sectionOrder).toEqual(["covers", "lights", "scenes", "locks"]);
   });
 
   it("puts sections the stored order does not name after the named ones", () => {
     const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers"] });
-    expect(view?.sectionOrder).toEqual(["covers", "scenes", "lights"]);
+    expect(view?.sectionOrder).toEqual(["covers", "scenes", "lights", "locks"]);
   });
 
   it("moves hidden sections out of the Raumansicht, with their hidden cards", () => {
@@ -315,7 +315,20 @@ describe("deriveRoomView", () => {
 
   it("shows only roller shades and blinds among covers", () => {
     expect(cards(deriveRoomView(house(), "child_1")).covers).toEqual(["cover.child_1_shade"]);
-    expect(cards(deriveRoomView(house(), "outside"))).toEqual({ covers: ["cover.terrace_awning"] });
+    expect(cards(deriveRoomView(house(), "outside")).covers).toEqual(["cover.terrace_awning"]);
+  });
+
+  it("puts the locks of a Raum into the section Schloss, last by default", () => {
+    const view = deriveRoomView(house(), "outside", "de");
+    expect(view?.sections.map((section) => section.id)).toEqual(["covers", "locks"]);
+    expect(view?.sections[1]).toEqual({
+      id: "locks",
+      cards: [
+        { entity: "lock.front_door", card: "lock" },
+        { entity: "lock.garage_side_door", card: "lock" },
+      ],
+      order: ["lock.front_door", "lock.garage_side_door"],
+    });
   });
 
   it("keeps unavailable entities and entities without a state", () => {

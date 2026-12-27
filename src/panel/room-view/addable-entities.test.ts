@@ -46,7 +46,9 @@ describe("addableEntities", () => {
   it("gives each entity the section of its type", () => {
     const outside = offered("office").find((group) => group.areaId === "outside");
     expect(outside?.entities).toEqual([
+      { entity: "lock.front_door", name: "Haustür", section: "locks", automatic: false },
       { entity: "cover.terrace_awning", name: "Markise", section: "covers", automatic: false },
+      { entity: "lock.garage_side_door", name: "Nebentür Garage", section: "locks", automatic: false },
     ]);
   });
 });

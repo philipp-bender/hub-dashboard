@@ -25,6 +25,7 @@ import "../shared/base-button-card/base-button-card";
 import "../shared/modal/modal";
 import "../cards/light-card/light-card";
 import "../cards/cover-card/cover-card";
+import "../cards/lock-card/lock-card";
 
 /** The icon of a chip, also in the list of hidden chips. */
 export function chipIcon(chip: StatusChip): string {
@@ -37,6 +38,8 @@ export function chipIcon(chip: StatusChip): string {
       return chip.heating ? "mdi:radiator" : "mdi:thermometer";
     case "covers":
       return "mdi:window-shutter-open";
+    case "locks":
+      return chip.count ? "mdi:lock-open-variant" : "mdi:lock";
   }
 }
 
@@ -47,6 +50,7 @@ export function chipLabel(chip: StatusChip, localize: LocalizeFunc, language?: s
   switch (chip.id) {
     case "lights":
     case "openings":
+    case "locks":
       return chip.count ? count("count", chip.count) : localize(`chip.${chip.id}.none`);
     case "climate":
       if (chip.heating) return count("heating", chip.heating);
@@ -196,7 +200,7 @@ export class HdStatusChips extends LitElement {
     </div>`;
   }
 
-  /** A card for an entity: lights and covers get their own, anything else a card with its state. */
+  /** A card for an entity: lights, covers and locks get their own, anything else a card with its state. */
   private renderEntity({ entity, label }: ChipEntity): TemplateResult {
     const domain = computeDomain(entity);
     if (domain === "light") {
@@ -204,6 +208,9 @@ export class HdStatusChips extends LitElement {
     }
     if (domain === "cover") {
       return html`<hd-cover-card .hass=${this.hass} .config=${this.cardConfig(entity)}></hd-cover-card>`;
+    }
+    if (domain === "lock") {
+      return html`<hd-lock-card .hass=${this.hass} .config=${this.cardConfig(entity)}></hd-lock-card>`;
     }
     const stateObj = this._states?.get(entity);
     if (!stateObj || !this.hass) return html``;

@@ -20,6 +20,23 @@
       "tilt_position": "Lamellen",
       "open": "Offen",
       "closed": "Geschlossen - {position}%"
+    },
+    "lock": {
+      "state": {
+        "locked": "Verriegelt",
+        "unlocked": "Entriegelt",
+        "jammed": "Klemmt",
+        "locking": "Wird verriegelt",
+        "unlocking": "Wird entriegelt",
+        "open": "Geöffnet",
+        "opening": "Wird geöffnet"
+      },
+      "lock": "Verriegeln",
+      "unlock": "Entriegeln",
+      "open": "Öffnen",
+      "cancel": "Abbrechen",
+      "confirm_unlock": "{name} entriegeln?",
+      "confirm_open": "{name} öffnen?"
     }
   },
   "chip": {
@@ -50,6 +67,13 @@
       "title": "Offene Rollos",
       "count": "{open} von {total} offen",
       "none": "Alle Rollos zu"
+    },
+    "locks": {
+      "name": "Schloss",
+      "title": "Entriegelte Schlösser",
+      "count_one": "1 entriegelt",
+      "count_other": "{count} entriegelt",
+      "none": "Alle verriegelt"
     }
   },
   "navigation": {
@@ -61,7 +85,8 @@
     "section": {
       "scenes": "Szenen",
       "lights": "Licht & Schalter",
-      "covers": "Rollos"
+      "covers": "Rollos",
+      "locks": "Schloss"
     },
     "temperature": "Temperatur",
     "humidity": "Luftfeuchte",

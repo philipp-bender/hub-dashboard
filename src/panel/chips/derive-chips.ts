@@ -4,10 +4,10 @@ import { isActive } from "../ha/data/entity";
 import { cardFor, isShownAutomatically, type Registries } from "../room-view/derive-room-view";
 
 /** Chip ids, also the keys stored in the configuration (spec section 10). */
-export type ChipId = "lights" | "openings" | "climate" | "covers";
+export type ChipId = "lights" | "openings" | "climate" | "covers" | "locks";
 
 /** The order of the chips the user did not sort (spec section 7). */
-export const CHIP_ORDER: readonly ChipId[] = ["lights", "openings", "climate", "covers"];
+export const CHIP_ORDER: readonly ChipId[] = ["lights", "openings", "climate", "covers", "locks"];
 
 /** Device classes of binary sensors the Offen chip counts. */
 const OPENING_CLASSES = ["door", "window", "opening", "garage_door"];
@@ -52,7 +52,13 @@ export interface CoversChip extends ChipBase {
   total: number;
 }
 
-export type StatusChip = LightsChip | OpeningsChip | ClimateChip | CoversChip;
+export interface LocksChip extends ChipBase {
+  id: "locks";
+  /** Locks that are not locked. */
+  count: number;
+}
+
+export type StatusChip = LightsChip | OpeningsChip | ClimateChip | CoversChip | LocksChip;
 
 export interface StatusChips {
   /** Chips with matching entities that the user did not hide, in order. */
@@ -186,6 +192,19 @@ function coversChip(states: HassEntity[]): CoversChip | undefined {
   };
 }
 
+/**
+ * States of a lock that count as unlocked: every state but locked and locking,
+ * jammed included. Unknown and unavailable locks say nothing either way.
+ */
+const UNLOCKED_STATES = ["unlocked", "unlocking", "open", "opening", "jammed"];
+
+function locksChip(states: HassEntity[]): LocksChip | undefined {
+  const locks = withoutGroups(ofDomain(states, "lock"));
+  if (!locks.length) return undefined;
+  const unlocked = locks.filter((stateObj) => UNLOCKED_STATES.includes(stateObj.state));
+  return { id: "locks", count: unlocked.length, reports: unlocked.length > 0, entities: unlocked.map(toChipEntity) };
+}
+
 /** `CHIP_ORDER` in the stored order: the ids it names first, then the rest. Unknown ids are skipped. */
 export function chipOrder(stored: readonly string[] = []): ChipId[] {
   const named = stored.filter((id): id is ChipId => (CHIP_ORDER as readonly string[]).includes(id));
@@ -201,6 +220,7 @@ export function chipOrder(stored: readonly string[] = []): ChipId[] {
  * - Klima: climate entities that are heating, otherwise the span of the
  *   room temperatures.
  * - Rollos: open covers of all those that get a Rollo card.
+ * - Schloss: locks that are not locked.
  *
  * A chip exists only if there are matching entities. A group helper is not
  * counted when its members are. `stored` holds the user's order and hidden
@@ -213,6 +233,7 @@ export function deriveChips(registries: Registries, stored: { order?: string[]; 
     openings: openingsChip(states),
     climate: climateChip(registries, states),
     covers: coversChip(states),
+    locks: locksChip(states),
   };
   const order = chipOrder(stored.order);
   const existing = order.map((id) => chips[id]).filter((chip): chip is StatusChip => !!chip);
@@ -236,4 +257,4 @@ export function formatTemperatureRange(
 }
 
 /** Domains whose states the chips read; a change to any other entity leaves them as they are. */
-export const CHIP_DOMAINS = ["light", "binary_sensor", "climate", "cover", "sensor"];
+export const CHIP_DOMAINS = ["light", "binary_sensor", "climate", "cover", "lock", "sensor"];

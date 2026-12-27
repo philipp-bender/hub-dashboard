@@ -32,6 +32,14 @@ describe("stateIcon", () => {
     expect(stateIcon("fan.a", entity("fan.a", "on"))).toBe("mdi:fan");
   });
 
+  it("follows the state of locks", () => {
+    expect(stateIcon("lock.a", entity("lock.a", "locked"))).toBe("mdi:lock");
+    expect(stateIcon("lock.a", entity("lock.a", "unlocked"))).toBe("mdi:lock-open-variant");
+    expect(stateIcon("lock.a", entity("lock.a", "jammed"))).toBe("mdi:lock-alert");
+    expect(stateIcon("lock.a", entity("lock.a", "locking"))).toBe("mdi:lock-clock");
+    expect(stateIcon("lock.a", entity("lock.a", "unavailable"))).toBe("mdi:lock");
+  });
+
   it("uses the device class of switches and covers", () => {
     expect(stateIcon("switch.a", entity("switch.a", "off", { device_class: "outlet" }))).toBe(
       "mdi:power-plug-off",

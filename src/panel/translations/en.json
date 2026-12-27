@@ -20,6 +20,23 @@
       "tilt_position": "Tilt position",
       "open": "Open",
       "closed": "Closed - {position}%"
+    },
+    "lock": {
+      "state": {
+        "locked": "Locked",
+        "unlocked": "Unlocked",
+        "jammed": "Jammed",
+        "locking": "Locking",
+        "unlocking": "Unlocking",
+        "open": "Open",
+        "opening": "Opening"
+      },
+      "lock": "Lock",
+      "unlock": "Unlock",
+      "open": "Open",
+      "cancel": "Cancel",
+      "confirm_unlock": "Unlock {name}?",
+      "confirm_open": "Open {name}?"
     }
   },
   "chip": {
@@ -50,6 +67,13 @@
       "title": "Open covers",
       "count": "{open} of {total} open",
       "none": "All covers closed"
+    },
+    "locks": {
+      "name": "Locks",
+      "title": "Unlocked locks",
+      "count_one": "1 unlocked",
+      "count_other": "{count} unlocked",
+      "none": "All locked"
     }
   },
   "navigation": {
@@ -61,7 +85,8 @@
     "section": {
       "scenes": "Scenes",
       "lights": "Lights & switches",
-      "covers": "Shades"
+      "covers": "Shades",
+      "locks": "Locks"
     },
     "temperature": "Temperature",
     "humidity": "Humidity",
