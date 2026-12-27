@@ -38,7 +38,7 @@ export class HdNavigationMenu extends LitElement {
               const subline =
                 count === 0
                   ? localize("navigation.lights_none")
-                  : localize(count === 1 ? "chip.light.count_one" : "chip.light.count_other", { count });
+                  : localize(count === 1 ? "chip.lights.count_one" : "chip.lights.count_other", { count });
               return html`
                 <hd-base-button-card
                   wide

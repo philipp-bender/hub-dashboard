@@ -39,7 +39,7 @@ export const ROOMS = [
     floor: "Erdgeschoss",
     entities: ["light.demo_buero_schreibtisch", "switch.demo_buero_drucker"],
   },
-  { name: "Flur", icon: null, floor: "Erdgeschoss", entities: ["light.demo_flur_decke"] },
+  { name: "Flur", icon: null, floor: "Erdgeschoss", entities: ["light.demo_flur_decke", "binary_sensor.demo_flur_haustuer"] },
   {
     name: "Schlafzimmer",
     icon: "mdi:bed",
@@ -63,7 +63,7 @@ export const ROOMS = [
     name: "Bad",
     icon: "mdi:shower",
     floor: "Obergeschoss",
-    entities: ["light.demo_bad_spiegel", "fan.demo_bad_luefter"],
+    entities: ["light.demo_bad_spiegel", "fan.demo_bad_luefter", "binary_sensor.demo_bad_fenster"],
   },
   { name: "Waschküche", icon: "mdi:washing-machine", floor: "Keller", entities: ["light.demo_waschkueche_decke"] },
   {

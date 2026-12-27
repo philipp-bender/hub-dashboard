@@ -21,6 +21,7 @@ import {
 import {
   addCard,
   cardSpan,
+  hasCustomChipOrder,
   cycleCardSize,
   hasCustomOrder,
   hideCard,
@@ -29,14 +30,19 @@ import {
   moveCard,
   moveSection,
   removeAddedCard,
+  resetChipOrder,
   resetOrder,
   resetPlacement,
   roomViewConfig,
   setPlacement,
   showCard,
   unhideCard,
+  unhideChip,
   unhideSection,
 } from "../config/hub-config";
+import { deriveChips, type StatusChip } from "../chips/derive-chips";
+import { chipIcon } from "../chips/hd-status-chips";
+import "../chips/hd-status-chips";
 import { fireConfigUpdate, fireEditMode } from "../config/events";
 import { stateIcon } from "../state-icon";
 import { roundButtonStyles } from "../styles/index";
@@ -301,9 +307,28 @@ export class HdRoomView extends LitElement {
     fireConfigUpdate(this, unhideSection(this.areaId, sectionId));
   }
 
-  /** Hidden cards and sections, as „n ausgeblendet“ counts them. */
+  /** Hidden cards and sections, and the hidden Status-Chips, as „n ausgeblendet“ counts them. */
   private get hiddenCount(): number {
-    return (this._view?.hidden.length ?? 0) + (this._view?.hiddenSections.length ?? 0);
+    return (this._view?.hidden.length ?? 0) + (this._view?.hiddenSections.length ?? 0) + this.hiddenChips.length;
+  }
+
+  /** Status-Chips the user hid; they hold for every page, so every page can bring them back. */
+  private get hiddenChips(): StatusChip[] {
+    const registries = this.registries;
+    if (!registries || !this.config?.chips?.hidden?.length) return [];
+    return deriveChips(registries, this.config.chips).hidden;
+  }
+
+  private _unhideChip(chipId: string) {
+    if (this.hiddenCount === 1) this._hiddenModal?.hideModal();
+    fireConfigUpdate(this, unhideChip(chipId));
+  }
+
+  /** „Standard-Reihenfolge“ resets the order of this Raumansicht and of the Status-Chips it shows. */
+  private _resetOrder() {
+    if (!this.areaId) return;
+    const areaId = this.areaId;
+    fireConfigUpdate(this, (config) => resetChipOrder()(resetOrder(areaId)(config)));
   }
 
   /**
@@ -446,7 +471,8 @@ export class HdRoomView extends LitElement {
   private renderEditBar(localize: ReturnType<typeof setupLocalize>) {
     if (!this.editMode) return nothing;
     const hiddenCount = this.hiddenCount;
-    const customOrder = !!this.areaId && hasCustomOrder(roomViewConfig(this.config, this.areaId));
+    const customOrder =
+      !!this.areaId && (hasCustomOrder(roomViewConfig(this.config, this.areaId)) || hasCustomChipOrder(this.config));
     return html`<div slot="edit-bar" class="edit-bar" role="toolbar" aria-label=${localize("edit.title")}>
       <span class="edit-bar__title">${localize("edit.title")}</span>
       ${hiddenCount
@@ -454,11 +480,7 @@ export class HdRoomView extends LitElement {
             ${localize(hiddenCount === 1 ? "edit.hidden_count_one" : "edit.hidden_count_other", { count: hiddenCount })}
           </button>`
         : nothing}
-      <button
-        class="edit-bar__button"
-        ?disabled=${!customOrder}
-        @click=${() => this.areaId && fireConfigUpdate(this, resetOrder(this.areaId))}
-      >
+      <button class="edit-bar__button" ?disabled=${!customOrder} @click=${this._resetOrder}>
         ${localize("edit.reset_order")}
       </button>
       <button class="edit-bar__button" @click=${() => fireEditMode(this, false)}>${localize("edit.done")}</button>
@@ -492,6 +514,18 @@ export class HdRoomView extends LitElement {
               .label=${this.cardName(card)}
               .subline=${localize("edit.unhide")}
               @click=${() => this._unhide(card.entity)}
+            ></hd-base-button-card>`,
+        )}
+        ${repeat(
+          this.hiddenChips,
+          (chip) => chip.id,
+          (chip) =>
+            html`<hd-base-button-card
+              wide
+              .icon=${chipIcon(chip)}
+              .label=${localize(`chip.${chip.id}.name`)}
+              .subline=${localize("edit.unhide")}
+              @click=${() => this._unhideChip(chip.id)}
             ></hd-base-button-card>`,
         )}
       </div>
@@ -530,6 +564,12 @@ export class HdRoomView extends LitElement {
             : this._states
               ? html`<p class="empty">${localize(this.areaId ? "room_view.empty" : "room_view.no_rooms")}</p>`
               : nothing}
+        <hd-status-chips
+          slot="chips"
+          .hass=${this.hass}
+          .config=${this.config}
+          .editMode=${this.editMode}
+        ></hd-status-chips>
       </hd-layout>
       ${this.renderHiddenModal(localize)}
       <hd-card-settings

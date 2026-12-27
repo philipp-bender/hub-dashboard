@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   addCard,
+  hasCustomChipOrder,
+  hideChip,
+  moveChip,
+  resetChipOrder,
+  unhideChip,
   hasCustomOrder,
   hideCard,
   hideSection,
@@ -325,5 +330,34 @@ describe("removeAddedCard", () => {
   it("leaves the configuration as it is for an entity that was not added", () => {
     const config: HubConfig = { revision: 1 };
     expect(removeAddedCard("office", "light.a")(config)).toBe(config);
+  });
+});
+
+describe("Status-Chips", () => {
+  it("hides a chip and brings it back", () => {
+    const hidden = hideChip("covers")({ revision: 1 });
+    expect(hidden).toEqual({ revision: 1, chips: { hidden: ["covers"] } });
+    expect(hideChip("covers")(hidden)).toBe(hidden);
+    expect(unhideChip("covers")(hidden)).toEqual({ revision: 1 });
+    expect(unhideChip("lights")(hidden)).toBe(hidden);
+  });
+
+  it("stores the whole order once a chip is moved", () => {
+    const order = ["lights", "openings", "climate", "covers"];
+    const moved = moveChip(order, "covers", "lights")({ revision: 1, chips: { hidden: ["climate"] } });
+    expect(moved).toEqual({
+      revision: 1,
+      chips: { hidden: ["climate"], order: ["covers", "lights", "openings", "climate"] },
+    });
+    expect(hasCustomChipOrder(moved)).toBe(true);
+    const config = { revision: 1 };
+    expect(moveChip(order, "lights", "lights")(config)).toBe(config);
+  });
+
+  it("resets the order and keeps hidden chips hidden", () => {
+    const config = { revision: 1, chips: { order: ["covers"], hidden: ["climate"] } };
+    expect(resetChipOrder()(config)).toEqual({ revision: 1, chips: { hidden: ["climate"] } });
+    expect(resetChipOrder()({ revision: 1, chips: { order: ["covers"] } })).toEqual({ revision: 1 });
+    expect(hasCustomChipOrder({ revision: 1 })).toBe(false);
   });
 });

@@ -22,16 +22,33 @@
     }
   },
   "chip": {
-    "light": {
+    "lights": {
+      "name": "Lights",
       "title": "Lights on",
       "count_one": "1 light on",
       "count_other": "{count} lights on",
+      "none": "No lights on",
       "all_off": "All off"
     },
-    "binary_sensor": {
-      "title": "Active sensors",
-      "count_one": "1 sensor on",
-      "count_other": "{count} sensors on"
+    "openings": {
+      "name": "Open",
+      "title": "Open windows and doors",
+      "count_one": "1 open",
+      "count_other": "{count} open",
+      "none": "All closed"
+    },
+    "climate": {
+      "name": "Climate",
+      "title": "Climate",
+      "heating_one": "1 heating",
+      "heating_other": "{count} heating",
+      "none": "No temperature"
+    },
+    "covers": {
+      "name": "Covers",
+      "title": "Open covers",
+      "count": "{open} of {total} open",
+      "none": "All covers closed"
     }
   },
   "navigation": {

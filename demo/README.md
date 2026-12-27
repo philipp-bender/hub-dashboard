@@ -20,6 +20,8 @@ Was es zeigt:
   ihre Mitglieder eigene Karten haben
 - Temperatur und Luftfeuchte im Kopf des Wohnzimmers
 - Ein Garagentor im Garten, das keine Karte bekommt
+- Status-Chips im Footer: Licht, Offen (Haustür offen, Badfenster zu), Klima
+  mit der Spanne der Raumtemperaturen, Rollos
 
 ## Einrichten
 

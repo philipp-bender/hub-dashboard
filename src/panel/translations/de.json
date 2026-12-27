@@ -22,16 +22,33 @@
     }
   },
   "chip": {
-    "light": {
-      "title": "Aktive Lichter",
+    "lights": {
+      "name": "Licht",
+      "title": "Eingeschaltete Lichter",
       "count_one": "1 Licht an",
       "count_other": "{count} Lichter an",
+      "none": "Keine Lichter an",
       "all_off": "Alle aus"
     },
-    "binary_sensor": {
-      "title": "Aktive Sensoren",
-      "count_one": "1 Sensor an",
-      "count_other": "{count} Sensoren an"
+    "openings": {
+      "name": "Offen",
+      "title": "Offene Fenster und Türen",
+      "count_one": "1 offen",
+      "count_other": "{count} offen",
+      "none": "Alles zu"
+    },
+    "climate": {
+      "name": "Klima",
+      "title": "Klima",
+      "heating_one": "1 heizt",
+      "heating_other": "{count} heizen",
+      "none": "Keine Temperatur"
+    },
+    "covers": {
+      "name": "Rollos",
+      "title": "Offene Rollos",
+      "count": "{open} von {total} offen",
+      "none": "Alle Rollos zu"
     }
   },
   "navigation": {
