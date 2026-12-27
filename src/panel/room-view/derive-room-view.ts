@@ -1,7 +1,7 @@
 import type { HassEntityState as HassEntity } from "home-assistant-js-websocket";
 import type { AreaRegistryEntry, DeviceRegistryEntry, EntityRegistryDisplayEntry } from "../ha/types";
 import { computeDomain } from "../ha/common/entity/compute_domain";
-import type { RoomViewConfig } from "../config/hub-config";
+import type { CardSize, RoomViewConfig } from "../config/hub-config";
 
 /** The parts of `hass` a Raumansicht is derived from. */
 export interface Registries {
@@ -20,6 +20,10 @@ export type CardType = "light" | "switch" | "cover";
 export interface RoomViewCard {
   entity: string;
   card: CardType;
+  /** Size, name and icon the user set for this placement; left out while they match the automatic card. */
+  size?: CardSize;
+  name?: string;
+  icon?: string;
 }
 
 export interface RoomViewSection {
@@ -71,23 +75,35 @@ function sortByStoredOrder<T extends string>(items: readonly T[], stored: readon
 }
 
 /**
- * Cards sorted by name; once the user sorted the section by hand, in that
+ * Cards sorted by the name they show; once the user sorted the section by hand, in that
  * order, with cards it does not know yet, such as a new device, at the end.
  */
 function sortCards(
-  cards: (RoomViewCard & { name: string })[],
+  cards: (RoomViewCard & { sortName: string })[],
   collator: Intl.Collator,
   stored: readonly string[] | undefined,
 ): RoomViewCard[] {
-  const byName = [...cards].sort((a, b) => collator.compare(a.name, b.name) || a.entity.localeCompare(b.entity));
+  const byName = [...cards].sort(
+    (a, b) => collator.compare(a.sortName, b.sortName) || a.entity.localeCompare(b.entity),
+  );
   const order = sortByStoredOrder(
     byName.map((card) => card.entity),
     stored,
   );
   return order.map((entity) => {
-    const { card } = byName.find((candidate) => candidate.entity === entity)!;
-    return { entity, card };
+    const { sortName, ...card } = byName.find((candidate) => candidate.entity === entity)!;
+    return card;
   });
+}
+
+/** The stored size, name and icon of a card, only those that are set. */
+function placementOf(customization: RoomViewConfig, entityId: string): Pick<RoomViewCard, "size" | "name" | "icon"> {
+  const { size, name, icon } = customization.placements?.[entityId] ?? {};
+  return {
+    ...(size ? { size } : {}),
+    ...(name ? { name } : {}),
+    ...(icon ? { icon } : {}),
+  };
 }
 
 /** The Raum of an entity: its own area, otherwise the area of its device. */
@@ -141,6 +157,7 @@ export function displayName(entityId: string, registries: Pick<Registries, "enti
  * - Hidden cards move from their section to `hidden`, hidden sections to
  *   `hiddenSections`. Hidden cards of a hidden section stay out of `hidden`:
  *   they come back with their section.
+ * - Cards carry the size, name and icon stored for their placement.
  */
 export function deriveRoomView(
   registries: Registries,
@@ -171,7 +188,15 @@ export function deriveRoomView(
     const cards = sortCards(
       [...candidates]
         .filter(([, target]) => target.section === id)
-        .map(([entity, target]) => ({ entity, card: target.card, name: displayName(entity, registries) })),
+        .map(([entity, target]) => {
+          const placement = placementOf(customization, entity);
+          return {
+            entity,
+            card: target.card,
+            ...placement,
+            sortName: placement.name ?? displayName(entity, registries),
+          };
+        }),
       collator,
       customization.order?.[id],
     );

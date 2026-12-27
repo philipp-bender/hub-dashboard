@@ -60,6 +60,18 @@
     "move_left": "Nach links",
     "move_right": "Nach rechts",
     "hide_section": "Section ausblenden",
-    "reset_order": "Standard-Reihenfolge"
+    "reset_order": "Standard-Reihenfolge",
+    "next_size": "Größe ändern",
+    "card_settings": "Card-Einstellungen",
+    "card_settings_scope": "Gilt nur für diese Seite.",
+    "name": "Name",
+    "icon": "Icon",
+    "icon_hint": "Ein MDI-Icon, z. B. mdi:lamp. Leer lassen für das Standard-Icon.",
+    "size": "Größe",
+    "reset_card": "Zurücksetzen",
+    "apply": "Übernehmen",
+    "optional": "Optional",
+    "more_info": "Mehr Informationen",
+    "clear": "Leeren"
   }
 }

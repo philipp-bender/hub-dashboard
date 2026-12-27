@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing, PropertyValues, TemplateResult } from "lit";
 import { customElement, property, query } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
+import { styleMap } from "lit/directives/style-map.js";
 import { consumeAllEntityStates } from "@home-assistant/frontend-sdk/lit";
 import type { EntityStates } from "@home-assistant/frontend-sdk";
 import type { HomeAssistant } from "../ha";
@@ -17,6 +18,8 @@ import {
   SectionId,
 } from "./derive-room-view";
 import {
+  cardSpan,
+  cycleCardSize,
   hasCustomOrder,
   hideCard,
   hideSection,
@@ -24,7 +27,9 @@ import {
   moveCard,
   moveSection,
   resetOrder,
+  resetPlacement,
   roomViewConfig,
+  setPlacement,
   unhideCard,
   unhideSection,
 } from "../config/hub-config";
@@ -32,6 +37,9 @@ import { fireConfigUpdate, fireEditMode } from "../config/events";
 import { stateIcon } from "../state-icon";
 import { roundButtonStyles } from "../styles/index";
 import type { HdModal } from "../shared/modal/modal";
+import { sectionColumns } from "./section-grid";
+import type { CardSettingsSave, HdCardSettings } from "./hd-card-settings";
+import "./hd-card-settings";
 import "../shared/modal/modal";
 import "../shared/base-button-card/base-button-card";
 import "./hd-room-header";
@@ -73,6 +81,7 @@ export class HdRoomView extends LitElement {
   @property({ type: Boolean, reflect: true, attribute: "edit-mode" }) public editMode = false;
 
   @query("#hiddenModal") private _hiddenModal?: HdModal;
+  @query("hd-card-settings") private _cardSettings?: HdCardSettings;
 
   @consumeAllEntityStates({
     shouldUpdate: (states, change) =>
@@ -115,17 +124,34 @@ export class HdRoomView extends LitElement {
     }
   }
 
-  private cardConfig(entity: string): HdCardConfig {
-    let config = this._cardConfigs.get(entity);
-    if (!config) {
-      config = { entity };
-      this._cardConfigs.set(entity, config);
+  private cardConfig(card: RoomViewCard): HdCardConfig {
+    let config = this._cardConfigs.get(card.entity);
+    if (!config || config.name !== card.name || config.icon !== card.icon) {
+      config = { entity: card.entity, name: card.name, icon: card.icon };
+      this._cardConfigs.set(card.entity, config);
     }
     return config;
   }
 
+  /** The name a card shows: the one set for this placement, otherwise HA's. */
+  private cardName(card: RoomViewCard): string {
+    if (card.name) return card.name;
+    return this._states
+      ? displayName(card.entity, { entities: this.hass?.entities ?? {}, states: this._states })
+      : card.entity;
+  }
+
+  /** The icon a card shows: the one set for this placement, otherwise its state icon. */
+  private cardIcon(card: RoomViewCard): string {
+    return card.icon || this.stateIcon(card.entity);
+  }
+
+  private stateIcon(entity: string): string {
+    return stateIcon(entity, this._states?.get(entity), this.hass?.entities[entity]?.icon);
+  }
+
   private renderCard(card: RoomViewCard): TemplateResult {
-    const config = this.cardConfig(card.entity);
+    const config = this.cardConfig(card);
     switch (card.card) {
       case "light":
         return html`<hd-light-card .hass=${this.hass} .config=${config}></hd-light-card>`;
@@ -140,7 +166,10 @@ export class HdRoomView extends LitElement {
     const config = {
       heading: localize(`room_view.section.${section.id}`),
       rows: SECTION_ROWS,
-      columns: Math.ceil(section.cards.length / SECTION_ROWS),
+      columns: sectionColumns(
+        section.cards.map((card) => card.size),
+        SECTION_ROWS,
+      ),
       cards: [],
     };
     return html`
@@ -150,7 +179,12 @@ export class HdRoomView extends LitElement {
           section.cards,
           (card) => card.entity,
           (card) =>
-            html`<div class="card" data-section=${section.id} data-entity=${card.entity}>
+            html`<div
+              class="card"
+              data-section=${section.id}
+              data-entity=${card.entity}
+              style=${styleMap(this.cardGridStyle(card))}
+            >
               ${this.renderCard(card)}
               ${this.editMode
                 ? html`<div
@@ -164,6 +198,22 @@ export class HdRoomView extends LitElement {
                       @click=${() => this._hide(card.entity)}
                     >
                       <ha-icon icon="mdi:close"></ha-icon>
+                    </button>
+                    <button
+                      class="handle handle--settings"
+                      title=${localize("edit.card_settings")}
+                      aria-label=${localize("edit.card_settings")}
+                      @click=${() => this._openCardSettings(card)}
+                    >
+                      <ha-icon icon="mdi:cog"></ha-icon>
+                    </button>
+                    <button
+                      class="handle handle--size"
+                      title=${localize("edit.next_size")}
+                      aria-label=${localize("edit.next_size")}
+                      @click=${() => this._cycleSize(card.entity)}
+                    >
+                      <ha-icon icon="mdi:arrow-top-left-bottom-right"></ha-icon>
                     </button>
                   </div>`
                 : nothing}
@@ -292,6 +342,35 @@ export class HdRoomView extends LitElement {
     }
   };
 
+  private cardGridStyle(card: RoomViewCard) {
+    const span = cardSpan(card.size);
+    return { "grid-column": `span ${span.columns}`, "grid-row": `span ${span.rows}` };
+  }
+
+  private _cycleSize(entity: string) {
+    if (this.areaId) fireConfigUpdate(this, cycleCardSize(this.areaId, entity));
+  }
+
+  private _openCardSettings(card: RoomViewCard) {
+    if (!this.areaId) return;
+    this._cardSettings?.open({
+      entity: card.entity,
+      placement: roomViewConfig(this.config, this.areaId).placements?.[card.entity] ?? {},
+      defaultName: this._states
+        ? displayName(card.entity, { entities: this.hass?.entities ?? {}, states: this._states })
+        : card.entity,
+      defaultIcon: this.stateIcon(card.entity),
+    });
+  }
+
+  private _saveCardSettings(ev: CustomEvent<CardSettingsSave>) {
+    if (this.areaId) fireConfigUpdate(this, setPlacement(this.areaId, ev.detail.entity, ev.detail.placement));
+  }
+
+  private _resetCardSettings(ev: CustomEvent<string>) {
+    if (this.areaId) fireConfigUpdate(this, resetPlacement(this.areaId, ev.detail));
+  }
+
   private _hide(entity: string) {
     if (this.areaId) fireConfigUpdate(this, hideCard(this.areaId, entity));
   }
@@ -304,7 +383,10 @@ export class HdRoomView extends LitElement {
 
   protected updated(changed: PropertyValues<this>) {
     super.updated(changed);
-    if (changed.has("editMode") && !this.editMode) this._hiddenModal?.hideModal();
+    if (changed.has("editMode") && !this.editMode) {
+      this._hiddenModal?.hideModal();
+      this._cardSettings?.close();
+    }
   }
 
   private renderEditButton(localize: ReturnType<typeof setupLocalize>) {
@@ -367,10 +449,8 @@ export class HdRoomView extends LitElement {
           (card) =>
             html`<hd-base-button-card
               wide
-              .icon=${stateIcon(card.entity, this._states?.get(card.entity), this.hass?.entities[card.entity]?.icon)}
-              .label=${this._states
-                ? displayName(card.entity, { entities: this.hass?.entities ?? {}, states: this._states })
-                : card.entity}
+              .icon=${this.cardIcon(card)}
+              .label=${this.cardName(card)}
               .subline=${localize("edit.unhide")}
               @click=${() => this._unhide(card.entity)}
             ></hd-base-button-card>`,
@@ -411,6 +491,11 @@ export class HdRoomView extends LitElement {
             : nothing}
       </hd-layout>
       ${this.renderHiddenModal(localize)}
+      <hd-card-settings
+        .hass=${this.hass}
+        @card-settings-save=${this._saveCardSettings}
+        @card-settings-reset=${this._resetCardSettings}
+      ></hd-card-settings>
     `;
   }
 
@@ -490,6 +575,16 @@ export class HdRoomView extends LitElement {
 
       .handle--hide {
         top: -8px;
+        right: -8px;
+      }
+
+      .handle--settings {
+        bottom: -8px;
+        left: -8px;
+      }
+
+      .handle--size {
+        bottom: -8px;
         right: -8px;
       }
 

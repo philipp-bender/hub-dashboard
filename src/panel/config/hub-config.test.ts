@@ -8,6 +8,11 @@ import {
   moveItem,
   moveSection,
   resetOrder,
+  resetPlacement,
+  setPlacement,
+  cycleCardSize,
+  nextCardSize,
+  cardSpan,
   roomViewConfig,
   unhideCard,
   unhideSection,
@@ -154,5 +159,103 @@ describe("hideSection and unhideSection", () => {
     expect(hidden).toEqual({ revision: 1, room_views: { living_room: { hidden_sections: ["covers"] } } });
     expect(hideSection("living_room", "covers")(hidden)).toBe(hidden);
     expect(unhideSection("living_room", "covers")(hidden)).toEqual({ revision: 1 });
+  });
+});
+
+describe("setPlacement", () => {
+  it("stores size, name and icon for the card in this Raumansicht only", () => {
+    expect(
+      setPlacement("living_room", "light.a", { size: "2x1", name: "Spots", icon: "mdi:spotlight" })({ revision: 1 }),
+    ).toEqual({
+      revision: 1,
+      room_views: { living_room: { placements: { "light.a": { size: "2x1", name: "Spots", icon: "mdi:spotlight" } } } },
+    });
+  });
+
+  it("stores only deviations: the default size and empty texts are left out", () => {
+    expect(
+      roomViewConfig(
+        setPlacement("living_room", "light.a", { size: "1x1", name: "  ", icon: "mdi:lamp" })({ revision: 1 }),
+        "living_room",
+      ),
+    ).toEqual({ placements: { "light.a": { icon: "mdi:lamp" } } });
+  });
+
+  it("trims the name and the icon", () => {
+    expect(
+      roomViewConfig(
+        setPlacement("living_room", "light.a", { name: " Spots ", icon: " mdi:lamp" })({ revision: 1 }),
+        "living_room",
+      ).placements,
+    ).toEqual({ "light.a": { name: "Spots", icon: "mdi:lamp" } });
+  });
+
+  it("removes the entry once nothing deviates, and the Raumansicht with it", () => {
+    const config: HubConfig = {
+      revision: 1,
+      room_views: { living_room: { placements: { "light.a": { size: "2x2" } } } },
+    };
+    expect(setPlacement("living_room", "light.a", { size: "1x1", name: null })(config)).toEqual({ revision: 1 });
+  });
+
+  it("leaves the configuration as it is when nothing changes", () => {
+    const config: HubConfig = {
+      revision: 1,
+      room_views: { living_room: { placements: { "light.a": { size: "2x2" } } } },
+    };
+    expect(setPlacement("living_room", "light.a", { size: "2x2", name: "" })(config)).toBe(config);
+    const empty: HubConfig = { revision: 1 };
+    expect(setPlacement("living_room", "light.a", {})(empty)).toBe(empty);
+  });
+});
+
+describe("cycleCardSize", () => {
+  it("steps from 1×1 to 2×1 to 2×2 and back, keeping name and icon", () => {
+    let config: HubConfig = {
+      revision: 1,
+      room_views: { living_room: { placements: { "light.a": { name: "Spots" } } } },
+    };
+    const sizes: unknown[] = [];
+    for (let i = 0; i < 3; i++) {
+      config = cycleCardSize("living_room", "light.a")(config);
+      sizes.push(roomViewConfig(config, "living_room").placements?.["light.a"]);
+    }
+    expect(sizes).toEqual([{ name: "Spots", size: "2x1" }, { name: "Spots", size: "2x2" }, { name: "Spots" }]);
+  });
+
+  it("changes the card in one Raumansicht only", () => {
+    const config: HubConfig = { revision: 1, room_views: { office: { placements: { "light.a": { size: "2x2" } } } } };
+    expect(cycleCardSize("living_room", "light.a")(config).room_views).toEqual({
+      office: { placements: { "light.a": { size: "2x2" } } },
+      living_room: { placements: { "light.a": { size: "2x1" } } },
+    });
+  });
+});
+
+describe("resetPlacement", () => {
+  it("removes size, name and icon of the card and nothing else", () => {
+    const config: HubConfig = {
+      revision: 1,
+      room_views: {
+        living_room: {
+          hidden: ["light.c"],
+          placements: { "light.a": { size: "2x2", name: "Spots", icon: "mdi:lamp" }, "light.b": { size: "2x1" } },
+        },
+      },
+    };
+    expect(roomViewConfig(resetPlacement("living_room", "light.a")(config), "living_room")).toEqual({
+      hidden: ["light.c"],
+      placements: { "light.b": { size: "2x1" } },
+    });
+  });
+});
+
+describe("nextCardSize and cardSpan", () => {
+  it("start at 1×1 and give columns by rows", () => {
+    expect(nextCardSize(undefined)).toBe("2x1");
+    expect(nextCardSize("2x2")).toBe("1x1");
+    expect(cardSpan(undefined)).toEqual({ columns: 1, rows: 1 });
+    expect(cardSpan("2x1")).toEqual({ columns: 2, rows: 1 });
+    expect(cardSpan("2x2")).toEqual({ columns: 2, rows: 2 });
   });
 });

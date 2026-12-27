@@ -178,3 +178,61 @@ export function unhideSection(areaId: string, sectionId: string): ConfigUpdate {
     });
   };
 }
+
+/** Card sizes, wide by high, in the order ⤡ steps through them. The first is the default. */
+export const CARD_SIZES: readonly CardSize[] = ["1x1", "2x1", "2x2"];
+
+export const DEFAULT_CARD_SIZE: CardSize = CARD_SIZES[0];
+
+/** Columns and rows a card of `size` takes in its section. */
+export function cardSpan(size: CardSize = DEFAULT_CARD_SIZE): { columns: number; rows: number } {
+  const [columns, rows] = size.split("x").map(Number);
+  return { columns, rows };
+}
+
+/** The size after `size` that ⤡ switches to, starting over after the last. */
+export function nextCardSize(size: CardSize = DEFAULT_CARD_SIZE): CardSize {
+  return CARD_SIZES[(CARD_SIZES.indexOf(size) + 1) % CARD_SIZES.length];
+}
+
+/** Only the deviations of a placement: the default size, an empty name and an empty icon are left out. */
+function normalizePlacement(placement: Placement): Placement {
+  const name = placement.name?.trim();
+  const icon = placement.icon?.trim();
+  return withoutEmpty({
+    size: placement.size && placement.size !== DEFAULT_CARD_SIZE ? placement.size : undefined,
+    name: name || undefined,
+    icon: icon || undefined,
+  });
+}
+
+/**
+ * Replaces size, name and icon of a card in one Raumansicht (spec section 4:
+ * they hold per placement, page and entity, not for the whole house). What
+ * matches the automatic card is not stored, so an empty placement removes
+ * the entry.
+ */
+export function setPlacement(areaId: string, entityId: string, placement: Placement): ConfigUpdate {
+  return (config) => {
+    const view = roomViewConfig(config, areaId);
+    const normalized = normalizePlacement(placement);
+    const current = view.placements?.[entityId] ?? {};
+    if (JSON.stringify(normalized) === JSON.stringify(normalizePlacement(current))) return config;
+    const placements = { ...view.placements, [entityId]: normalized };
+    if (!Object.keys(normalized).length) delete placements[entityId];
+    return setRoomView(config, areaId, { ...view, placements });
+  };
+}
+
+/** Switches a card to the next size (1×1 → 2×1 → 2×2 → 1×1); name and icon stay. */
+export function cycleCardSize(areaId: string, entityId: string): ConfigUpdate {
+  return (config) => {
+    const placement = roomViewConfig(config, areaId).placements?.[entityId] ?? {};
+    return setPlacement(areaId, entityId, { ...placement, size: nextCardSize(placement.size) })(config);
+  };
+}
+
+/** Removes every deviation of a card's placement: size, name and icon. */
+export function resetPlacement(areaId: string, entityId: string): ConfigUpdate {
+  return setPlacement(areaId, entityId, {});
+}
