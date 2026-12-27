@@ -33,7 +33,7 @@ export class HdContainerGroup extends LitElement {
           <div class="container-group__headline">
             <h3 class="text-size-lg">${this.config?.heading || ""}</h3>
             <div class="container-group__actions">
-              <!-- TODO -->
+              <slot name="actions"></slot>
             </div>
           </div>
         </div>

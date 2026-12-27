@@ -23,6 +23,12 @@ describe("deriveRoomView", () => {
             { entity: "light.living_room_floor_lamp", card: "light" },
             { entity: "switch.living_room_christmas_tree", card: "switch" },
           ],
+          order: [
+            "light.living_room_ceiling",
+            "light.living_room_spots",
+            "light.living_room_floor_lamp",
+            "switch.living_room_christmas_tree",
+          ],
         },
         {
           id: "covers",
@@ -30,8 +36,11 @@ describe("deriveRoomView", () => {
             { entity: "cover.living_room_shutter_2", card: "cover" },
             { entity: "cover.living_room_shutter_1", card: "cover" },
           ],
+          order: ["cover.living_room_shutter_2", "cover.living_room_shutter_1"],
         },
       ],
+      sectionOrder: ["lights", "covers"],
+      hiddenSections: [],
       hidden: [],
     });
   });
@@ -62,6 +71,90 @@ describe("deriveRoomView", () => {
     const view = deriveRoomView(house(), "kitchen", "de", { hidden: ["light.living_room_spots"] });
     expect(view?.hidden).toEqual([]);
     expect(cards(view)).toEqual({ lights: ["light.kitchen_dining_table", "light.kitchen_island"] });
+  });
+
+  it("keeps the order of a section the user sorted by hand", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      order: {
+        lights: [
+          "switch.living_room_christmas_tree",
+          "light.living_room_floor_lamp",
+          "light.living_room_spots",
+          "light.living_room_ceiling",
+        ],
+      },
+    });
+    expect(cards(view)).toEqual({
+      lights: [
+        "switch.living_room_christmas_tree",
+        "light.living_room_floor_lamp",
+        "light.living_room_spots",
+        "light.living_room_ceiling",
+      ],
+      covers: ["cover.living_room_shutter_2", "cover.living_room_shutter_1"],
+    });
+  });
+
+  it("puts new devices at the end of a section sorted by hand, by name among themselves", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      order: { lights: ["light.living_room_spots", "light.living_room_ceiling"] },
+    });
+    expect(cards(view).lights).toEqual([
+      "light.living_room_spots",
+      "light.living_room_ceiling",
+      "light.living_room_floor_lamp",
+      "switch.living_room_christmas_tree",
+    ]);
+  });
+
+  it("sorts new devices in by name while a section is not sorted by hand", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      order: { covers: ["cover.living_room_shutter_1", "cover.living_room_shutter_2"] },
+    });
+    expect(cards(view).lights).toEqual([
+      "light.living_room_ceiling",
+      "light.living_room_spots",
+      "light.living_room_floor_lamp",
+      "switch.living_room_christmas_tree",
+    ]);
+  });
+
+  it("skips stored entries of entities that are not in the Raum", () => {
+    const view = deriveRoomView(house(), "kitchen", "de", {
+      order: { lights: ["light.living_room_spots", "light.kitchen_island", "light.gone"] },
+    });
+    expect(cards(view).lights).toEqual(["light.kitchen_island", "light.kitchen_dining_table"]);
+  });
+
+  it("keeps the place of hidden cards in the order of their section", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      order: { covers: ["cover.living_room_shutter_1", "cover.living_room_shutter_2"] },
+      hidden: ["cover.living_room_shutter_1"],
+    });
+    const covers = view?.sections.find((section) => section.id === "covers");
+    expect(covers?.cards.map((card) => card.entity)).toEqual(["cover.living_room_shutter_2"]);
+    expect(covers?.order).toEqual(["cover.living_room_shutter_1", "cover.living_room_shutter_2"]);
+  });
+
+  it("orders sections as the user sorted them", () => {
+    const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers", "lights"] });
+    expect(view?.sections.map((section) => section.id)).toEqual(["covers", "lights"]);
+    expect(view?.sectionOrder).toEqual(["covers", "lights"]);
+  });
+
+  it("puts sections the stored order does not name after the named ones", () => {
+    const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers"] });
+    expect(view?.sectionOrder).toEqual(["covers", "lights"]);
+  });
+
+  it("moves hidden sections out of the Raumansicht, with their hidden cards", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      hidden_sections: ["lights", "scenes"],
+      hidden: ["light.living_room_spots", "cover.living_room_shutter_1"],
+    });
+    expect(view?.sections.map((section) => section.id)).toEqual(["covers"]);
+    expect(view?.hiddenSections).toEqual(["lights"]);
+    expect(view?.hidden.map((card) => card.entity)).toEqual(["cover.living_room_shutter_1"]);
   });
 
   it("returns undefined for an unknown area", () => {

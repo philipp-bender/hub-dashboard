@@ -24,7 +24,10 @@ export interface RoomViewCard {
 
 export interface RoomViewSection {
   id: SectionId;
+  /** The visible cards, in order. */
   cards: RoomViewCard[];
+  /** Entity ids of every card of the section, hidden ones included, in order. */
+  order: string[];
 }
 
 export interface RoomView {
@@ -34,9 +37,13 @@ export interface RoomView {
   /** Temperature and humidity entities from the area settings in HA. */
   temperatureEntity?: string;
   humidityEntity?: string;
-  /** Sections with at least one visible card, in their fixed order. */
+  /** Sections the user did not hide that have at least one visible card, in order. */
   sections: RoomViewSection[];
-  /** Cards the user hid, in the order they would appear. */
+  /** Every section id in order, those without cards or hidden included. */
+  sectionOrder: SectionId[];
+  /** Sections with cards that the user hid, in order. */
+  hiddenSections: SectionId[];
+  /** Cards the user hid in the sections that are shown, in the order they would appear. */
   hidden: RoomViewCard[];
 }
 
@@ -52,6 +59,36 @@ const CARD_BY_DOMAIN: Record<string, { section: SectionId; card: CardType }> = {
 
 /** Covers that are not roller shades or blinds get no automatic card. */
 const NON_SHADE_COVER_CLASSES = ["damper", "door", "garage", "gate", "window"];
+
+/**
+ * `items` in the stored order: the ones it names first, in that order, then
+ * the rest in their given order. Stored entries that name no item are skipped.
+ */
+function sortByStoredOrder<T extends string>(items: readonly T[], stored: readonly string[] = []): T[] {
+  const position = new Map(stored.map((entry, index) => [entry, index]));
+  const named = items.filter((item) => position.has(item)).sort((a, b) => position.get(a)! - position.get(b)!);
+  return [...named, ...items.filter((item) => !position.has(item))];
+}
+
+/**
+ * Cards sorted by name; once the user sorted the section by hand, in that
+ * order, with cards it does not know yet, such as a new device, at the end.
+ */
+function sortCards(
+  cards: (RoomViewCard & { name: string })[],
+  collator: Intl.Collator,
+  stored: readonly string[] | undefined,
+): RoomViewCard[] {
+  const byName = [...cards].sort((a, b) => collator.compare(a.name, b.name) || a.entity.localeCompare(b.entity));
+  const order = sortByStoredOrder(
+    byName.map((card) => card.entity),
+    stored,
+  );
+  return order.map((entity) => {
+    const { card } = byName.find((candidate) => candidate.entity === entity)!;
+    return { entity, card };
+  });
+}
 
 /** The Raum of an entity: its own area, otherwise the area of its device. */
 export function entityAreaId(entry: EntityRegistryDisplayEntry, devices: Registries["devices"]): string | undefined {
@@ -98,7 +135,12 @@ export function displayName(entityId: string, registries: Pick<Registries, "enti
  * - Cards are sorted by name within a section, empty sections are left out.
  *
  * `customization` holds the user's stored changes to this Raumansicht (spec
- * section 4): hidden cards move from their section to `hidden`.
+ * section 4):
+ * - Sections and cards follow the stored order. Cards the stored order does
+ *   not name yet, such as new devices, go to the end of their section.
+ * - Hidden cards move from their section to `hidden`, hidden sections to
+ *   `hiddenSections`. Hidden cards of a hidden section stay out of `hidden`:
+ *   they come back with their section.
  */
 export function deriveRoomView(
   registries: Registries,
@@ -125,21 +167,29 @@ export function deriveRoomView(
   }
 
   const collator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
-  const allSections = SECTION_ORDER.map((id) => ({
-    id,
-    cards: [...candidates]
-      .filter(([, target]) => target.section === id)
-      .map(([entity, target]) => ({ entity, card: target.card, name: displayName(entity, registries) }))
-      .sort((a, b) => collator.compare(a.name, b.name) || a.entity.localeCompare(b.entity))
-      .map(({ entity, card }) => ({ entity, card })),
-  }));
+  const allSections = SECTION_ORDER.map((id) => {
+    const cards = sortCards(
+      [...candidates]
+        .filter(([, target]) => target.section === id)
+        .map(([entity, target]) => ({ entity, card: target.card, name: displayName(entity, registries) })),
+      collator,
+      customization.order?.[id],
+    );
+    return { id, cards, order: cards.map((card) => card.entity) };
+  });
 
+  const sectionOrder = sortByStoredOrder(SECTION_ORDER, customization.section_order);
+  const hiddenSectionIds = new Set(customization.hidden_sections ?? []);
   const hiddenIds = new Set(customization.hidden ?? []);
   const isHidden = (card: RoomViewCard) => hiddenIds.has(card.entity);
-  const sections = allSections
+  const withCards = sectionOrder
+    .map((id) => allSections.find((section) => section.id === id)!)
+    .filter((section) => section.cards.length > 0);
+  const shown = withCards.filter((section) => !hiddenSectionIds.has(section.id));
+  const sections = shown
     .map((section) => ({ ...section, cards: section.cards.filter((card) => !isHidden(card)) }))
     .filter((section) => section.cards.length > 0);
-  const hidden = allSections.flatMap((section) => section.cards.filter(isHidden));
+  const hidden = shown.flatMap((section) => section.cards.filter(isHidden));
 
   return {
     areaId,
@@ -148,6 +198,8 @@ export function deriveRoomView(
     temperatureEntity: area.temperature_entity_id ?? undefined,
     humidityEntity: area.humidity_entity_id ?? undefined,
     sections,
+    sectionOrder,
+    hiddenSections: withCards.filter((section) => hiddenSectionIds.has(section.id)).map((section) => section.id),
     hidden,
   };
 }
