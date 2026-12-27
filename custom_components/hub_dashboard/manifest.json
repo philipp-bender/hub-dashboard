@@ -3,7 +3,7 @@
   "name": "Hub Dashboard",
   "codeowners": ["@philipp-bender"],
   "config_flow": true,
-  "dependencies": ["frontend", "http", "panel_custom"],
+  "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
   "documentation": "https://github.com/philipp-bender/hub-dashboard",
   "integration_type": "service",
   "iot_class": "calculated",

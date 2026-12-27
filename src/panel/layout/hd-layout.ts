@@ -16,6 +16,8 @@ import "../shared/modal/modal";
  * - default slot: the sections
  * - `chips`: the status chips in the footer
  * - `navigation`: the content of the navigation menu
+ * - `sidebar-bottom`: buttons at the bottom of the sidebar, such as the one for the Bearbeitungsmodus
+ * - `edit-bar`: the bar of the Bearbeitungsmodus, floating at the top
  *
  * The navigation menu closes when anything inside the layout navigates.
  */
@@ -91,6 +93,7 @@ export class HdLayout extends LitElement {
         </aside>
 
         <div class="body">
+          <div class="edit-bar"><slot name="edit-bar"></slot></div>
           <header>
             <div>${this.heading || localize("layout.default_title")}</div>
             <slot name="header"></slot>
@@ -172,6 +175,14 @@ export class HdLayout extends LitElement {
           width: 100%;
           overflow-y: auto;
           scrollbar-width: none;
+        }
+
+        .edit-bar {
+          position: fixed;
+          top: 12px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 3;
         }
 
         .body {

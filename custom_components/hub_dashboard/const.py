@@ -18,3 +18,8 @@ DATA_STATIC_REGISTERED: Final = f"{DOMAIN}_static_registered"
 def frontend_filename(version: str) -> str:
     """Return the file name of the built panel for a version."""
     return f"hub-dashboard-{version}.js"
+
+DATA_CONFIG_STORE: Final = f"{DOMAIN}_config_store"
+
+CONFIG_STORAGE_KEY: Final = f"{DOMAIN}.config"
+CONFIG_STORAGE_VERSION: Final = 1

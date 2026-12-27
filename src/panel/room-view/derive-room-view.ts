@@ -1,6 +1,7 @@
 import type { HassEntityState as HassEntity } from "home-assistant-js-websocket";
 import type { AreaRegistryEntry, DeviceRegistryEntry, EntityRegistryDisplayEntry } from "../ha/types";
 import { computeDomain } from "../ha/common/entity/compute_domain";
+import type { RoomViewConfig } from "../config/hub-config";
 
 /** The parts of `hass` a Raumansicht is derived from. */
 export interface Registries {
@@ -33,8 +34,10 @@ export interface RoomView {
   /** Temperature and humidity entities from the area settings in HA. */
   temperatureEntity?: string;
   humidityEntity?: string;
-  /** Non-empty sections, in their fixed order. */
+  /** Sections with at least one visible card, in their fixed order. */
   sections: RoomViewSection[];
+  /** Cards the user hid, in the order they would appear. */
+  hidden: RoomViewCard[];
 }
 
 const SECTION_ORDER: SectionId[] = ["lights", "covers"];
@@ -51,10 +54,7 @@ const CARD_BY_DOMAIN: Record<string, { section: SectionId; card: CardType }> = {
 const NON_SHADE_COVER_CLASSES = ["damper", "door", "garage", "gate", "window"];
 
 /** The Raum of an entity: its own area, otherwise the area of its device. */
-export function entityAreaId(
-  entry: EntityRegistryDisplayEntry,
-  devices: Registries["devices"],
-): string | undefined {
+export function entityAreaId(entry: EntityRegistryDisplayEntry, devices: Registries["devices"]): string | undefined {
   if (entry.area_id) return entry.area_id;
   if (!entry.device_id) return undefined;
   return devices[entry.device_id]?.area_id ?? undefined;
@@ -83,11 +83,7 @@ function groupMembers(stateObj: HassEntity | undefined): string[] | undefined {
 
 /** The name the user sees: HA's friendly name, otherwise the registry name, otherwise the id. */
 export function displayName(entityId: string, registries: Pick<Registries, "entities" | "states">): string {
-  return (
-    registries.states.get(entityId)?.attributes.friendly_name ||
-    registries.entities[entityId]?.name ||
-    entityId
-  );
+  return registries.states.get(entityId)?.attributes.friendly_name || registries.entities[entityId]?.name || entityId;
 }
 
 /**
@@ -100,11 +96,15 @@ export function displayName(entityId: string, registries: Pick<Registries, "enti
  *   its members appears in this Raum.
  * - Unavailable entities stay; the cards grey them out.
  * - Cards are sorted by name within a section, empty sections are left out.
+ *
+ * `customization` holds the user's stored changes to this Raumansicht (spec
+ * section 4): hidden cards move from their section to `hidden`.
  */
 export function deriveRoomView(
   registries: Registries,
   areaId: string,
   language?: string,
+  customization: RoomViewConfig = {},
 ): RoomView | undefined {
   const area = registries.areas[areaId];
   if (!area) return undefined;
@@ -125,14 +125,21 @@ export function deriveRoomView(
   }
 
   const collator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
-  const sections = SECTION_ORDER.map((id) => ({
+  const allSections = SECTION_ORDER.map((id) => ({
     id,
     cards: [...candidates]
       .filter(([, target]) => target.section === id)
       .map(([entity, target]) => ({ entity, card: target.card, name: displayName(entity, registries) }))
       .sort((a, b) => collator.compare(a.name, b.name) || a.entity.localeCompare(b.entity))
       .map(({ entity, card }) => ({ entity, card })),
-  })).filter((section) => section.cards.length > 0);
+  }));
+
+  const hiddenIds = new Set(customization.hidden ?? []);
+  const isHidden = (card: RoomViewCard) => hiddenIds.has(card.entity);
+  const sections = allSections
+    .map((section) => ({ ...section, cards: section.cards.filter((card) => !isHidden(card)) }))
+    .filter((section) => section.cards.length > 0);
+  const hidden = allSections.flatMap((section) => section.cards.filter(isHidden));
 
   return {
     areaId,
@@ -141,6 +148,7 @@ export function deriveRoomView(
     temperatureEntity: area.temperature_entity_id ?? undefined,
     humidityEntity: area.humidity_entity_id ?? undefined,
     sections,
+    hidden,
   };
 }
 

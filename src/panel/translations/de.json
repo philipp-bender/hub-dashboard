@@ -47,5 +47,15 @@
     "humidity": "Luftfeuchte",
     "no_rooms": "Es gibt noch keine Räume. Lege in Home Assistant Bereiche an.",
     "empty": "In diesem Raum gibt es nichts anzuzeigen."
+  },
+  "edit": {
+    "title": "Bearbeiten",
+    "edit": "Bearbeiten",
+    "done": "Fertig",
+    "hide": "Ausblenden",
+    "unhide": "Einblenden",
+    "hidden_title": "Ausgeblendet",
+    "hidden_count_one": "1 ausgeblendet",
+    "hidden_count_other": "{count} ausgeblendet"
   }
 }
