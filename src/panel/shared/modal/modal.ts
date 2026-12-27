@@ -72,6 +72,8 @@ export class HdModal extends LitElement {
           background: linear-gradient(90deg, #0a090d 0%, #201f25 100%);
           color: white;
           position: relative;
+          /* Only the content scrolls; the title and the buttons stay in place. */
+          overflow: hidden;
         }
 
         @media (min-width: var(--viewport-md)) {
@@ -104,10 +106,16 @@ export class HdModal extends LitElement {
         }
         .modal__content {
           flex: 1;
+          min-height: 0;
+          overflow-y: auto;
           width: 100%;
           display: flex;
           justify-content: center;
           align-items: flex-start;
+        }
+        /* The scrolling area can take the focus, to scroll by keyboard; it needs no ring for that. */
+        .modal__content:focus {
+          outline: none;
         }
         .modal__actions {
           position: absolute;

@@ -121,6 +121,8 @@ const lt=t=>(e,i)=>{void 0!==i?i.addInitializer((()=>{customElements.define(t,e)
           background: linear-gradient(90deg, #0a090d 0%, #201f25 100%);
           color: white;
           position: relative;
+          /* Only the content scrolls; the title and the buttons stay in place. */
+          overflow: hidden;
         }
 
         @media (min-width: var(--viewport-md)) {
@@ -153,10 +155,16 @@ const lt=t=>(e,i)=>{void 0!==i?i.addInitializer((()=>{customElements.define(t,e)
         }
         .modal__content {
           flex: 1;
+          min-height: 0;
+          overflow-y: auto;
           width: 100%;
           display: flex;
           justify-content: center;
           align-items: flex-start;
+        }
+        /* The scrolling area can take the focus, to scroll by keyboard; it needs no ring for that. */
+        .modal__content:focus {
+          outline: none;
         }
         .modal__actions {
           position: absolute;
@@ -1235,8 +1243,6 @@ const Ht=1,qt=2,Wt=3,Yt=4,Kt=t=>(...e)=>({_$litDirective$:t,values:e});let Xt=cl
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-height: 100%;
-      overflow-y: auto;
     }
 
     .add__room {

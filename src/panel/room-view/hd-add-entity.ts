@@ -93,8 +93,6 @@ export class HdAddEntity extends LitElement {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-height: 100%;
-      overflow-y: auto;
     }
 
     .add__room {
