@@ -161,6 +161,20 @@ template:
         open_cover: *noop
         close_cover: *noop
 
+    # Die Haustür hat einen Türöffner, das Gartentor nicht.
+    lock:
+      - name: Haustür
+        default_entity_id: lock.demo_flur_haustuer
+        unique_id: hub_demo_flur_haustuer_schloss
+        lock: *noop
+        unlock: *noop
+        open: *noop
+      - name: Gartentor
+        default_entity_id: lock.demo_garten_gartentor
+        unique_id: hub_demo_garten_gartentor
+        lock: *noop
+        unlock: *noop
+
     sensor:
       - name: Temperatur
         default_entity_id: sensor.demo_wohnzimmer_temperatur

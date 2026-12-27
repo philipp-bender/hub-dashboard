@@ -11,12 +11,22 @@ export class HdBaseActionCard extends LitElement {
   @property({ type: Boolean }) unavailable = false;
   @property({ type: String }) icon = "emoji_objects";
   @property({ type: Boolean }) chevron = false;
+  /**
+   * The chevron gets a tap area of its own: a tap there fires `chevron-click`
+   * instead of `click`, so the card can open its modal apart from its main action.
+   */
+  @property({ type: String }) chevronLabel = "";
   @property({ type: Boolean }) locked = false;
   @property({ type: Boolean }) editMode = false;
 
   @query(".base-action-card") baseActionCardRef?: HTMLDivElement;
   @query(".base-action-card__actions") actionRef?: HTMLDivElement;
   @query(".base-action-card__headline") labelRef?: HTMLHeadingElement;
+
+  private handleChevronClick(event: Event) {
+    event.stopPropagation();
+    this.dispatchEvent(new CustomEvent("chevron-click"));
+  }
 
   private handleClick(event: Event) {
     if (this.actionRef && this.actionRef.contains(event.target as Node)) {
@@ -72,6 +82,14 @@ export class HdBaseActionCard extends LitElement {
                   ></path>
                 </svg>
               `
+            : null}
+          ${this.chevron && this.chevronLabel && !this.editMode
+            ? html`<button
+                class="base-action-card__chevron-button"
+                title=${this.chevronLabel}
+                aria-label=${this.chevronLabel}
+                @click=${this.handleChevronClick}
+              ></button>`
             : null}
         </div>
       </div>
@@ -184,6 +202,19 @@ export class HdBaseActionCard extends LitElement {
       left: auto;
       width: 9px;
       height: 9px;
+    }
+
+    .base-action-card__chevron-button {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      z-index: 4;
     }
 
     /* Low cards (2×1): icon beside the labels. */

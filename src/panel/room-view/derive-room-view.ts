@@ -13,9 +13,9 @@ export interface Registries {
 }
 
 /** Section ids, also the keys stored in the configuration (spec section 10). */
-export type SectionId = "scenes" | "lights" | "covers";
+export type SectionId = "scenes" | "lights" | "covers" | "locks";
 
-export type CardType = "scene" | "light" | "switch" | "cover";
+export type CardType = "scene" | "light" | "switch" | "cover" | "lock";
 
 export interface RoomViewCard {
   entity: string;
@@ -53,7 +53,7 @@ export interface RoomView {
   hidden: RoomViewCard[];
 }
 
-const SECTION_ORDER: SectionId[] = ["scenes", "lights", "covers"];
+const SECTION_ORDER: SectionId[] = ["scenes", "lights", "covers", "locks"];
 
 type CardTarget = { section: SectionId; card: CardType };
 
@@ -64,6 +64,7 @@ const CARD_BY_DOMAIN: Record<string, CardTarget> = {
   input_boolean: { section: "lights", card: "switch" },
   fan: { section: "lights", card: "switch" },
   cover: { section: "covers", card: "cover" },
+  lock: { section: "locks", card: "lock" },
 };
 
 /** Covers that are not roller shades or blinds get no automatic card. */

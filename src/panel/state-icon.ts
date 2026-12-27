@@ -30,6 +30,17 @@ const COVER_DEVICE_CLASS_ICONS: Record<string, IconPair> = {
   window: ["mdi:window-open", "mdi:window-closed"],
 };
 
+/** Locks have more states than on and off; the icons follow HA's. */
+const LOCK_ICONS: Record<string, string> = {
+  locked: "mdi:lock",
+  unlocked: "mdi:lock-open-variant",
+  open: "mdi:lock-open-variant",
+  jammed: "mdi:lock-alert",
+  locking: "mdi:lock-clock",
+  unlocking: "mdi:lock-clock",
+  opening: "mdi:lock-clock",
+};
+
 /** Shown for a domain the table does not know. */
 export const FALLBACK_ICON = "mdi:bookmark";
 
@@ -54,6 +65,8 @@ export function stateIcon(
   if (typeof attributeIcon === "string" && attributeIcon) return attributeIcon;
 
   const domain = computeDomain(entityId);
+  if (domain === "lock") return LOCK_ICONS[stateObj?.state ?? ""] ?? "mdi:lock";
+
   const deviceClass = stateObj?.attributes.device_class as string | undefined;
   const byDeviceClass =
     domain === "cover" ? COVER_DEVICE_CLASS_ICONS : domain === "switch" ? SWITCH_DEVICE_CLASS_ICONS : {};

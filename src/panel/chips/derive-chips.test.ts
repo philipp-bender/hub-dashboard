@@ -43,9 +43,9 @@ function chip<T extends StatusChip["id"]>(registries: Registries, id: T) {
 describe("deriveChips", () => {
   it("derives the chips of the whole house in the default order", () => {
     const chips = deriveChips(house());
-    expect(chips.shown.map((c) => c.id)).toEqual(["lights", "climate", "covers"]);
+    expect(chips.shown.map((c) => c.id)).toEqual(["lights", "climate", "covers", "locks"]);
     expect(chips.hidden).toEqual([]);
-    expect(chips.order).toEqual(["lights", "openings", "climate", "covers"]);
+    expect(chips.order).toEqual(["lights", "openings", "climate", "covers", "locks"]);
   });
 
   describe("Licht", () => {
@@ -231,17 +231,54 @@ describe("deriveChips", () => {
     });
   });
 
+  describe("Schloss", () => {
+    it("counts the locks that are not locked", () => {
+      expect(chip(house(), "locks")).toEqual({
+        id: "locks",
+        count: 1,
+        reports: true,
+        entities: [{ entity: "lock.garage_side_door" }],
+      });
+    });
+
+    it("counts jammed and opening locks, but not locking, unknown or unavailable ones", () => {
+      const registries = houseWith({
+        "lock.jammed": { state: "jammed" },
+        "lock.opening": { state: "opening" },
+        "lock.locking": { state: "locking" },
+        "lock.unknown": { state: "unknown" },
+        "lock.unavailable": { state: "unavailable" },
+      });
+      expect(chip(registries, "locks")?.entities.map((e) => e.entity)).toEqual([
+        "lock.garage_side_door",
+        "lock.jammed",
+        "lock.opening",
+      ]);
+    });
+
+    it("has nothing to report when all are locked, and exists only with locks", () => {
+      const locked = houseWith({ "lock.garage_side_door": { state: "locked" } });
+      expect(chip(locked, "locks")).toMatchObject({ count: 0, reports: false, entities: [] });
+
+      const none = houseWith({}, (registries) => {
+        const states = registries.states as Map<string, HassEntity>;
+        for (const id of [...states.keys()]) if (id.startsWith("lock.")) states.delete(id);
+      });
+      expect(chip(none, "locks")).toBeUndefined();
+    });
+  });
+
   it("follows the stored order and moves hidden chips aside", () => {
     const chips = deriveChips(house(), { order: ["covers", "lights"], hidden: ["climate"] });
-    expect(chips.order).toEqual(["covers", "lights", "openings", "climate"]);
-    expect(chips.shown.map((c) => c.id)).toEqual(["covers", "lights"]);
+    expect(chips.order).toEqual(["covers", "lights", "openings", "climate", "locks"]);
+    expect(chips.shown.map((c) => c.id)).toEqual(["covers", "lights", "locks"]);
     expect(chips.hidden.map((c) => c.id)).toEqual(["climate"]);
   });
 });
 
 describe("chipOrder", () => {
   it("puts the stored ids first and skips unknown ones", () => {
-    expect(chipOrder(["climate", "weather", "climate"])).toEqual(["climate", "lights", "openings", "covers"]);
+    expect(chipOrder(["climate", "weather", "climate"])).toEqual(["climate", "lights", "openings", "covers", "locks"]);
   });
 });
 

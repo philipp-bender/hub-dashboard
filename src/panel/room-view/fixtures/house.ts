@@ -222,7 +222,7 @@ const entities: Record<string, EntitySpec> = {
     attributes: { friendly_name: "Luftfeuchte Keller", unit_of_measurement: "%" },
   },
 
-  // Außen: a garage door and an awning.
+  // Außen: a garage door, an awning and two locks, one of them unlocked.
   "cover.garage_door": {
     device_id: "dev_garage_door",
     state: "closed",
@@ -232,6 +232,17 @@ const entities: Record<string, EntitySpec> = {
     area_id: "outside",
     state: "closed",
     attributes: { friendly_name: "Markise", device_class: "awning" },
+  },
+  "lock.front_door": {
+    area_id: "outside",
+    state: "locked",
+    // LockEntityFeature.OPEN: the lock has a door opener.
+    attributes: { friendly_name: "Haustür", supported_features: 1 },
+  },
+  "lock.garage_side_door": {
+    device_id: "dev_garage_door",
+    state: "unlocked",
+    attributes: { friendly_name: "Nebentür Garage", supported_features: 0 },
   },
 
   // Without a Raum.

@@ -2,8 +2,8 @@
 
 Ein erfundenes Haus für die Dev-Instanz, damit Raumansichten, Schnellnavigation
 und Navigationsmenü echte Daten zeigen: drei Etagen, neun Räume, Szenen, Lichter,
-Schalter, Rollos und Sensoren. Alle Entitäten sind Template-Entitäten, die
-optimistisch schalten; Hardware braucht es nicht.
+Schalter, Rollos, Schlösser und Sensoren. Alle Entitäten sind Template-Entitäten,
+die optimistisch schalten; Hardware braucht es nicht.
 
 | Etage        | Räume                                     |
 | ------------ | ----------------------------------------- |
@@ -21,8 +21,10 @@ Was es zeigt:
 - Temperatur und Luftfeuchte im Kopf des Wohnzimmers
 - Zwei Szenen im Wohnzimmer (Section „Szenen“ vorn)
 - Ein Garagentor im Garten, das keine Karte bekommt
+- Schlösser: die Haustür im Flur (verriegelt, mit Türöffner) und das Gartentor
+  (entriegelt, ohne Türöffner)
 - Status-Chips im Footer: Licht, Offen (Haustür offen, Badfenster zu), Klima
-  mit der Spanne der Raumtemperaturen, Rollos
+  mit der Spanne der Raumtemperaturen, Rollos, Schloss (Gartentor entriegelt)
 
 ## Einrichten
 

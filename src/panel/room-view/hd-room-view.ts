@@ -67,6 +67,7 @@ const SECTION_ICONS: Record<SectionId, string> = {
   scenes: "mdi:palette",
   lights: "mdi:lightbulb-group-outline",
   covers: "mdi:window-shutter",
+  locks: "mdi:lock",
 };
 
 /** A card being dragged in the Bearbeitungsmodus. */
@@ -186,6 +187,8 @@ export class HdRoomView extends LitElement {
         return html`<hd-switch-card .hass=${this.hass} .config=${config}></hd-switch-card>`;
       case "cover":
         return html`<hd-cover-card .hass=${this.hass} .config=${config}></hd-cover-card>`;
+      case "lock":
+        return html`<hd-lock-card .hass=${this.hass} .config=${config}></hd-lock-card>`;
     }
   }
 

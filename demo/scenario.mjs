@@ -45,7 +45,7 @@ export const ROOMS = [
     name: "Flur",
     icon: null,
     floor: "Erdgeschoss",
-    entities: ["light.demo_flur_decke", "binary_sensor.demo_flur_haustuer"],
+    entities: ["light.demo_flur_decke", "binary_sensor.demo_flur_haustuer", "lock.demo_flur_haustuer"],
   },
   {
     name: "Schlafzimmer",
@@ -82,6 +82,7 @@ export const ROOMS = [
       "switch.demo_garten_brunnen",
       "cover.demo_garten_markise",
       "cover.demo_garten_garagentor",
+      "lock.demo_garten_gartentor",
     ],
   },
 ];
@@ -101,6 +102,8 @@ export const START_STATES = [
   ["cover", "set_cover_position", { entity_id: "cover.demo_wohnzimmer_rollo_fenster", position: 40 }],
   ["cover", "set_cover_position", { entity_id: "cover.demo_schlafzimmer_rollo", position: 0 }],
   ["cover", "set_cover_position", { entity_id: "cover.demo_garten_markise", position: 0 }],
+  ["lock", "lock", { entity_id: "lock.demo_flur_haustuer" }],
+  ["lock", "unlock", { entity_id: "lock.demo_garten_gartentor" }],
 ];
 
 /**
