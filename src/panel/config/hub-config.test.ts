@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  addCard,
   hasCustomOrder,
   hideCard,
   hideSection,
@@ -13,7 +14,9 @@ import {
   cycleCardSize,
   nextCardSize,
   cardSpan,
+  removeAddedCard,
   roomViewConfig,
+  showCard,
   unhideCard,
   unhideSection,
 } from "./hub-config";
@@ -260,5 +263,67 @@ describe("nextCardSize and cardSpan", () => {
     expect(nextCardSize("2x1")).toBe("2x2");
     expect(cardSpan("2x1")).toEqual({ columns: 2, rows: 1 });
     expect(cardSpan("2x2")).toEqual({ columns: 2, rows: 2 });
+  });
+});
+
+describe("addCard", () => {
+  it("stores the entity with the section it lands in", () => {
+    expect(addCard("office", "light.a", "lights")({ revision: 1 })).toEqual({
+      revision: 1,
+      room_views: { office: { added: { "light.a": "lights" } } },
+    });
+  });
+
+  it("brings back the card and its section if they are hidden", () => {
+    const config: HubConfig = {
+      revision: 1,
+      room_views: { office: { hidden: ["light.a", "light.b"], hidden_sections: ["lights", "covers"] } },
+    };
+    expect(addCard("office", "light.a", "lights")(config)).toEqual({
+      revision: 1,
+      room_views: {
+        office: { hidden: ["light.b"], hidden_sections: ["covers"], added: { "light.a": "lights" } },
+      },
+    });
+  });
+
+  it("leaves the configuration as it is when the card is added already", () => {
+    const config: HubConfig = { revision: 1, room_views: { office: { added: { "light.a": "lights" } } } };
+    expect(addCard("office", "light.a", "lights")(config)).toBe(config);
+  });
+});
+
+describe("showCard", () => {
+  it("brings back a hidden card and its section without storing an addition", () => {
+    const config: HubConfig = {
+      revision: 1,
+      room_views: { office: { hidden: ["light.a"], hidden_sections: ["lights"] } },
+    };
+    expect(showCard("office", "light.a", "lights")(config)).toEqual({ revision: 1 });
+  });
+});
+
+describe("removeAddedCard", () => {
+  it("takes the addition back and keeps the placement", () => {
+    const config: HubConfig = {
+      revision: 1,
+      room_views: {
+        office: { added: { "light.a": "lights", "light.b": "lights" }, placements: { "light.a": { name: "A" } } },
+      },
+    };
+    expect(removeAddedCard("office", "light.a")(config)).toEqual({
+      revision: 1,
+      room_views: { office: { added: { "light.b": "lights" }, placements: { "light.a": { name: "A" } } } },
+    });
+  });
+
+  it("drops the Raumansicht once nothing is left", () => {
+    const config: HubConfig = { revision: 1, room_views: { office: { added: { "light.a": "lights" } } } };
+    expect(removeAddedCard("office", "light.a")(config)).toEqual({ revision: 1 });
+  });
+
+  it("leaves the configuration as it is for an entity that was not added", () => {
+    const config: HubConfig = { revision: 1 };
+    expect(removeAddedCard("office", "light.a")(config)).toBe(config);
   });
 });

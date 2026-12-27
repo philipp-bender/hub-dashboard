@@ -72,6 +72,12 @@
     "apply": "Übernehmen",
     "optional": "Optional",
     "more_info": "Mehr Informationen",
-    "clear": "Leeren"
+    "clear": "Leeren",
+    "add": "Hinzufügen",
+    "add_title": "Entität hinzufügen",
+    "add_none": "Nichts gefunden.",
+    "search": "Suchen",
+    "no_room": "Ohne Raum",
+    "remove": "Entfernen"
   }
 }

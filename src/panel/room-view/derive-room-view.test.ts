@@ -201,6 +201,54 @@ describe("deriveRoomView", () => {
     expect(view?.hidden).toEqual([{ entity: "light.living_room_spots", card: "light", icon: "mdi:spotlight" }]);
   });
 
+  it("shows cards the user added from another Raum or without one, in the section of their type", () => {
+    const view = deriveRoomView(house(), "office", "de", {
+      added: { "cover.living_room_shutter_1": "covers", "light.unassigned_lamp": "lights" },
+    });
+    expect(cards(view)).toEqual({
+      lights: ["input_boolean.office_presence", "light.unassigned_lamp", "light.office_desk"],
+      covers: ["cover.living_room_shutter_1"],
+    });
+    expect(view?.sections[1].cards).toEqual([{ entity: "cover.living_room_shutter_1", card: "cover", added: true }]);
+  });
+
+  it("shows added entities that are hidden in HA or have an entity category", () => {
+    const view = deriveRoomView(house(), "office", "de", {
+      added: { "switch.office_actuator_channel_2": "lights", "switch.office_actuator_child_lock": "lights" },
+    });
+    expect(cards(view).lights).toEqual([
+      "input_boolean.office_presence",
+      "switch.office_actuator_channel_2",
+      "switch.office_actuator_child_lock",
+      "light.office_desk",
+    ]);
+  });
+
+  it("keeps an added card when its entity moves to another Raum", () => {
+    const registries = house();
+    registries.entities["light.office_desk"] = { ...registries.entities["light.office_desk"], area_id: "kitchen" };
+    const view = deriveRoomView(registries, "office", "de", { added: { "light.office_desk": "lights" } });
+    expect(view?.sections[0].cards).toContainEqual({ entity: "light.office_desk", card: "light", added: true });
+  });
+
+  it("does not mark an added card the Raum shows anyway", () => {
+    const view = deriveRoomView(house(), "office", "de", { added: { "light.office_desk": "lights" } });
+    expect(view?.sections[0].cards).toContainEqual({ entity: "light.office_desk", card: "light" });
+  });
+
+  it("skips added entries of entities that are gone or have no card", () => {
+    const view = deriveRoomView(house(), "basement", "de", {
+      added: { "light.removed": "lights", "sensor.basement_humidity": "lights", "cover.garage_door": "covers" },
+    });
+    expect(view?.sections).toEqual([]);
+  });
+
+  it("keeps an added group helper next to its members", () => {
+    const view = deriveRoomView(house(), "living_room", "de", { added: { "light.living_room_all": "lights" } });
+    expect(cards(view).lights).toContain("light.living_room_all");
+    expect(cards(view).lights).toContain("light.living_room_ceiling");
+  });
+
   it("returns undefined for an unknown area", () => {
     expect(deriveRoomView(house(), "attic")).toBeUndefined();
   });

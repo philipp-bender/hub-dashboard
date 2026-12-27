@@ -24,6 +24,8 @@ export interface RoomViewCard {
   size?: CardSize;
   name?: string;
   icon?: string;
+  /** Set when the card is there only because the user added it; ✕ then takes the addition back. */
+  added?: true;
 }
 
 export interface RoomViewSection {
@@ -53,7 +55,9 @@ export interface RoomView {
 
 const SECTION_ORDER: SectionId[] = ["lights", "covers"];
 
-const CARD_BY_DOMAIN: Record<string, { section: SectionId; card: CardType }> = {
+type CardTarget = { section: SectionId; card: CardType };
+
+const CARD_BY_DOMAIN: Record<string, CardTarget> = {
   light: { section: "lights", card: "light" },
   switch: { section: "lights", card: "switch" },
   input_boolean: { section: "lights", card: "switch" },
@@ -118,7 +122,8 @@ export function isShownAutomatically(entry: EntityRegistryDisplayEntry): boolean
   return !entry.hidden && !entry.entity_category;
 }
 
-function cardFor(entityId: string, stateObj: HassEntity | undefined) {
+/** The card an entity gets and the section of its type, or `undefined` if its domain has no card. */
+export function cardFor(entityId: string, stateObj: HassEntity | undefined): CardTarget | undefined {
   const domain = computeDomain(entityId);
   const target = CARD_BY_DOMAIN[domain];
   if (!target) return undefined;
@@ -140,35 +145,14 @@ export function displayName(entityId: string, registries: Pick<Registries, "enti
 }
 
 /**
- * Derives the Raumansicht of one Raum from Home Assistant's registries
- * (spec section 3). Returns `undefined` for an unknown area.
- *
+ * The cards a Raum gets by itself (spec section 3), by entity id:
  * - An entity belongs to the Raum of its own area, otherwise of its device.
  * - Entities hidden in HA and config or diagnostic entities never appear.
  * - A group helper is replaced by its members: it appears only if none of
  *   its members appears in this Raum.
- * - Unavailable entities stay; the cards grey them out.
- * - Cards are sorted by name within a section, empty sections are left out.
- *
- * `customization` holds the user's stored changes to this Raumansicht (spec
- * section 4):
- * - Sections and cards follow the stored order. Cards the stored order does
- *   not name yet, such as new devices, go to the end of their section.
- * - Hidden cards move from their section to `hidden`, hidden sections to
- *   `hiddenSections`. Hidden cards of a hidden section stay out of `hidden`:
- *   they come back with their section.
- * - Cards carry the size, name and icon stored for their placement.
  */
-export function deriveRoomView(
-  registries: Registries,
-  areaId: string,
-  language?: string,
-  customization: RoomViewConfig = {},
-): RoomView | undefined {
-  const area = registries.areas[areaId];
-  if (!area) return undefined;
-
-  const candidates = new Map<string, { section: SectionId; card: CardType }>();
+export function automaticCards(registries: Registries, areaId: string): Map<string, CardTarget> {
+  const candidates = new Map<string, CardTarget>();
   for (const entry of Object.values(registries.entities)) {
     if (!isShownAutomatically(entry)) continue;
     if (entityAreaId(entry, registries.devices) !== areaId) continue;
@@ -182,6 +166,57 @@ export function deriveRoomView(
       candidates.delete(entityId);
     }
   }
+  return candidates;
+}
+
+/**
+ * The cards the user added to a Raumansicht by hand, wherever their entity
+ * is, hidden in HA or not (spec section 4: the explicit change wins).
+ * Entries of entities that are gone or whose domain has no card are skipped.
+ * A card lands in the section of its type.
+ */
+function addedCards(registries: Registries, customization: RoomViewConfig): Map<string, CardTarget> {
+  const added = new Map<string, CardTarget>();
+  for (const entityId of Object.keys(customization.added ?? {})) {
+    if (!registries.entities[entityId]) continue;
+    const target = cardFor(entityId, registries.states.get(entityId));
+    if (target) added.set(entityId, target);
+  }
+  return added;
+}
+
+/**
+ * Derives the Raumansicht of one Raum from Home Assistant's registries
+ * (spec section 3). Returns `undefined` for an unknown area.
+ *
+ * - The cards are those of `automaticCards`, plus those the user added.
+ * - Unavailable entities stay; the cards grey them out.
+ * - Cards are sorted by name within a section, empty sections are left out.
+ *
+ * `customization` holds the user's stored changes to this Raumansicht (spec
+ * section 4):
+ * - Sections and cards follow the stored order. Cards the stored order does
+ *   not name yet, such as new devices, go to the end of their section.
+ * - Hidden cards move from their section to `hidden`, hidden sections to
+ *   `hiddenSections`. Hidden cards of a hidden section stay out of `hidden`:
+ *   they come back with their section.
+ * - Cards carry the size, name and icon stored for their placement.
+ * - Cards the user added stay when their entity moves to another Raum; they
+ *   are marked `added` unless the Raum would show them anyway.
+ */
+export function deriveRoomView(
+  registries: Registries,
+  areaId: string,
+  language?: string,
+  customization: RoomViewConfig = {},
+): RoomView | undefined {
+  const area = registries.areas[areaId];
+  if (!area) return undefined;
+
+  const candidates: Map<string, CardTarget & { added?: true }> = automaticCards(registries, areaId);
+  for (const [entityId, target] of addedCards(registries, customization)) {
+    if (!candidates.has(entityId)) candidates.set(entityId, { ...target, added: true });
+  }
 
   const collator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
   const allSections = SECTION_ORDER.map((id) => {
@@ -194,6 +229,7 @@ export function deriveRoomView(
             entity,
             card: target.card,
             ...placement,
+            ...(target.added ? { added: true as const } : {}),
             sortName: placement.name ?? displayName(entity, registries),
           };
         }),

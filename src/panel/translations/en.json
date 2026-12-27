@@ -72,6 +72,12 @@
     "apply": "Apply",
     "optional": "Optional",
     "more_info": "More information",
-    "clear": "Clear"
+    "clear": "Clear",
+    "add": "Add",
+    "add_title": "Add entity",
+    "add_none": "Nothing found.",
+    "search": "Search",
+    "no_room": "No room",
+    "remove": "Remove"
   }
 }
