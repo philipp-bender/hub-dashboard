@@ -64,6 +64,7 @@ const SECTION_ROWS = 8;
 const DRAG_THRESHOLD = 6;
 
 const SECTION_ICONS: Record<SectionId, string> = {
+  scenes: "mdi:palette",
   lights: "mdi:lightbulb-group-outline",
   covers: "mdi:window-shutter",
 };
@@ -177,6 +178,8 @@ export class HdRoomView extends LitElement {
   private renderCard(card: RoomViewCard): TemplateResult {
     const config = this.cardConfig(card);
     switch (card.card) {
+      case "scene":
+        return html`<hd-scene-card .hass=${this.hass} .config=${config}></hd-scene-card>`;
       case "light":
         return html`<hd-light-card .hass=${this.hass} .config=${config}></hd-light-card>`;
       case "switch":

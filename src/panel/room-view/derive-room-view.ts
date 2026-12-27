@@ -13,9 +13,9 @@ export interface Registries {
 }
 
 /** Section ids, also the keys stored in the configuration (spec section 10). */
-export type SectionId = "lights" | "covers";
+export type SectionId = "scenes" | "lights" | "covers";
 
-export type CardType = "light" | "switch" | "cover";
+export type CardType = "scene" | "light" | "switch" | "cover";
 
 export interface RoomViewCard {
   entity: string;
@@ -53,11 +53,12 @@ export interface RoomView {
   hidden: RoomViewCard[];
 }
 
-const SECTION_ORDER: SectionId[] = ["lights", "covers"];
+const SECTION_ORDER: SectionId[] = ["scenes", "lights", "covers"];
 
 type CardTarget = { section: SectionId; card: CardType };
 
 const CARD_BY_DOMAIN: Record<string, CardTarget> = {
+  scene: { section: "scenes", card: "scene" },
   light: { section: "lights", card: "light" },
   switch: { section: "lights", card: "switch" },
   input_boolean: { section: "lights", card: "switch" },

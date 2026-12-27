@@ -204,3 +204,27 @@ light:
     entities:
       - light.demo_schlafzimmer_nachttisch_links
       - light.demo_schlafzimmer_nachttisch_rechts
+
+# Szenen im Wohnzimmer
+scene:
+  - id: hub_demo_wohnzimmer_fernsehabend
+    name: Fernsehabend
+    entities:
+      light.demo_wohnzimmer_decke: "off"
+      light.demo_wohnzimmer_spots:
+        state: "on"
+        brightness: 60
+      light.demo_wohnzimmer_stehlampe: "on"
+      cover.demo_wohnzimmer_rollo_terrasse:
+        state: closed
+        current_position: 0
+  - id: hub_demo_wohnzimmer_alles_hell
+    name: Alles hell
+    entities:
+      light.demo_wohnzimmer_decke:
+        state: "on"
+        brightness: 255
+      light.demo_wohnzimmer_spots:
+        state: "on"
+        brightness: 255
+      light.demo_wohnzimmer_stehlampe: "on"

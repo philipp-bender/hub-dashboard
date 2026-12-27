@@ -23,6 +23,8 @@ export const ROOMS = [
       "switch.demo_wohnzimmer_weihnachtsbaum",
       "cover.demo_wohnzimmer_rollo_terrasse",
       "cover.demo_wohnzimmer_rollo_fenster",
+      "scene.fernsehabend",
+      "scene.alles_hell",
       "sensor.demo_wohnzimmer_temperatur",
       "sensor.demo_wohnzimmer_luftfeuchte",
     ],

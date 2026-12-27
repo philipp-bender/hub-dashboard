@@ -1,7 +1,7 @@
 # Demo-Haus
 
 Ein erfundenes Haus für die Dev-Instanz, damit Raumansichten, Schnellnavigation
-und Navigationsmenü echte Daten zeigen: drei Etagen, neun Räume, Lichter,
+und Navigationsmenü echte Daten zeigen: drei Etagen, neun Räume, Szenen, Lichter,
 Schalter, Rollos und Sensoren. Alle Entitäten sind Template-Entitäten, die
 optimistisch schalten; Hardware braucht es nicht.
 
@@ -19,6 +19,7 @@ Was es zeigt:
 - Licht-Zähler im Menü; im Schlafzimmer zählt die Lichtgruppe nicht mit, weil
   ihre Mitglieder eigene Karten haben
 - Temperatur und Luftfeuchte im Kopf des Wohnzimmers
+- Zwei Szenen im Wohnzimmer (Section „Szenen“ vorn)
 - Ein Garagentor im Garten, das keine Karte bekommt
 - Status-Chips im Footer: Licht, Offen (Haustür offen, Badfenster zu), Klima
   mit der Spanne der Raumtemperaturen, Rollos

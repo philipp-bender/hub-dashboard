@@ -67,6 +67,11 @@ describe("stateIcon", () => {
     );
   });
 
+  it("gives scenes one icon, whatever their state (the time they were last activated)", () => {
+    expect(stateIcon("scene.a", entity("scene.a", "2026-12-27T08:00:00+00:00"))).toBe("mdi:palette");
+    expect(stateIcon("scene.a", entity("scene.a", "unknown"))).toBe("mdi:palette");
+  });
+
   it("falls back to a generic icon for other domains", () => {
     expect(stateIcon("vacuum.a", entity("vacuum.a", "docked"))).toBe(FALLBACK_ICON);
   });
