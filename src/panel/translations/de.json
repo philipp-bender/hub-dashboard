@@ -34,6 +34,10 @@
       "count_other": "{count} Sensoren an"
     }
   },
+  "navigation": {
+    "other_rooms": "Weitere Räume",
+    "lights_none": "Keine Lichter an"
+  },
   "room_view": {
     "section": {
       "lights": "Licht & Schalter",

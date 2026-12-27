@@ -3,6 +3,7 @@ import { customElement, property, state, query } from "lit/decorators.js";
 import { roundButtonStyles, viewportStyles } from "../styles/index";
 import { HdModal } from "../shared/modal/modal";
 import { setupLocalize } from "../localize";
+import { NAVIGATE_EVENT } from "../navigation/navigate";
 import "../shared/modal/modal";
 
 /**
@@ -15,6 +16,8 @@ import "../shared/modal/modal";
  * - default slot: the sections
  * - `chips`: the status chips in the footer
  * - `navigation`: the content of the navigation menu
+ *
+ * The navigation menu closes when anything inside the layout navigates.
  */
 @customElement("hd-layout")
 export class HdLayout extends LitElement {
@@ -29,6 +32,11 @@ export class HdLayout extends LitElement {
   @query(".hd-layout") private layoutEl!: HTMLDivElement;
 
   private _resizeObserver?: ResizeObserver;
+
+  constructor() {
+    super();
+    this.addEventListener(NAVIGATE_EVENT, () => this._modal?.hideModal());
+  }
 
   protected firstUpdated() {
     this.scrollContainer.addEventListener("scroll", () => this.handleScroll());
@@ -70,12 +78,12 @@ export class HdLayout extends LitElement {
     return html`
       <div class="hd-layout">
         <aside class="sidebar">
-          <nav class="nav">
+          <nav class="nav nav--main">
             <button class="round-button" @click="${this.openNavigation}" aria-label="${localize("layout.menu")}">
               <ha-icon icon="mdi:menu"></ha-icon>
             </button>
 
-            <slot name="quick-navigation"></slot>
+            <div class="quick-navigation"><slot name="quick-navigation"></slot></div>
           </nav>
           <nav class="nav">
             <slot name="sidebar-bottom"></slot>
@@ -105,7 +113,7 @@ export class HdLayout extends LitElement {
       </div>
 
       <hd-modal id="navigationModal" .hass=${this.hass} title="${localize("layout.menu")}">
-        <div class="navigation-modal__grid"><slot name="navigation"></slot></div>
+        <slot name="navigation"></slot>
       </hd-modal>
     `;
   }
@@ -134,8 +142,9 @@ export class HdLayout extends LitElement {
           flex: none;
           flex-direction: column;
           justify-content: space-between;
+          gap: 1rem;
           padding: 1rem 0;
-          overflow-y: auto;
+          overflow: hidden;
         }
 
         @media (min-width: var(--viewport-md)) {
@@ -149,6 +158,20 @@ export class HdLayout extends LitElement {
           flex-direction: column;
           gap: 1rem;
           align-items: center;
+        }
+
+        .nav--main {
+          flex: 1;
+          min-height: 0;
+        }
+
+        /* The Schnellnavigation scrolls below the menu button, which stays in place. */
+        .quick-navigation {
+          flex: 1;
+          min-height: 0;
+          width: 100%;
+          overflow-y: auto;
+          scrollbar-width: none;
         }
 
         .body {
@@ -221,19 +244,7 @@ export class HdLayout extends LitElement {
           gap: 20px;
         }
 
-        .navigation-modal__grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          width: 100%;
-          gap: 8px;
-        }
-
         @media (min-width: var(--viewport-md)) {
-          .navigation-modal__grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-          }
-
           .scroll__left-shadow::before {
             left: calc(var(--sidebar-width) + 104px);
           }

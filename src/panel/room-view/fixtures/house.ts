@@ -1,5 +1,5 @@
 import type { HassEntity } from "home-assistant-js-websocket";
-import type { EntityRegistryDisplayEntry } from "../../ha/types";
+import type { EntityRegistryDisplayEntry, FloorRegistryEntry } from "../../ha/types";
 import type { Registries } from "../derive-room-view";
 
 /**
@@ -40,6 +40,13 @@ const areas: Registries["areas"] = {
   child_1: { area_id: "child_1", name: "Kind 1", floor_id: "first_floor" },
   basement: { area_id: "basement", name: "Keller", floor_id: "basement" },
   outside: { area_id: "outside", name: "Außen", icon: "mdi:tree", floor_id: null },
+};
+
+/** In HA's order, top floor first: neither by level nor by name. */
+export const floors: Record<string, FloorRegistryEntry> = {
+  first_floor: { floor_id: "first_floor", name: "Obergeschoss", level: 1, icon: null },
+  ground_floor: { floor_id: "ground_floor", name: "Erdgeschoss", level: 0, icon: null },
+  basement: { floor_id: "basement", name: "Keller", level: -1, icon: null },
 };
 
 const devices: Registries["devices"] = {

@@ -61,7 +61,7 @@ export function entityAreaId(
 }
 
 /** Shown automatically at all: neither hidden in HA nor a config or diagnostic entity. */
-function isShownAutomatically(entry: EntityRegistryDisplayEntry): boolean {
+export function isShownAutomatically(entry: EntityRegistryDisplayEntry): boolean {
   return !entry.hidden && !entry.entity_category;
 }
 

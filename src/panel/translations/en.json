@@ -34,6 +34,10 @@
       "count_other": "{count} sensors on"
     }
   },
+  "navigation": {
+    "other_rooms": "Other rooms",
+    "lights_none": "No lights on"
+  },
   "room_view": {
     "section": {
       "lights": "Lights & switches",
