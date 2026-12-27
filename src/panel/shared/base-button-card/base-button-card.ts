@@ -55,6 +55,7 @@ export class HdBaseButtonCard extends LitElement {
       cursor: pointer;
     }
     .hd-base-button-card__icon {
+      flex: none;
       display: flex;
       align-items: center;
       justify-content: center;

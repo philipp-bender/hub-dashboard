@@ -18,6 +18,7 @@ export interface RoomViewConfig {
   order?: Record<string, string[]>;
   /** Entity ids of hidden cards. */
   hidden?: string[];
+  /** Entities the user added by hand, with the section they landed in. */
   added?: Record<string, string>;
   placements?: Record<string, Placement>;
 }
@@ -77,6 +78,38 @@ export function unhideCard(areaId: string, entityId: string): ConfigUpdate {
     const view = roomViewConfig(config, areaId);
     if (!view.hidden?.includes(entityId)) return config;
     return setRoomView(config, areaId, { ...view, hidden: view.hidden.filter((id) => id !== entityId) });
+  };
+}
+
+/**
+ * Makes sure a card the Raumansicht has anyway is shown: brings the card
+ * back if it is hidden, and its section too.
+ */
+export function showCard(areaId: string, entityId: string, sectionId: string): ConfigUpdate {
+  return (config) => unhideSection(areaId, sectionId)(unhideCard(areaId, entityId)(config));
+}
+
+/**
+ * Adds an entity to a Raumansicht by hand (spec section 4), from another
+ * Raum, without a Raum or hidden in HA. It stays when the entity moves to
+ * another Raum. A hidden card or section it lands in comes back with it.
+ */
+export function addCard(areaId: string, entityId: string, sectionId: string): ConfigUpdate {
+  return (config) => {
+    const shown = showCard(areaId, entityId, sectionId)(config);
+    const view = roomViewConfig(shown, areaId);
+    if (view.added?.[entityId] === sectionId) return shown;
+    return setRoomView(shown, areaId, { ...view, added: { ...view.added, [entityId]: sectionId } });
+  };
+}
+
+/** Takes an addition back: the card leaves the Raumansicht; its size, name and icon stay stored. */
+export function removeAddedCard(areaId: string, entityId: string): ConfigUpdate {
+  return (config) => {
+    const view = roomViewConfig(config, areaId);
+    if (!view.added || !(entityId in view.added)) return config;
+    const { [entityId]: _removed, ...added } = view.added;
+    return setRoomView(config, areaId, { ...view, added });
   };
 }
 

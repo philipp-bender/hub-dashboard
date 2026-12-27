@@ -14,10 +14,12 @@ import {
   displayName,
   RoomView,
   RoomViewCard,
+  Registries,
   RoomViewSection,
   SectionId,
 } from "./derive-room-view";
 import {
+  addCard,
   cardSpan,
   cycleCardSize,
   hasCustomOrder,
@@ -26,10 +28,12 @@ import {
   HubConfig,
   moveCard,
   moveSection,
+  removeAddedCard,
   resetOrder,
   resetPlacement,
   roomViewConfig,
   setPlacement,
+  showCard,
   unhideCard,
   unhideSection,
 } from "../config/hub-config";
@@ -40,6 +44,9 @@ import type { HdModal } from "../shared/modal/modal";
 import { sectionColumns } from "./section-grid";
 import type { CardSettingsSave, HdCardSettings } from "./hd-card-settings";
 import "./hd-card-settings";
+import { addableEntities, type AddableEntity } from "./addable-entities";
+import type { HdAddEntity } from "./hd-add-entity";
+import "./hd-add-entity";
 import "../shared/modal/modal";
 import "../shared/base-button-card/base-button-card";
 import "./hd-room-header";
@@ -82,6 +89,7 @@ export class HdRoomView extends LitElement {
 
   @query("#hiddenModal") private _hiddenModal?: HdModal;
   @query("hd-card-settings") private _cardSettings?: HdCardSettings;
+  @query("hd-add-entity") private _addEntity?: HdAddEntity;
 
   @consumeAllEntityStates({
     shouldUpdate: (states, change) =>
@@ -106,12 +114,7 @@ export class HdRoomView extends LitElement {
     }
 
     const view = deriveRoomView(
-      {
-        areas: this.hass.areas,
-        devices: this.hass.devices,
-        entities: this.hass.entities,
-        states: this._states,
-      },
+      this.registries!,
       this.areaId,
       this.hass.locale?.language,
       roomViewConfig(this.config, this.areaId),
@@ -122,6 +125,16 @@ export class HdRoomView extends LitElement {
       this._view = view;
       this._viewKey = key;
     }
+  }
+
+  private get registries(): Registries | undefined {
+    if (!this.hass || !this._states) return undefined;
+    return {
+      areas: this.hass.areas,
+      devices: this.hass.devices,
+      entities: this.hass.entities,
+      states: this._states,
+    };
   }
 
   private cardConfig(card: RoomViewCard): HdCardConfig {
@@ -166,8 +179,9 @@ export class HdRoomView extends LitElement {
     const config = {
       heading: localize(`room_view.section.${section.id}`),
       rows: SECTION_ROWS,
+      // In the Bearbeitungsmodus the ＋ tile takes one more cell after the cards.
       columns: sectionColumns(
-        section.cards.map((card) => card.size),
+        [...section.cards.map((card) => card.size), ...(this.editMode ? (["1x1"] as const) : [])],
         SECTION_ROWS,
       ),
       cards: [],
@@ -193,9 +207,9 @@ export class HdRoomView extends LitElement {
                   >
                     <button
                       class="handle handle--hide"
-                      title=${localize("edit.hide")}
-                      aria-label=${localize("edit.hide")}
-                      @click=${() => this._hide(card.entity)}
+                      title=${localize(card.added ? "edit.remove" : "edit.hide")}
+                      aria-label=${localize(card.added ? "edit.remove" : "edit.hide")}
+                      @click=${() => this._hide(card)}
                     >
                       <ha-icon icon="mdi:close"></ha-icon>
                     </button>
@@ -219,8 +233,30 @@ export class HdRoomView extends LitElement {
                 : nothing}
             </div>`,
         )}
+        ${this.editMode ? this.renderAddTile(localize) : nothing}
       </hd-container-group>
     `;
+  }
+
+  /** The ＋ tile at the end of a section: it opens the dialog to add an entity. */
+  private renderAddTile(localize: ReturnType<typeof setupLocalize>) {
+    const label = localize("edit.add");
+    return html`<button class="add-tile" title=${label} aria-label=${label} @click=${this._openAddEntity}>
+      <ha-icon icon="mdi:plus"></ha-icon>
+    </button>`;
+  }
+
+  private _openAddEntity() {
+    const registries = this.registries;
+    if (!registries || !this._view) return;
+    this._addEntity?.open(addableEntities(registries, this._view, this.hass?.locale?.language));
+  }
+
+  /** An entity the page has anyway only comes back; any other is stored as added. */
+  private _add(ev: CustomEvent<AddableEntity>) {
+    if (!this.areaId) return;
+    const { entity, section, automatic } = ev.detail;
+    fireConfigUpdate(this, (automatic ? showCard : addCard)(this.areaId, entity, section));
   }
 
   /** ◀ ▶ move the section past its visible neighbour; the third button hides it. */
@@ -371,8 +407,10 @@ export class HdRoomView extends LitElement {
     if (this.areaId) fireConfigUpdate(this, resetPlacement(this.areaId, ev.detail));
   }
 
-  private _hide(entity: string) {
-    if (this.areaId) fireConfigUpdate(this, hideCard(this.areaId, entity));
+  /** ✕ on a card: an added card is taken back, any other is hidden. */
+  private _hide(card: RoomViewCard) {
+    if (!this.areaId) return;
+    fireConfigUpdate(this, (card.added ? removeAddedCard : hideCard)(this.areaId, card.entity));
   }
 
   private _unhide(entity: string) {
@@ -386,6 +424,7 @@ export class HdRoomView extends LitElement {
     if (changed.has("editMode") && !this.editMode) {
       this._hiddenModal?.hideModal();
       this._cardSettings?.close();
+      this._addEntity?.close();
     }
   }
 
@@ -486,9 +525,11 @@ export class HdRoomView extends LitElement {
               (section) => section.id,
               (section, index) => this.renderSection(section, index, localize),
             )
-          : this._states
-            ? html`<p class="empty">${localize(this.areaId ? "room_view.empty" : "room_view.no_rooms")}</p>`
-            : nothing}
+          : view && this.editMode
+            ? html`<div class="empty-add">${this.renderAddTile(localize)}</div>`
+            : this._states
+              ? html`<p class="empty">${localize(this.areaId ? "room_view.empty" : "room_view.no_rooms")}</p>`
+              : nothing}
       </hd-layout>
       ${this.renderHiddenModal(localize)}
       <hd-card-settings
@@ -496,6 +537,11 @@ export class HdRoomView extends LitElement {
         @card-settings-save=${this._saveCardSettings}
         @card-settings-reset=${this._resetCardSettings}
       ></hd-card-settings>
+      <hd-add-entity
+        .hass=${this.hass}
+        .iconFor=${(entity: string) => this.stateIcon(entity)}
+        @add-entity=${this._add}
+      ></hd-add-entity>
     `;
   }
 
@@ -654,6 +700,34 @@ export class HdRoomView extends LitElement {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
         gap: 12px;
+      }
+
+      .add-tile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        grid-column: span 1;
+        grid-row: span 1;
+        padding: 0;
+        border: 2px dashed #4a4a57;
+        border-radius: 28px;
+        background-color: transparent;
+        color: #ffffff;
+        cursor: pointer;
+      }
+
+      .add-tile:hover,
+      .add-tile:focus-visible {
+        border-color: #ffd300;
+      }
+
+      .add-tile ha-icon {
+        --mdc-icon-size: 28px;
+      }
+
+      .empty-add .add-tile {
+        width: 96px;
+        height: 96px;
       }
 
       .empty {
