@@ -32,7 +32,36 @@ describe("deriveRoomView", () => {
           ],
         },
       ],
+      hidden: [],
     });
+  });
+
+  it("moves cards the user hid out of their section", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      hidden: ["switch.living_room_christmas_tree", "light.living_room_ceiling"],
+    });
+    expect(cards(view).lights).toEqual(["light.living_room_spots", "light.living_room_floor_lamp"]);
+    expect(view?.hidden).toEqual([
+      { entity: "light.living_room_ceiling", card: "light" },
+      { entity: "switch.living_room_christmas_tree", card: "switch" },
+    ]);
+  });
+
+  it("leaves out a section whose cards are all hidden", () => {
+    const view = deriveRoomView(house(), "living_room", "de", {
+      hidden: ["cover.living_room_shutter_1", "cover.living_room_shutter_2"],
+    });
+    expect(view?.sections.map((section) => section.id)).toEqual(["lights"]);
+    expect(view?.hidden.map((card) => card.entity)).toEqual([
+      "cover.living_room_shutter_2",
+      "cover.living_room_shutter_1",
+    ]);
+  });
+
+  it("ignores hidden entries for entities that are not in the Raum", () => {
+    const view = deriveRoomView(house(), "kitchen", "de", { hidden: ["light.living_room_spots"] });
+    expect(view?.hidden).toEqual([]);
+    expect(cards(view)).toEqual({ lights: ["light.kitchen_dining_table", "light.kitchen_island"] });
   });
 
   it("returns undefined for an unknown area", () => {

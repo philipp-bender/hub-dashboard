@@ -47,5 +47,15 @@
     "humidity": "Humidity",
     "no_rooms": "There are no rooms yet. Create areas in Home Assistant.",
     "empty": "There is nothing to show in this room."
+  },
+  "edit": {
+    "title": "Editing",
+    "edit": "Edit",
+    "done": "Done",
+    "hide": "Hide",
+    "unhide": "Show again",
+    "hidden_title": "Hidden",
+    "hidden_count_one": "1 hidden",
+    "hidden_count_other": "{count} hidden"
   }
 }

@@ -5,6 +5,9 @@ import { HomeAssistant } from "./ha";
 import { roomFromRoute, roomPath } from "./room-view/room-from-route";
 import { deriveNavigation, NavigationFloor } from "./navigation/derive-navigation";
 import { NAVIGATE_EVENT, NavigateDetail } from "./navigation/navigate";
+import { ConfigSync, websocketConnection } from "./config/config-sync";
+import type { HubConfig } from "./config/hub-config";
+import { CONFIG_UPDATE_EVENT, EDIT_MODE_EVENT } from "./config/events";
 import "./elements";
 
 /**
@@ -25,16 +28,35 @@ export class HdPanel extends LitElement {
   /** `ha-icon` is the only Home Assistant element the panel uses (ADR 0003). */
   @state() private _iconsReady = !!customElements.get("ha-icon");
 
+  /** The stored configuration; `undefined` until the backend sent it. */
+  @state() private _config?: HubConfig;
+
+  @state() private _editMode = false;
+
+  private _configSync?: ConfigSync;
+
   private _navigation: NavigationFloor[] = [];
   private _navigationSource?: [unknown, unknown, unknown];
 
   constructor() {
     super();
     this.addEventListener(NAVIGATE_EVENT, (ev) => this._navigate(ev.detail));
+    this.addEventListener(CONFIG_UPDATE_EVENT, (ev) => {
+      if (this._isAdmin) this._configSync?.update(ev.detail);
+    });
+    this.addEventListener(EDIT_MODE_EVENT, (ev) => {
+      this._editMode = ev.detail && this._isAdmin;
+    });
+  }
+
+  /** Only admins may change the configuration (spec section 1); the backend checks it too. */
+  private get _isAdmin(): boolean {
+    return !!this.hass?.user?.is_admin;
   }
 
   public connectedCallback() {
     super.connectedCallback();
+    if (this.hass) this._connectConfig();
     if (!this._iconsReady) {
       customElements.whenDefined("ha-icon").then(() => {
         this._iconsReady = true;
@@ -42,8 +64,22 @@ export class HdPanel extends LitElement {
     }
   }
 
+  public disconnectedCallback() {
+    super.disconnectedCallback();
+    this._configSync?.disconnect();
+  }
+
+  private _connectConfig() {
+    this._configSync ??= new ConfigSync(websocketConnection(this.hass!), (config) => {
+      this._config = config;
+    });
+    this._configSync.connect();
+  }
+
   protected willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
+    if (changed.has("hass") && this.hass && this.isConnected) this._connectConfig();
+    if (this._editMode && !this._isAdmin) this._editMode = false;
     // The navigation only changes with the area and floor registries, not with every state.
     const source: [unknown, unknown, unknown] = [this.hass?.areas, this.hass?.floors, this.hass?.locale?.language];
     if (!this._navigationSource || source.some((part, i) => part !== this._navigationSource![i])) {
@@ -66,7 +102,13 @@ export class HdPanel extends LitElement {
     }
 
     const areaId = roomFromRoute(this.route?.path, this._navigation);
-    return html`<hd-room-view .hass=${this.hass} .areaId=${areaId} .navigation=${this._navigation}></hd-room-view>`;
+    return html`<hd-room-view
+      .hass=${this.hass}
+      .areaId=${areaId}
+      .navigation=${this._navigation}
+      .config=${this._config}
+      .editMode=${this._editMode}
+    ></hd-room-view>`;
   }
 
   static styles = css`
