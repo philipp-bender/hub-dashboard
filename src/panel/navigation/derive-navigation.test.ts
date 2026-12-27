@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { HassEntity } from "home-assistant-js-websocket";
-import { deriveNavigation, firstRoom, lightsOnByArea } from "./derive-navigation";
+import { deriveNavigation, firstRoom, lightsOnByArea, NO_FLOOR, shownNavigation } from "./derive-navigation";
+import { ConfigUpdate, hideRoom, HubConfig, moveRoom, unhideRoom } from "../config/hub-config";
 import { floors, house } from "../room-view/fixtures/house";
 
 function order(navigation: ReturnType<typeof deriveNavigation>) {
@@ -62,10 +63,115 @@ describe("deriveNavigation", () => {
   });
 });
 
+describe("deriveNavigation with the user's changes", () => {
+  const { areas } = house();
+
+  /** The navigation after `updates`, the way the panel derives it from the stored configuration. */
+  function after(...updates: ConfigUpdate[]) {
+    const config = updates.reduce((current, update) => update(current), { revision: 1 } as HubConfig);
+    return deriveNavigation(areas, floors, "de", config.navigation);
+  }
+
+  it("marks hidden Räume, and leaves them out of what the navigation shows", () => {
+    const navigation = after(hideRoom("office"), hideRoom("basement"));
+    expect(navigation.flatMap((floor) => floor.rooms.filter((room) => room.hidden).map((room) => room.areaId))).toEqual(
+      ["office", "basement"],
+    );
+    // The Keller floor has no Raum left to show.
+    expect(order(shownNavigation(navigation))).toEqual([
+      ["first_floor", ["bathroom", "child_1"]],
+      ["ground_floor", ["kitchen", "living_room"]],
+      [null, ["outside"]],
+    ]);
+  });
+
+  it("shows a Raum again once it is brought back", () => {
+    expect(order(shownNavigation(after(hideRoom("office"), unhideRoom("office"))))).toEqual(
+      order(deriveNavigation(areas, floors, "de")),
+    );
+  });
+
+  it("sorts Räume within their floor and keeps HA's order of the floors", () => {
+    const ground = ["office", "kitchen", "living_room"];
+    const navigation = after(moveRoom("ground_floor", ground, "living_room", "office"));
+    expect(order(navigation)).toEqual([
+      ["first_floor", ["bathroom", "child_1"]],
+      ["ground_floor", ["living_room", "office", "kitchen"]],
+      ["basement", ["basement"]],
+      [null, ["outside"]],
+    ]);
+  });
+
+  it("does not move a Raum to another floor", () => {
+    const navigation = after(moveRoom("ground_floor", ["office", "kitchen", "living_room"], "bathroom", "office"));
+    expect(order(navigation)).toEqual(order(deriveNavigation(areas, floors, "de")));
+  });
+
+  it("sorts the Räume without a floor under their own key", () => {
+    const rooms = {
+      ...areas,
+      garden: { area_id: "garden", name: "Garten", floor_id: null },
+    };
+    const config: HubConfig = moveRoom(NO_FLOOR, ["outside", "garden"], "garden", "outside")({ revision: 1 });
+    expect(config.navigation).toEqual({ room_order: { [NO_FLOOR]: ["garden", "outside"] } });
+    expect(order(deriveNavigation(rooms, floors, "de", config.navigation))[3]).toEqual([null, ["garden", "outside"]]);
+  });
+
+  it("puts a Raum the stored order does not know yet after the sorted ones, alphabetically", () => {
+    const rooms = {
+      ...areas,
+      hall: { area_id: "hall", name: "Flur", floor_id: "ground_floor" },
+      attic: { area_id: "attic", name: "Abstellraum", floor_id: "ground_floor" },
+    };
+    const navigation = deriveNavigation(rooms, floors, "de", {
+      room_order: { ground_floor: ["living_room", "office"] },
+    });
+    expect(navigation[1].rooms.map((room) => room.areaId)).toEqual([
+      "living_room",
+      "office",
+      "attic",
+      "hall",
+      "kitchen",
+    ]);
+  });
+
+  it("keeps the place of a Raum that moved to another floor, so it returns there", () => {
+    const config = moveRoom(
+      "ground_floor",
+      ["office", "kitchen", "living_room"],
+      "living_room",
+      "office",
+    )({
+      revision: 1,
+      navigation: { room_order: { ground_floor: ["living_room", "office", "kitchen", "hall"] } },
+    });
+    expect(config.navigation?.room_order?.ground_floor).toEqual(["living_room", "office", "kitchen", "hall"]);
+  });
+});
+
+describe("hideRoom, unhideRoom and moveRoom", () => {
+  it("store only what deviates and leave the given configuration as it is", () => {
+    const config: HubConfig = { revision: 1, chips: { hidden: ["covers"] } };
+    const hidden = hideRoom("office")(config);
+    expect(hidden).toEqual({ revision: 1, chips: { hidden: ["covers"] }, navigation: { hidden_rooms: ["office"] } });
+    expect(config).toEqual({ revision: 1, chips: { hidden: ["covers"] } });
+    expect(hideRoom("office")(hidden)).toBe(hidden);
+    expect(unhideRoom("office")(hidden)).toEqual(config);
+    expect(unhideRoom("kitchen")(hidden)).toBe(hidden);
+    expect(moveRoom("ground_floor", ["office", "kitchen"], "office", "office")(config)).toBe(config);
+  });
+});
+
 describe("firstRoom", () => {
   it("is the first Raumansicht of the navigation", () => {
     expect(firstRoom(deriveNavigation(house().areas, floors, "de"))).toBe("bathroom");
     expect(firstRoom([])).toBeUndefined();
+  });
+
+  it("skips hidden Räume, unless every Raum is hidden", () => {
+    const { areas } = house();
+    expect(firstRoom(deriveNavigation(areas, floors, "de", { hidden_rooms: ["bathroom"] }))).toBe("child_1");
+    expect(firstRoom(deriveNavigation(areas, floors, "de", { hidden_rooms: Object.keys(areas) }))).toBe("bathroom");
   });
 });
 

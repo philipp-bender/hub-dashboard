@@ -7,7 +7,7 @@ import type { EntityStates } from "@home-assistant/frontend-sdk";
 import type { HomeAssistant } from "../ha";
 import type { HdCardConfig } from "../cards/base-card/base-card";
 import { setupLocalize } from "../localize";
-import type { NavigationFloor } from "../navigation/derive-navigation";
+import { shownNavigation, type NavigationFloor } from "../navigation/derive-navigation";
 import {
   affectsRoomView,
   deriveRoomView,
@@ -87,6 +87,7 @@ interface CardDrag {
 export class HdRoomView extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
   @property({ attribute: false }) public areaId?: string;
+  /** Every Raumansicht, hidden ones included. */
   @property({ attribute: false }) public navigation: NavigationFloor[] = [];
   /** The stored configuration; the Raumansicht applies the changes made to its Raum. */
   @property({ attribute: false }) public config?: HubConfig;
@@ -106,6 +107,9 @@ export class HdRoomView extends LitElement {
   private _view?: RoomView;
   private _viewKey?: string;
 
+  /** The Schnellnavigation, without hidden Räume. */
+  private _shownNavigation: NavigationFloor[] = [];
+
   private _drag?: CardDrag;
 
   /** Card configs stay the same objects, so cards only update when their entity changes. */
@@ -113,6 +117,7 @@ export class HdRoomView extends LitElement {
 
   protected willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
+    if (changed.has("navigation")) this._shownNavigation = shownNavigation(this.navigation);
     if (!this.hass || !this.areaId || !this._states) {
       this._view = undefined;
       this._viewKey = undefined;
@@ -540,11 +545,16 @@ export class HdRoomView extends LitElement {
       <hd-layout .hass=${this.hass} .heading=${view?.name ?? ""}>
         <hd-quick-navigation
           slot="quick-navigation"
-          .navigation=${this.navigation}
+          .navigation=${this._shownNavigation}
           .activeAreaId=${this.areaId}
         ></hd-quick-navigation>
         ${this.renderEditButton(localize)} ${this.renderEditBar(localize)}
-        <hd-navigation-menu slot="navigation" .hass=${this.hass} .navigation=${this.navigation}></hd-navigation-menu>
+        <hd-navigation-menu
+          slot="navigation"
+          .hass=${this.hass}
+          .navigation=${this.navigation}
+          .editMode=${this.editMode}
+        ></hd-navigation-menu>
         ${view
           ? html`<hd-room-header
               slot="header"

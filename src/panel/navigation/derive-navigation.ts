@@ -1,6 +1,7 @@
 import type { HassEntity } from "home-assistant-js-websocket";
 import type { AreaRegistryEntry, FloorRegistryEntry } from "../ha/types";
-import { entityAreaId, isShownAutomatically, Registries } from "../room-view/derive-room-view";
+import { entityAreaId, isShownAutomatically, Registries, sortByStoredOrder } from "../room-view/derive-room-view";
+import type { NavigationConfig } from "../config/hub-config";
 import { computeDomain } from "../ha/common/entity/compute_domain";
 
 /** Shown for a Raum whose HA area has no icon (spec section 6). */
@@ -10,6 +11,8 @@ export interface NavigationRoom {
   areaId: string;
   name: string;
   icon: string;
+  /** Hidden by the user: left out of the Schnellnavigation and the Navigationsmenü. */
+  hidden: boolean;
 }
 
 /** The Räume of one floor; `floorId` is `null` for the Räume without a floor. */
@@ -19,16 +22,27 @@ export interface NavigationFloor {
   rooms: NavigationRoom[];
 }
 
+/** The key in `room_order` of the Räume without a floor; HA's floor ids are slugs, which never start with `_`. */
+export const NO_FLOOR = "_none";
+
+/** The key of a floor in `room_order`. */
+export function floorKey(floor: Pick<NavigationFloor, "floorId">): string {
+  return floor.floorId ?? NO_FLOOR;
+}
+
 /**
- * The Raumansichten in the order of the Schnellnavigation and the
+ * Every Raumansicht in the order of the Schnellnavigation and the
  * Navigationsmenü (spec section 6): floors in Home Assistant's order, Räume
- * alphabetically within a floor. Räume without a floor, or on a floor HA does
- * not know, come last. Floors without a Raum are left out.
+ * within a floor in the order the user stored, otherwise alphabetically;
+ * Räume the stored order does not name yet come after it, alphabetically.
+ * Räume without a floor, or on a floor HA does not know, come last. Floors
+ * without a Raum are left out. Hidden Räume are included and marked.
  */
 export function deriveNavigation(
   areas: Record<string, AreaRegistryEntry>,
   floors: Record<string, FloorRegistryEntry>,
   language?: string,
+  customization: NavigationConfig = {},
 ): NavigationFloor[] {
   const groups = new Map<string | null, NavigationFloor>();
   for (const floor of Object.values(floors)) {
@@ -36,27 +50,48 @@ export function deriveNavigation(
   }
   groups.set(null, { floorId: null, rooms: [] });
 
+  const hidden = new Set(customization.hidden_rooms);
   for (const area of Object.values(areas)) {
     const floorId = area.floor_id && groups.has(area.floor_id) ? area.floor_id : null;
     groups.get(floorId)!.rooms.push({
       areaId: area.area_id,
       name: area.name,
       icon: area.icon || DEFAULT_ROOM_ICON,
+      hidden: hidden.has(area.area_id),
     });
   }
 
   const collator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
   return [...groups.values()]
     .filter((group) => group.rooms.length > 0)
-    .map((group) => ({
-      ...group,
-      rooms: group.rooms.sort((a, b) => collator.compare(a.name, b.name) || a.areaId.localeCompare(b.areaId)),
-    }));
+    .map((group) => {
+      const byId = new Map(group.rooms.map((room) => [room.areaId, room]));
+      const alphabetical = group.rooms
+        .sort((a, b) => collator.compare(a.name, b.name) || a.areaId.localeCompare(b.areaId))
+        .map((room) => room.areaId);
+      const order = sortByStoredOrder(alphabetical, customization.room_order?.[floorKey(group)]);
+      return { ...group, rooms: order.map((areaId) => byId.get(areaId)!) };
+    });
 }
 
-/** The first Raumansicht of the navigation, opened while there is no Startseite. */
+/**
+ * The navigation as the Schnellnavigation and the Navigationsmenü show it
+ * outside the Bearbeitungsmodus: without hidden Räume, and without floors
+ * that have none left.
+ */
+export function shownNavigation(navigation: NavigationFloor[]): NavigationFloor[] {
+  return navigation
+    .map((floor) => ({ ...floor, rooms: floor.rooms.filter((room) => !room.hidden) }))
+    .filter((floor) => floor.rooms.length > 0);
+}
+
+/**
+ * The Raumansicht opened while there is no Startseite: the first one the
+ * navigation shows, or, with every Raum hidden, the first one at all.
+ */
 export function firstRoom(navigation: NavigationFloor[]): string | undefined {
-  return navigation[0]?.rooms[0]?.areaId;
+  const rooms = navigation.flatMap((floor) => floor.rooms);
+  return (rooms.find((room) => !room.hidden) ?? rooms[0])?.areaId;
 }
 
 /**

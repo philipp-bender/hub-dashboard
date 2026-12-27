@@ -72,7 +72,7 @@ const NON_SHADE_COVER_CLASSES = ["damper", "door", "garage", "gate", "window"];
  * `items` in the stored order: the ones it names first, in that order, then
  * the rest in their given order. Stored entries that name no item are skipped.
  */
-function sortByStoredOrder<T extends string>(items: readonly T[], stored: readonly string[] = []): T[] {
+export function sortByStoredOrder<T extends string>(items: readonly T[], stored: readonly string[] = []): T[] {
   const position = new Map(stored.map((entry, index) => [entry, index]));
   const named = items.filter((item) => position.has(item)).sort((a, b) => position.get(a)! - position.get(b)!);
   return [...named, ...items.filter((item) => !position.has(item))];

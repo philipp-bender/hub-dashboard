@@ -53,7 +53,8 @@
   },
   "navigation": {
     "other_rooms": "Other rooms",
-    "lights_none": "No lights on"
+    "lights_none": "No lights on",
+    "hidden": "Hidden"
   },
   "room_view": {
     "section": {
@@ -95,6 +96,8 @@
     "add_none": "Nothing found.",
     "search": "Search",
     "no_room": "No room",
-    "remove": "Remove"
+    "remove": "Remove",
+    "move_previous": "Move earlier",
+    "move_next": "Move later"
   }
 }
