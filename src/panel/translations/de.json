@@ -2,6 +2,7 @@
   "state": {
     "on": "An",
     "off": "Aus",
+    "activated": "Aktiviert",
     "unavailable": "Nicht verfügbar"
   },
   "layout": {
@@ -58,6 +59,7 @@
   },
   "room_view": {
     "section": {
+      "scenes": "Szenen",
       "lights": "Licht & Schalter",
       "covers": "Rollos"
     },

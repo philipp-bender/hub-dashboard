@@ -16,6 +16,14 @@ describe("deriveRoomView", () => {
       humidityEntity: "sensor.living_room_climate_humidity",
       sections: [
         {
+          id: "scenes",
+          cards: [
+            { entity: "scene.living_room_cleaning", card: "scene" },
+            { entity: "scene.living_room_movie_night", card: "scene" },
+          ],
+          order: ["scene.living_room_cleaning", "scene.living_room_movie_night"],
+        },
+        {
           id: "lights",
           cards: [
             { entity: "light.living_room_ceiling", card: "light" },
@@ -39,9 +47,21 @@ describe("deriveRoomView", () => {
           order: ["cover.living_room_shutter_2", "cover.living_room_shutter_1"],
         },
       ],
-      sectionOrder: ["lights", "covers"],
+      sectionOrder: ["scenes", "lights", "covers"],
       hiddenSections: [],
       hidden: [],
+    });
+  });
+
+  it("puts the scenes of a Raum into the section Szenen, first by default", () => {
+    const view = deriveRoomView(house(), "living_room", "de");
+    expect(view?.sections[0]).toEqual({
+      id: "scenes",
+      cards: [
+        { entity: "scene.living_room_cleaning", card: "scene" },
+        { entity: "scene.living_room_movie_night", card: "scene" },
+      ],
+      order: ["scene.living_room_cleaning", "scene.living_room_movie_night"],
     });
   });
 
@@ -60,7 +80,7 @@ describe("deriveRoomView", () => {
     const view = deriveRoomView(house(), "living_room", "de", {
       hidden: ["cover.living_room_shutter_1", "cover.living_room_shutter_2"],
     });
-    expect(view?.sections.map((section) => section.id)).toEqual(["lights"]);
+    expect(view?.sections.map((section) => section.id)).toEqual(["scenes", "lights"]);
     expect(view?.hidden.map((card) => card.entity)).toEqual([
       "cover.living_room_shutter_2",
       "cover.living_room_shutter_1",
@@ -85,6 +105,7 @@ describe("deriveRoomView", () => {
       },
     });
     expect(cards(view)).toEqual({
+      scenes: ["scene.living_room_cleaning", "scene.living_room_movie_night"],
       lights: [
         "switch.living_room_christmas_tree",
         "light.living_room_floor_lamp",
@@ -137,14 +158,14 @@ describe("deriveRoomView", () => {
   });
 
   it("orders sections as the user sorted them", () => {
-    const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers", "lights"] });
-    expect(view?.sections.map((section) => section.id)).toEqual(["covers", "lights"]);
-    expect(view?.sectionOrder).toEqual(["covers", "lights"]);
+    const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers", "lights", "scenes"] });
+    expect(view?.sections.map((section) => section.id)).toEqual(["covers", "lights", "scenes"]);
+    expect(view?.sectionOrder).toEqual(["covers", "lights", "scenes"]);
   });
 
   it("puts sections the stored order does not name after the named ones", () => {
     const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers"] });
-    expect(view?.sectionOrder).toEqual(["covers", "lights"]);
+    expect(view?.sectionOrder).toEqual(["covers", "scenes", "lights"]);
   });
 
   it("moves hidden sections out of the Raumansicht, with their hidden cards", () => {
@@ -153,8 +174,14 @@ describe("deriveRoomView", () => {
       hidden: ["light.living_room_spots", "cover.living_room_shutter_1"],
     });
     expect(view?.sections.map((section) => section.id)).toEqual(["covers"]);
-    expect(view?.hiddenSections).toEqual(["lights"]);
+    expect(view?.hiddenSections).toEqual(["scenes", "lights"]);
     expect(view?.hidden.map((card) => card.entity)).toEqual(["cover.living_room_shutter_1"]);
+  });
+
+  it("leaves hidden sections without cards out of the hidden ones", () => {
+    const view = deriveRoomView(house(), "kitchen", "de", { hidden_sections: ["scenes", "covers"] });
+    expect(view?.sections.map((section) => section.id)).toEqual(["lights"]);
+    expect(view?.hiddenSections).toEqual([]);
   });
 
   it("gives cards the size, name and icon stored for their placement", () => {

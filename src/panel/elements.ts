@@ -8,6 +8,7 @@ import "./shared/spinner/spinner";
 import "./components/button-card/button-card";
 import "./components/container-group/container-group";
 import "./components/round-button/round-button";
+import "./cards/scene-card/scene-card";
 import "./cards/light-card/light-card";
 import "./cards/switch-card/switch-card";
 import "./cards/cover-card/cover-card";

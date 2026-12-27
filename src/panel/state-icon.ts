@@ -10,6 +10,7 @@ const DOMAIN_ICONS: Record<string, IconPair> = {
   input_boolean: ["mdi:check-circle-outline", "mdi:close-circle-outline"],
   fan: ["mdi:fan", "mdi:fan-off"],
   cover: ["mdi:window-open", "mdi:window-closed"],
+  scene: ["mdi:palette", "mdi:palette"],
 };
 
 const SWITCH_DEVICE_CLASS_ICONS: Record<string, IconPair> = {

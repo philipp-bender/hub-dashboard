@@ -63,7 +63,7 @@ const devices: Registries["devices"] = {
 };
 
 const entities: Record<string, EntitySpec> = {
-  // Wohnzimmer: two dimmers on one device, a floor lamp in a group, shutters.
+  // Wohnzimmer: two dimmers on one device, a floor lamp in a group, scenes, shutters.
   "light.living_room_ceiling": {
     device_id: "dev_living_ceiling",
     state: "on",
@@ -94,6 +94,16 @@ const entities: Record<string, EntitySpec> = {
     area_id: "living_room",
     state: "unavailable",
     attributes: { friendly_name: "Weihnachtsbaum", device_class: "outlet" },
+  },
+  "scene.living_room_movie_night": {
+    area_id: "living_room",
+    state: "2026-12-26T20:15:00+00:00",
+    attributes: { friendly_name: "Fernsehabend" },
+  },
+  "scene.living_room_cleaning": {
+    area_id: "living_room",
+    state: "unknown",
+    attributes: { friendly_name: "Aufräumen" },
   },
   "cover.living_room_shutter_1": {
     device_id: "dev_living_shutter_1",
