@@ -11,6 +11,7 @@ const DOMAIN_ICONS: Record<string, IconPair> = {
   fan: ["mdi:fan", "mdi:fan-off"],
   cover: ["mdi:window-open", "mdi:window-closed"],
   scene: ["mdi:palette", "mdi:palette"],
+  media_player: ["mdi:cast-connected", "mdi:cast-off"],
 };
 
 const SWITCH_DEVICE_CLASS_ICONS: Record<string, IconPair> = {
@@ -30,6 +31,15 @@ const COVER_DEVICE_CLASS_ICONS: Record<string, IconPair> = {
   window: ["mdi:window-open", "mdi:window-closed"],
 };
 
+const MEDIA_PLAYER_DEVICE_CLASS_ICONS: Record<string, IconPair> = {
+  tv: ["mdi:television", "mdi:television-off"],
+  speaker: ["mdi:speaker", "mdi:speaker-off"],
+  receiver: ["mdi:audio-video", "mdi:audio-video-off"],
+};
+
+/** States in which a media player is off, as HA draws its icon. */
+const MEDIA_PLAYER_OFF_STATES = ["off", "standby", "unavailable", "unknown"];
+
 /** Locks have more states than on and off; the icons follow HA's. */
 const LOCK_ICONS: Record<string, string> = {
   locked: "mdi:lock",
@@ -46,6 +56,7 @@ export const FALLBACK_ICON = "mdi:bookmark";
 
 function isActive(domain: string, state: string | undefined): boolean {
   if (domain === "cover") return state === "open" || state === "opening" || state === "closing";
+  if (domain === "media_player") return !!state && !MEDIA_PLAYER_OFF_STATES.includes(state);
   return state === "on";
 }
 
@@ -68,8 +79,12 @@ export function stateIcon(
   if (domain === "lock") return LOCK_ICONS[stateObj?.state ?? ""] ?? "mdi:lock";
 
   const deviceClass = stateObj?.attributes.device_class as string | undefined;
-  const byDeviceClass =
-    domain === "cover" ? COVER_DEVICE_CLASS_ICONS : domain === "switch" ? SWITCH_DEVICE_CLASS_ICONS : {};
+  const byDeviceClass: Record<string, IconPair> =
+    {
+      cover: COVER_DEVICE_CLASS_ICONS,
+      switch: SWITCH_DEVICE_CLASS_ICONS,
+      media_player: MEDIA_PLAYER_DEVICE_CLASS_ICONS,
+    }[domain] ?? {};
   const icons = (deviceClass && byDeviceClass[deviceClass]) || DOMAIN_ICONS[domain];
   if (!icons) return FALLBACK_ICON;
 

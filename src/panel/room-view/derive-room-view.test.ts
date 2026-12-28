@@ -46,8 +46,13 @@ describe("deriveRoomView", () => {
           ],
           order: ["cover.living_room_shutter_2", "cover.living_room_shutter_1"],
         },
+        {
+          id: "media",
+          cards: [{ entity: "media_player.living_room_tv", card: "media" }],
+          order: ["media_player.living_room_tv"],
+        },
       ],
-      sectionOrder: ["scenes", "lights", "covers", "locks"],
+      sectionOrder: ["scenes", "lights", "covers", "media", "locks"],
       hiddenSections: [],
       hidden: [],
     });
@@ -80,7 +85,7 @@ describe("deriveRoomView", () => {
     const view = deriveRoomView(house(), "living_room", "de", {
       hidden: ["cover.living_room_shutter_1", "cover.living_room_shutter_2"],
     });
-    expect(view?.sections.map((section) => section.id)).toEqual(["scenes", "lights"]);
+    expect(view?.sections.map((section) => section.id)).toEqual(["scenes", "lights", "media"]);
     expect(view?.hidden.map((card) => card.entity)).toEqual([
       "cover.living_room_shutter_2",
       "cover.living_room_shutter_1",
@@ -113,6 +118,7 @@ describe("deriveRoomView", () => {
         "light.living_room_ceiling",
       ],
       covers: ["cover.living_room_shutter_2", "cover.living_room_shutter_1"],
+      media: ["media_player.living_room_tv"],
     });
   });
 
@@ -159,13 +165,13 @@ describe("deriveRoomView", () => {
 
   it("orders sections as the user sorted them", () => {
     const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers", "lights", "scenes"] });
-    expect(view?.sections.map((section) => section.id)).toEqual(["covers", "lights", "scenes"]);
-    expect(view?.sectionOrder).toEqual(["covers", "lights", "scenes", "locks"]);
+    expect(view?.sections.map((section) => section.id)).toEqual(["covers", "lights", "scenes", "media"]);
+    expect(view?.sectionOrder).toEqual(["covers", "lights", "scenes", "media", "locks"]);
   });
 
   it("puts sections the stored order does not name after the named ones", () => {
     const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers"] });
-    expect(view?.sectionOrder).toEqual(["covers", "scenes", "lights", "locks"]);
+    expect(view?.sectionOrder).toEqual(["covers", "scenes", "lights", "media", "locks"]);
   });
 
   it("moves hidden sections out of the Raumansicht, with their hidden cards", () => {
@@ -173,7 +179,7 @@ describe("deriveRoomView", () => {
       hidden_sections: ["lights", "scenes"],
       hidden: ["light.living_room_spots", "cover.living_room_shutter_1"],
     });
-    expect(view?.sections.map((section) => section.id)).toEqual(["covers"]);
+    expect(view?.sections.map((section) => section.id)).toEqual(["covers", "media"]);
     expect(view?.hiddenSections).toEqual(["scenes", "lights"]);
     expect(view?.hidden.map((card) => card.entity)).toEqual(["cover.living_room_shutter_1"]);
   });
@@ -331,6 +337,16 @@ describe("deriveRoomView", () => {
     });
   });
 
+  it("leaves out media players that are unavailable or have no state, even added ones", () => {
+    const registries = house();
+    registries.entities["media_player.gone"] = { entity_id: "media_player.gone", area_id: "living_room" };
+    const view = deriveRoomView(registries, "office", "de", {
+      added: { "media_player.living_room_speaker": "media", "media_player.gone": "media" },
+    });
+    expect(cards(view).media).toBeUndefined();
+    expect(cards(deriveRoomView(registries, "living_room")).media).toEqual(["media_player.living_room_tv"]);
+  });
+
   it("keeps unavailable entities and entities without a state", () => {
     expect(cards(deriveRoomView(house(), "living_room")).lights).toContain("switch.living_room_christmas_tree");
     expect(cards(deriveRoomView(house(), "bathroom")).lights).toContain("light.bathroom_mirror");
@@ -396,6 +412,14 @@ describe("affectsRoomView", () => {
     expect(affectsRoomView(undefined, lamp)).toBe(true);
     expect(affectsRoomView(lamp, undefined)).toBe(true);
     expect(affectsRoomView(lamp, { ...lamp, attributes: { ...lamp.attributes, friendly_name: "Neu" } })).toBe(true);
+  });
+
+  it("reacts to a media player that goes away or comes back, not to what it plays", () => {
+    const tv = house().states.get("media_player.living_room_tv")!;
+    expect(affectsRoomView(tv, { ...tv, state: "unavailable" })).toBe(true);
+    expect(affectsRoomView({ ...tv, state: "unavailable" }, tv)).toBe(true);
+    expect(affectsRoomView(tv, { ...tv, state: "paused" })).toBe(false);
+    expect(affectsRoomView(tv, { ...tv, attributes: { ...tv.attributes, media_title: "Krimi" } })).toBe(false);
   });
 
   it("reacts to changed group members", () => {

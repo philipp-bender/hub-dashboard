@@ -21,6 +21,14 @@
       "open": "Offen",
       "closed": "Geschlossen - {position}%"
     },
+    "media": {
+      "previous": "Zurück",
+      "next": "Weiter",
+      "play": "Abspielen",
+      "pause": "Pause",
+      "volume": "Lautstärke",
+      "source": "Quelle"
+    },
     "lock": {
       "state": {
         "locked": "Verriegelt",
@@ -74,6 +82,13 @@
       "count_one": "1 entriegelt",
       "count_other": "{count} entriegelt",
       "none": "Alle verriegelt"
+    },
+    "media": {
+      "name": "Medien",
+      "title": "Was läuft",
+      "count_one": "1 spielt",
+      "count_other": "{count} spielen",
+      "none": "Nichts läuft"
     }
   },
   "navigation": {
@@ -86,6 +101,7 @@
       "scenes": "Szenen",
       "lights": "Licht & Schalter",
       "covers": "Rollos",
+      "media": "Medien",
       "locks": "Schloss"
     },
     "temperature": "Temperatur",

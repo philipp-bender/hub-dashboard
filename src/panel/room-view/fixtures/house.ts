@@ -63,7 +63,8 @@ const devices: Registries["devices"] = {
 };
 
 const entities: Record<string, EntitySpec> = {
-  // Wohnzimmer: two dimmers on one device, a floor lamp in a group, scenes, shutters.
+  // Wohnzimmer: two dimmers on one device, a floor lamp in a group, scenes, shutters,
+  // a TV that plays and a speaker that is unavailable.
   "light.living_room_ceiling": {
     device_id: "dev_living_ceiling",
     state: "on",
@@ -114,6 +115,25 @@ const entities: Record<string, EntitySpec> = {
     device_id: "dev_living_shutter_2",
     state: "closed",
     attributes: { friendly_name: "Rollo Fenster", device_class: "shutter", current_position: 0 },
+  },
+  "media_player.living_room_tv": {
+    area_id: "living_room",
+    state: "playing",
+    attributes: {
+      friendly_name: "Fernseher",
+      device_class: "tv",
+      media_title: "Tagesschau",
+      volume_level: 0.3,
+      source: "TV",
+      source_list: ["TV", "HDMI 1"],
+      // Pause, volume, previous, next, on, off, source and play.
+      supported_features: 18869,
+    },
+  },
+  "media_player.living_room_speaker": {
+    area_id: "living_room",
+    state: "unavailable",
+    attributes: { friendly_name: "Lautsprecher" },
   },
   "sensor.living_room_climate_temperature": {
     device_id: "dev_living_climate",

@@ -32,6 +32,16 @@ describe("stateIcon", () => {
     expect(stateIcon("fan.a", entity("fan.a", "on"))).toBe("mdi:fan");
   });
 
+  it("follows the state and device class of media players", () => {
+    expect(stateIcon("media_player.a", entity("media_player.a", "playing"))).toBe("mdi:cast-connected");
+    expect(stateIcon("media_player.a", entity("media_player.a", "off"))).toBe("mdi:cast-off");
+    const tv = (state: string) => entity("media_player.tv", state, { device_class: "tv" });
+    expect(stateIcon("media_player.tv", tv("paused"))).toBe("mdi:television");
+    expect(stateIcon("media_player.tv", tv("standby"))).toBe("mdi:television-off");
+    const speaker = entity("media_player.s", "idle", { device_class: "speaker" });
+    expect(stateIcon("media_player.s", speaker)).toBe("mdi:speaker");
+  });
+
   it("follows the state of locks", () => {
     expect(stateIcon("lock.a", entity("lock.a", "locked"))).toBe("mdi:lock");
     expect(stateIcon("lock.a", entity("lock.a", "unlocked"))).toBe("mdi:lock-open-variant");
