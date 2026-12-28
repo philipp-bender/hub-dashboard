@@ -99,6 +99,9 @@ const OPENING_ICONS: Record<string, string> = {
  * house. Tapping one opens a modal with the affected entities as cards. In
  * the Bearbeitungsmodus every chip that exists is shown, with handles to
  * hide it and to move it left or right.
+ *
+ * When the chips do not fit, they scroll sideways, also with the mouse wheel;
+ * an edge with chips beyond it fades out.
  */
 @customElement("hd-status-chips")
 export class HdStatusChips extends LitElement {
@@ -123,6 +126,38 @@ export class HdStatusChips extends LitElement {
   /** Card configs stay the same objects, so cards only update when their entity changes. */
   private _cardConfigs = new Map<string, HdCardConfig>();
 
+  private _resizeObserver = new ResizeObserver(() => this._updateFades());
+
+  constructor() {
+    super();
+    this.addEventListener("scroll", () => this._updateFades(), { passive: true });
+    this.addEventListener("wheel", (event) => this._scrollByWheel(event));
+  }
+
+  public connectedCallback() {
+    super.connectedCallback();
+    this._resizeObserver.observe(this);
+  }
+
+  public disconnectedCallback() {
+    super.disconnectedCallback();
+    this._resizeObserver.disconnect();
+  }
+
+  /** Marks the edges with chips beyond them, to fade them out. */
+  private _updateFades() {
+    const max = this.scrollWidth - this.clientWidth;
+    this.toggleAttribute("fade-start", this.scrollLeft > 1);
+    this.toggleAttribute("fade-end", this.scrollLeft < max - 1);
+  }
+
+  /** A mouse wheel turned up or down scrolls the chips sideways, while they overflow. */
+  private _scrollByWheel(event: WheelEvent) {
+    if (this.scrollWidth <= this.clientWidth || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    this.scrollLeft += event.deltaY;
+  }
+
   protected willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
     if (!this.hass || !this._states) {
@@ -144,6 +179,7 @@ export class HdStatusChips extends LitElement {
 
   protected updated(changed: PropertyValues<this>) {
     super.updated(changed);
+    this._updateFades();
     // A chip that is gone or hidden takes its modal with it.
     if (this._open && !this.visibleChips.some((chip) => chip.id === this._open)) this._modal?.hideModal();
     if (changed.has("editMode") && this.editMode) this._modal?.hideModal();
@@ -320,10 +356,35 @@ export class HdStatusChips extends LitElement {
       align-items: center;
       gap: 20px;
       min-width: 0;
+      /* Room for the handles of the Bearbeitungsmodus, which stick out of the chips. */
+      padding: 10px;
+      margin: -10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      --fade: 48px;
+    }
+
+    :host::-webkit-scrollbar {
+      display: none;
+    }
+
+    :host([fade-start]) {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+    }
+
+    :host([fade-end]) {
+      mask-image: linear-gradient(to left, transparent, #000 var(--fade));
+    }
+
+    :host([fade-start][fade-end]) {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
     }
 
     .chip {
       position: relative;
+      flex: none;
     }
 
     :host([edit-mode]) .chip {

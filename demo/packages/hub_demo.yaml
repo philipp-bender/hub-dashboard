@@ -119,6 +119,20 @@ template:
         icon: mdi:power-socket-de
         turn_on: *noop
         turn_off: *noop
+      # Ausgeschaltet machen sie den Wetterdienst und die Wetterstation nicht
+      # verfügbar: der Wetter-Chip weicht aus oder meldet „Nicht verfügbar“.
+      - name: Wetterdienst
+        default_entity_id: switch.demo_garten_wetterdienst
+        unique_id: hub_demo_garten_wetterdienst
+        icon: mdi:cloud-sync
+        turn_on: *noop
+        turn_off: *noop
+      - name: Wetterstation
+        default_entity_id: switch.demo_garten_wetterstation
+        unique_id: hub_demo_garten_wetterstation
+        icon: mdi:access-point
+        turn_on: *noop
+        turn_off: *noop
 
     fan:
       - name: Lüfter
@@ -248,12 +262,17 @@ template:
         state: "off"
         device_class: window
 
-    # Für den Wetter-Chip und die Wetter-Card: ein Winterwetter, das jede
-    # Stunde gleich ausfällt, mit Vorhersage für 24 Stunden und 7 Tage.
+    # Für den Wetter-Chip und die Wetter-Card. Der Wetterdienst hat alles:
+    # Wind, Vorhersage für 24 Stunden und 7 Tage. Die Wetterstation hat keinen
+    # Wind und nur eine Vorhersage für Tag und Nacht, also keine Stunden. Der
+    # Chip zeigt den Wetterdienst und weicht auf die Station aus, wenn er
+    # nicht verfügbar ist; die IDs beginnen mit `demo_a`, damit sie vor
+    # anderen Wetter-Entitäten der Instanz stehen.
     weather:
-      - name: Wetter
-        default_entity_id: weather.demo_wetter
-        unique_id: hub_demo_wetter
+      - name: Wetterdienst
+        default_entity_id: weather.demo_a_wetterdienst
+        unique_id: hub_demo_wetterdienst
+        availability: "{{ is_state('switch.demo_garten_wetterdienst', 'on') }}"
         condition: "partlycloudy"
         temperature: "{{ [1, 1, 0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 6, 7, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1][now().hour] }}"
         temperature_unit: "°C"
@@ -281,6 +300,25 @@ template:
           {% for condition, high, low in days %}
             {% set ns.steps = ns.steps + [{'datetime': (today + timedelta(days=loop.index0)).isoformat(),
               'condition': condition, 'temperature': high, 'templow': low}] %}
+          {% endfor %}
+          {{ ns.steps }}
+      - name: Wetterstation
+        default_entity_id: weather.demo_a_wetterstation
+        unique_id: hub_demo_wetterstation
+        availability: "{{ is_state('switch.demo_garten_wetterstation', 'on') }}"
+        condition: "fog"
+        temperature: "2.4"
+        temperature_unit: "°C"
+        humidity: "95"
+        forecast_twice_daily: >
+          {% set halves = [('fog', 3, true), ('clear-night', -2, false), ('cloudy', 4, true),
+            ('cloudy', 0, false), ('rainy', 5, true), ('rainy', 2, false), ('snowy', 1, true),
+            ('clear-night', -5, false), ('sunny', 2, true), ('clear-night', -6, false)] %}
+          {% set start = now().replace(hour=6, minute=0, second=0, microsecond=0) %}
+          {% set ns = namespace(steps=[]) %}
+          {% for condition, temperature, day in halves %}
+            {% set ns.steps = ns.steps + [{'datetime': (start + timedelta(hours=12 * loop.index0)).isoformat(),
+              'condition': condition, 'temperature': temperature, 'is_daytime': day}] %}
           {% endfor %}
           {{ ns.steps }}
 
