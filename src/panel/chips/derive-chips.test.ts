@@ -43,9 +43,9 @@ function chip<T extends StatusChip["id"]>(registries: Registries, id: T) {
 describe("deriveChips", () => {
   it("derives the chips of the whole house in the default order", () => {
     const chips = deriveChips(house());
-    expect(chips.shown.map((c) => c.id)).toEqual(["lights", "climate", "covers", "locks", "media"]);
+    expect(chips.shown.map((c) => c.id)).toEqual(["lights", "climate", "covers", "locks", "media", "weather"]);
     expect(chips.hidden).toEqual([]);
-    expect(chips.order).toEqual(["lights", "openings", "climate", "covers", "locks", "media"]);
+    expect(chips.order).toEqual(["lights", "openings", "climate", "covers", "locks", "media", "weather"]);
   });
 
   describe("Licht", () => {
@@ -322,23 +322,61 @@ describe("deriveChips", () => {
     });
   });
 
+  describe("Wetter", () => {
+    it("shows the current temperature and condition of the weather entity", () => {
+      expect(chip(house(), "weather")).toEqual({
+        id: "weather",
+        entity: "weather.home",
+        condition: "cloudy",
+        temperature: { value: 3.2, unit: "°C" },
+        reports: true,
+        entities: [{ entity: "weather.home" }],
+      });
+    });
+
+    it("takes the first weather entity that reports the weather", () => {
+      const registries = houseWith({
+        "weather.a_offline": { state: "unavailable", attributes: { temperature: 5 } },
+        "weather.b_forecast": { state: "sunny", attributes: { temperature: 7, temperature_unit: "°C" } },
+      });
+      expect(chip(registries, "weather")).toMatchObject({ entity: "weather.b_forecast", condition: "sunny" });
+    });
+
+    it("still shows while the entity is unavailable, without a temperature", () => {
+      const registries = houseWith({}, (result) => {
+        const states = result.states as Map<string, HassEntity>;
+        const home = states.get("weather.home")!;
+        states.set(home.entity_id, { ...home, state: "unavailable" });
+      });
+      const weather = chip(registries, "weather");
+      expect(weather).toMatchObject({ condition: "unavailable", reports: true });
+      expect(weather?.temperature).toBeUndefined();
+    });
+
+    it("exists only with a weather entity", () => {
+      const none = houseWith({}, (registries) => (registries.states as Map<string, HassEntity>).delete("weather.home"));
+      expect(chip(none, "weather")).toBeUndefined();
+    });
+  });
+
   it("follows the stored order and moves hidden chips aside", () => {
     const chips = deriveChips(house(), { order: ["covers", "lights"], hidden: ["climate"] });
-    expect(chips.order).toEqual(["covers", "lights", "openings", "climate", "locks", "media"]);
-    expect(chips.shown.map((c) => c.id)).toEqual(["covers", "lights", "locks", "media"]);
+    expect(chips.order).toEqual(["covers", "lights", "openings", "climate", "locks", "media", "weather"]);
+    expect(chips.shown.map((c) => c.id)).toEqual(["covers", "lights", "locks", "media", "weather"]);
     expect(chips.hidden.map((c) => c.id)).toEqual(["climate"]);
   });
 });
 
 describe("chipOrder", () => {
   it("puts the stored ids first and skips unknown ones", () => {
-    expect(chipOrder(["climate", "weather", "climate"])).toEqual([
+    expect(chipOrder(["climate", "energy", "climate"])).toEqual([
       "climate",
       "lights",
       "openings",
       "covers",
       "locks",
       "media",
+      "weather",
     ]);
   });
 });

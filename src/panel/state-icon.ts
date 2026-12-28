@@ -51,6 +51,30 @@ const LOCK_ICONS: Record<string, string> = {
   opening: "mdi:lock-clock",
 };
 
+/** Weather conditions, as HA draws them; a forecast step uses the same icons. */
+const WEATHER_ICONS: Record<string, string> = {
+  "clear-night": "mdi:weather-night",
+  cloudy: "mdi:weather-cloudy",
+  exceptional: "mdi:alert-circle-outline",
+  fog: "mdi:weather-fog",
+  hail: "mdi:weather-hail",
+  lightning: "mdi:weather-lightning",
+  "lightning-rainy": "mdi:weather-lightning-rainy",
+  partlycloudy: "mdi:weather-partly-cloudy",
+  pouring: "mdi:weather-pouring",
+  rainy: "mdi:weather-rainy",
+  snowy: "mdi:weather-snowy",
+  "snowy-rainy": "mdi:weather-snowy-rainy",
+  sunny: "mdi:weather-sunny",
+  windy: "mdi:weather-windy",
+  "windy-variant": "mdi:weather-windy-variant",
+};
+
+/** The icon of a weather condition; an unknown one gets a cloud with a question. */
+export function weatherIcon(condition: string | undefined): string {
+  return WEATHER_ICONS[condition ?? ""] ?? "mdi:weather-cloudy-alert";
+}
+
 /** Shown for a domain the table does not know. */
 export const FALLBACK_ICON = "mdi:bookmark";
 
@@ -65,11 +89,7 @@ function isActive(domain: string, state: string | undefined): boolean {
  * set in the entity registry, then the icon the integration sets as an
  * attribute, then a table by domain, state and device class.
  */
-export function stateIcon(
-  entityId: string,
-  stateObj?: HassEntity | null,
-  registryIcon?: string | null,
-): string {
+export function stateIcon(entityId: string, stateObj?: HassEntity | null, registryIcon?: string | null): string {
   if (registryIcon) return registryIcon;
 
   const attributeIcon = stateObj?.attributes.icon;
@@ -77,6 +97,7 @@ export function stateIcon(
 
   const domain = computeDomain(entityId);
   if (domain === "lock") return LOCK_ICONS[stateObj?.state ?? ""] ?? "mdi:lock";
+  if (domain === "weather") return weatherIcon(stateObj?.state);
 
   const deviceClass = stateObj?.attributes.device_class as string | undefined;
   const byDeviceClass: Record<string, IconPair> =

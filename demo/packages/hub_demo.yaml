@@ -248,6 +248,42 @@ template:
         state: "off"
         device_class: window
 
+    # Für den Wetter-Chip und die Wetter-Card: ein Winterwetter, das jede
+    # Stunde gleich ausfällt, mit Vorhersage für 24 Stunden und 7 Tage.
+    weather:
+      - name: Wetter
+        default_entity_id: weather.demo_wetter
+        unique_id: hub_demo_wetter
+        condition: "partlycloudy"
+        temperature: "{{ [1, 1, 0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 6, 7, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1][now().hour] }}"
+        temperature_unit: "°C"
+        humidity: "82"
+        wind_speed: "14"
+        wind_speed_unit: "km/h"
+        wind_bearing: "225"
+        forecast_hourly: >
+          {% set temps = [1, 1, 0, 0, 0, 1, 1, 2, 3, 4, 5, 6, 6, 7, 6, 5, 4, 3, 3, 2, 2, 2, 1, 1] %}
+          {% set start = now().replace(minute=0, second=0, microsecond=0) %}
+          {% set ns = namespace(steps=[]) %}
+          {% for i in range(24) %}
+            {% set at = start + timedelta(hours=i) %}
+            {% set night = at.hour < 8 or at.hour >= 17 %}
+            {% set condition = ('clear-night' if night else 'sunny') if at.hour % 6 < 3 else 'cloudy' %}
+            {% set ns.steps = ns.steps + [{'datetime': at.isoformat(), 'condition': condition,
+              'temperature': temps[at.hour], 'precipitation_probability': 10}] %}
+          {% endfor %}
+          {{ ns.steps }}
+        forecast_daily: >
+          {% set days = [('partlycloudy', 7, 0), ('rainy', 5, 2), ('snowy-rainy', 2, -1), ('snowy', 0, -4),
+            ('sunny', 1, -6), ('cloudy', 3, -2), ('fog', 2, -1)] %}
+          {% set today = now().replace(hour=12, minute=0, second=0, microsecond=0) %}
+          {% set ns = namespace(steps=[]) %}
+          {% for condition, high, low in days %}
+            {% set ns.steps = ns.steps + [{'datetime': (today + timedelta(days=loop.index0)).isoformat(),
+              'condition': condition, 'temperature': high, 'templow': low}] %}
+          {% endfor %}
+          {{ ns.steps }}
+
 light:
   - platform: group
     name: Alle Lichter Schlafzimmer

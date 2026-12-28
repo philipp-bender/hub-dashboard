@@ -14,4 +14,5 @@ import "./cards/switch-card/switch-card";
 import "./cards/cover-card/cover-card";
 import "./cards/media-card/media-card";
 import "./cards/lock-card/lock-card";
+import "./cards/weather-card/weather-card";
 import "./chips/hd-status-chips";

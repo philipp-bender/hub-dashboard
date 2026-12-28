@@ -264,6 +264,22 @@ const entities: Record<string, EntitySpec> = {
     state: "unlocked",
     attributes: { friendly_name: "Nebentür Garage", supported_features: 0 },
   },
+  // A weather service set in the Raum, which still gets no card there.
+  "weather.home": {
+    area_id: "outside",
+    state: "cloudy",
+    attributes: {
+      friendly_name: "Zuhause",
+      temperature: 3.2,
+      temperature_unit: "°C",
+      humidity: 86,
+      wind_speed: 14.4,
+      wind_speed_unit: "km/h",
+      wind_bearing: 225,
+      // Daily and hourly forecasts.
+      supported_features: 3,
+    },
+  },
 
   // Without a Raum.
   "light.unassigned_lamp": {

@@ -2,7 +2,7 @@
 
 Ein erfundenes Haus für die Dev-Instanz, damit Raumansichten, Schnellnavigation
 und Navigationsmenü echte Daten zeigen: drei Etagen, neun Räume, Szenen, Lichter,
-Schalter, Rollos, Schlösser, Medienplayer und Sensoren. Alle Entitäten sind Template-Entitäten,
+Schalter, Rollos, Schlösser, Medienplayer, Sensoren und ein Wetter. Alle Entitäten sind Template-Entitäten,
 die optimistisch schalten; Hardware braucht es nicht.
 
 | Etage        | Räume                                     |
@@ -29,7 +29,10 @@ Was es zeigt:
   verschwindet, bis die Steckdose wieder an ist
 - Status-Chips im Footer: Licht, Offen (Haustür offen, Badfenster zu), Klima
   mit der Spanne der Raumtemperaturen, Rollos, Schloss (Gartentor entriegelt),
-  Medien (das Radio)
+  Medien (das Radio), Wetter
+- Wetter: ein Template-Wetter mit Vorhersage für 24 Stunden und 7 Tage, das
+  jeden Tag gleich ausfällt. Gibt es weitere Wetter-Entitäten, zeigt der Chip
+  die erste nach Entitäts-ID, die Wetter meldet
 
 ## Einrichten
 

@@ -27,6 +27,8 @@ import "../cards/light-card/light-card";
 import "../cards/cover-card/cover-card";
 import "../cards/lock-card/lock-card";
 import "../cards/media-card/media-card";
+import "../cards/weather-card/weather-card";
+import { weatherIcon } from "../state-icon";
 
 /** The icon of a chip, also in the list of hidden chips. */
 export function chipIcon(chip: StatusChip): string {
@@ -43,11 +45,21 @@ export function chipIcon(chip: StatusChip): string {
       return chip.count ? "mdi:lock-open-variant" : "mdi:lock";
     case "media":
       return chip.count ? "mdi:music" : "mdi:music-off";
+    case "weather":
+      return weatherIcon(chip.condition);
   }
 }
 
-/** What a chip says, such as „3 Lichter an“ or „2 von 5 offen“. */
-export function chipLabel(chip: StatusChip, localize: LocalizeFunc, language?: string): string {
+/**
+ * What a chip says, such as „3 Lichter an“ or „2 von 5 offen“. `stateText`
+ * words the state of an entity as HA does, for the condition of the weather.
+ */
+export function chipLabel(
+  chip: StatusChip,
+  localize: LocalizeFunc,
+  language?: string,
+  stateText: (entity: string) => string = () => "",
+): string {
   const count = (key: string, value: number) =>
     localize(`chip.${chip.id}.${key}_${value === 1 ? "one" : "other"}`, { count: value });
   switch (chip.id) {
@@ -65,6 +77,13 @@ export function chipLabel(chip: StatusChip, localize: LocalizeFunc, language?: s
     case "media":
       if (chip.nowPlaying) return chip.nowPlaying;
       return chip.count ? count("count", chip.count) : localize("chip.media.none");
+    case "weather": {
+      const { temperature } = chip;
+      const degrees = temperature
+        ? formatTemperatureRange({ min: temperature.value, max: temperature.value, unit: temperature.unit }, language)
+        : "";
+      return [degrees, stateText(chip.entity) || chip.condition].filter(Boolean).join(" · ");
+    }
   }
 }
 
@@ -153,6 +172,12 @@ export class HdStatusChips extends LitElement {
     this._modal?.hideModal();
   }
 
+  /** The state of an entity as HA words it; empty while HA has none. */
+  private stateText(entity: string): string {
+    const stateObj = this._states?.get(entity);
+    return stateObj && this.hass ? this.hass.formatEntityState(stateObj) : "";
+  }
+
   private cardConfig(entity: string): HdCardConfig {
     let config = this._cardConfigs.get(entity);
     if (!config) {
@@ -178,7 +203,7 @@ export class HdStatusChips extends LitElement {
     return html`<div class="chip" data-chip=${chip.id}>
       <hd-base-button-card
         .icon=${chipIcon(chip)}
-        .label=${chipLabel(chip, localize, this.hass?.locale?.language)}
+        .label=${chipLabel(chip, localize, this.hass?.locale?.language, (entity) => this.stateText(entity))}
         title=${localize(`chip.${chip.id}.name`)}
         @click=${() => this._openChip(chip)}
       ></hd-base-button-card>
@@ -249,15 +274,21 @@ export class HdStatusChips extends LitElement {
       title=${chip ? localize(`chip.${chip.id}.title`) : ""}
       @modal-closed=${() => (this._open = undefined)}
     >
-      ${chip
-        ? html`<div class="entities">
-            ${repeat(
-              chip.entities,
-              (entity) => entity.entity,
-              (entity) => this.renderEntity(entity),
-            )}
-          </div>`
-        : nothing}
+      ${chip?.id === "weather"
+        ? html`<hd-weather-card
+            class="weather"
+            .hass=${this.hass}
+            .config=${this.cardConfig(chip.entity)}
+          ></hd-weather-card>`
+        : chip
+          ? html`<div class="entities">
+              ${repeat(
+                chip.entities,
+                (entity) => entity.entity,
+                (entity) => this.renderEntity(entity),
+              )}
+            </div>`
+          : nothing}
       ${chip?.id === "lights"
         ? html`<div slot="actions">
             <hd-base-button-card
@@ -365,6 +396,10 @@ export class HdStatusChips extends LitElement {
     .handle--right {
       bottom: -8px;
       right: 24px;
+    }
+
+    .weather {
+      max-width: 640px;
     }
 
     .entities {
