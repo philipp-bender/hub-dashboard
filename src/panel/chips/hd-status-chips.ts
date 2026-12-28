@@ -238,6 +238,7 @@ export class HdStatusChips extends LitElement {
     const next = chips[index + 1];
     return html`<div class="chip" data-chip=${chip.id}>
       <hd-base-button-card
+        nowrap
         .icon=${chipIcon(chip)}
         .label=${chipLabel(chip, localize, this.hass?.locale?.language, (entity) => this.stateText(entity))}
         title=${localize(`chip.${chip.id}.name`)}

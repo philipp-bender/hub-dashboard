@@ -628,7 +628,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         display: none;
       }
     }
-  `,t([ut({type:String})],ji.prototype,"label",void 0),t([ut({type:String})],ji.prototype,"subline",void 0),t([ut({type:String})],ji.prototype,"text",void 0),t([ut({type:Boolean})],ji.prototype,"active",void 0),t([ut({type:Boolean})],ji.prototype,"unavailable",void 0),t([ut({type:String})],ji.prototype,"icon",void 0),t([ut({type:Boolean})],ji.prototype,"chevron",void 0),t([ut({type:String})],ji.prototype,"chevronLabel",void 0),t([ut({type:String})],ji.prototype,"image",void 0),t([ut({type:Boolean})],ji.prototype,"locked",void 0),t([ut({type:Boolean})],ji.prototype,"editMode",void 0),t([vt(".base-action-card")],ji.prototype,"baseActionCardRef",void 0),t([vt(".base-action-card__actions")],ji.prototype,"actionRef",void 0),t([vt(".base-action-card__headline")],ji.prototype,"labelRef",void 0),ji=t([lt("hd-base-action-card")],ji);let Li=class extends at{constructor(){super(...arguments),this.label="",this.subline="",this.icon="",this.chevron=!1,this.wide=!1}render(){return V`
+  `,t([ut({type:String})],ji.prototype,"label",void 0),t([ut({type:String})],ji.prototype,"subline",void 0),t([ut({type:String})],ji.prototype,"text",void 0),t([ut({type:Boolean})],ji.prototype,"active",void 0),t([ut({type:Boolean})],ji.prototype,"unavailable",void 0),t([ut({type:String})],ji.prototype,"icon",void 0),t([ut({type:Boolean})],ji.prototype,"chevron",void 0),t([ut({type:String})],ji.prototype,"chevronLabel",void 0),t([ut({type:String})],ji.prototype,"image",void 0),t([ut({type:Boolean})],ji.prototype,"locked",void 0),t([ut({type:Boolean})],ji.prototype,"editMode",void 0),t([vt(".base-action-card")],ji.prototype,"baseActionCardRef",void 0),t([vt(".base-action-card__actions")],ji.prototype,"actionRef",void 0),t([vt(".base-action-card__headline")],ji.prototype,"labelRef",void 0),ji=t([lt("hd-base-action-card")],ji);let Li=class extends at{constructor(){super(...arguments),this.label="",this.subline="",this.icon="",this.chevron=!1,this.wide=!1,this.nowrap=!1}render(){return V`
       <button class="hd-base-button-card">
         <div class="hd-base-button-card__icon">
           <ha-icon .icon="${this.icon}"></ha-icon>
@@ -683,6 +683,12 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       flex-direction: column;
       flex: 1;
     }
+    :host([nowrap]) .hd-base-button-card__inner > * {
+      max-width: var(--hd-base-button-card-max-text-width, 240px);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
     .hd-base-button-card__subline {
       font-size: 0.875rem;
       opacity: 0.7;
@@ -692,7 +698,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       display: flex;
       align-items: center;
     }
-  `,t([ut({type:String})],Li.prototype,"label",void 0),t([ut({type:String})],Li.prototype,"subline",void 0),t([ut({type:String})],Li.prototype,"icon",void 0),t([ut({type:Boolean})],Li.prototype,"chevron",void 0),t([ut({type:Boolean,reflect:!0})],Li.prototype,"wide",void 0),Li=t([lt("hd-base-button-card")],Li);const Ni=(t,e)=>Bi(t.attributes,e),Bi=(t,e)=>0!=(t.supported_features&e),Fi=["hs","xy","rgb","rgbw","rgbww","color_temp","brightness","white"];let Ui=class extends at{constructor(){super(...arguments),this.value=0,this.unit="%",this.orientation="horizontal",this.flip=!1,this.min=0,this.max=100,this.size=200,this.height=64,this.step=1,this.tooltip=!1,this.disabled=!1,this.type="dimmable"}_onInput(t){const e=t.target.valueAsNumber;this.value=e,this.dispatchEvent(new CustomEvent("update",{detail:e}))}_onChange(t){const e=t.target.valueAsNumber;this.value=e,this.dispatchEvent(new CustomEvent("drag-end",{detail:e}))}render(){const t=["slider-input__input","vertical"===this.orientation?"slider-input__input--vertical":"",this.type?`slider-input__input--${this.type}`:"",this.flip?"slider-input__input--rtl":""].join(" "),e="vertical"===this.orientation?`height: ${this.size}px;`:`width: ${this.size}px;`;return V`
+  `,t([ut({type:String})],Li.prototype,"label",void 0),t([ut({type:String})],Li.prototype,"subline",void 0),t([ut({type:String})],Li.prototype,"icon",void 0),t([ut({type:Boolean})],Li.prototype,"chevron",void 0),t([ut({type:Boolean,reflect:!0})],Li.prototype,"wide",void 0),t([ut({type:Boolean,reflect:!0})],Li.prototype,"nowrap",void 0),Li=t([lt("hd-base-button-card")],Li);const Ni=(t,e)=>Bi(t.attributes,e),Bi=(t,e)=>0!=(t.supported_features&e),Fi=["hs","xy","rgb","rgbw","rgbww","color_temp","brightness","white"];let Ui=class extends at{constructor(){super(...arguments),this.value=0,this.unit="%",this.orientation="horizontal",this.flip=!1,this.min=0,this.max=100,this.size=200,this.height=64,this.step=1,this.tooltip=!1,this.disabled=!1,this.type="dimmable"}_onInput(t){const e=t.target.valueAsNumber;this.value=e,this.dispatchEvent(new CustomEvent("update",{detail:e}))}_onChange(t){const e=t.target.valueAsNumber;this.value=e,this.dispatchEvent(new CustomEvent("drag-end",{detail:e}))}render(){const t=["slider-input__input","vertical"===this.orientation?"slider-input__input--vertical":"",this.type?`slider-input__input--${this.type}`:"",this.flip?"slider-input__input--rtl":""].join(" "),e="vertical"===this.orientation?`height: ${this.size}px;`:`width: ${this.size}px;`;return V`
       <div class="slider-input">
         ${this.tooltip?V`<div class="slider-input__tooltip">${this.value}${this.unit}</div>`:null}
         <input
@@ -1499,6 +1505,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         <ha-icon icon=${e}></ha-icon>
       </button>`,r=i[e-1],s=i[e+1];return V`<div class="chip" data-chip=${t.id}>
       <hd-base-button-card
+        nowrap
         .icon=${bn(t)}
         .label=${function(t,e,i,n=(()=>"")){const o=(i,n)=>e(`chip.${t.id}.${i}_${1===n?"one":"other"}`,{count:n});switch(t.id){case"lights":case"openings":case"locks":return t.count?o("count",t.count):e(`chip.${t.id}.none`);case"climate":return t.heating?o("heating",t.heating):t.temperatures?Di(t.temperatures,i):e("chip.climate.none");case"covers":return t.open?e("chip.covers.count",{open:t.open,total:t.total}):e("chip.covers.none");case"media":return t.nowPlaying?t.nowPlaying:t.count?o("count",t.count):e("chip.media.none");case"weather":{const{temperature:e}=t;return[e?Di({min:e.value,max:e.value,unit:e.unit},i):"",n(t.entity)||t.condition].filter(Boolean).join(" · ")}}}(t,n,this.hass?.locale?.language,(t=>this.stateText(t)))}
         title=${n(`chip.${t.id}.name`)}

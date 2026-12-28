@@ -9,6 +9,8 @@ export class HdBaseButtonCard extends LitElement {
   @property({ type: Boolean }) chevron = false;
   /** Fills the width of its container, as in a grid of buttons. */
   @property({ type: Boolean, reflect: true }) wide = false;
+  /** Keeps label and subline on one line each, cutting long ones short with an ellipsis. */
+  @property({ type: Boolean, reflect: true }) nowrap = false;
 
   render() {
     return html`
@@ -70,6 +72,12 @@ export class HdBaseButtonCard extends LitElement {
       align-items: flex-start;
       flex-direction: column;
       flex: 1;
+    }
+    :host([nowrap]) .hd-base-button-card__inner > * {
+      max-width: var(--hd-base-button-card-max-text-width, 240px);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
     .hd-base-button-card__subline {
       font-size: 0.875rem;
