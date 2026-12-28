@@ -1,6 +1,15 @@
 import { LitElement, html, css } from "lit";
-import { customElement, property, query } from "lit/decorators.js";
+import { customElement, property, query, state } from "lit/decorators.js";
 
+/**
+ * The card every card builds on (spec section 8): icon, name, status line,
+ * active in yellow. It adapts to its size: at 2×1 the icon goes beside the
+ * labels, at 1×1 only the icon shows.
+ *
+ * Content in the `extra` slot enriches a larger card, such as the forecast
+ * of the Wetter-Card: beside the labels in a wide, low card, below them
+ * otherwise.
+ */
 @customElement("hd-base-action-card")
 export class HdBaseActionCard extends LitElement {
   @property({ type: String }) label = "";
@@ -20,6 +29,9 @@ export class HdBaseActionCard extends LitElement {
   @property({ type: String }) image = "";
   @property({ type: Boolean }) locked = false;
   @property({ type: Boolean }) editMode = false;
+
+  /** Whether something is in the `extra` slot. */
+  @state() private _hasExtra = false;
 
   @query(".base-action-card") baseActionCardRef?: HTMLDivElement;
   @query(".base-action-card__actions") actionRef?: HTMLDivElement;
@@ -49,7 +61,8 @@ export class HdBaseActionCard extends LitElement {
           ${this.chevron ? "base-action-card--chevron" : ""}
           ${this.editMode ? "base-action-card--edit-mode" : ""}
           ${this.unavailable && !this.editMode ? "base-action-card--unavailable" : ""}
-          ${this.image && !this.editMode ? "base-action-card--image" : ""}"
+          ${this.image && !this.editMode ? "base-action-card--image" : ""}
+          ${this._hasExtra ? "base-action-card--extra" : ""}"
         title=${this.label}
         @click=${this.handleClick}
       >
@@ -77,6 +90,13 @@ export class HdBaseActionCard extends LitElement {
                   </div>
                 `
               : null}
+          </div>
+          <div class="base-action-card__extra">
+            <slot
+              name="extra"
+              @slotchange=${(ev: Event) =>
+                (this._hasExtra = (ev.target as HTMLSlotElement).assignedElements().length > 0)}
+            ></slot>
           </div>
           ${this.chevron || this.editMode
             ? html`
@@ -253,6 +273,50 @@ export class HdBaseActionCard extends LitElement {
       background: none;
       cursor: pointer;
       z-index: 4;
+    }
+
+    .base-action-card__extra {
+      display: none;
+    }
+
+    /* With extra content the labels go to the top and the extra content fills the rest. */
+    .base-action-card--extra .base-action-card__inner {
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .base-action-card--extra .base-action-card__extra {
+      display: block;
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    /* A wide, low card (4×2) has the extra content beside the labels. */
+    @container (min-width: 280px) and (max-height: 200px) {
+      .base-action-card--extra .base-action-card__inner {
+        flex-direction: row;
+        align-items: center;
+      }
+      .base-action-card--extra .base-action-card__content {
+        flex: none;
+        width: 35%;
+      }
+    }
+
+    /* A large card (4×4) has the icon beside the labels, as at 2×1, so the extra content gets the height. */
+    @container (min-width: 280px) and (min-height: 280px) {
+      .base-action-card--extra .base-action-card__content {
+        flex-direction: row;
+        gap: 12px;
+        text-align: left;
+      }
+      .base-action-card--extra .base-action-card__icon {
+        flex: none;
+      }
     }
 
     /* Low cards (2×1): icon beside the labels. */

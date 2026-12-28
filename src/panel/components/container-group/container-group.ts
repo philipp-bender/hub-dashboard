@@ -98,6 +98,8 @@ export class HdContainerGroup extends LitElement {
           display: grid;
           grid-template-columns: repeat(var(--grid-columns), var(--grid-size));
           grid-template-rows: repeat(var(--grid-rows), var(--grid-size));
+          /* A card dragged larger than the grid gets cells of the same size. */
+          grid-auto-columns: var(--grid-size);
           height: 100%;
           gap: 12px;
         }

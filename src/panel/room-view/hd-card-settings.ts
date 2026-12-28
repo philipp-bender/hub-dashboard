@@ -1,12 +1,12 @@
 import { LitElement, css, html, nothing } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
-import { repeat } from "lit/directives/repeat.js";
 import type { HomeAssistant } from "../ha";
-import { CARD_SIZES, DEFAULT_CARD_SIZE, type CardSize, type Placement } from "../config/hub-config";
+import { DEFAULT_CARD_SIZE, type CardSize, type Placement } from "../config/hub-config";
 import { setupLocalize } from "../localize";
 import type { HdModal } from "../shared/modal/modal";
 import "../shared/modal/modal";
 import "../shared/text-field/text-field";
+import "../shared/icon-picker/icon-picker";
 
 /** MDI icons offered for a card; any other `mdi:` icon can be typed in. */
 export const ICON_CHOICES = [
@@ -60,13 +60,15 @@ export const ICON_CHOICES = [
   "mdi:motion-sensor",
 ];
 
-/** What the dialog edits: one card in one Raumansicht. */
+/** What the dialog edits: one card on one page. */
 export interface CardSettingsTarget {
   entity: string;
   placement: Placement;
   /** Name and icon of the automatic card, shown as placeholders. */
   defaultName: string;
   defaultIcon: string;
+  /** The sizes the card offers. */
+  sizes: readonly CardSize[];
 }
 
 export interface CardSettingsSave {
@@ -125,13 +127,6 @@ export class HdCardSettings extends LitElement {
     this.close();
   }
 
-  /** The offered icons, narrowed to those matching what was typed, unless it is a full icon already. */
-  private get _iconChoices(): string[] {
-    const query = this._icon.trim().toLowerCase().replace(/^mdi:/, "");
-    if (!query || ICON_CHOICES.includes(this._icon.trim())) return ICON_CHOICES;
-    return ICON_CHOICES.filter((icon) => icon.slice(4).includes(query));
-  }
-
   private get _hasPlacement(): boolean {
     const placement = this._target?.placement;
     return !!(placement?.name || placement?.icon || (placement?.size && placement.size !== DEFAULT_CARD_SIZE));
@@ -140,7 +135,6 @@ export class HdCardSettings extends LitElement {
   protected render() {
     const localize = setupLocalize(this.hass);
     const target = this._target;
-    const shownIcon = this._icon.trim() || target?.defaultIcon || "";
     const fieldTexts = {
       optional: localize("edit.optional"),
       moreInfo: localize("edit.more_info"),
@@ -167,40 +161,19 @@ export class HdCardSettings extends LitElement {
               @value-changed=${(ev: CustomEvent<string>) => (this._name = ev.detail)}
             ></hd-text-field>
 
-            <div class="settings__icon-row">
-              <ha-icon class="settings__preview" .icon=${shownIcon}></ha-icon>
-              <hd-text-field
-                .label=${localize("edit.icon")}
-                .value=${this._icon}
-                .placeholder=${target.defaultIcon}
-                .hint=${localize("edit.icon_hint")}
-                .translations=${fieldTexts}
-                with-clear
-                @value-changed=${(ev: CustomEvent<string>) => (this._icon = ev.detail)}
-              ></hd-text-field>
-            </div>
-            <div class="settings__icons" role="listbox" aria-label=${localize("edit.icon")}>
-              ${repeat(
-                this._iconChoices,
-                (icon) => icon,
-                (icon) =>
-                  html`<button
-                    type="button"
-                    role="option"
-                    class="choice ${this._icon.trim() === icon ? "choice--selected" : ""}"
-                    title=${icon}
-                    aria-label=${icon}
-                    aria-selected=${this._icon.trim() === icon ? "true" : "false"}
-                    @click=${() => (this._icon = icon)}
-                  >
-                    <ha-icon .icon=${icon}></ha-icon>
-                  </button>`,
-              )}
-            </div>
+            <hd-icon-picker
+              .label=${localize("edit.icon")}
+              .hint=${localize("edit.icon_hint")}
+              .value=${this._icon}
+              .placeholder=${target.defaultIcon}
+              .choices=${ICON_CHOICES}
+              .translations=${fieldTexts}
+              @value-changed=${(ev: CustomEvent<string>) => (this._icon = ev.detail)}
+            ></hd-icon-picker>
 
             <fieldset class="settings__sizes">
               <legend>${localize("edit.size")}</legend>
-              ${CARD_SIZES.map(
+              ${target.sizes.map(
                 (size) =>
                   html`<button
                     type="button"
@@ -237,57 +210,9 @@ export class HdCardSettings extends LitElement {
       opacity: 0.7;
     }
 
-    .settings__icon-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .settings__icon-row hd-text-field {
-      flex: 1;
-    }
-
-    .settings__preview {
-      flex: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      margin-top: 24px;
-      border-radius: 999px;
-      background-color: #363640;
-      --mdc-icon-size: 28px;
-    }
-
-    .settings__icons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      max-height: 200px;
-      overflow-y: auto;
-    }
-
-    .choice {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 2px solid transparent;
-      border-radius: 14px;
-      background-color: #363640;
-      color: #ffffff;
-      cursor: pointer;
-    }
-
-    .choice--selected {
-      border-color: #ffd300;
-    }
-
     .settings__sizes {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin: 0;
       padding: 0;

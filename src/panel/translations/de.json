@@ -105,7 +105,9 @@
   "navigation": {
     "other_rooms": "Weitere Räume",
     "lights_none": "Keine Lichter an",
-    "hidden": "Ausgeblendet"
+    "hidden": "Ausgeblendet",
+    "topic_pages": "Themenseiten",
+    "start_page": "Startseite"
   },
   "room_view": {
     "section": {
@@ -120,6 +122,21 @@
     "no_rooms": "Es gibt noch keine Räume. Lege in Home Assistant Bereiche an.",
     "empty": "In diesem Raum gibt es nichts anzuzeigen."
   },
+  "topic": {
+    "empty": "Diese Themenseite ist noch leer.",
+    "new_page": "Themenseite",
+    "page_settings": "Themenseite bearbeiten",
+    "as_start_page": "Als Startseite",
+    "icon_hint": "Ein MDI-Icon, z. B. mdi:fan. Leer lassen für das Standard-Icon.",
+    "section": "Section",
+    "new_section": "Neue Section",
+    "section_settings": "Section bearbeiten",
+    "create": "Anlegen",
+    "delete": "Löschen",
+    "delete_confirm": "Wirklich löschen",
+    "confirm_delete_page": "„{name}“ mit allen Sections und Cards löschen?",
+    "confirm_delete_section": "Section „{name}“ mit ihren Cards löschen?"
+  },
   "edit": {
     "title": "Bearbeiten",
     "edit": "Bearbeiten",
@@ -133,7 +150,7 @@
     "move_right": "Nach rechts",
     "hide_section": "Section ausblenden",
     "reset_order": "Standard-Reihenfolge",
-    "next_size": "Größe ändern",
+    "next_size": "Größe ändern: ziehen oder tippen",
     "card_settings": "Card-Einstellungen",
     "card_settings_scope": "Gilt nur für diese Seite.",
     "name": "Name",

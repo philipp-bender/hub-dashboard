@@ -5,11 +5,14 @@ import type { HassEntity } from "home-assistant-js-websocket";
 import { HomeAssistant, UNAVAILABLE } from "../../ha";
 import { setupLocalize } from "../../localize";
 import { stateIcon } from "../../state-icon";
+import type { CardSize } from "../../config/hub-config";
 
 export interface HdCardConfig {
   entity: string;
   name?: string;
   icon?: string;
+  /** The cells the card has in its section; without one it has as much room as it needs, as in a modal. */
+  size?: CardSize;
 }
 
 /**

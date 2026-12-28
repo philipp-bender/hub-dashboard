@@ -3,7 +3,11 @@
  * the automatically derived dashboard; every key is optional.
  */
 
-export type CardSize = "1x1" | "2x1" | "2x2";
+/**
+ * A card size in grid cells, wide by high. Which sizes a card offers depends
+ * on its kind (`cardSizes`); every card offers the default size 2×2.
+ */
+export type CardSize = "1x1" | "2x1" | "2x2" | "4x2" | "2x4" | "4x4";
 
 export interface Placement {
   size?: CardSize;
@@ -23,21 +27,43 @@ export interface RoomViewConfig {
   placements?: Record<string, Placement>;
 }
 
+/** A card on a free Themenseite, with its size, name and icon on that page. */
+export interface TopicItem extends Placement {
+  entity: string;
+}
+
+/** A section of a free Themenseite, named by the user. */
+export interface TopicSection {
+  id: string;
+  title: string;
+  items?: TopicItem[];
+}
+
+/** A free Themenseite (spec section 5): put together by the user, card by card. */
+export interface TopicPage {
+  id: string;
+  title: string;
+  icon?: string | null;
+  sections?: TopicSection[];
+}
+
 /** The user's changes to the navigation (spec section 6). */
 export interface NavigationConfig {
   /** Area ids of the Raumansichten left out of the Schnellnavigation and the Navigationsmenü. */
   hidden_rooms?: string[];
   /** Area ids per floor, keyed by floor id, `_none` for the Räume without a floor. */
   room_order?: Record<string, string[]>;
+  /** Ids of the Themenseiten in the order the user gave them; `energy` stands for the built-in one. */
   page_order?: string[];
 }
 
 export interface HubConfig {
   /** Raised by the backend on every save; a save must name the revision it is based on. */
   revision: number;
+  /** The Startseite as `topic:<id>`; without one the first Raumansicht opens first. */
   start_page?: string | null;
   room_views?: Record<string, RoomViewConfig>;
-  topic_pages?: unknown[];
+  topic_pages?: TopicPage[];
   energy_page?: { hidden?: boolean };
   navigation?: NavigationConfig;
   chips?: { order?: string[]; hidden?: string[] };
@@ -221,13 +247,7 @@ export function unhideSection(areaId: string, sectionId: string): ConfigUpdate {
   };
 }
 
-/**
- * Card sizes in grid cells, wide by high, in the order ⤡ steps through them.
- * A 1×1 card has room for its icon only.
- */
-export const CARD_SIZES: readonly CardSize[] = ["1x1", "2x1", "2x2"];
-
-/** The size of a card the user did not resize. */
+/** The size of a card the user did not resize; every card offers it. */
 export const DEFAULT_CARD_SIZE: CardSize = "2x2";
 
 /** Columns and rows a card of `size` takes in its section. */
@@ -236,9 +256,13 @@ export function cardSpan(size: CardSize = DEFAULT_CARD_SIZE): { columns: number;
   return { columns, rows };
 }
 
-/** The size after `size` that ⤡ switches to, starting over after the last (2×2 → 1×1 → 2×1 → 2×2). */
-export function nextCardSize(size: CardSize = DEFAULT_CARD_SIZE): CardSize {
-  return CARD_SIZES[(CARD_SIZES.indexOf(size) + 1) % CARD_SIZES.length];
+/**
+ * The size after `size` that ⤡ switches to among the sizes the card offers,
+ * starting over after the last (2×2 → 1×1 → 2×1 → 2×2). A size the card does
+ * not offer goes to the first.
+ */
+export function nextCardSize(size: CardSize = DEFAULT_CARD_SIZE, sizes: readonly CardSize[]): CardSize {
+  return sizes[(sizes.indexOf(size) + 1) % sizes.length];
 }
 
 /** Only the deviations of a placement: the default size, an empty name and an empty icon are left out. */
@@ -270,11 +294,19 @@ export function setPlacement(areaId: string, entityId: string, placement: Placem
   };
 }
 
-/** Switches a card to the next size (2×2 → 1×1 → 2×1 → 2×2); name and icon stay. */
-export function cycleCardSize(areaId: string, entityId: string): ConfigUpdate {
+/** Gives a card another size; name and icon stay. */
+export function resizeCard(areaId: string, entityId: string, size: CardSize): ConfigUpdate {
   return (config) => {
     const placement = roomViewConfig(config, areaId).placements?.[entityId] ?? {};
-    return setPlacement(areaId, entityId, { ...placement, size: nextCardSize(placement.size) })(config);
+    return setPlacement(areaId, entityId, { ...placement, size })(config);
+  };
+}
+
+/** Switches a card to the next of the sizes it offers; name and icon stay. */
+export function cycleCardSize(areaId: string, entityId: string, sizes: readonly CardSize[]): ConfigUpdate {
+  return (config) => {
+    const placement = roomViewConfig(config, areaId).placements?.[entityId] ?? {};
+    return resizeCard(areaId, entityId, nextCardSize(placement.size, sizes))(config);
   };
 }
 
@@ -378,5 +410,279 @@ export function moveRoom(floor: string, order: readonly string[], areaId: string
       ...navigation,
       room_order: { ...navigation.room_order, [floor]: keepAbsent(moved, navigation.room_order?.[floor]) },
     });
+  };
+}
+
+/** How `start_page` names a free Themenseite. */
+const TOPIC_START_PREFIX = "topic:";
+
+/** The id of the free Themenseite marked as Startseite, if there is one. */
+export function startTopicId(config: HubConfig | undefined): string | undefined {
+  const start = config?.start_page;
+  return start?.startsWith(TOPIC_START_PREFIX) ? start.slice(TOPIC_START_PREFIX.length) : undefined;
+}
+
+/**
+ * A new id, unlike every id in `taken`. `crypto.randomUUID` needs a secure
+ * context, which a Home Assistant reached over plain HTTP is not.
+ */
+export function newId(taken: Iterable<string> = []): string {
+  const used = new Set(taken);
+  for (;;) {
+    const bytes = crypto.getRandomValues(new Uint8Array(4));
+    const id = [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    if (!used.has(id)) return id;
+  }
+}
+
+export function topicPage(config: HubConfig | undefined, pageId: string): TopicPage | undefined {
+  return config?.topic_pages?.find((page) => page.id === pageId);
+}
+
+/** Replaces the free Themenseiten; without any, the key is left out. */
+function setTopicPages(config: HubConfig, pages: TopicPage[]): HubConfig {
+  return withoutEmpty({ ...config, topic_pages: pages }) as HubConfig;
+}
+
+/** Changes one free Themenseite; an unknown page leaves the configuration as it is. */
+function updateTopicPage(config: HubConfig, pageId: string, change: (page: TopicPage) => TopicPage): HubConfig {
+  const page = topicPage(config, pageId);
+  if (!page) return config;
+  const changed = change(page);
+  if (changed === page) return config;
+  return setTopicPages(
+    config,
+    config.topic_pages!.map((entry) => (entry.id === pageId ? (withoutEmpty(changed) as TopicPage) : entry)),
+  );
+}
+
+/** Name and icon of a free Themenseite; an empty icon is left out. */
+export interface TopicPageInfo {
+  title: string;
+  icon?: string | null;
+}
+
+function normalizeInfo({ title, icon }: TopicPageInfo): TopicPageInfo {
+  return withoutEmpty({ title: title.trim(), icon: icon?.trim() || undefined }) as TopicPageInfo;
+}
+
+/** Creates a free Themenseite without sections, after the others. */
+export function addTopicPage(pageId: string, info: TopicPageInfo): ConfigUpdate {
+  return (config) => {
+    if (topicPage(config, pageId)) return config;
+    return setTopicPages(config, [...(config.topic_pages ?? []), { id: pageId, ...normalizeInfo(info) }]);
+  };
+}
+
+/** Renames a free Themenseite and gives it another icon. */
+export function setTopicPageInfo(pageId: string, info: TopicPageInfo): ConfigUpdate {
+  return (config) =>
+    updateTopicPage(config, pageId, (page) => {
+      const { title, icon } = normalizeInfo(info);
+      if (page.title === title && (page.icon ?? undefined) === icon) return page;
+      return { ...page, title, icon };
+    });
+}
+
+/**
+ * Deletes a free Themenseite with its sections and cards. It leaves the
+ * order of the Themenseiten, and if it was the Startseite, the first
+ * Raumansicht opens first again.
+ */
+export function deleteTopicPage(pageId: string): ConfigUpdate {
+  return (config) => {
+    if (!topicPage(config, pageId)) return config;
+    const pages = setTopicPages(
+      config,
+      config.topic_pages!.filter((page) => page.id !== pageId),
+    );
+    const navigation = config.navigation ?? {};
+    const withoutOrder = setNavigation(pages, {
+      ...navigation,
+      page_order: navigation.page_order?.filter((id) => id !== pageId),
+    });
+    return startTopicId(config) === pageId ? setStartPage(undefined)(withoutOrder) : withoutOrder;
+  };
+}
+
+/** Marks a free Themenseite as Startseite, or, with `undefined`, none. */
+export function setStartPage(pageId: string | undefined): ConfigUpdate {
+  return (config) => {
+    if (startTopicId(config) === pageId && (pageId || !config.start_page)) return config;
+    if (pageId && !topicPage(config, pageId)) return config;
+    return withoutEmpty({
+      ...config,
+      start_page: pageId ? `${TOPIC_START_PREFIX}${pageId}` : undefined,
+    }) as HubConfig;
+  };
+}
+
+/**
+ * Moves a Themenseite to the place of another one in the navigation.
+ *
+ * `order` is the current order of the Themenseiten, as `NavigationTopicPage`
+ * lists give it. Ids it does not name, such as that of a page that is not
+ * there right now, are kept.
+ */
+export function moveTopicPage(order: readonly string[], pageId: string, targetId: string): ConfigUpdate {
+  return (config) => {
+    const moved = moveItem(order, pageId, targetId);
+    if (moved === order) return config;
+    const navigation = config.navigation ?? {};
+    return setNavigation(config, { ...navigation, page_order: keepAbsent(moved, navigation.page_order) });
+  };
+}
+
+/** Changes the sections of a free Themenseite; sections without cards stay. */
+function updateSections(
+  config: HubConfig,
+  pageId: string,
+  change: (sections: TopicSection[]) => TopicSection[],
+): HubConfig {
+  return updateTopicPage(config, pageId, (page) => {
+    const sections = page.sections ?? [];
+    const changed = change(sections);
+    return changed === sections ? page : { ...page, sections: changed };
+  });
+}
+
+/** Adds a named section at the end of a free Themenseite. */
+export function addTopicSection(pageId: string, sectionId: string, title: string): ConfigUpdate {
+  return (config) =>
+    updateSections(config, pageId, (sections) =>
+      sections.some((section) => section.id === sectionId)
+        ? sections
+        : [...sections, { id: sectionId, title: title.trim() }],
+    );
+}
+
+export function renameTopicSection(pageId: string, sectionId: string, title: string): ConfigUpdate {
+  return (config) =>
+    updateSections(config, pageId, (sections) => {
+      const trimmed = title.trim();
+      const section = sections.find((entry) => entry.id === sectionId);
+      if (!section || section.title === trimmed) return sections;
+      return sections.map((entry) => (entry.id === sectionId ? { ...entry, title: trimmed } : entry));
+    });
+}
+
+/** Deletes a section of a free Themenseite with its cards. */
+export function deleteTopicSection(pageId: string, sectionId: string): ConfigUpdate {
+  return (config) =>
+    updateSections(config, pageId, (sections) =>
+      sections.some((section) => section.id === sectionId)
+        ? sections.filter((section) => section.id !== sectionId)
+        : sections,
+    );
+}
+
+/** Moves a section of a free Themenseite to the place of another one. */
+export function moveTopicSection(pageId: string, sectionId: string, targetId: string): ConfigUpdate {
+  return (config) =>
+    updateSections(config, pageId, (sections) => {
+      const ids = sections.map((section) => section.id);
+      const moved = moveItem(ids, sectionId, targetId);
+      if (moved === ids) return sections;
+      return moved.map((id) => sections.find((section) => section.id === id)!);
+    });
+}
+
+/** Changes the cards of one section of a free Themenseite; a section without cards keeps no `items`. */
+function updateItems(
+  config: HubConfig,
+  pageId: string,
+  sectionId: string,
+  change: (items: TopicItem[]) => TopicItem[],
+): HubConfig {
+  return updateSections(config, pageId, (sections) => {
+    const section = sections.find((entry) => entry.id === sectionId);
+    if (!section) return sections;
+    const items = section.items ?? [];
+    const changed = change(items);
+    if (changed === items) return sections;
+    return sections.map((entry) =>
+      entry.id === sectionId ? (withoutEmpty({ ...entry, items: changed }) as TopicSection) : entry,
+    );
+  });
+}
+
+/** The section of a free Themenseite that holds an entity's card. */
+function sectionOf(config: HubConfig, pageId: string, entityId: string): TopicSection | undefined {
+  return topicPage(config, pageId)?.sections?.find((section) =>
+    section.items?.some((item) => item.entity === entityId),
+  );
+}
+
+/**
+ * Adds an entity's card at the end of a section of a free Themenseite. An
+ * entity has one card per page (spec section 4: size, name and icon hold per
+ * page and entity), so an entity the page shows already is left where it is.
+ */
+export function addTopicItem(pageId: string, sectionId: string, entityId: string): ConfigUpdate {
+  return (config) => {
+    if (sectionOf(config, pageId, entityId)) return config;
+    return updateItems(config, pageId, sectionId, (items) => [...items, { entity: entityId }]);
+  };
+}
+
+/** Takes an entity's card off a free Themenseite, with its size, name and icon. */
+export function removeTopicItem(pageId: string, entityId: string): ConfigUpdate {
+  return (config) => {
+    const section = sectionOf(config, pageId, entityId);
+    if (!section) return config;
+    return updateItems(config, pageId, section.id, (items) => items.filter((item) => item.entity !== entityId));
+  };
+}
+
+/**
+ * Moves a card of a free Themenseite to the place of another card of its
+ * section.
+ */
+export function moveTopicItem(pageId: string, entityId: string, targetId: string): ConfigUpdate {
+  return (config) => {
+    const section = sectionOf(config, pageId, entityId);
+    if (!section) return config;
+    return updateItems(config, pageId, section.id, (items) => {
+      const ids = items.map((item) => item.entity);
+      const moved = moveItem(ids, entityId, targetId);
+      if (moved === ids) return items;
+      return moved.map((id) => items.find((item) => item.entity === id)!);
+    });
+  };
+}
+
+/** The stored size, name and icon of a card on a free Themenseite. */
+export function topicPlacement(config: HubConfig | undefined, pageId: string, entityId: string): Placement {
+  const item = config && sectionOf(config, pageId, entityId)?.items?.find((entry) => entry.entity === entityId);
+  if (!item) return {};
+  const { entity: _entity, ...placement } = item;
+  return placement;
+}
+
+/** Replaces size, name and icon of a card on a free Themenseite; only deviations are stored. */
+export function setTopicPlacement(pageId: string, entityId: string, placement: Placement): ConfigUpdate {
+  return (config) => {
+    const section = sectionOf(config, pageId, entityId);
+    if (!section) return config;
+    const normalized = normalizePlacement(placement);
+    if (JSON.stringify(normalized) === JSON.stringify(normalizePlacement(topicPlacement(config, pageId, entityId)))) {
+      return config;
+    }
+    return updateItems(config, pageId, section.id, (items) =>
+      items.map((item) => (item.entity === entityId ? { entity: entityId, ...normalized } : item)),
+    );
+  };
+}
+
+/** Gives a card of a free Themenseite another size; name and icon stay. */
+export function resizeTopicCard(pageId: string, entityId: string, size: CardSize): ConfigUpdate {
+  return (config) => setTopicPlacement(pageId, entityId, { ...topicPlacement(config, pageId, entityId), size })(config);
+}
+
+/** Switches a card of a free Themenseite to the next of the sizes it offers; name and icon stay. */
+export function cycleTopicCardSize(pageId: string, entityId: string, sizes: readonly CardSize[]): ConfigUpdate {
+  return (config) => {
+    const placement = topicPlacement(config, pageId, entityId);
+    return resizeTopicCard(pageId, entityId, nextCardSize(placement.size, sizes))(config);
   };
 }

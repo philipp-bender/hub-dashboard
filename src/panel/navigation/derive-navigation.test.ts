@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { HassEntity } from "home-assistant-js-websocket";
-import { deriveNavigation, firstRoom, lightsOnByArea, NO_FLOOR, shownNavigation } from "./derive-navigation";
+import {
+  deriveNavigation,
+  deriveTopicNavigation,
+  firstRoom,
+  lightsOnByArea,
+  NO_FLOOR,
+  shownNavigation,
+} from "./derive-navigation";
+import { DEFAULT_TOPIC_ICON } from "../topic-page/derive-topic-page";
 import { ConfigUpdate, hideRoom, HubConfig, moveRoom, unhideRoom } from "../config/hub-config";
 import { floors, house } from "../room-view/fixtures/house";
 
@@ -187,5 +195,27 @@ describe("lightsOnByArea", () => {
     // Wohnzimmer: the ceiling light, not the group of its lights.
     // Küche: the group, because its members are hidden in HA.
     expect(lightsOnByArea(registries, lightsOn(registries.states))).toEqual({ living_room: 1, kitchen: 1 });
+  });
+});
+
+describe("deriveTopicNavigation", () => {
+  it("lists the free Themenseiten in the stored order, new ones after it, and marks the Startseite", () => {
+    expect(
+      deriveTopicNavigation({
+        revision: 1,
+        start_page: "topic:b",
+        topic_pages: [
+          { id: "a", title: "Automation" },
+          { id: "b", title: "Heizung", icon: "mdi:radiator" },
+          { id: "c", title: "Lüftung" },
+        ],
+        navigation: { page_order: ["energy", "b", "a"] },
+      }),
+    ).toEqual([
+      { id: "b", title: "Heizung", icon: "mdi:radiator", start: true },
+      { id: "a", title: "Automation", icon: DEFAULT_TOPIC_ICON, start: false },
+      { id: "c", title: "Lüftung", icon: DEFAULT_TOPIC_ICON, start: false },
+    ]);
+    expect(deriveTopicNavigation(undefined)).toEqual([]);
   });
 });
