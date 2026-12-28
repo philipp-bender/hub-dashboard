@@ -89,6 +89,8 @@ export const ROOMS = [
       "cover.demo_garten_markise",
       "cover.demo_garten_garagentor",
       "lock.demo_garten_gartentor",
+      "switch.demo_garten_wetterdienst",
+      "switch.demo_garten_wetterstation",
     ],
   },
 ];
@@ -111,6 +113,8 @@ export const START_STATES = [
   ["lock", "lock", { entity_id: "lock.demo_flur_haustuer" }],
   ["lock", "unlock", { entity_id: "lock.demo_garten_gartentor" }],
   ["switch", "turn_on", { entity_id: "switch.demo_kueche_radio_steckdose" }],
+  ["switch", "turn_on", { entity_id: "switch.demo_garten_wetterdienst" }],
+  ["switch", "turn_on", { entity_id: "switch.demo_garten_wetterstation" }],
   ["media_player", "media_play", { entity_id: "media_player.demo_kueche_radio" }],
   ["media_player", "volume_set", { entity_id: "media_player.demo_kueche_radio", volume_level: 0.4 }],
   ["media_player", "turn_on", { entity_id: "media_player.demo_wohnzimmer_fernseher" }],

@@ -38,6 +38,7 @@ describe("addableEntities", () => {
     const entities = offered("office").flatMap((group) => group.entities.map((entity) => entity.entity));
     expect(entities).not.toContain("sensor.basement_humidity");
     expect(entities).not.toContain("cover.garage_door");
+    expect(entities).not.toContain("weather.home");
     expect(entities).toContain("cover.terrace_awning");
     expect(entities).toContain("light.unassigned_lamp");
     expect(entities).toContain("switch.no_device");

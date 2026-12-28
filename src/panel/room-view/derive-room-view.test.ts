@@ -347,6 +347,11 @@ describe("deriveRoomView", () => {
     expect(cards(deriveRoomView(registries, "living_room")).media).toEqual(["media_player.living_room_tv"]);
   });
 
+  it("gives weather entities no card, not even in the Raum they are set in", () => {
+    const view = deriveRoomView(house(), "outside");
+    expect(view?.sections.flatMap((section) => section.cards.map((card) => card.entity))).not.toContain("weather.home");
+  });
+
   it("keeps unavailable entities and entities without a state", () => {
     expect(cards(deriveRoomView(house(), "living_room")).lights).toContain("switch.living_room_christmas_tree");
     expect(cards(deriveRoomView(house(), "bathroom")).lights).toContain("light.bathroom_mirror");

@@ -50,10 +50,14 @@ describe("stateIcon", () => {
     expect(stateIcon("lock.a", entity("lock.a", "unavailable"))).toBe("mdi:lock");
   });
 
+  it("follows the condition of weather entities", () => {
+    expect(stateIcon("weather.home", entity("weather.home", "sunny"))).toBe("mdi:weather-sunny");
+    expect(stateIcon("weather.home", entity("weather.home", "clear-night"))).toBe("mdi:weather-night");
+    expect(stateIcon("weather.home", entity("weather.home", "unavailable"))).toBe("mdi:weather-cloudy-alert");
+  });
+
   it("uses the device class of switches and covers", () => {
-    expect(stateIcon("switch.a", entity("switch.a", "off", { device_class: "outlet" }))).toBe(
-      "mdi:power-plug-off",
-    );
+    expect(stateIcon("switch.a", entity("switch.a", "off", { device_class: "outlet" }))).toBe("mdi:power-plug-off");
     expect(stateIcon("cover.a", entity("cover.a", "open", { device_class: "shutter" }))).toBe(
       "mdi:window-shutter-open",
     );
@@ -72,9 +76,7 @@ describe("stateIcon", () => {
   });
 
   it("falls back to the domain for an unknown device class", () => {
-    expect(stateIcon("cover.a", entity("cover.a", "closed", { device_class: "something" }))).toBe(
-      "mdi:window-closed",
-    );
+    expect(stateIcon("cover.a", entity("cover.a", "closed", { device_class: "something" }))).toBe("mdi:window-closed");
   });
 
   it("shows the inactive icon for unavailable entities and those without a state", () => {

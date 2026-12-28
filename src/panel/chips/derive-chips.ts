@@ -4,10 +4,10 @@ import { isActive } from "../ha/data/entity";
 import { cardFor, isShownAutomatically, type Registries } from "../room-view/derive-room-view";
 
 /** Chip ids, also the keys stored in the configuration (spec section 10). */
-export type ChipId = "lights" | "openings" | "climate" | "covers" | "locks" | "media";
+export type ChipId = "lights" | "openings" | "climate" | "covers" | "locks" | "media" | "weather";
 
 /** The order of the chips the user did not sort (spec section 7). */
-export const CHIP_ORDER: readonly ChipId[] = ["lights", "openings", "climate", "covers", "locks", "media"];
+export const CHIP_ORDER: readonly ChipId[] = ["lights", "openings", "climate", "covers", "locks", "media", "weather"];
 
 /** Device classes of binary sensors the Offen chip counts. */
 const OPENING_CLASSES = ["door", "window", "opening", "garage_door"];
@@ -20,7 +20,7 @@ export interface ChipEntity {
 }
 
 interface ChipBase {
-  /** Whether the chip has something to say; one without is hidden, except Klima. */
+  /** Whether the chip has something to say; one without is hidden, except Klima and Wetter. */
   reports: boolean;
   /** The affected entities, as the modal shows them. */
   entities: ChipEntity[];
@@ -66,7 +66,17 @@ export interface MediaChip extends ChipBase {
   nowPlaying?: string;
 }
 
-export type StatusChip = LightsChip | OpeningsChip | ClimateChip | CoversChip | LocksChip | MediaChip;
+export interface WeatherChip extends ChipBase {
+  id: "weather";
+  /** The weather entity the chip shows. */
+  entity: string;
+  /** Its state: the condition, such as `sunny`, or `unavailable`. */
+  condition: string;
+  /** The current temperature, if the entity reports one. */
+  temperature?: { value: number; unit: string };
+}
+
+export type StatusChip = LightsChip | OpeningsChip | ClimateChip | CoversChip | LocksChip | MediaChip | WeatherChip;
 
 export interface StatusChips {
   /** Chips with matching entities that the user did not hide, in order. */
@@ -232,6 +242,28 @@ function mediaChip(states: HassEntity[]): MediaChip | undefined {
   };
 }
 
+/** States of a weather entity that tell nothing about the weather. */
+const NO_WEATHER_STATES = ["unavailable", "unknown"];
+
+/**
+ * The weather entity the chip shows: of several, the first by entity id that
+ * reports the weather, otherwise the first by entity id. It always shows.
+ */
+function weatherChip(states: HassEntity[]): WeatherChip | undefined {
+  const entities = ofDomain(states, "weather").sort((a, b) => a.entity_id.localeCompare(b.entity_id));
+  const stateObj = entities.find((candidate) => !NO_WEATHER_STATES.includes(candidate.state)) ?? entities[0];
+  if (!stateObj) return undefined;
+  const value = NO_WEATHER_STATES.includes(stateObj.state) ? undefined : temperatureOf(stateObj, "temperature");
+  return {
+    id: "weather",
+    entity: stateObj.entity_id,
+    condition: stateObj.state,
+    ...(value !== undefined ? { temperature: { value, unit: stateObj.attributes.temperature_unit ?? "" } } : {}),
+    reports: true,
+    entities: [toChipEntity(stateObj)],
+  };
+}
+
 /** `CHIP_ORDER` in the stored order: the ids it names first, then the rest. Unknown ids are skipped. */
 export function chipOrder(stored: readonly string[] = []): ChipId[] {
   const named = stored.filter((id): id is ChipId => (CHIP_ORDER as readonly string[]).includes(id));
@@ -249,6 +281,7 @@ export function chipOrder(stored: readonly string[] = []): ChipId[] {
  * - Rollos: open covers of all those that get a Rollo card.
  * - Schloss: locks that are not locked.
  * - Medien: media players that are playing, and what plays if it is one.
+ * - Wetter: the current temperature and condition of a weather entity.
  *
  * A chip exists only if there are matching entities. A group helper is not
  * counted when its members are. `stored` holds the user's order and hidden
@@ -263,6 +296,7 @@ export function deriveChips(registries: Registries, stored: { order?: string[]; 
     covers: coversChip(states),
     locks: locksChip(states),
     media: mediaChip(states),
+    weather: weatherChip(states),
   };
   const order = chipOrder(stored.order);
   const existing = order.map((id) => chips[id]).filter((chip): chip is StatusChip => !!chip);
@@ -286,4 +320,4 @@ export function formatTemperatureRange(
 }
 
 /** Domains whose states the chips read; a change to any other entity leaves them as they are. */
-export const CHIP_DOMAINS = ["light", "binary_sensor", "climate", "cover", "lock", "media_player", "sensor"];
+export const CHIP_DOMAINS = ["light", "binary_sensor", "climate", "cover", "lock", "media_player", "sensor", "weather"];

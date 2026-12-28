@@ -27,6 +27,8 @@ import "../cards/light-card/light-card";
 import "../cards/cover-card/cover-card";
 import "../cards/lock-card/lock-card";
 import "../cards/media-card/media-card";
+import "../cards/weather-card/weather-card";
+import { weatherIcon } from "../state-icon";
 
 /** The icon of a chip, also in the list of hidden chips. */
 export function chipIcon(chip: StatusChip): string {
@@ -43,11 +45,21 @@ export function chipIcon(chip: StatusChip): string {
       return chip.count ? "mdi:lock-open-variant" : "mdi:lock";
     case "media":
       return chip.count ? "mdi:music" : "mdi:music-off";
+    case "weather":
+      return weatherIcon(chip.condition);
   }
 }
 
-/** What a chip says, such as „3 Lichter an“ or „2 von 5 offen“. */
-export function chipLabel(chip: StatusChip, localize: LocalizeFunc, language?: string): string {
+/**
+ * What a chip says below its name, such as „3 Lichter an“ or „2 von 5 offen“. `stateText`
+ * words the state of an entity as HA does, for the condition of the weather.
+ */
+export function chipLabel(
+  chip: StatusChip,
+  localize: LocalizeFunc,
+  language?: string,
+  stateText: (entity: string) => string = () => "",
+): string {
   const count = (key: string, value: number) =>
     localize(`chip.${chip.id}.${key}_${value === 1 ? "one" : "other"}`, { count: value });
   switch (chip.id) {
@@ -65,6 +77,13 @@ export function chipLabel(chip: StatusChip, localize: LocalizeFunc, language?: s
     case "media":
       if (chip.nowPlaying) return chip.nowPlaying;
       return chip.count ? count("count", chip.count) : localize("chip.media.none");
+    case "weather": {
+      const { temperature } = chip;
+      const degrees = temperature
+        ? formatTemperatureRange({ min: temperature.value, max: temperature.value, unit: temperature.unit }, language)
+        : "";
+      return [degrees, stateText(chip.entity) || chip.condition].filter(Boolean).join(" · ");
+    }
   }
 }
 
@@ -80,6 +99,9 @@ const OPENING_ICONS: Record<string, string> = {
  * house. Tapping one opens a modal with the affected entities as cards. In
  * the Bearbeitungsmodus every chip that exists is shown, with handles to
  * hide it and to move it left or right.
+ *
+ * When the chips do not fit, they scroll sideways, also with the mouse wheel;
+ * an edge with chips beyond it fades out.
  */
 @customElement("hd-status-chips")
 export class HdStatusChips extends LitElement {
@@ -104,6 +126,38 @@ export class HdStatusChips extends LitElement {
   /** Card configs stay the same objects, so cards only update when their entity changes. */
   private _cardConfigs = new Map<string, HdCardConfig>();
 
+  private _resizeObserver = new ResizeObserver(() => this._updateFades());
+
+  constructor() {
+    super();
+    this.addEventListener("scroll", () => this._updateFades(), { passive: true });
+    this.addEventListener("wheel", (event) => this._scrollByWheel(event));
+  }
+
+  public connectedCallback() {
+    super.connectedCallback();
+    this._resizeObserver.observe(this);
+  }
+
+  public disconnectedCallback() {
+    super.disconnectedCallback();
+    this._resizeObserver.disconnect();
+  }
+
+  /** Marks the edges with chips beyond them, to fade them out. */
+  private _updateFades() {
+    const max = this.scrollWidth - this.clientWidth;
+    this.toggleAttribute("fade-start", this.scrollLeft > 1);
+    this.toggleAttribute("fade-end", this.scrollLeft < max - 1);
+  }
+
+  /** A mouse wheel turned up or down scrolls the chips sideways, while they overflow. */
+  private _scrollByWheel(event: WheelEvent) {
+    if (this.scrollWidth <= this.clientWidth || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    this.scrollLeft += event.deltaY;
+  }
+
   protected willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
     if (!this.hass || !this._states) {
@@ -125,6 +179,7 @@ export class HdStatusChips extends LitElement {
 
   protected updated(changed: PropertyValues<this>) {
     super.updated(changed);
+    this._updateFades();
     // A chip that is gone or hidden takes its modal with it.
     if (this._open && !this.visibleChips.some((chip) => chip.id === this._open)) this._modal?.hideModal();
     if (changed.has("editMode") && this.editMode) this._modal?.hideModal();
@@ -153,6 +208,12 @@ export class HdStatusChips extends LitElement {
     this._modal?.hideModal();
   }
 
+  /** The state of an entity as HA words it; empty while HA has none. */
+  private stateText(entity: string): string {
+    const stateObj = this._states?.get(entity);
+    return stateObj && this.hass ? this.hass.formatEntityState(stateObj) : "";
+  }
+
   private cardConfig(entity: string): HdCardConfig {
     let config = this._cardConfigs.get(entity);
     if (!config) {
@@ -175,11 +236,15 @@ export class HdStatusChips extends LitElement {
       </button>`;
     const previous = chips[index - 1];
     const next = chips[index + 1];
+    const name = localize(`chip.${chip.id}.name`);
+    const status = chipLabel(chip, localize, this.hass?.locale?.language, (entity) => this.stateText(entity));
     return html`<div class="chip" data-chip=${chip.id}>
       <hd-base-button-card
+        nowrap
         .icon=${chipIcon(chip)}
-        .label=${chipLabel(chip, localize, this.hass?.locale?.language)}
-        title=${localize(`chip.${chip.id}.name`)}
+        .label=${name}
+        .subline=${status}
+        title=${`${name}: ${status}`}
         @click=${() => this._openChip(chip)}
       ></hd-base-button-card>
       ${this.editMode
@@ -249,15 +314,21 @@ export class HdStatusChips extends LitElement {
       title=${chip ? localize(`chip.${chip.id}.title`) : ""}
       @modal-closed=${() => (this._open = undefined)}
     >
-      ${chip
-        ? html`<div class="entities">
-            ${repeat(
-              chip.entities,
-              (entity) => entity.entity,
-              (entity) => this.renderEntity(entity),
-            )}
-          </div>`
-        : nothing}
+      ${chip?.id === "weather"
+        ? html`<hd-weather-card
+            class="weather"
+            .hass=${this.hass}
+            .config=${this.cardConfig(chip.entity)}
+          ></hd-weather-card>`
+        : chip
+          ? html`<div class="entities">
+              ${repeat(
+                chip.entities,
+                (entity) => entity.entity,
+                (entity) => this.renderEntity(entity),
+              )}
+            </div>`
+          : nothing}
       ${chip?.id === "lights"
         ? html`<div slot="actions">
             <hd-base-button-card
@@ -289,10 +360,35 @@ export class HdStatusChips extends LitElement {
       align-items: center;
       gap: 20px;
       min-width: 0;
+      /* Room for the handles of the Bearbeitungsmodus, which stick out of the chips. */
+      padding: 10px;
+      margin: -10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      --fade: 48px;
+    }
+
+    :host::-webkit-scrollbar {
+      display: none;
+    }
+
+    :host([fade-start]) {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+    }
+
+    :host([fade-end]) {
+      mask-image: linear-gradient(to left, transparent, #000 var(--fade));
+    }
+
+    :host([fade-start][fade-end]) {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
     }
 
     .chip {
       position: relative;
+      flex: none;
     }
 
     :host([edit-mode]) .chip {
@@ -365,6 +461,10 @@ export class HdStatusChips extends LitElement {
     .handle--right {
       bottom: -8px;
       right: 24px;
+    }
+
+    .weather {
+      max-width: 640px;
     }
 
     .entities {

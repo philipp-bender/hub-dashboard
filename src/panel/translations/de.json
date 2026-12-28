@@ -45,6 +45,13 @@
       "cancel": "Abbrechen",
       "confirm_unlock": "{name} entriegeln?",
       "confirm_open": "{name} öffnen?"
+    },
+    "weather": {
+      "wind": "Wind",
+      "humidity": "Luftfeuchte",
+      "hours": "Nächste 12 Stunden",
+      "days": "Nächste 5 Tage",
+      "today": "Heute"
     }
   },
   "chip": {
@@ -89,6 +96,10 @@
       "count_one": "1 spielt",
       "count_other": "{count} spielen",
       "none": "Nichts läuft"
+    },
+    "weather": {
+      "name": "Wetter",
+      "title": "Wetter"
     }
   },
   "navigation": {

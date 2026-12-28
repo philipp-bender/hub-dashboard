@@ -2,7 +2,7 @@
 
 Ein erfundenes Haus für die Dev-Instanz, damit Raumansichten, Schnellnavigation
 und Navigationsmenü echte Daten zeigen: drei Etagen, neun Räume, Szenen, Lichter,
-Schalter, Rollos, Schlösser, Medienplayer und Sensoren. Alle Entitäten sind Template-Entitäten,
+Schalter, Rollos, Schlösser, Medienplayer, Sensoren und ein Wetter. Alle Entitäten sind Template-Entitäten,
 die optimistisch schalten; Hardware braucht es nicht.
 
 | Etage        | Räume                                     |
@@ -29,7 +29,16 @@ Was es zeigt:
   verschwindet, bis die Steckdose wieder an ist
 - Status-Chips im Footer: Licht, Offen (Haustür offen, Badfenster zu), Klima
   mit der Spanne der Raumtemperaturen, Rollos, Schloss (Gartentor entriegelt),
-  Medien (das Radio)
+  Medien (das Radio), Wetter
+- Wetter: Der Wetterdienst hat Wind und eine Vorhersage für 24 Stunden und 7
+  Tage, die Wetterstation keinen Wind und nur eine Vorhersage für Tag und
+  Nacht. Beide hängen an Schaltern im Garten:
+  - Wetterdienst aus: Der Chip weicht auf die Wetterstation aus, deren Card
+    keine Stunden und keinen Wind zeigt und die Tage aus der Tag-und-Nacht-Vorhersage nimmt
+  - beide aus: Der Chip bleibt stehen und meldet „Nicht verfügbar“, die Card
+    ist ausgegraut. Hat die Instanz weitere Wetter-Entitäten, etwa aus der
+    Integration `demo`, zeigt er stattdessen die erste davon
+- Status-Chips, die nicht in den Footer passen, scrollen seitwärts
 
 ## Einrichten
 

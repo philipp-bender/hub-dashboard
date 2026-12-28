@@ -45,6 +45,13 @@
       "cancel": "Cancel",
       "confirm_unlock": "Unlock {name}?",
       "confirm_open": "Open {name}?"
+    },
+    "weather": {
+      "wind": "Wind",
+      "humidity": "Humidity",
+      "hours": "Next 12 hours",
+      "days": "Next 5 days",
+      "today": "Today"
     }
   },
   "chip": {
@@ -89,6 +96,10 @@
       "count_one": "1 playing",
       "count_other": "{count} playing",
       "none": "Nothing playing"
+    },
+    "weather": {
+      "name": "Weather",
+      "title": "Weather"
     }
   },
   "navigation": {
