@@ -1,0 +1,116 @@
+# Energie für das Demo-Haus: eine PV-Anlage, eine Batterie und der Netzanschluss.
+# Die Leistungen folgen der Uhrzeit: Die Sonne scheint von 6 bis 20 Uhr, das
+# Haus braucht zwischen 400 und 1100 W. Überschuss lädt die Batterie bis 2 kW,
+# der Rest geht ins Netz; fehlt Leistung, entlädt die Batterie bis 1,5 kW, und
+# den Rest liefert das Netz. Die Zähler in kWh integrieren die Leistungen, also
+# zeigen die Tageswerte erst etwas, nachdem HA einige Minuten lief.
+# `npm run demo:setup` trägt alles in die Energieeinstellungen ein.
+
+template:
+  - sensor:
+      - name: PV-Leistung
+        default_entity_id: sensor.demo_pv_leistung
+        unique_id: hub_demo_pv_leistung
+        unit_of_measurement: W
+        device_class: power
+        state_class: measurement
+        state: >
+          {% set hour = now().hour + now().minute / 60 %}
+          {{ [0, sin(pi * (hour - 6) / 14) * 4200] | max | round(0) }}
+      - name: Hausverbrauch
+        default_entity_id: sensor.demo_haus_leistung
+        unique_id: hub_demo_haus_leistung
+        unit_of_measurement: W
+        device_class: power
+        state_class: measurement
+        state: "{{ 400 + (now().minute * 37) % 700 }}"
+      # Positiv beim Entladen, negativ beim Laden.
+      - name: Batterie-Leistung
+        default_entity_id: sensor.demo_batterie_leistung
+        unique_id: hub_demo_batterie_leistung
+        unit_of_measurement: W
+        device_class: power
+        state_class: measurement
+        state: >
+          {% set balance = states('sensor.demo_haus_leistung') | float(0) - states('sensor.demo_pv_leistung') | float(0) %}
+          {{ ([[balance, 1500] | min, -2000] | max) | round(0) }}
+      # Positiv beim Bezug, negativ bei der Einspeisung; in kW, damit die Umrechnung zu sehen ist.
+      - name: Netz-Leistung
+        default_entity_id: sensor.demo_netz_leistung
+        unique_id: hub_demo_netz_leistung
+        unit_of_measurement: kW
+        device_class: power
+        state_class: measurement
+        state: >
+          {% set home = states('sensor.demo_haus_leistung') | float(0) %}
+          {% set pv = states('sensor.demo_pv_leistung') | float(0) %}
+          {% set battery = states('sensor.demo_batterie_leistung') | float(0) %}
+          {{ ((home - pv - battery) / 1000) | round(3) }}
+
+      # Die Richtungen einzeln, für die Zähler.
+      - name: Netzbezug-Leistung
+        default_entity_id: sensor.demo_netzbezug_leistung
+        unique_id: hub_demo_netzbezug_leistung
+        unit_of_measurement: W
+        device_class: power
+        state: "{{ [states('sensor.demo_netz_leistung') | float(0) * 1000, 0] | max }}"
+      - name: Einspeise-Leistung
+        default_entity_id: sensor.demo_einspeise_leistung
+        unique_id: hub_demo_einspeise_leistung
+        unit_of_measurement: W
+        device_class: power
+        state: "{{ [states('sensor.demo_netz_leistung') | float(0) * -1000, 0] | max }}"
+      - name: Batterie-Entladeleistung
+        default_entity_id: sensor.demo_batterie_entladeleistung
+        unique_id: hub_demo_batterie_entladeleistung
+        unit_of_measurement: W
+        device_class: power
+        state: "{{ [states('sensor.demo_batterie_leistung') | float(0), 0] | max }}"
+      - name: Batterie-Ladeleistung
+        default_entity_id: sensor.demo_batterie_ladeleistung
+        unique_id: hub_demo_batterie_ladeleistung
+        unit_of_measurement: W
+        device_class: power
+        state: "{{ [states('sensor.demo_batterie_leistung') | float(0) * -1, 0] | max }}"
+
+sensor:
+  - platform: integration
+    name: Netzbezug
+    unique_id: hub_demo_netzbezug
+    source: sensor.demo_netzbezug_leistung
+    unit_prefix: k
+    round: 3
+    max_sub_interval:
+      minutes: 1
+  - platform: integration
+    name: Einspeisung
+    unique_id: hub_demo_einspeisung
+    source: sensor.demo_einspeise_leistung
+    unit_prefix: k
+    round: 3
+    max_sub_interval:
+      minutes: 1
+  - platform: integration
+    name: PV-Ertrag
+    unique_id: hub_demo_pv_ertrag
+    source: sensor.demo_pv_leistung
+    unit_prefix: k
+    round: 3
+    max_sub_interval:
+      minutes: 1
+  - platform: integration
+    name: Batterie entladen
+    unique_id: hub_demo_batterie_entladen
+    source: sensor.demo_batterie_entladeleistung
+    unit_prefix: k
+    round: 3
+    max_sub_interval:
+      minutes: 1
+  - platform: integration
+    name: Batterie geladen
+    unique_id: hub_demo_batterie_geladen
+    source: sensor.demo_batterie_ladeleistung
+    unit_prefix: k
+    round: 3
+    max_sub_interval:
+      minutes: 1

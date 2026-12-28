@@ -6,7 +6,9 @@ import {
   firstRoom,
   lightsOnByArea,
   NO_FLOOR,
+  ENERGY_PAGE_ICON,
   shownNavigation,
+  shownTopicPages,
 } from "./derive-navigation";
 import { DEFAULT_TOPIC_ICON } from "../topic-page/derive-topic-page";
 import { ConfigUpdate, hideRoom, HubConfig, moveRoom, unhideRoom } from "../config/hub-config";
@@ -212,10 +214,46 @@ describe("deriveTopicNavigation", () => {
         navigation: { page_order: ["energy", "b", "a"] },
       }),
     ).toEqual([
-      { id: "b", title: "Heizung", icon: "mdi:radiator", start: true },
-      { id: "a", title: "Automation", icon: DEFAULT_TOPIC_ICON, start: false },
-      { id: "c", title: "Lüftung", icon: DEFAULT_TOPIC_ICON, start: false },
+      { id: "b", title: "Heizung", icon: "mdi:radiator", start: true, hidden: false },
+      { id: "a", title: "Automation", icon: DEFAULT_TOPIC_ICON, start: false, hidden: false },
+      { id: "c", title: "Lüftung", icon: DEFAULT_TOPIC_ICON, start: false, hidden: false },
     ]);
     expect(deriveTopicNavigation(undefined)).toEqual([]);
+  });
+
+  it("puts the Energie-Themenseite first while the stored order does not name it", () => {
+    const config: HubConfig = { revision: 1, topic_pages: [{ id: "a", title: "Automation" }] };
+    expect(deriveTopicNavigation(config, "Energie").map((page) => page.id)).toEqual(["energy", "a"]);
+    expect(deriveTopicNavigation(config, "Energie")[0]).toEqual({
+      id: "energy",
+      title: "Energie",
+      icon: ENERGY_PAGE_ICON,
+      start: false,
+      hidden: false,
+    });
+  });
+
+  it("places the Energie-Themenseite where the user moved it and marks it hidden", () => {
+    const config: HubConfig = {
+      revision: 1,
+      topic_pages: [
+        { id: "a", title: "Automation" },
+        { id: "b", title: "Heizung" },
+      ],
+      energy_page: { hidden: true },
+      navigation: { page_order: ["a", "energy", "b"] },
+    };
+    const pages = deriveTopicNavigation(config, "Energie");
+    expect(pages.map((page) => [page.id, page.hidden])).toEqual([
+      ["a", false],
+      ["energy", true],
+      ["b", false],
+    ]);
+    expect(shownTopicPages(pages).map((page) => page.id)).toEqual(["a", "b"]);
+  });
+
+  it("leaves the Energie-Themenseite out without energy settings, even where the order names it", () => {
+    const config: HubConfig = { revision: 1, navigation: { page_order: ["energy"] } };
+    expect(deriveTopicNavigation(config)).toEqual([]);
   });
 });

@@ -1,14 +1,15 @@
 import { LitElement, css, html, nothing, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { roundButtonStyles } from "../styles/index";
-import type { NavigationFloor, NavigationTopicPage } from "./derive-navigation";
+import { shownTopicPages, type NavigationFloor, type NavigationTopicPage } from "./derive-navigation";
 import { fireNavigate } from "./navigate";
-import { isSamePage, type PageRef } from "./page-route";
+import { isSamePage, topicPageRef, type PageRef } from "./page-route";
 
 /**
  * The Schnellnavigation (spec section 6): the Startseite, if a free
  * Themenseite is marked as one, then one round button per Raumansicht,
- * floors set apart by small dividers, then the other Themenseiten.
+ * floors set apart by small dividers, then the other Themenseiten, hidden
+ * ones left out.
  */
 @customElement("hd-quick-navigation")
 export class HdQuickNavigation extends LitElement {
@@ -31,12 +32,13 @@ export class HdQuickNavigation extends LitElement {
   }
 
   private renderTopicPage(page: NavigationTopicPage) {
-    return this.renderButton({ type: "topic", pageId: page.id }, page.title, page.icon);
+    return this.renderButton(topicPageRef(page), page.title, page.icon);
   }
 
   protected render() {
-    const start = this.topicPages.find((page) => page.start);
-    const others = this.topicPages.filter((page) => !page.start);
+    const topicPages = shownTopicPages(this.topicPages);
+    const start = topicPages.find((page) => page.start);
+    const others = topicPages.filter((page) => !page.start);
     const groups: TemplateResult[][] = [
       ...(start ? [[this.renderTopicPage(start)]] : []),
       ...this.navigation.map((floor) =>

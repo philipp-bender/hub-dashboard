@@ -57,6 +57,9 @@ export interface NavigationConfig {
   page_order?: string[];
 }
 
+/** The id of the Energie-Themenseite in `NavigationConfig.page_order`; ids of free Themenseiten are hex and never clash. */
+export const ENERGY_PAGE_ID = "energy";
+
 export interface HubConfig {
   /** Raised by the backend on every save; a save must name the revision it is based on. */
   revision: number;
@@ -514,6 +517,17 @@ export function setStartPage(pageId: string | undefined): ConfigUpdate {
       ...config,
       start_page: pageId ? `${TOPIC_START_PREFIX}${pageId}` : undefined,
     }) as HubConfig;
+  };
+}
+
+/**
+ * Hides the Energie-Themenseite, or brings it back (spec section 6). Shown
+ * is the default, so it is not stored.
+ */
+export function setEnergyPageHidden(hidden: boolean): ConfigUpdate {
+  return (config) => {
+    if (!!config.energy_page?.hidden === hidden) return config;
+    return withoutEmpty({ ...config, energy_page: hidden ? { hidden: true } : undefined }) as HubConfig;
   };
 }
 
