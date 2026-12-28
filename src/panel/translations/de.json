@@ -170,5 +170,22 @@
     "remove": "Entfernen",
     "move_previous": "Nach vorne",
     "move_next": "Nach hinten"
+  },
+  "energy": {
+    "title": "Energie",
+    "now": "Jetzt",
+    "today": "Heute",
+    "grid": "Netz",
+    "solar": "PV",
+    "battery": "Batterie",
+    "home": "Haus",
+    "grid_import": "Bezug",
+    "grid_export": "Einspeisung",
+    "battery_charging": "Lädt",
+    "battery_discharging": "Entlädt",
+    "today_fromGrid": "Bezug",
+    "today_toGrid": "Einspeisung",
+    "today_solar": "PV-Ertrag",
+    "today_consumption": "Verbrauch"
   }
 }

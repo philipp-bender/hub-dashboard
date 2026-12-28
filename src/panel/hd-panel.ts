@@ -1,7 +1,9 @@
 import { LitElement, PropertyValues, css, html } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { version } from "../../package.json";
-import { HomeAssistant } from "./ha";
+import { fetchEnergyPrefs, HomeAssistant } from "./ha";
+import { hasEnergyPage, type EnergyPreferences } from "./energy/energy";
+import { setupLocalize } from "./localize";
 import { pageFromRoute, pagePath } from "./navigation/page-route";
 import {
   deriveNavigation,
@@ -37,6 +39,12 @@ export class HdPanel extends LitElement {
   @state() private _config?: HubConfig;
 
   @state() private _editMode = false;
+
+  /** The energy settings; `null` while they are not set up, `undefined` until HA answered. */
+  @state() private _energyPrefs?: EnergyPreferences | null;
+
+  /** Set once the energy settings are asked for, until the panel is taken off the page. */
+  private _energyRequested = false;
 
   private _configSync?: ConfigSync;
 
@@ -74,6 +82,7 @@ export class HdPanel extends LitElement {
   public disconnectedCallback() {
     super.disconnectedCallback();
     this._configSync?.disconnect();
+    this._energyRequested = false;
   }
 
   private _connectConfig() {
@@ -81,6 +90,19 @@ export class HdPanel extends LitElement {
       this._config = config;
     });
     this._configSync.connect();
+    this._fetchEnergyPrefs();
+  }
+
+  /**
+   * HA does not announce changes to the energy settings, so they are read
+   * again each time the panel is opened.
+   */
+  private _fetchEnergyPrefs() {
+    if (this._energyRequested) return;
+    this._energyRequested = true;
+    fetchEnergyPrefs(this.hass!).then((prefs) => {
+      this._energyPrefs = prefs;
+    });
   }
 
   protected willUpdate(changed: PropertyValues<this>) {
@@ -98,10 +120,18 @@ export class HdPanel extends LitElement {
         this._config?.navigation,
       );
     }
-    const topicSource = [this._config?.topic_pages, this._config?.navigation?.page_order, this._config?.start_page];
+    const topicSource = [
+      this._config?.topic_pages,
+      this._config?.navigation?.page_order,
+      this._config?.start_page,
+      this._config?.energy_page,
+      this._energyPrefs,
+      this.hass?.locale?.language,
+    ];
     if (!this._topicPagesSource || topicSource.some((part, i) => part !== this._topicPagesSource![i])) {
       this._topicPagesSource = topicSource;
-      this._topicPages = deriveTopicNavigation(this._config);
+      const energyTitle = hasEnergyPage(this._energyPrefs) ? setupLocalize(this.hass)("energy.title") : undefined;
+      this._topicPages = deriveTopicNavigation(this._config, energyTitle);
     }
   }
 
@@ -118,12 +148,22 @@ export class HdPanel extends LitElement {
       return html`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;
     }
 
-    // Until the configuration is there, the Startseite is not known yet.
-    if (!this._config) {
+    // Until the configuration and the energy settings are there, it is not known which pages there are.
+    if (!this._config || this._energyPrefs === undefined) {
       return html`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;
     }
 
     const page = pageFromRoute(this.route?.path, this._navigation, this._topicPages);
+    if (page?.type === "energy" && this._energyPrefs) {
+      return html`<hd-energy-page
+        .hass=${this.hass}
+        .prefs=${this._energyPrefs}
+        .navigation=${this._navigation}
+        .topicPages=${this._topicPages}
+        .config=${this._config}
+        .editMode=${this._editMode}
+      ></hd-energy-page>`;
+    }
     if (page?.type === "topic") {
       return html`<hd-topic-page
         .hass=${this.hass}
@@ -136,7 +176,7 @@ export class HdPanel extends LitElement {
     }
     return html`<hd-room-view
       .hass=${this.hass}
-      .areaId=${page?.areaId}
+      .areaId=${page?.type === "room" ? page.areaId : undefined}
       .navigation=${this._navigation}
       .topicPages=${this._topicPages}
       .config=${this._config}

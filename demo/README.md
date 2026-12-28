@@ -39,6 +39,12 @@ Was es zeigt:
     ist ausgegraut. Hat die Instanz weitere Wetter-Entitäten, etwa aus der
     Integration `demo`, zeigt er stattdessen die erste davon
 - Status-Chips, die nicht in den Footer passen, scrollen seitwärts
+- Energie (Paket `hub_demo_energy`): PV-Anlage, Batterie und Netz, deren
+  Leistungen der Uhrzeit folgen; die Netzleistung in kW. `demo:setup` trägt
+  sie in die HA-Energieeinstellungen ein, damit es die Energie-Themenseite
+  gibt. Ihre Tageswerte in kWh erscheinen erst, nachdem HA die Statistik der
+  Zähler kompiliert hat, also einige Minuten nach dem Start. Achtung:
+  `demo:setup` ersetzt dabei die Quellen in den Energieeinstellungen
 
 ## Einrichten
 

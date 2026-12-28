@@ -181,5 +181,51 @@ export async function setupDemo(callWS, log = console.log) {
   for (const [domain, service, service_data] of START_STATES) {
     await callWS({ type: "call_service", domain, service, service_data });
   }
+
+  await setupEnergy(callWS, log);
   log("Demo-Haus ist bereit.");
+}
+
+/** The meters of demo/packages/hub_demo_energy.yaml, by unique id; HA names their entities. */
+const ENERGY_METERS = {
+  fromGrid: "hub_demo_netzbezug",
+  toGrid: "hub_demo_einspeisung",
+  solar: "hub_demo_pv_ertrag",
+  batteryOut: "hub_demo_batterie_entladen",
+  batteryIn: "hub_demo_batterie_geladen",
+};
+
+/** Puts the demo's grid, solar and battery into the energy settings, replacing the sources there. */
+async function setupEnergy(callWS, log) {
+  const registry = await callWS({ type: "config/entity_registry/list" });
+  const meter = Object.fromEntries(
+    Object.entries(ENERGY_METERS).map(([key, uniqueId]) => [
+      key,
+      registry.find((entry) => entry.platform === "integration" && entry.unique_id === uniqueId)?.entity_id,
+    ]),
+  );
+  const missing = Object.entries(meter).filter(([, entityId]) => !entityId);
+  if (missing.length) {
+    log(`Energie übersprungen, Zähler fehlen (ist das Paket hub_demo_energy geladen?): ${missing.map(([key]) => key)}`);
+    return;
+  }
+  await callWS({
+    type: "energy/save_prefs",
+    energy_sources: [
+      {
+        type: "grid",
+        stat_energy_from: meter.fromGrid,
+        stat_energy_to: meter.toGrid,
+        power_config: { stat_rate: "sensor.demo_netz_leistung" },
+      },
+      { type: "solar", stat_energy_from: meter.solar, stat_rate: "sensor.demo_pv_leistung" },
+      {
+        type: "battery",
+        stat_energy_from: meter.batteryOut,
+        stat_energy_to: meter.batteryIn,
+        power_config: { stat_rate: "sensor.demo_batterie_leistung" },
+      },
+    ],
+  });
+  log("Energieeinstellungen gesetzt.");
 }

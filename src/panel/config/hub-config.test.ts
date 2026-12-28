@@ -30,6 +30,7 @@ import {
   setStartPage,
   startTopicId,
   moveTopicPage,
+  setEnergyPageHidden,
   addTopicSection,
   renameTopicSection,
   moveTopicSection,
@@ -503,5 +504,16 @@ describe("free Themenseiten", () => {
   it("makes ids that are not taken yet", () => {
     const id = newId(["a"]);
     expect(id).toMatch(/^[0-9a-f]{8}$/);
+  });
+});
+
+describe("Energie-Themenseite", () => {
+  it("is hidden and brought back, storing only the hidden state", () => {
+    const config: HubConfig = { revision: 3 };
+    const hidden = setEnergyPageHidden(true)(config);
+    expect(hidden).toEqual({ revision: 3, energy_page: { hidden: true } });
+    expect(setEnergyPageHidden(true)(hidden)).toBe(hidden);
+    expect(setEnergyPageHidden(false)(hidden)).toEqual(config);
+    expect(setEnergyPageHidden(false)(config)).toBe(config);
   });
 });

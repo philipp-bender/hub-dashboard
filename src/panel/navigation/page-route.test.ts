@@ -9,9 +9,10 @@ const topic = (pageId: string) => ({ type: "topic", pageId });
 describe("pageFromRoute", () => {
   const navigation = deriveNavigation(house().areas, floors, "de");
   const pages: NavigationTopicPage[] = [
-    { id: "abc", title: "Automation", icon: "mdi:robot", start: false },
-    { id: "topic", title: "Heizung", icon: "mdi:radiator", start: false },
+    { id: "abc", title: "Automation", icon: "mdi:robot", start: false, hidden: false },
+    { id: "topic", title: "Heizung", icon: "mdi:radiator", start: false, hidden: false },
   ];
+  const energy: NavigationTopicPage = { id: "energy", title: "Energie", icon: "mdi:flash", start: false, hidden: true };
 
   it("shows the Raum named in the path", () => {
     expect(pageFromRoute("/office", navigation)).toEqual(room("office"));
@@ -21,6 +22,11 @@ describe("pageFromRoute", () => {
   it("shows the free Themenseite named in the path", () => {
     expect(pageFromRoute("/topic/abc", navigation, pages)).toEqual(topic("abc"));
     expect(pageFromRoute("/topic/topic", navigation, pages)).toEqual(topic("topic"));
+  });
+
+  it("shows the Energie-Themenseite named in the path while there is one, even hidden", () => {
+    expect(pageFromRoute("/topic/energy", navigation, [...pages, energy])).toEqual({ type: "energy" });
+    expect(pageFromRoute("/topic/energy", navigation, pages)).toEqual(room("bathroom"));
   });
 
   it("falls back to the first Raumansicht of the navigation without a path or for an unknown page", () => {
@@ -53,6 +59,7 @@ describe("pagePath", () => {
     expect(pagePath("/hub-dashboard", { type: "room", areaId: "office" })).toBe("/hub-dashboard/office");
     expect(pagePath("/hub-dashboard/", { type: "room", areaId: "küche" })).toBe("/hub-dashboard/k%C3%BCche");
     expect(pagePath("/hub-dashboard", { type: "topic", pageId: "abc" })).toBe("/hub-dashboard/topic/abc");
+    expect(pagePath("/hub-dashboard", { type: "energy" })).toBe("/hub-dashboard/topic/energy");
   });
 });
 
@@ -61,5 +68,7 @@ describe("isSamePage", () => {
     expect(isSamePage({ type: "room", areaId: "a" }, { type: "room", areaId: "a" })).toBe(true);
     expect(isSamePage({ type: "room", areaId: "a" }, { type: "topic", pageId: "a" })).toBe(false);
     expect(isSamePage({ type: "topic", pageId: "a" }, undefined)).toBe(false);
+    expect(isSamePage({ type: "energy" }, { type: "energy" })).toBe(true);
+    expect(isSamePage({ type: "energy" }, { type: "topic", pageId: "energy" })).toBe(false);
   });
 });

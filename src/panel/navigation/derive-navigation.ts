@@ -1,7 +1,7 @@
 import type { HassEntity } from "home-assistant-js-websocket";
 import type { AreaRegistryEntry, FloorRegistryEntry } from "../ha/types";
 import { entityAreaId, isShownAutomatically, Registries, sortByStoredOrder } from "../room-view/derive-room-view";
-import { startTopicId, type HubConfig, type NavigationConfig } from "../config/hub-config";
+import { ENERGY_PAGE_ID, startTopicId, type HubConfig, type NavigationConfig } from "../config/hub-config";
 import { DEFAULT_TOPIC_ICON } from "../topic-page/derive-topic-page";
 import { computeDomain } from "../ha/common/entity/compute_domain";
 
@@ -95,30 +95,60 @@ export function firstRoom(navigation: NavigationFloor[]): string | undefined {
   return (rooms.find((room) => !room.hidden) ?? rooms[0])?.areaId;
 }
 
-/** A free Themenseite as the navigation lists it. */
+/** The icon of the Energie-Themenseite. */
+export const ENERGY_PAGE_ICON = "mdi:lightning-bolt";
+
+/** A Themenseite as the navigation lists it: a free one, or the built-in Energie-Themenseite with the id `energy`. */
 export interface NavigationTopicPage {
   id: string;
   title: string;
   icon: string;
-  /** Marked as the Startseite. */
+  /** Marked as the Startseite; only a free Themenseite can be. */
   start: boolean;
+  /** Hidden by the user, which only the Energie-Themenseite can be. */
+  hidden: boolean;
+}
+
+export function isEnergyPage(page: Pick<NavigationTopicPage, "id">): boolean {
+  return page.id === ENERGY_PAGE_ID;
 }
 
 /**
- * The free Themenseiten in the order the user gave them (spec section 6),
- * pages the stored order does not name yet after it, in the order they were
- * made.
+ * The Themenseiten in the order the user gave them (spec section 6), pages
+ * the stored order does not name yet after it: the Energie-Themenseite
+ * first, if the energy settings are set up (`energyTitle` is its title
+ * then), the free ones in the order they were made. A hidden Energie-
+ * Themenseite is included and marked.
  */
-export function deriveTopicNavigation(config: HubConfig | undefined): NavigationTopicPage[] {
+export function deriveTopicNavigation(config: HubConfig | undefined, energyTitle?: string): NavigationTopicPage[] {
   const pages = config?.topic_pages ?? [];
   const start = startTopicId(config);
+  const entries: NavigationTopicPage[] = pages.map((page) => ({
+    id: page.id,
+    title: page.title,
+    icon: page.icon || DEFAULT_TOPIC_ICON,
+    start: page.id === start,
+    hidden: false,
+  }));
+  if (energyTitle !== undefined) {
+    entries.unshift({
+      id: ENERGY_PAGE_ID,
+      title: energyTitle,
+      icon: ENERGY_PAGE_ICON,
+      start: false,
+      hidden: !!config?.energy_page?.hidden,
+    });
+  }
+  const byId = new Map(entries.map((entry) => [entry.id, entry]));
   return sortByStoredOrder(
-    pages.map((page) => page.id),
+    entries.map((entry) => entry.id),
     config?.navigation?.page_order,
-  ).map((id) => {
-    const page = pages.find((entry) => entry.id === id)!;
-    return { id, title: page.title, icon: page.icon || DEFAULT_TOPIC_ICON, start: id === start };
-  });
+  ).map((id) => byId.get(id)!);
+}
+
+/** The Themenseiten as the Schnellnavigation and the Navigationsmenü show them outside the Bearbeitungsmodus. */
+export function shownTopicPages(pages: NavigationTopicPage[]): NavigationTopicPage[] {
+  return pages.filter((page) => !page.hidden);
 }
 
 /**

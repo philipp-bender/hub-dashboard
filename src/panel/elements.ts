@@ -3,6 +3,7 @@
 import "./layout/hd-layout";
 import "./room-view/hd-room-view";
 import "./topic-page/hd-topic-page";
+import "./energy/hd-energy-page";
 import "./navigation/hd-quick-navigation";
 import "./navigation/hd-navigation-menu";
 import "./shared/spinner/spinner";

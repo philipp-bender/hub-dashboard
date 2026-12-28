@@ -12,6 +12,7 @@ import {
   moveRoom,
   moveTopicPage,
   newId,
+  setEnergyPageHidden,
   setStartPage,
   setTopicPageInfo,
   unhideRoom,
@@ -20,13 +21,16 @@ import {
 import { fireConfigUpdate } from "../config/events";
 import {
   floorKey,
+  isEnergyPage,
   lightsOnByArea,
   NavigationFloor,
   NavigationRoom,
   NavigationTopicPage,
   shownNavigation,
+  shownTopicPages,
 } from "./derive-navigation";
 import { fireNavigate } from "./navigate";
+import { topicPageRef } from "./page-route";
 import { DEFAULT_TOPIC_ICON } from "../topic-page/derive-topic-page";
 import type { HdTopicDialog, TopicDialogSave } from "../topic-page/hd-topic-dialog";
 import "../topic-page/hd-topic-dialog";
@@ -35,20 +39,21 @@ import "../shared/base-button-card/base-button-card";
 /**
  * The content of the Navigationsmenü: every Raumansicht as a button with the
  * number of lights on, under floor headings once there are two floors, and
- * below them the free Themenseiten.
+ * below them the Themenseiten.
  *
  * In the Bearbeitungsmodus hidden Raumansichten are listed too, dimmed, and
  * every Raumansicht gets handles to hide or show it and to move it within
  * its floor (spec section 6). The floors keep HA's order. Themenseiten get
  * handles to move them and ⚙ for name, icon, „Als Startseite“ and
- * „Löschen“; a ＋ tile creates one.
+ * „Löschen“; a ＋ tile creates one. The Energie-Themenseite gets ✕ to hide
+ * it instead of ⚙; hidden, it is listed dimmed and brought back with 👁.
  */
 @customElement("hd-navigation-menu")
 export class HdNavigationMenu extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
   /** Every Raumansicht, hidden ones included. */
   @property({ attribute: false }) public navigation: NavigationFloor[] = [];
-  /** The free Themenseiten, in order. */
+  /** The Themenseiten in order, a hidden Energie-Themenseite included. */
   @property({ attribute: false }) public topicPages: NavigationTopicPage[] = [];
   @property({ type: Boolean, reflect: true, attribute: "edit-mode" }) public editMode = false;
 
@@ -117,9 +122,26 @@ export class HdNavigationMenu extends LitElement {
     </div>`;
   }
 
+  /** ⚙ of a free Themenseite; ✕ or 👁 of the Energie-Themenseite, which the user only hides. */
+  private renderPageHandle(page: NavigationTopicPage, localize: LocalizeFunc) {
+    if (!isEnergyPage(page)) {
+      return this.renderHandle("handle--settings", "mdi:cog", localize("topic.page_settings"), () =>
+        this._openPageDialog(page),
+      );
+    }
+    return page.hidden
+      ? this.renderHandle("handle--hide", "mdi:eye-outline", localize("edit.unhide"), () =>
+          fireConfigUpdate(this, setEnergyPageHidden(false)),
+        )
+      : this.renderHandle("handle--hide", "mdi:close", localize("edit.hide"), () =>
+          fireConfigUpdate(this, setEnergyPageHidden(true)),
+        );
+  }
+
   private renderTopicPages(localize: LocalizeFunc) {
-    if (!this.topicPages.length && !this.editMode) return nothing;
-    const order = this.topicPages.map((page) => page.id);
+    const pages = this.editMode ? this.topicPages : shownTopicPages(this.topicPages);
+    if (!pages.length && !this.editMode) return nothing;
+    const order = pages.map((page) => page.id);
     const move = (page: NavigationTopicPage, target: NavigationTopicPage | undefined) =>
       target && fireConfigUpdate(this, moveTopicPage(order, page.id, target.id));
     const addLabel = localize("topic.new_page");
@@ -127,24 +149,27 @@ export class HdNavigationMenu extends LitElement {
       <h3>${localize("navigation.topic_pages")}</h3>
       <div class="grid">
         ${repeat(
-          this.topicPages,
+          pages,
           (page) => page.id,
           (page, index) => {
-            const previous = this.topicPages[index - 1];
-            const next = this.topicPages[index + 1];
-            return html`<div class="room" data-page=${page.id}>
+            const previous = pages[index - 1];
+            const next = pages[index + 1];
+            const subline = page.hidden
+              ? localize("navigation.hidden")
+              : page.start
+                ? localize("navigation.start_page")
+                : "";
+            return html`<div class="room ${page.hidden ? "room--hidden" : ""}" data-page=${page.id}>
               <hd-base-button-card
                 wide
                 .icon=${page.icon}
                 .label=${page.title}
-                .subline=${page.start ? localize("navigation.start_page") : ""}
-                @click=${() => !this.editMode && fireNavigate(this, { type: "topic", pageId: page.id })}
+                .subline=${subline}
+                @click=${() => !this.editMode && fireNavigate(this, topicPageRef(page))}
               ></hd-base-button-card>
               ${this.editMode
                 ? html`<div class="room-handles">
-                    ${this.renderHandle("handle--settings", "mdi:cog", localize("topic.page_settings"), () =>
-                      this._openPageDialog(page),
-                    )}
+                    ${this.renderPageHandle(page, localize)}
                     ${this.renderHandle(
                       "handle--previous",
                       "mdi:chevron-left",

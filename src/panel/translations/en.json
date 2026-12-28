@@ -170,5 +170,22 @@
     "remove": "Remove",
     "move_previous": "Move earlier",
     "move_next": "Move later"
+  },
+  "energy": {
+    "title": "Energy",
+    "now": "Now",
+    "today": "Today",
+    "grid": "Grid",
+    "solar": "Solar",
+    "battery": "Battery",
+    "home": "Home",
+    "grid_import": "Importing",
+    "grid_export": "Exporting",
+    "battery_charging": "Charging",
+    "battery_discharging": "Discharging",
+    "today_fromGrid": "Imported",
+    "today_toGrid": "Exported",
+    "today_solar": "Solar yield",
+    "today_consumption": "Consumption"
   }
 }
