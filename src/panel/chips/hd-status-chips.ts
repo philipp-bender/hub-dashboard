@@ -51,7 +51,7 @@ export function chipIcon(chip: StatusChip): string {
 }
 
 /**
- * What a chip says, such as „3 Lichter an“ or „2 von 5 offen“. `stateText`
+ * What a chip says below its name, such as „3 Lichter an“ or „2 von 5 offen“. `stateText`
  * words the state of an entity as HA does, for the condition of the weather.
  */
 export function chipLabel(
@@ -236,12 +236,15 @@ export class HdStatusChips extends LitElement {
       </button>`;
     const previous = chips[index - 1];
     const next = chips[index + 1];
+    const name = localize(`chip.${chip.id}.name`);
+    const status = chipLabel(chip, localize, this.hass?.locale?.language, (entity) => this.stateText(entity));
     return html`<div class="chip" data-chip=${chip.id}>
       <hd-base-button-card
         nowrap
         .icon=${chipIcon(chip)}
-        .label=${chipLabel(chip, localize, this.hass?.locale?.language, (entity) => this.stateText(entity))}
-        title=${localize(`chip.${chip.id}.name`)}
+        .label=${name}
+        .subline=${status}
+        title=${`${name}: ${status}`}
         @click=${() => this._openChip(chip)}
       ></hd-base-button-card>
       ${this.editMode

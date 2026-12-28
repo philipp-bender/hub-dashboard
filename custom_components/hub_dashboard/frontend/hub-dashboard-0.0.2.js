@@ -1503,12 +1503,13 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         @click=${n}
       >
         <ha-icon icon=${e}></ha-icon>
-      </button>`,r=i[e-1],s=i[e+1];return V`<div class="chip" data-chip=${t.id}>
+      </button>`,r=i[e-1],s=i[e+1],a=n(`chip.${t.id}.name`),c=function(t,e,i,n=(()=>"")){const o=(i,n)=>e(`chip.${t.id}.${i}_${1===n?"one":"other"}`,{count:n});switch(t.id){case"lights":case"openings":case"locks":return t.count?o("count",t.count):e(`chip.${t.id}.none`);case"climate":return t.heating?o("heating",t.heating):t.temperatures?Di(t.temperatures,i):e("chip.climate.none");case"covers":return t.open?e("chip.covers.count",{open:t.open,total:t.total}):e("chip.covers.none");case"media":return t.nowPlaying?t.nowPlaying:t.count?o("count",t.count):e("chip.media.none");case"weather":{const{temperature:e}=t;return[e?Di({min:e.value,max:e.value,unit:e.unit},i):"",n(t.entity)||t.condition].filter(Boolean).join(" · ")}}}(t,n,this.hass?.locale?.language,(t=>this.stateText(t)));return V`<div class="chip" data-chip=${t.id}>
       <hd-base-button-card
         nowrap
         .icon=${bn(t)}
-        .label=${function(t,e,i,n=(()=>"")){const o=(i,n)=>e(`chip.${t.id}.${i}_${1===n?"one":"other"}`,{count:n});switch(t.id){case"lights":case"openings":case"locks":return t.count?o("count",t.count):e(`chip.${t.id}.none`);case"climate":return t.heating?o("heating",t.heating):t.temperatures?Di(t.temperatures,i):e("chip.climate.none");case"covers":return t.open?e("chip.covers.count",{open:t.open,total:t.total}):e("chip.covers.none");case"media":return t.nowPlaying?t.nowPlaying:t.count?o("count",t.count):e("chip.media.none");case"weather":{const{temperature:e}=t;return[e?Di({min:e.value,max:e.value,unit:e.unit},i):"",n(t.entity)||t.condition].filter(Boolean).join(" · ")}}}(t,n,this.hass?.locale?.language,(t=>this.stateText(t)))}
-        title=${n(`chip.${t.id}.name`)}
+        .label=${a}
+        .subline=${c}
+        title=${`${a}: ${c}`}
         @click=${()=>this._openChip(t)}
       ></hd-base-button-card>
       ${this.editMode?V`<div class="chip-handles">
