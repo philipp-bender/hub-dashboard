@@ -105,7 +105,9 @@
   "navigation": {
     "other_rooms": "Other rooms",
     "lights_none": "No lights on",
-    "hidden": "Hidden"
+    "hidden": "Hidden",
+    "topic_pages": "Topic pages",
+    "start_page": "Start page"
   },
   "room_view": {
     "section": {
@@ -120,6 +122,21 @@
     "no_rooms": "There are no rooms yet. Create areas in Home Assistant.",
     "empty": "There is nothing to show in this room."
   },
+  "topic": {
+    "empty": "This topic page is still empty.",
+    "new_page": "Topic page",
+    "page_settings": "Edit topic page",
+    "as_start_page": "As start page",
+    "icon_hint": "An MDI icon, e.g. mdi:fan. Leave empty for the default icon.",
+    "section": "Section",
+    "new_section": "New section",
+    "section_settings": "Edit section",
+    "create": "Create",
+    "delete": "Delete",
+    "delete_confirm": "Delete for good",
+    "confirm_delete_page": "Delete “{name}” with all its sections and cards?",
+    "confirm_delete_section": "Delete the section “{name}” with its cards?"
+  },
   "edit": {
     "title": "Editing",
     "edit": "Edit",
@@ -133,7 +150,7 @@
     "move_right": "Move right",
     "hide_section": "Hide section",
     "reset_order": "Default order",
-    "next_size": "Change size",
+    "next_size": "Resize: drag or tap",
     "card_settings": "Card settings",
     "card_settings_scope": "Applies to this page only.",
     "name": "Name",

@@ -99,7 +99,9 @@ Gespeichert werden nur **Abweichungen** von der automatischen Erzeugung.
 - **Cards:**
   - umsortieren, nur innerhalb ihrer Section
   - ausblenden
-  - Größe ändern: `1x1`, `2x1`, `2x2`
+  - Größe ändern, in Rasterzellen breit × hoch. Welche Größen es gibt, legt jede Card selbst fest, je nachdem, was bei ihr sinnvoll ist; alle bieten den Standard `2x2`:
+    - Licht, Schalter, Szene, Rollo, Schloss, Medien: `1x1` (nur Icon), `2x1`, `2x2`
+    - Wetter: `1x1`, `2x1`, `2x2` wie jede Card; `2x2` ergänzt Wind und Luftfeuchte, `4x2` dazu die nächsten 12 Stunden, `2x4` die nächsten 5 Tage, `4x4` beides
   - Name und Icon überschreiben
 - **Geltungsbereich:** Größe, Name und Icon gelten **pro Platzierung** (Seite + Entität), nicht hausweit.
 - **Sections:**
@@ -202,7 +204,7 @@ Die bestehenden Cards (Licht, Schalter, Rollo, Klima) behalten ihr Verhalten und
 | Schloss | `lock` | verriegelt sofort | – | Entriegeln mit Nachfrage; Öffnen (Türöffner), falls unterstützt, als eigener Button mit Nachfrage. Statuszeile: Verriegelt / Entriegelt / Klemmt / Wird verriegelt |
 | Kamera | `camera` | öffnet das Modal | – | Card: Standbild über `/api/camera_proxy/…`, alle 10 s neu. Modal: MJPEG-Strom über `/api/camera_proxy_stream/…` in einem `<img>` |
 | Medien | `media_player` | Play/Pause | Lautstärke | Card: Titel und Interpret, Cover als Hintergrund. Modal: Zurück, Weiter, Lautstärke, Quelle (falls vorhanden) |
-| Wetter | `weather` | – | – | nur im Modal des Wetter-Chips und auf freien Themenseiten: aktueller Zustand (Temperatur, Wind, Luftfeuchte), nächste 12 Stunden, nächste 5 Tage über `weather/subscribe_forecast` |
+| Wetter | `weather` | – | – | nur im Modal des Wetter-Chips und auf freien Themenseiten: aktueller Zustand (Temperatur, Wind, Luftfeuchte), nächste 12 Stunden, nächste 5 Tage über `weather/subscribe_forecast`; auf Themenseiten im Grundaufbau jeder Card (Icon des Zustands, Name, „5 °C · Teilweise bewölkt“), angereichert um das, was in ihre Größe passt (siehe [Abschnitt 4](#4-anpassungsmodell)); der Chevron öffnet alles im Modal |
 | Energie | Energieeinstellungen | – | – | live: Netz, PV, Batterie und Haus in W mit einfacher Fluss-Grafik; heute in kWh: Bezug, Einspeisung, PV-Ertrag, Verbrauch aus Energieeinstellungen und Statistik. Keine Diagramme |
 | Auswahl | `select`, `input_select` | öffnet das Modal | – | Statuszeile zeigt die aktuelle Option, das Modal alle Optionen als Liste; Tippen wählt. Nur von Hand hinzufügbar |
 | Wert | `sensor`, `binary_sensor` | nichts | – | `sensor`: Wert und Einheit (bei 2×2 groß). `binary_sensor`: aktiver Zustand farbig hervorgehoben, Zustandstext von HA. Kein Verlauf. Nur von Hand hinzufügbar |
@@ -225,7 +227,7 @@ Entschieden wurde Variante A, der Wackel-Modus direkt auf der Seite. Den Prototy
 - **Verschieben:** Card direkt ziehen, mit Maus und Touch über Pointer Events, nur innerhalb ihrer Section. Sections verschiebt man mit ◀ ▶ in der Überschrift.
 - **An jeder Card:**
   - ✕ blendet sie aus.
-  - ⤡ schaltet die Größe weiter (1×1 → 2×1 → 2×2).
+  - ⤡ ziehen ändert die Größe: Die Card wächst und schrumpft mit dem Zeiger und rastet auf der nächstgelegenen Größe ein, die sie anbietet. ⤡ antippen schaltet zur nächsten Größe (z. B. 2×2 → 1×1 → 2×1 → 2×2).
   - ⚙ öffnet den Einstellungsdialog: Name und Icon nur für diese Seite, Größe, Zurücksetzen.
 - **Sections:** ausblenden und einblenden über die Überschrift.
 - **Zurückholen:** Die Liste hinter „n ausgeblendet“ enthält ausgeblendete Cards und Sections.

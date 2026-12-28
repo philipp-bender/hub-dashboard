@@ -1,10 +1,13 @@
 import { html, css, nothing, CSSResultGroup, PropertyValues, TemplateResult } from "lit";
-import { customElement, state } from "lit/decorators.js";
+import { customElement, query, state } from "lit/decorators.js";
 import { subscribeForecast, type ForecastAttribute, type ForecastType, type WeatherEntity } from "../../ha";
 import { HdBaseCard, type HdCardConfig } from "../base-card/base-card";
 import { setupLocalize } from "../../localize";
 import { weatherIcon } from "../../state-icon";
-import { forecastTypes, nextDays, nextHours } from "./weather-forecast";
+import { forecastTypes, nextDays, nextHours, weatherExtras } from "./weather-forecast";
+import type { HdModal } from "../../shared/modal/modal";
+import "../../shared/base-action-card/base-action-card";
+import "../../shared/modal/modal";
 
 /**
  * Card of a weather entity (spec section 8): the current condition with
@@ -12,13 +15,21 @@ import { forecastTypes, nextDays, nextHours } from "./weather-forecast";
  * It has no action. It shows in the modal of the Wetter chip and on free
  * Themenseiten, never by itself in a Raumansicht.
  *
+ * In a cell of a section it is an action card like every other card: the
+ * icon of the condition, its name and „5 °C · Teilweise bewölkt“. The larger
+ * the cell, the more it adds (`weatherExtras`). In the modal, without a size,
+ * it shows everything; the chevron opens it in a modal, as with every card.
+ *
  * The forecasts come over `weather/subscribe_forecast` while the card is in
- * the page.
+ * the page and shows them.
  */
 @customElement("hd-weather-card")
 export class HdWeatherCard extends HdBaseCard<HdCardConfig, WeatherEntity> {
   @state() private _hours?: ForecastAttribute[];
   @state() private _days?: ForecastAttribute[];
+  /** While its modal is open, the card in a cell shows everything there. */
+  @state() private _modalOpen = false;
+  @query("hd-modal") private _modal?: HdModal;
 
   /** What the running subscriptions are for: entity and forecast types. */
   private _subscribedKey?: string;
@@ -39,7 +50,10 @@ export class HdWeatherCard extends HdBaseCard<HdCardConfig, WeatherEntity> {
     const connection = this.hass?.connection;
     const stateObj = this.entity;
     if (!this.isConnected || !connection || !stateObj) return;
-    const types = forecastTypes(stateObj);
+    const offered = forecastTypes(stateObj);
+    const extras =
+      this.config?.size && !this._modalOpen ? weatherExtras(this.config.size) : { hours: true, days: true };
+    const types = { hours: extras.hours ? offered.hours : undefined, days: extras.days ? offered.days : undefined };
     const key = `${stateObj.entity_id}|${types.hours ?? ""}|${types.days ?? ""}`;
     if (key === this._subscribedKey) return;
     this.unsubscribe();
@@ -115,12 +129,12 @@ export class HdWeatherCard extends HdBaseCard<HdCardConfig, WeatherEntity> {
     </div>`;
   }
 
-  private renderHours(now: Date): TemplateResult | typeof nothing {
+  private renderHours(now: Date, heading = true): TemplateResult | typeof nothing {
     const hours = this._hours && nextHours(this._hours, now);
     if (!hours?.length) return nothing;
     const time = new Intl.DateTimeFormat(this.language, { hour: "2-digit", minute: "2-digit" });
     return html`<section class="weather__section">
-      <h3 class="weather__heading">${setupLocalize(this.hass)("card.weather.hours")}</h3>
+      ${heading ? html`<h3 class="weather__heading">${setupLocalize(this.hass)("card.weather.hours")}</h3>` : nothing}
       <ol class="weather__hours">
         ${hours.map(
           (step) =>
@@ -134,14 +148,14 @@ export class HdWeatherCard extends HdBaseCard<HdCardConfig, WeatherEntity> {
     </section>`;
   }
 
-  private renderDays(now: Date): TemplateResult | typeof nothing {
+  private renderDays(now: Date, heading = true): TemplateResult | typeof nothing {
     const days = this._days && nextDays(this._days, now);
     if (!days?.length) return nothing;
     const localize = setupLocalize(this.hass);
     const weekday = new Intl.DateTimeFormat(this.language, { weekday: "short" });
     const today = now.toDateString();
     return html`<section class="weather__section">
-      <h3 class="weather__heading">${localize("card.weather.days")}</h3>
+      ${heading ? html`<h3 class="weather__heading">${localize("card.weather.days")}</h3>` : nothing}
       <ol class="weather__days">
         ${days.map((step) => {
           const date = new Date(step.datetime);
@@ -162,12 +176,54 @@ export class HdWeatherCard extends HdBaseCard<HdCardConfig, WeatherEntity> {
     </section>`;
   }
 
+  /** The card in a cell of a section: an action card, enriched by what its size has room for. */
+  private renderCell(size: NonNullable<HdCardConfig["size"]>): TemplateResult {
+    const extras = weatherExtras(size);
+    const now = new Date();
+    const status = [this.attribute("temperature"), this.stateText].filter(Boolean).join(" · ");
+    const details = extras.details
+      ? [this.attribute("wind_speed"), this.attribute("humidity")].filter(Boolean).join(" · ")
+      : "";
+    const forecasts = !this.unavailable && (extras.hours || extras.days);
+    return html`<hd-base-action-card
+        .icon=${weatherIcon(this.entity?.state)}
+        .label=${this.displayName}
+        .subline=${status}
+        .text=${details}
+        .unavailable=${this.unavailable}
+        .chevron=${true}
+        .chevronLabel=${setupLocalize(this.hass)("edit.more_info")}
+        @chevron-click=${() => this._modal?.showModal()}
+      >
+        ${forecasts
+          ? html`<div slot="extra" class="weather weather--cell">
+              ${extras.hours ? this.renderHours(now, false) : nothing}
+              ${extras.days ? this.renderDays(now, false) : nothing}
+            </div>`
+          : nothing}
+      </hd-base-action-card>
+      <hd-modal
+        .title=${this.displayName}
+        .hass=${this.hass}
+        @modal-opened=${() => (this._modalOpen = true)}
+        @modal-closed=${() => (this._modalOpen = false)}
+      >
+        ${this._modalOpen ? this.renderAll(false) : nothing}
+      </hd-modal>`;
+  }
+
   protected render(): TemplateResult {
     if (!this.hass || !this.config) return html``;
+    if (this.config.size) return this.renderCell(this.config.size);
+    return this.renderAll();
+  }
+
+  /** Everything: the current weather, the next hours and the next days. */
+  private renderAll(name = true): TemplateResult {
     const now = new Date();
     return html`<article class="weather ${this.unavailable ? "weather--unavailable" : ""}">
-      <h2 class="weather__name">${this.displayName}</h2>
-      ${this.renderCurrent()} ${this.unavailable ? nothing : html`${this.renderHours(now)} ${this.renderDays(now)}`}
+      ${name ? html`<h2 class="weather__name">${this.displayName}</h2>` : nothing} ${this.renderCurrent()}
+      ${this.unavailable ? nothing : html`${this.renderHours(now)} ${this.renderDays(now)}`}
     </article>`;
   }
 
@@ -192,6 +248,27 @@ export class HdWeatherCard extends HdBaseCard<HdCardConfig, WeatherEntity> {
 
     .weather--unavailable {
       opacity: 0.5;
+    }
+
+    /* The forecasts below or beside the labels of the action card, in a cell of a section. */
+    .weather--cell {
+      gap: 8px;
+      height: auto;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .weather--cell .weather__hour {
+      padding: 6px 4px;
+    }
+
+    .weather--cell .weather__days {
+      gap: 0;
+    }
+
+    .weather--cell .weather__day {
+      padding: 2px 0;
     }
 
     .weather__name,

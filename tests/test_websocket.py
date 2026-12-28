@@ -126,6 +126,26 @@ async def test_invalid_document_is_rejected(
 
 
 @pytest.mark.usefixtures("loaded")
+async def test_card_sizes_are_cells_wide_by_high(
+    hass: HomeAssistant, hass_ws_client: WebSocketGenerator
+) -> None:
+    """Any size of cells wide by high is stored; which ones a card offers is up to the panel."""
+    ws = await hass_ws_client(hass)
+    topic_page = {
+        "id": "abc",
+        "title": "Wetter",
+        "sections": [{"id": "s1", "title": "Heute", "items": [{"entity": "weather.home", "size": "4x2"}]}],
+    }
+
+    assert (await _save(ws, 0, {"topic_pages": [topic_page]}))["success"]
+
+    topic_page["sections"][0]["items"][0]["size"] = "big"
+    result = await _save(ws, 1, {"topic_pages": [topic_page]})
+    assert not result["success"]
+    assert result["error"]["code"] == "invalid_format"
+
+
+@pytest.mark.usefixtures("loaded")
 async def test_save_drops_deleted_entities_and_areas(
     hass: HomeAssistant, hass_ws_client: WebSocketGenerator
 ) -> None:

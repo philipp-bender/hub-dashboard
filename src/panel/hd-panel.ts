@@ -2,8 +2,13 @@ import { LitElement, PropertyValues, css, html } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { version } from "../../package.json";
 import { HomeAssistant } from "./ha";
-import { roomFromRoute, roomPath } from "./room-view/room-from-route";
-import { deriveNavigation, NavigationFloor } from "./navigation/derive-navigation";
+import { pageFromRoute, pagePath } from "./navigation/page-route";
+import {
+  deriveNavigation,
+  deriveTopicNavigation,
+  NavigationFloor,
+  NavigationTopicPage,
+} from "./navigation/derive-navigation";
 import { NAVIGATE_EVENT, NavigateDetail } from "./navigation/navigate";
 import { ConfigSync, websocketConnection } from "./config/config-sync";
 import type { HubConfig } from "./config/hub-config";
@@ -37,6 +42,8 @@ export class HdPanel extends LitElement {
 
   private _navigation: NavigationFloor[] = [];
   private _navigationSource?: unknown[];
+  private _topicPages: NavigationTopicPage[] = [];
+  private _topicPagesSource?: unknown[];
 
   constructor() {
     super();
@@ -91,11 +98,16 @@ export class HdPanel extends LitElement {
         this._config?.navigation,
       );
     }
+    const topicSource = [this._config?.topic_pages, this._config?.navigation?.page_order, this._config?.start_page];
+    if (!this._topicPagesSource || topicSource.some((part, i) => part !== this._topicPagesSource![i])) {
+      this._topicPagesSource = topicSource;
+      this._topicPages = deriveTopicNavigation(this._config);
+    }
   }
 
   /** Every navigation goes to a whole page below the panel's own route (spec section 6). */
-  private _navigate({ areaId }: NavigateDetail) {
-    const path = roomPath(this.route?.prefix ?? `/${this.hass?.panelUrl ?? "hub-dashboard"}`, areaId);
+  private _navigate(page: NavigateDetail) {
+    const path = pagePath(this.route?.prefix ?? `/${this.hass?.panelUrl ?? "hub-dashboard"}`, page);
     if (path === window.location.pathname) return;
     history.pushState(null, "", path);
     window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
@@ -106,11 +118,27 @@ export class HdPanel extends LitElement {
       return html`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;
     }
 
-    const areaId = roomFromRoute(this.route?.path, this._navigation);
+    // Until the configuration is there, the Startseite is not known yet.
+    if (!this._config) {
+      return html`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;
+    }
+
+    const page = pageFromRoute(this.route?.path, this._navigation, this._topicPages);
+    if (page?.type === "topic") {
+      return html`<hd-topic-page
+        .hass=${this.hass}
+        .pageId=${page.pageId}
+        .navigation=${this._navigation}
+        .topicPages=${this._topicPages}
+        .config=${this._config}
+        .editMode=${this._editMode}
+      ></hd-topic-page>`;
+    }
     return html`<hd-room-view
       .hass=${this.hass}
-      .areaId=${areaId}
+      .areaId=${page?.areaId}
       .navigation=${this._navigation}
+      .topicPages=${this._topicPages}
       .config=${this._config}
       .editMode=${this._editMode}
     ></hd-room-view>`;

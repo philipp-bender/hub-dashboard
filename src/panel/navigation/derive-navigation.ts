@@ -1,7 +1,8 @@
 import type { HassEntity } from "home-assistant-js-websocket";
 import type { AreaRegistryEntry, FloorRegistryEntry } from "../ha/types";
 import { entityAreaId, isShownAutomatically, Registries, sortByStoredOrder } from "../room-view/derive-room-view";
-import type { NavigationConfig } from "../config/hub-config";
+import { startTopicId, type HubConfig, type NavigationConfig } from "../config/hub-config";
+import { DEFAULT_TOPIC_ICON } from "../topic-page/derive-topic-page";
 import { computeDomain } from "../ha/common/entity/compute_domain";
 
 /** Shown for a Raum whose HA area has no icon (spec section 6). */
@@ -92,6 +93,32 @@ export function shownNavigation(navigation: NavigationFloor[]): NavigationFloor[
 export function firstRoom(navigation: NavigationFloor[]): string | undefined {
   const rooms = navigation.flatMap((floor) => floor.rooms);
   return (rooms.find((room) => !room.hidden) ?? rooms[0])?.areaId;
+}
+
+/** A free Themenseite as the navigation lists it. */
+export interface NavigationTopicPage {
+  id: string;
+  title: string;
+  icon: string;
+  /** Marked as the Startseite. */
+  start: boolean;
+}
+
+/**
+ * The free Themenseiten in the order the user gave them (spec section 6),
+ * pages the stored order does not name yet after it, in the order they were
+ * made.
+ */
+export function deriveTopicNavigation(config: HubConfig | undefined): NavigationTopicPage[] {
+  const pages = config?.topic_pages ?? [];
+  const start = startTopicId(config);
+  return sortByStoredOrder(
+    pages.map((page) => page.id),
+    config?.navigation?.page_order,
+  ).map((id) => {
+    const page = pages.find((entry) => entry.id === id)!;
+    return { id, title: page.title, icon: page.icon || DEFAULT_TOPIC_ICON, start: id === start };
+  });
 }
 
 /**

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { HassEntity } from "home-assistant-js-websocket";
 import type { ForecastAttribute } from "../../ha/data/weather";
-import { forecastTypes, nextDays, nextHours } from "./weather-forecast";
+import { forecastTypes, nextDays, nextHours, weatherExtras } from "./weather-forecast";
 
 function weather(supported_features: number): HassEntity {
   return {
@@ -72,5 +72,17 @@ describe("nextDays", () => {
       at(28, 6).toISOString(),
       at(29, 6).toISOString(),
     ]);
+  });
+});
+
+describe("weatherExtras", () => {
+  it("adds more to the action card the more room it has", () => {
+    const none = { details: false, hours: false, days: false };
+    expect(weatherExtras("1x1")).toEqual(none);
+    expect(weatherExtras("2x1")).toEqual(none);
+    expect(weatherExtras("2x2")).toEqual({ ...none, details: true });
+    expect(weatherExtras("4x2")).toEqual({ ...none, details: true, hours: true });
+    expect(weatherExtras("2x4")).toEqual({ ...none, details: true, days: true });
+    expect(weatherExtras("4x4")).toEqual({ details: true, hours: true, days: true });
   });
 });

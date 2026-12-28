@@ -1,34 +1,50 @@
-import { LitElement, css, html, nothing } from "lit";
+import { LitElement, css, html, nothing, TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { roundButtonStyles } from "../styles/index";
-import type { NavigationFloor } from "./derive-navigation";
+import type { NavigationFloor, NavigationTopicPage } from "./derive-navigation";
 import { fireNavigate } from "./navigate";
+import { isSamePage, type PageRef } from "./page-route";
 
-/** The Schnellnavigation: one round button per Raumansicht, floors set apart by small dividers. */
+/**
+ * The Schnellnavigation (spec section 6): the Startseite, if a free
+ * Themenseite is marked as one, then one round button per Raumansicht,
+ * floors set apart by small dividers, then the other Themenseiten.
+ */
 @customElement("hd-quick-navigation")
 export class HdQuickNavigation extends LitElement {
   @property({ attribute: false }) public navigation: NavigationFloor[] = [];
-  @property({ attribute: false }) public activeAreaId?: string;
+  @property({ attribute: false }) public topicPages: NavigationTopicPage[] = [];
+  /** The page shown. */
+  @property({ attribute: false }) public page?: PageRef;
+
+  private renderButton(target: PageRef, label: string, icon: string) {
+    const active = isSamePage(target, this.page);
+    return html`<button
+      class="round-button ${active ? "active" : ""}"
+      title=${label}
+      aria-label=${label}
+      aria-current=${active ? "page" : "false"}
+      @click=${() => fireNavigate(this, target)}
+    >
+      <ha-icon .icon=${icon}></ha-icon>
+    </button>`;
+  }
+
+  private renderTopicPage(page: NavigationTopicPage) {
+    return this.renderButton({ type: "topic", pageId: page.id }, page.title, page.icon);
+  }
 
   protected render() {
-    return this.navigation.map(
-      (floor, index) => html`
-        ${index > 0 ? html`<hr class="divider" />` : nothing}
-        ${floor.rooms.map(
-          (room) => html`
-            <button
-              class="round-button ${room.areaId === this.activeAreaId ? "active" : ""}"
-              title=${room.name}
-              aria-label=${room.name}
-              aria-current=${room.areaId === this.activeAreaId ? "page" : "false"}
-              @click=${() => fireNavigate(this, room.areaId)}
-            >
-              <ha-icon .icon=${room.icon}></ha-icon>
-            </button>
-          `,
-        )}
-      `,
-    );
+    const start = this.topicPages.find((page) => page.start);
+    const others = this.topicPages.filter((page) => !page.start);
+    const groups: TemplateResult[][] = [
+      ...(start ? [[this.renderTopicPage(start)]] : []),
+      ...this.navigation.map((floor) =>
+        floor.rooms.map((room) => this.renderButton({ type: "room", areaId: room.areaId }, room.name, room.icon)),
+      ),
+      ...(others.length ? [others.map((page) => this.renderTopicPage(page))] : []),
+    ];
+    return groups.map((group, index) => html`${index > 0 ? html`<hr class="divider" />` : nothing}${group}`);
   }
 
   static styles = [

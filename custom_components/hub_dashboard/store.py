@@ -102,11 +102,15 @@ def prune_config(
 
     for page in config.get("topic_pages") or []:
         for section in page.get("sections") or []:
-            section["items"] = [
+            items = [
                 item
                 for item in section.get("items") or []
                 if isinstance(item, dict) and entity_exists(item.get("entity", ""))
             ]
+            if items:
+                section["items"] = items
+            else:
+                section.pop("items", None)
 
     navigation = config.get("navigation")
     if isinstance(navigation, dict):

@@ -1,30 +1,61 @@
 import { LitElement, css, html, nothing, PropertyValues } from "lit";
-import { customElement, property, state } from "lit/decorators.js";
+import { customElement, property, query, state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
 import { consumeFilteredEntityStates } from "@home-assistant/frontend-sdk/lit";
 import type { HassEntity } from "home-assistant-js-websocket";
 import type { HomeAssistant } from "../ha";
 import { setupLocalize, type LocalizeFunc } from "../localize";
-import { hideRoom, moveRoom, unhideRoom } from "../config/hub-config";
+import {
+  addTopicPage,
+  deleteTopicPage,
+  hideRoom,
+  moveRoom,
+  moveTopicPage,
+  newId,
+  setStartPage,
+  setTopicPageInfo,
+  unhideRoom,
+  type ConfigUpdate,
+} from "../config/hub-config";
 import { fireConfigUpdate } from "../config/events";
-import { floorKey, lightsOnByArea, NavigationFloor, NavigationRoom, shownNavigation } from "./derive-navigation";
+import {
+  floorKey,
+  lightsOnByArea,
+  NavigationFloor,
+  NavigationRoom,
+  NavigationTopicPage,
+  shownNavigation,
+} from "./derive-navigation";
 import { fireNavigate } from "./navigate";
+import { DEFAULT_TOPIC_ICON } from "../topic-page/derive-topic-page";
+import type { HdTopicDialog, TopicDialogSave } from "../topic-page/hd-topic-dialog";
+import "../topic-page/hd-topic-dialog";
 import "../shared/base-button-card/base-button-card";
 
 /**
  * The content of the Navigationsmenü: every Raumansicht as a button with the
- * number of lights on, under floor headings once there are two floors.
+ * number of lights on, under floor headings once there are two floors, and
+ * below them the free Themenseiten.
  *
  * In the Bearbeitungsmodus hidden Raumansichten are listed too, dimmed, and
  * every Raumansicht gets handles to hide or show it and to move it within
- * its floor (spec section 6). The floors keep HA's order.
+ * its floor (spec section 6). The floors keep HA's order. Themenseiten get
+ * handles to move them and ⚙ for name, icon, „Als Startseite“ and
+ * „Löschen“; a ＋ tile creates one.
  */
 @customElement("hd-navigation-menu")
 export class HdNavigationMenu extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
   /** Every Raumansicht, hidden ones included. */
   @property({ attribute: false }) public navigation: NavigationFloor[] = [];
+  /** The free Themenseiten, in order. */
+  @property({ attribute: false }) public topicPages: NavigationTopicPage[] = [];
   @property({ type: Boolean, reflect: true, attribute: "edit-mode" }) public editMode = false;
+
+  @query("hd-topic-dialog") private _pageDialog?: HdTopicDialog;
+
+  /** The Themenseite the ⚙ dialog is open for; `undefined` while it creates one. */
+  private _editedPage?: NavigationTopicPage;
 
   @state()
   @consumeFilteredEntityStates({
@@ -45,17 +76,20 @@ export class HdNavigationMenu extends LitElement {
     fireConfigUpdate(this, moveRoom(floorKey(floor), order, room.areaId, target.areaId));
   }
 
+  private renderHandle(className: string, icon: string, label: string, onClick: () => void, disabled = false) {
+    return html`<button
+      class="handle ${className}"
+      title=${label}
+      aria-label=${label}
+      ?disabled=${disabled}
+      @click=${onClick}
+    >
+      <ha-icon icon=${icon}></ha-icon>
+    </button>`;
+  }
+
   private renderHandles(floor: NavigationFloor, room: NavigationRoom, index: number, localize: LocalizeFunc) {
-    const handle = (className: string, icon: string, label: string, onClick: () => void, disabled = false) =>
-      html`<button
-        class="handle ${className}"
-        title=${label}
-        aria-label=${label}
-        ?disabled=${disabled}
-        @click=${onClick}
-      >
-        <ha-icon icon=${icon}></ha-icon>
-      </button>`;
+    const handle = this.renderHandle.bind(this);
     const previous = floor.rooms[index - 1];
     const next = floor.rooms[index + 1];
     return html`<div class="room-handles">
@@ -83,12 +117,114 @@ export class HdNavigationMenu extends LitElement {
     </div>`;
   }
 
+  private renderTopicPages(localize: LocalizeFunc) {
+    if (!this.topicPages.length && !this.editMode) return nothing;
+    const order = this.topicPages.map((page) => page.id);
+    const move = (page: NavigationTopicPage, target: NavigationTopicPage | undefined) =>
+      target && fireConfigUpdate(this, moveTopicPage(order, page.id, target.id));
+    const addLabel = localize("topic.new_page");
+    return html`<section class="topic-pages">
+      <h3>${localize("navigation.topic_pages")}</h3>
+      <div class="grid">
+        ${repeat(
+          this.topicPages,
+          (page) => page.id,
+          (page, index) => {
+            const previous = this.topicPages[index - 1];
+            const next = this.topicPages[index + 1];
+            return html`<div class="room" data-page=${page.id}>
+              <hd-base-button-card
+                wide
+                .icon=${page.icon}
+                .label=${page.title}
+                .subline=${page.start ? localize("navigation.start_page") : ""}
+                @click=${() => !this.editMode && fireNavigate(this, { type: "topic", pageId: page.id })}
+              ></hd-base-button-card>
+              ${this.editMode
+                ? html`<div class="room-handles">
+                    ${this.renderHandle("handle--settings", "mdi:cog", localize("topic.page_settings"), () =>
+                      this._openPageDialog(page),
+                    )}
+                    ${this.renderHandle(
+                      "handle--previous",
+                      "mdi:chevron-left",
+                      localize("edit.move_previous"),
+                      () => move(page, previous),
+                      !previous,
+                    )}
+                    ${this.renderHandle(
+                      "handle--next",
+                      "mdi:chevron-right",
+                      localize("edit.move_next"),
+                      () => move(page, next),
+                      !next,
+                    )}
+                  </div>`
+                : nothing}
+            </div>`;
+          },
+        )}
+        ${this.editMode
+          ? html`<button class="add-page" @click=${() => this._openPageDialog()}>
+              <ha-icon icon="mdi:plus"></ha-icon>
+              <span>${addLabel}</span>
+            </button>`
+          : nothing}
+      </div>
+    </section>`;
+  }
+
+  private _openPageDialog(page?: NavigationTopicPage) {
+    const localize = setupLocalize(this.hass);
+    this._editedPage = page;
+    this._pageDialog?.open({
+      heading: localize(page ? "topic.page_settings" : "topic.new_page"),
+      name: page?.title ?? "",
+      icon: page && page.icon !== DEFAULT_TOPIC_ICON ? page.icon : "",
+      start: page?.start ?? false,
+      create: !page,
+      confirmDelete: page ? localize("topic.confirm_delete_page", { name: page.title }) : undefined,
+    });
+  }
+
+  /** Creates the Themenseite and opens it, or changes the one the dialog was opened for. */
+  private _savePage(ev: CustomEvent<TopicDialogSave>) {
+    const { name, icon, start } = ev.detail;
+    const edited = this._editedPage;
+    const pageId = edited?.id ?? newId(this.topicPages.map((page) => page.id));
+    const changes: ConfigUpdate[] = [
+      edited ? setTopicPageInfo(pageId, { title: name, icon }) : addTopicPage(pageId, { title: name, icon }),
+    ];
+    if (start) changes.push(setStartPage(pageId));
+    else if (edited?.start) changes.push(setStartPage(undefined));
+    fireConfigUpdate(this, (config) => changes.reduce((current, change) => change(current), config));
+    if (!edited) fireNavigate(this, { type: "topic", pageId });
+  }
+
+  private _deletePage() {
+    if (this._editedPage) fireConfigUpdate(this, deleteTopicPage(this._editedPage.id));
+  }
+
   protected render() {
     const localize = setupLocalize(this.hass);
     const counts = this.hass ? lightsOnByArea(this.hass, this._lightsOn ?? {}) : {};
     const navigation = this.editMode ? this.navigation : this._shown;
     const withHeadings = navigation.length >= 2;
 
+    return html`${this.renderFloors(navigation, withHeadings, counts, localize)} ${this.renderTopicPages(localize)}
+      <hd-topic-dialog
+        .hass=${this.hass}
+        @topic-dialog-save=${this._savePage}
+        @topic-dialog-delete=${this._deletePage}
+      ></hd-topic-dialog>`;
+  }
+
+  private renderFloors(
+    navigation: NavigationFloor[],
+    withHeadings: boolean,
+    counts: Record<string, number>,
+    localize: LocalizeFunc,
+  ) {
     return navigation.map(
       (floor) => html`
         <section>
@@ -110,7 +246,7 @@ export class HdNavigationMenu extends LitElement {
                     .icon=${room.icon}
                     .label=${room.name}
                     .subline=${subline}
-                    @click=${() => !this.editMode && fireNavigate(this, room.areaId)}
+                    @click=${() => !this.editMode && fireNavigate(this, { type: "room", areaId: room.areaId })}
                   ></hd-base-button-card>
                   ${this.editMode ? this.renderHandles(floor, room, index, localize) : nothing}
                 </div>`;
@@ -221,9 +357,31 @@ export class HdNavigationMenu extends LitElement {
       cursor: default;
     }
 
-    .handle--hide {
+    .handle--hide,
+    .handle--settings {
       top: -8px;
       right: -8px;
+    }
+
+    .add-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 64px;
+      padding: 12px;
+      border: 2px dashed #4a4a57;
+      border-radius: 28px;
+      background-color: transparent;
+      color: #ffffff;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .add-page:hover,
+    .add-page:focus-visible {
+      border-color: #ffd300;
     }
 
     .handle--previous {

@@ -66,7 +66,8 @@ def test_prune_keeps_only_deviations() -> None:
                 "id": "abc",
                 "title": "Automation",
                 "sections": [
-                    {"id": "s1", "title": "Beschattung", "items": [{"entity": "switch.x"}, {"entity": "switch.gone"}]}
+                    {"id": "s1", "title": "Beschattung", "items": [{"entity": "switch.x"}, {"entity": "switch.gone"}]},
+                    {"id": "s2", "title": "Leer", "items": [{"entity": "switch.gone"}]},
                 ],
             }
         ],
@@ -85,7 +86,14 @@ def test_prune_keeps_only_deviations() -> None:
             "living_room": {"section_order": ["covers", "lights"], "order": {"covers": ["cover.a"]}},
         },
         "topic_pages": [
-            {"id": "abc", "title": "Automation", "sections": [{"id": "s1", "title": "Beschattung", "items": [{"entity": "switch.x"}]}]}
+            {
+                "id": "abc",
+                "title": "Automation",
+                "sections": [
+                    {"id": "s1", "title": "Beschattung", "items": [{"entity": "switch.x"}]},
+                    {"id": "s2", "title": "Leer"},
+                ],
+            }
         ],
         "navigation": {"room_order": {"ground": ["office"]}},
     }

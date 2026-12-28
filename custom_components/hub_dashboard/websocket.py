@@ -14,7 +14,9 @@ from .store import ConfigStore, HubConfig, RevisionConflict
 
 ERR_REVISION_CONFLICT = "revision_conflict"
 
-_SIZE = vol.In(["1x1", "2x1", "2x2"])
+# Cells wide by high. Which sizes a card offers depends on its kind and is up
+# to the panel, so a new card size needs no change here.
+_SIZE = vol.Match(r"^[1-9]x[1-9]$")
 _STRINGS = [str]
 
 _PLACEMENT = vol.Schema(

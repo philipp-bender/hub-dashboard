@@ -2,6 +2,7 @@ import type { HassEntityState as HassEntity } from "home-assistant-js-websocket"
 import type { AreaRegistryEntry, DeviceRegistryEntry, EntityRegistryDisplayEntry } from "../ha/types";
 import { computeDomain } from "../ha/common/entity/compute_domain";
 import type { CardSize, RoomViewConfig } from "../config/hub-config";
+import { offeredSize } from "../cards/card-sizes";
 
 /** The parts of `hass` a Raumansicht is derived from. */
 export interface Registries {
@@ -15,9 +16,11 @@ export interface Registries {
 /** Section ids, also the keys stored in the configuration (spec section 10). */
 export type SectionId = "scenes" | "lights" | "covers" | "media" | "locks";
 
-export type CardType = "scene" | "light" | "switch" | "cover" | "media" | "lock";
+/** The cards there are; `weather` only on free Themenseiten (spec section 8). */
+export type CardType = "scene" | "light" | "switch" | "cover" | "media" | "lock" | "weather";
 
-export interface RoomViewCard {
+/** A card in a section of a Raumansicht or a free Themenseite. */
+export interface PageCard {
   entity: string;
   card: CardType;
   /** Size, name and icon the user set for this placement; left out while they match the automatic card. */
@@ -31,7 +34,7 @@ export interface RoomViewCard {
 export interface RoomViewSection {
   id: SectionId;
   /** The visible cards, in order. */
-  cards: RoomViewCard[];
+  cards: PageCard[];
   /** Entity ids of every card of the section, hidden ones included, in order. */
   order: string[];
 }
@@ -50,7 +53,7 @@ export interface RoomView {
   /** Sections with cards that the user hid, in order. */
   hiddenSections: SectionId[];
   /** Cards the user hid in the sections that are shown, in the order they would appear. */
-  hidden: RoomViewCard[];
+  hidden: PageCard[];
 }
 
 const SECTION_ORDER: SectionId[] = ["scenes", "lights", "covers", "media", "locks"];
@@ -72,7 +75,7 @@ const CARD_BY_DOMAIN: Record<string, CardTarget> = {
  * A media player that is unavailable, or that HA has no state for: its card is
  * left out until it is back (spec section 3), where other cards are greyed out.
  */
-function isAbsentMediaPlayer(entityId: string, stateObj: HassEntity | undefined): boolean {
+export function isAbsentMediaPlayer(entityId: string, stateObj: HassEntity | undefined): boolean {
   return computeDomain(entityId) === "media_player" && (!stateObj || stateObj.state === "unavailable");
 }
 
@@ -94,10 +97,10 @@ export function sortByStoredOrder<T extends string>(items: readonly T[], stored:
  * order, with cards it does not know yet, such as a new device, at the end.
  */
 function sortCards(
-  cards: (RoomViewCard & { sortName: string })[],
+  cards: (PageCard & { sortName: string })[],
   collator: Intl.Collator,
   stored: readonly string[] | undefined,
-): RoomViewCard[] {
+): PageCard[] {
   const byName = [...cards].sort(
     (a, b) => collator.compare(a.sortName, b.sortName) || a.entity.localeCompare(b.entity),
   );
@@ -112,7 +115,7 @@ function sortCards(
 }
 
 /** The stored size, name and icon of a card, only those that are set. */
-function placementOf(customization: RoomViewConfig, entityId: string): Pick<RoomViewCard, "size" | "name" | "icon"> {
+function placementOf(customization: RoomViewConfig, entityId: string): Pick<PageCard, "size" | "name" | "icon"> {
   const { size, name, icon } = customization.placements?.[entityId] ?? {};
   return {
     ...(size ? { size } : {}),
@@ -212,7 +215,8 @@ function addedCards(registries: Registries, customization: RoomViewConfig): Map<
  * - Hidden cards move from their section to `hidden`, hidden sections to
  *   `hiddenSections`. Hidden cards of a hidden section stay out of `hidden`:
  *   they come back with their section.
- * - Cards carry the size, name and icon stored for their placement.
+ * - Cards carry the size, name and icon stored for their placement; a size
+ *   the card does not offer is left out.
  * - Cards the user added stay when their entity moves to another Raum; they
  *   are marked `added` unless the Raum would show them anyway.
  */
@@ -239,10 +243,12 @@ export function deriveRoomView(
       [...candidates]
         .filter(([, target]) => target.section === id)
         .map(([entity, target]) => {
-          const placement = placementOf(customization, entity);
+          const { size, ...placement } = placementOf(customization, entity);
+          const offered = offeredSize(target.card, size);
           return {
             entity,
             card: target.card,
+            ...(offered ? { size: offered } : {}),
             ...placement,
             ...(target.added ? { added: true as const } : {}),
             sortName: placement.name ?? displayName(entity, registries),
@@ -257,7 +263,7 @@ export function deriveRoomView(
   const sectionOrder = sortByStoredOrder(SECTION_ORDER, customization.section_order);
   const hiddenSectionIds = new Set(customization.hidden_sections ?? []);
   const hiddenIds = new Set(customization.hidden ?? []);
-  const isHidden = (card: RoomViewCard) => hiddenIds.has(card.entity);
+  const isHidden = (card: PageCard) => hiddenIds.has(card.entity);
   const withCards = sectionOrder
     .map((id) => allSections.find((section) => section.id === id)!)
     .filter((section) => section.cards.length > 0);

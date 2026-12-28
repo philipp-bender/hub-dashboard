@@ -9,18 +9,18 @@ const e=globalThis,i=e.ShadowRoot&&(void 0===e.ShadyCSS||e.ShadyCSS.nativeShadow
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */,{is:l,defineProperty:d,getOwnPropertyDescriptor:h,getOwnPropertyNames:u,getOwnPropertySymbols:p,getPrototypeOf:f}=Object,v=globalThis,g=v.trustedTypes,m=g?g.emptyScript:"",y=v.reactiveElementPolyfillSupport,b=(t,e)=>t,_={toAttribute(t,e){switch(e){case Boolean:t=t?m:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t)}return t},fromAttribute(t,e){let i=t;switch(e){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t)}catch(t){i=null}}return i}},x=(t,e)=>!l(t,e),w={attribute:!0,type:String,converter:_,reflect:!1,useDefault:!1,hasChanged:x};Symbol.metadata??=Symbol("metadata"),v.litPropertyMetadata??=new WeakMap;let $=class extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,e=w){if(e.state&&(e.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((e=Object.create(e)).wrapped=!0),this.elementProperties.set(t,e),!e.noAccessor){const i=Symbol(),n=this.getPropertyDescriptor(t,i,e);void 0!==n&&d(this.prototype,t,n)}}static getPropertyDescriptor(t,e,i){const{get:n,set:o}=h(this.prototype,t)??{get(){return this[e]},set(t){this[e]=t}};return{get:n,set(e){const r=n?.call(this);o?.call(this,e),this.requestUpdate(t,r,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??w}static _$Ei(){if(this.hasOwnProperty(b("elementProperties")))return;const t=f(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties)}static finalize(){if(this.hasOwnProperty(b("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(b("properties"))){const t=this.properties,e=[...u(t),...p(t)];for(const i of e)this.createProperty(i,t[i])}const t=this[Symbol.metadata];if(null!==t){const e=litPropertyMetadata.get(t);if(void 0!==e)for(const[t,i]of e)this.elementProperties.set(t,i)}this._$Eh=new Map;for(const[t,e]of this.elementProperties){const i=this._$Eu(t,e);void 0!==i&&this._$Eh.set(i,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(t){const e=[];if(Array.isArray(t)){const i=new Set(t.flat(1/0).reverse());for(const t of i)e.unshift(c(t))}else void 0!==t&&e.push(c(t));return e}static _$Eu(t,e){const i=e.attribute;return!1===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise((t=>this.enableUpdating=t)),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach((t=>t(this)))}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.()}removeController(t){this._$EO?.delete(t)}_$E_(){const t=new Map,e=this.constructor.elementProperties;for(const i of e.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t)}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return((t,n)=>{if(i)t.adoptedStyleSheets=n.map((t=>t instanceof CSSStyleSheet?t:t.styleSheet));else for(const i of n){const n=document.createElement("style"),o=e.litNonce;void 0!==o&&n.setAttribute("nonce",o),n.textContent=i.cssText,t.appendChild(n)}})(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach((t=>t.hostConnected?.()))}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach((t=>t.hostDisconnected?.()))}attributeChangedCallback(t,e,i){this._$AK(t,i)}_$ET(t,e){const i=this.constructor.elementProperties.get(t),n=this.constructor._$Eu(t,i);if(void 0!==n&&!0===i.reflect){const o=(void 0!==i.converter?.toAttribute?i.converter:_).toAttribute(e,i.type);this._$Em=t,null==o?this.removeAttribute(n):this.setAttribute(n,o),this._$Em=null}}_$AK(t,e){const i=this.constructor,n=i._$Eh.get(t);if(void 0!==n&&this._$Em!==n){const t=i.getPropertyOptions(n),o="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:_;this._$Em=n;const r=o.fromAttribute(e,t.type);this[n]=r??this._$Ej?.get(n)??r,this._$Em=null}}requestUpdate(t,e,i,n=!1,o){if(void 0!==t){const r=this.constructor;if(!1===n&&(o=this[t]),i??=r.getPropertyOptions(t),!((i.hasChanged??x)(o,e)||i.useDefault&&i.reflect&&o===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,i))))return;this.C(t,e,i)}!1===this.isUpdatePending&&(this._$ES=this._$EP())}C(t,e,{useDefault:i,reflect:n,wrapped:o},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??e??this[t]),!0!==o||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(e=void 0),this._$AL.set(t,e)),!0===n&&this._$Em!==t&&(this._$Eq??=new Set).add(t))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,e]of this._$Ep)this[t]=e;this._$Ep=void 0}const t=this.constructor.elementProperties;if(t.size>0)for(const[e,i]of t){const{wrapped:t}=i,n=this[e];!0!==t||this._$AL.has(e)||void 0===n||this.C(e,void 0,i,n)}}let t=!1;const e=this._$AL;try{t=this.shouldUpdate(e),t?(this.willUpdate(e),this._$EO?.forEach((t=>t.hostUpdate?.())),this.update(e)):this._$EM()}catch(e){throw t=!1,this._$EM(),e}t&&this._$AE(e)}willUpdate(t){}_$AE(t){this._$EO?.forEach((t=>t.hostUpdated?.())),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return!0}update(t){this._$Eq&&=this._$Eq.forEach((t=>this._$ET(t,this[t]))),this._$EM()}updated(t){}firstUpdated(t){}};$.elementStyles=[],$.shadowRootOptions={mode:"open"},$[b("elementProperties")]=new Map,$[b("finalized")]=new Map,y?.({ReactiveElement:$}),(v.reactiveElementVersions??=[]).push("2.1.2");
+ */,{is:l,defineProperty:d,getOwnPropertyDescriptor:h,getOwnPropertyNames:p,getOwnPropertySymbols:u,getPrototypeOf:f}=Object,v=globalThis,g=v.trustedTypes,m=g?g.emptyScript:"",y=v.reactiveElementPolyfillSupport,b=(t,e)=>t,_={toAttribute(t,e){switch(e){case Boolean:t=t?m:null;break;case Object:case Array:t=null==t?t:JSON.stringify(t)}return t},fromAttribute(t,e){let i=t;switch(e){case Boolean:i=null!==t;break;case Number:i=null===t?null:Number(t);break;case Object:case Array:try{i=JSON.parse(t)}catch(t){i=null}}return i}},x=(t,e)=>!l(t,e),w={attribute:!0,type:String,converter:_,reflect:!1,useDefault:!1,hasChanged:x};Symbol.metadata??=Symbol("metadata"),v.litPropertyMetadata??=new WeakMap;let $=class extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,e=w){if(e.state&&(e.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((e=Object.create(e)).wrapped=!0),this.elementProperties.set(t,e),!e.noAccessor){const i=Symbol(),n=this.getPropertyDescriptor(t,i,e);void 0!==n&&d(this.prototype,t,n)}}static getPropertyDescriptor(t,e,i){const{get:n,set:o}=h(this.prototype,t)??{get(){return this[e]},set(t){this[e]=t}};return{get:n,set(e){const r=n?.call(this);o?.call(this,e),this.requestUpdate(t,r,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??w}static _$Ei(){if(this.hasOwnProperty(b("elementProperties")))return;const t=f(this);t.finalize(),void 0!==t.l&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties)}static finalize(){if(this.hasOwnProperty(b("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(b("properties"))){const t=this.properties,e=[...p(t),...u(t)];for(const i of e)this.createProperty(i,t[i])}const t=this[Symbol.metadata];if(null!==t){const e=litPropertyMetadata.get(t);if(void 0!==e)for(const[t,i]of e)this.elementProperties.set(t,i)}this._$Eh=new Map;for(const[t,e]of this.elementProperties){const i=this._$Eu(t,e);void 0!==i&&this._$Eh.set(i,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(t){const e=[];if(Array.isArray(t)){const i=new Set(t.flat(1/0).reverse());for(const t of i)e.unshift(c(t))}else void 0!==t&&e.push(c(t));return e}static _$Eu(t,e){const i=e.attribute;return!1===i?void 0:"string"==typeof i?i:"string"==typeof t?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise((t=>this.enableUpdating=t)),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach((t=>t(this)))}addController(t){(this._$EO??=new Set).add(t),void 0!==this.renderRoot&&this.isConnected&&t.hostConnected?.()}removeController(t){this._$EO?.delete(t)}_$E_(){const t=new Map,e=this.constructor.elementProperties;for(const i of e.keys())this.hasOwnProperty(i)&&(t.set(i,this[i]),delete this[i]);t.size>0&&(this._$Ep=t)}createRenderRoot(){const t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return((t,n)=>{if(i)t.adoptedStyleSheets=n.map((t=>t instanceof CSSStyleSheet?t:t.styleSheet));else for(const i of n){const n=document.createElement("style"),o=e.litNonce;void 0!==o&&n.setAttribute("nonce",o),n.textContent=i.cssText,t.appendChild(n)}})(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach((t=>t.hostConnected?.()))}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach((t=>t.hostDisconnected?.()))}attributeChangedCallback(t,e,i){this._$AK(t,i)}_$ET(t,e){const i=this.constructor.elementProperties.get(t),n=this.constructor._$Eu(t,i);if(void 0!==n&&!0===i.reflect){const o=(void 0!==i.converter?.toAttribute?i.converter:_).toAttribute(e,i.type);this._$Em=t,null==o?this.removeAttribute(n):this.setAttribute(n,o),this._$Em=null}}_$AK(t,e){const i=this.constructor,n=i._$Eh.get(t);if(void 0!==n&&this._$Em!==n){const t=i.getPropertyOptions(n),o="function"==typeof t.converter?{fromAttribute:t.converter}:void 0!==t.converter?.fromAttribute?t.converter:_;this._$Em=n;const r=o.fromAttribute(e,t.type);this[n]=r??this._$Ej?.get(n)??r,this._$Em=null}}requestUpdate(t,e,i,n=!1,o){if(void 0!==t){const r=this.constructor;if(!1===n&&(o=this[t]),i??=r.getPropertyOptions(t),!((i.hasChanged??x)(o,e)||i.useDefault&&i.reflect&&o===this._$Ej?.get(t)&&!this.hasAttribute(r._$Eu(t,i))))return;this.C(t,e,i)}!1===this.isUpdatePending&&(this._$ES=this._$EP())}C(t,e,{useDefault:i,reflect:n,wrapped:o},r){i&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,r??e??this[t]),!0!==o||void 0!==r)||(this._$AL.has(t)||(this.hasUpdated||i||(e=void 0),this._$AL.set(t,e)),!0===n&&this._$Em!==t&&(this._$Eq??=new Set).add(t))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}const t=this.scheduleUpdate();return null!=t&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[t,e]of this._$Ep)this[t]=e;this._$Ep=void 0}const t=this.constructor.elementProperties;if(t.size>0)for(const[e,i]of t){const{wrapped:t}=i,n=this[e];!0!==t||this._$AL.has(e)||void 0===n||this.C(e,void 0,i,n)}}let t=!1;const e=this._$AL;try{t=this.shouldUpdate(e),t?(this.willUpdate(e),this._$EO?.forEach((t=>t.hostUpdate?.())),this.update(e)):this._$EM()}catch(e){throw t=!1,this._$EM(),e}t&&this._$AE(e)}willUpdate(t){}_$AE(t){this._$EO?.forEach((t=>t.hostUpdated?.())),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return!0}update(t){this._$Eq&&=this._$Eq.forEach((t=>this._$ET(t,this[t]))),this._$EM()}updated(t){}firstUpdated(t){}};$.elementStyles=[],$.shadowRootOptions={mode:"open"},$[b("elementProperties")]=new Map,$[b("finalized")]=new Map,y?.({ReactiveElement:$}),(v.reactiveElementVersions??=[]).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const k=globalThis,E=k.trustedTypes,S=E?E.createPolicy("lit-html",{createHTML:t=>t}):void 0,C="$lit$",A=`lit$${Math.random().toFixed(9).slice(2)}$`,O="?"+A,P=`<${O}>`,T=document,M=()=>T.createComment(""),z=t=>null===t||"object"!=typeof t&&"function"!=typeof t,I=Array.isArray,D="[ \t\n\f\r]",R=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,j=/-->/g,L=/>/g,N=RegExp(`>|${D}(?:([^\\s"'>=/]+)(${D}*=${D}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),B=/'/g,F=/"/g,U=/^(?:script|style|textarea|title)$/i,V=(t=>(e,...i)=>({_$litType$:t,strings:e,values:i}))(1),H=Symbol.for("lit-noChange"),W=Symbol.for("lit-nothing"),q=new WeakMap,K=T.createTreeWalker(T,129);function Y(t,e){if(!I(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==S?S.createHTML(e):e}class X{constructor({strings:t,_$litType$:e},i){let n;this.parts=[];let o=0,r=0;const s=t.length-1,a=this.parts,[c,l]=((t,e)=>{const i=t.length-1,n=[];let o,r=2===e?"<svg>":3===e?"<math>":"",s=R;for(let e=0;e<i;e++){const i=t[e];let a,c,l=-1,d=0;for(;d<i.length&&(s.lastIndex=d,c=s.exec(i),null!==c);)d=s.lastIndex,s===R?"!--"===c[1]?s=j:void 0!==c[1]?s=L:void 0!==c[2]?(U.test(c[2])&&(o=RegExp("</"+c[2],"g")),s=N):void 0!==c[3]&&(s=N):s===N?">"===c[0]?(s=o??R,l=-1):void 0===c[1]?l=-2:(l=s.lastIndex-c[2].length,a=c[1],s=void 0===c[3]?N:'"'===c[3]?F:B):s===F||s===B?s=N:s===j||s===L?s=R:(s=N,o=void 0);const h=s===N&&t[e+1].startsWith("/>")?" ":"";r+=s===R?i+P:l>=0?(n.push(a),i.slice(0,l)+C+i.slice(l)+A+h):i+A+(-2===l?e:h)}return[Y(t,r+(t[i]||"<?>")+(2===e?"</svg>":3===e?"</math>":"")),n]})(t,e);if(this.el=X.createElement(c,i),K.currentNode=this.el.content,2===e||3===e){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes)}for(;null!==(n=K.nextNode())&&a.length<s;){if(1===n.nodeType){if(n.hasAttributes())for(const t of n.getAttributeNames())if(t.endsWith(C)){const e=l[r++],i=n.getAttribute(t).split(A),s=/([.?@])?(.*)/.exec(e);a.push({type:1,index:o,name:s[2],strings:i,ctor:"."===s[1]?tt:"?"===s[1]?et:"@"===s[1]?it:Q}),n.removeAttribute(t)}else t.startsWith(A)&&(a.push({type:6,index:o}),n.removeAttribute(t));if(U.test(n.tagName)){const t=n.textContent.split(A),e=t.length-1;if(e>0){n.textContent=E?E.emptyScript:"";for(let i=0;i<e;i++)n.append(t[i],M()),K.nextNode(),a.push({type:2,index:++o});n.append(t[e],M())}}}else if(8===n.nodeType)if(n.data===O)a.push({type:2,index:o});else{let t=-1;for(;-1!==(t=n.data.indexOf(A,t+1));)a.push({type:7,index:o}),t+=A.length-1}o++}}static createElement(t,e){const i=T.createElement("template");return i.innerHTML=t,i}}function G(t,e,i=t,n){if(e===H)return e;let o=void 0!==n?i._$Co?.[n]:i._$Cl;const r=z(e)?void 0:e._$litDirective$;return o?.constructor!==r&&(o?._$AO?.(!1),void 0===r?o=void 0:(o=new r(t),o._$AT(t,i,n)),void 0!==n?(i._$Co??=[])[n]=o:i._$Cl=o),void 0!==o&&(e=G(t,o._$AS(t,e.values),o,n)),e}class Z{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:e},parts:i}=this._$AD,n=(t?.creationScope??T).importNode(e,!0);K.currentNode=n;let o=K.nextNode(),r=0,s=0,a=i[0];for(;void 0!==a;){if(r===a.index){let e;2===a.type?e=new J(o,o.nextSibling,this,t):1===a.type?e=new a.ctor(o,a.name,a.strings,this,t):6===a.type&&(e=new nt(o,this,t)),this._$AV.push(e),a=i[++s]}r!==a?.index&&(o=K.nextNode(),r++)}return K.currentNode=T,n}p(t){let e=0;for(const i of this._$AV)void 0!==i&&(void 0!==i.strings?(i._$AI(t,i,e),e+=i.strings.length-2):i._$AI(t[e])),e++}}class J{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,e,i,n){this.type=2,this._$AH=W,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=i,this.options=n,this._$Cv=n?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode;const e=this._$AM;return void 0!==e&&11===t?.nodeType&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=G(this,t,e),z(t)?t===W||null==t||""===t?(this._$AH!==W&&this._$AR(),this._$AH=W):t!==this._$AH&&t!==H&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):(t=>I(t)||"function"==typeof t?.[Symbol.iterator])(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==W&&z(this._$AH)?this._$AA.nextSibling.data=t:this.T(T.createTextNode(t)),this._$AH=t}$(t){const{values:e,_$litType$:i}=t,n="number"==typeof i?this._$AC(t):(void 0===i.el&&(i.el=X.createElement(Y(i.h,i.h[0]),this.options)),i);if(this._$AH?._$AD===n)this._$AH.p(e);else{const t=new Z(n,this),i=t.u(this.options);t.p(e),this.T(i),this._$AH=t}}_$AC(t){let e=q.get(t.strings);return void 0===e&&q.set(t.strings,e=new X(t)),e}k(t){I(this._$AH)||(this._$AH=[],this._$AR());const e=this._$AH;let i,n=0;for(const o of t)n===e.length?e.push(i=new J(this.O(M()),this.O(M()),this,this.options)):i=e[n],i._$AI(o),n++;n<e.length&&(this._$AR(i&&i._$AB.nextSibling,n),e.length=n)}_$AR(t=this._$AA.nextSibling,e){for(this._$AP?.(!1,!0,e);t!==this._$AB;){const e=t.nextSibling;t.remove(),t=e}}setConnected(t){void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t))}}class Q{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,e,i,n,o){this.type=1,this._$AH=W,this._$AN=void 0,this.element=t,this.name=e,this._$AM=n,this.options=o,i.length>2||""!==i[0]||""!==i[1]?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=W}_$AI(t,e=this,i,n){const o=this.strings;let r=!1;if(void 0===o)t=G(this,t,e,0),r=!z(t)||t!==this._$AH&&t!==H,r&&(this._$AH=t);else{const n=t;let s,a;for(t=o[0],s=0;s<o.length-1;s++)a=G(this,n[i+s],e,s),a===H&&(a=this._$AH[s]),r||=!z(a)||a!==this._$AH[s],a===W?t=W:t!==W&&(t+=(a??"")+o[s+1]),this._$AH[s]=a}r&&!n&&this.j(t)}j(t){t===W?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}}class tt extends Q{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===W?void 0:t}}class et extends Q{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==W)}}class it extends Q{constructor(t,e,i,n,o){super(t,e,i,n,o),this.type=5}_$AI(t,e=this){if((t=G(this,t,e,0)??W)===H)return;const i=this._$AH,n=t===W&&i!==W||t.capture!==i.capture||t.once!==i.once||t.passive!==i.passive,o=t!==W&&(i===W||n);n&&this.element.removeEventListener(this.name,this,i),o&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}}class nt{constructor(t,e,i){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(t){G(this,t)}}const ot={I:J},rt=k.litHtmlPolyfillSupport;rt?.(X,J),(k.litHtmlVersions??=[]).push("3.3.3");const st=globalThis;
+const k=globalThis,E=k.trustedTypes,S=E?E.createPolicy("lit-html",{createHTML:t=>t}):void 0,C="$lit$",P=`lit$${Math.random().toFixed(9).slice(2)}$`,A="?"+P,O=`<${A}>`,M=document,z=()=>M.createComment(""),T=t=>null===t||"object"!=typeof t&&"function"!=typeof t,I=Array.isArray,D="[ \t\n\f\r]",R=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,j=/-->/g,L=/>/g,N=RegExp(`>|${D}(?:([^\\s"'>=/]+)(${D}*=${D}*(?:[^ \t\n\f\r"'\`<>=]|("|')|))|$)`,"g"),B=/'/g,F=/"/g,U=/^(?:script|style|textarea|title)$/i,V=(t=>(e,...i)=>({_$litType$:t,strings:e,values:i}))(1),H=Symbol.for("lit-noChange"),W=Symbol.for("lit-nothing"),q=new WeakMap,K=M.createTreeWalker(M,129);function Y(t,e){if(!I(t)||!t.hasOwnProperty("raw"))throw Error("invalid template strings array");return void 0!==S?S.createHTML(e):e}class X{constructor({strings:t,_$litType$:e},i){let n;this.parts=[];let o=0,r=0;const s=t.length-1,a=this.parts,[c,l]=((t,e)=>{const i=t.length-1,n=[];let o,r=2===e?"<svg>":3===e?"<math>":"",s=R;for(let e=0;e<i;e++){const i=t[e];let a,c,l=-1,d=0;for(;d<i.length&&(s.lastIndex=d,c=s.exec(i),null!==c);)d=s.lastIndex,s===R?"!--"===c[1]?s=j:void 0!==c[1]?s=L:void 0!==c[2]?(U.test(c[2])&&(o=RegExp("</"+c[2],"g")),s=N):void 0!==c[3]&&(s=N):s===N?">"===c[0]?(s=o??R,l=-1):void 0===c[1]?l=-2:(l=s.lastIndex-c[2].length,a=c[1],s=void 0===c[3]?N:'"'===c[3]?F:B):s===F||s===B?s=N:s===j||s===L?s=R:(s=N,o=void 0);const h=s===N&&t[e+1].startsWith("/>")?" ":"";r+=s===R?i+O:l>=0?(n.push(a),i.slice(0,l)+C+i.slice(l)+P+h):i+P+(-2===l?e:h)}return[Y(t,r+(t[i]||"<?>")+(2===e?"</svg>":3===e?"</math>":"")),n]})(t,e);if(this.el=X.createElement(c,i),K.currentNode=this.el.content,2===e||3===e){const t=this.el.content.firstChild;t.replaceWith(...t.childNodes)}for(;null!==(n=K.nextNode())&&a.length<s;){if(1===n.nodeType){if(n.hasAttributes())for(const t of n.getAttributeNames())if(t.endsWith(C)){const e=l[r++],i=n.getAttribute(t).split(P),s=/([.?@])?(.*)/.exec(e);a.push({type:1,index:o,name:s[2],strings:i,ctor:"."===s[1]?tt:"?"===s[1]?et:"@"===s[1]?it:Q}),n.removeAttribute(t)}else t.startsWith(P)&&(a.push({type:6,index:o}),n.removeAttribute(t));if(U.test(n.tagName)){const t=n.textContent.split(P),e=t.length-1;if(e>0){n.textContent=E?E.emptyScript:"";for(let i=0;i<e;i++)n.append(t[i],z()),K.nextNode(),a.push({type:2,index:++o});n.append(t[e],z())}}}else if(8===n.nodeType)if(n.data===A)a.push({type:2,index:o});else{let t=-1;for(;-1!==(t=n.data.indexOf(P,t+1));)a.push({type:7,index:o}),t+=P.length-1}o++}}static createElement(t,e){const i=M.createElement("template");return i.innerHTML=t,i}}function G(t,e,i=t,n){if(e===H)return e;let o=void 0!==n?i._$Co?.[n]:i._$Cl;const r=T(e)?void 0:e._$litDirective$;return o?.constructor!==r&&(o?._$AO?.(!1),void 0===r?o=void 0:(o=new r(t),o._$AT(t,i,n)),void 0!==n?(i._$Co??=[])[n]=o:i._$Cl=o),void 0!==o&&(e=G(t,o._$AS(t,e.values),o,n)),e}class J{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){const{el:{content:e},parts:i}=this._$AD,n=(t?.creationScope??M).importNode(e,!0);K.currentNode=n;let o=K.nextNode(),r=0,s=0,a=i[0];for(;void 0!==a;){if(r===a.index){let e;2===a.type?e=new Z(o,o.nextSibling,this,t):1===a.type?e=new a.ctor(o,a.name,a.strings,this,t):6===a.type&&(e=new nt(o,this,t)),this._$AV.push(e),a=i[++s]}r!==a?.index&&(o=K.nextNode(),r++)}return K.currentNode=M,n}p(t){let e=0;for(const i of this._$AV)void 0!==i&&(void 0!==i.strings?(i._$AI(t,i,e),e+=i.strings.length-2):i._$AI(t[e])),e++}}class Z{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,e,i,n){this.type=2,this._$AH=W,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=i,this.options=n,this._$Cv=n?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode;const e=this._$AM;return void 0!==e&&11===t?.nodeType&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=G(this,t,e),T(t)?t===W||null==t||""===t?(this._$AH!==W&&this._$AR(),this._$AH=W):t!==this._$AH&&t!==H&&this._(t):void 0!==t._$litType$?this.$(t):void 0!==t.nodeType?this.T(t):(t=>I(t)||"function"==typeof t?.[Symbol.iterator])(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==W&&T(this._$AH)?this._$AA.nextSibling.data=t:this.T(M.createTextNode(t)),this._$AH=t}$(t){const{values:e,_$litType$:i}=t,n="number"==typeof i?this._$AC(t):(void 0===i.el&&(i.el=X.createElement(Y(i.h,i.h[0]),this.options)),i);if(this._$AH?._$AD===n)this._$AH.p(e);else{const t=new J(n,this),i=t.u(this.options);t.p(e),this.T(i),this._$AH=t}}_$AC(t){let e=q.get(t.strings);return void 0===e&&q.set(t.strings,e=new X(t)),e}k(t){I(this._$AH)||(this._$AH=[],this._$AR());const e=this._$AH;let i,n=0;for(const o of t)n===e.length?e.push(i=new Z(this.O(z()),this.O(z()),this,this.options)):i=e[n],i._$AI(o),n++;n<e.length&&(this._$AR(i&&i._$AB.nextSibling,n),e.length=n)}_$AR(t=this._$AA.nextSibling,e){for(this._$AP?.(!1,!0,e);t!==this._$AB;){const e=t.nextSibling;t.remove(),t=e}}setConnected(t){void 0===this._$AM&&(this._$Cv=t,this._$AP?.(t))}}class Q{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,e,i,n,o){this.type=1,this._$AH=W,this._$AN=void 0,this.element=t,this.name=e,this._$AM=n,this.options=o,i.length>2||""!==i[0]||""!==i[1]?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=W}_$AI(t,e=this,i,n){const o=this.strings;let r=!1;if(void 0===o)t=G(this,t,e,0),r=!T(t)||t!==this._$AH&&t!==H,r&&(this._$AH=t);else{const n=t;let s,a;for(t=o[0],s=0;s<o.length-1;s++)a=G(this,n[i+s],e,s),a===H&&(a=this._$AH[s]),r||=!T(a)||a!==this._$AH[s],a===W?t=W:t!==W&&(t+=(a??"")+o[s+1]),this._$AH[s]=a}r&&!n&&this.j(t)}j(t){t===W?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}}class tt extends Q{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===W?void 0:t}}class et extends Q{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==W)}}class it extends Q{constructor(t,e,i,n,o){super(t,e,i,n,o),this.type=5}_$AI(t,e=this){if((t=G(this,t,e,0)??W)===H)return;const i=this._$AH,n=t===W&&i!==W||t.capture!==i.capture||t.once!==i.once||t.passive!==i.passive,o=t!==W&&(i===W||n);n&&this.element.removeEventListener(this.name,this,i),o&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){"function"==typeof this._$AH?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}}class nt{constructor(t,e,i){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(t){G(this,t)}}const ot={I:Z},rt=k.litHtmlPolyfillSupport;rt?.(X,Z),(k.litHtmlVersions??=[]).push("3.3.3");const st=globalThis;
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */let at=class extends ${constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=((t,e,i)=>{const n=i?.renderBefore??e;let o=n._$litPart$;if(void 0===o){const t=i?.renderBefore??null;n._$litPart$=o=new J(e.insertBefore(M(),t),t,void 0,i??{})}return o._$AI(t),o})(e,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return H}};at._$litElement$=!0,at.finalized=!0,st.litElementHydrateSupport?.({LitElement:at});const ct=st.litElementPolyfillSupport;ct?.({LitElement:at}),(st.litElementVersions??=[]).push("4.2.2");
+ */let at=class extends ${constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){const e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=((t,e,i)=>{const n=i?.renderBefore??e;let o=n._$litPart$;if(void 0===o){const t=i?.renderBefore??null;n._$litPart$=o=new Z(e.insertBefore(z(),t),t,void 0,i??{})}return o._$AI(t),o})(e,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return H}};at._$litElement$=!0,at.finalized=!0,st.litElementHydrateSupport?.({LitElement:at});const ct=st.litElementPolyfillSupport;ct?.({LitElement:at}),(st.litElementVersions??=[]).push("4.2.2");
 /**
  * @license
  * Copyright 2017 Google LLC
@@ -31,12 +31,12 @@ const lt=t=>(e,i)=>{void 0!==i?i.addInitializer((()=>{customElements.define(t,e)
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */,dt={attribute:!0,type:String,converter:_,reflect:!1,hasChanged:x},ht=(t=dt,e,i)=>{const{kind:n,metadata:o}=i;let r=globalThis.litPropertyMetadata.get(o);if(void 0===r&&globalThis.litPropertyMetadata.set(o,r=new Map),"setter"===n&&((t=Object.create(t)).wrapped=!0),r.set(i.name,t),"accessor"===n){const{name:n}=i;return{set(i){const o=e.get.call(this);e.set.call(this,i),this.requestUpdate(n,o,t,!0,i)},init(e){return void 0!==e&&this.C(n,void 0,t,e),e}}}if("setter"===n){const{name:n}=i;return function(i){const o=this[n];e.call(this,i),this.requestUpdate(n,o,t,!0,i)}}throw Error("Unsupported decorator location: "+n)};function ut(t){return(e,i)=>"object"==typeof i?ht(t,e,i):((t,e,i)=>{const n=e.hasOwnProperty(i);return e.constructor.createProperty(i,t),n?Object.getOwnPropertyDescriptor(e,i):void 0})(t,e,i)
+ */,dt={attribute:!0,type:String,converter:_,reflect:!1,hasChanged:x},ht=(t=dt,e,i)=>{const{kind:n,metadata:o}=i;let r=globalThis.litPropertyMetadata.get(o);if(void 0===r&&globalThis.litPropertyMetadata.set(o,r=new Map),"setter"===n&&((t=Object.create(t)).wrapped=!0),r.set(i.name,t),"accessor"===n){const{name:n}=i;return{set(i){const o=e.get.call(this);e.set.call(this,i),this.requestUpdate(n,o,t,!0,i)},init(e){return void 0!==e&&this.C(n,void 0,t,e),e}}}if("setter"===n){const{name:n}=i;return function(i){const o=this[n];e.call(this,i),this.requestUpdate(n,o,t,!0,i)}}throw Error("Unsupported decorator location: "+n)};function pt(t){return(e,i)=>"object"==typeof i?ht(t,e,i):((t,e,i)=>{const n=e.hasOwnProperty(i);return e.constructor.createProperty(i,t),n?Object.getOwnPropertyDescriptor(e,i):void 0})(t,e,i)
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */}function pt(t){return ut({...t,state:!0,attribute:!1})}
+ */}function ut(t){return pt({...t,state:!0,attribute:!1})}
 /**
  * @license
  * Copyright 2017 Google LLC
@@ -46,7 +46,7 @@ const lt=t=>(e,i)=>{void 0!==i?i.addInitializer((()=>{customElements.define(t,e)
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */;function vt(t,e){return(i,n,o)=>{const r=e=>e.renderRoot?.querySelector(t)??null;if(e){const{get:t,set:e}="object"==typeof n?i:o??(()=>{const t=Symbol();return{get(){return this[t]},set(e){this[t]=e}}})();return ft(i,n,{get(){let i=t.call(this);return void 0===i&&(i=r(this),(null!==i||this.hasUpdated)&&e.call(this,i)),i}})}return ft(i,n,{get(){return r(this)}})}}const gt=t=>t.substr(0,t.indexOf(".")),mt=["scenes","lights","covers","media","locks"],yt={scene:{section:"scenes",card:"scene"},light:{section:"lights",card:"light"},switch:{section:"lights",card:"switch"},input_boolean:{section:"lights",card:"switch"},fan:{section:"lights",card:"switch"},cover:{section:"covers",card:"cover"},media_player:{section:"media",card:"media"},lock:{section:"locks",card:"lock"}};function bt(t,e){return"media_player"===gt(t)&&(!e||"unavailable"===e.state)}const _t=["damper","door","garage","gate","window"];function xt(t,e=[]){const i=new Map(e.map(((t,e)=>[t,e]))),n=t.filter((t=>i.has(t))).sort(((t,e)=>i.get(t)-i.get(e)));return[...n,...t.filter((t=>!i.has(t)))]}function wt(t,e){return t.area_id?t.area_id:t.device_id?e[t.device_id]?.area_id??void 0:void 0}function $t(t){return!t.hidden&&!t.entity_category}function kt(t,e){const i=gt(t),n=yt[i];if(n&&("cover"!==i||!_t.includes(e?.attributes.device_class??"")))return n}function Et(t){const e=t?.attributes.entity_id;return Array.isArray(e)?e:void 0}function St(t,e){return e.states.get(t)?.attributes.friendly_name||e.entities[t]?.name||t}function Ct(t,e){const i=new Map;for(const n of Object.values(t.entities)){if(!$t(n))continue;if(wt(n,t.devices)!==e)continue;const o=kt(n.entity_id,t.states.get(n.entity_id));o&&i.set(n.entity_id,o)}for(const e of[...i.keys()]){const n=Et(t.states.get(e));n?.some((t=>t!==e&&i.has(t)))&&i.delete(e)}return i}function At(t,e,i,n={}){const o=t.areas[e];if(!o)return;const r=Ct(t,e);for(const[e,i]of function(t,e){const i=new Map;for(const n of Object.keys(e.added??{})){if(!t.entities[n])continue;const e=kt(n,t.states.get(n));e&&i.set(n,e)}return i}(t,n))r.has(e)||r.set(e,{...i,added:!0});for(const e of[...r.keys()])bt(e,t.states.get(e))&&r.delete(e);const s=new Intl.Collator(i,{numeric:!0,sensitivity:"base"}),a=mt.map((e=>{const i=function(t,e,i){const n=[...t].sort(((t,i)=>e.compare(t.sortName,i.sortName)||t.entity.localeCompare(i.entity))),o=xt(n.map((t=>t.entity)),i);return o.map((t=>{const{sortName:e,...i}=n.find((e=>e.entity===t));return i}))}([...r].filter((([,t])=>t.section===e)).map((([e,i])=>{const o=function(t,e){const{size:i,name:n,icon:o}=t.placements?.[e]??{};return{...i?{size:i}:{},...n?{name:n}:{},...o?{icon:o}:{}}}(n,e);return{entity:e,card:i.card,...o,...i.added?{added:!0}:{},sortName:o.name??St(e,t)}})),s,n.order?.[e]);return{id:e,cards:i,order:i.map((t=>t.entity))}})),c=xt(mt,n.section_order),l=new Set(n.hidden_sections??[]),d=new Set(n.hidden??[]),h=t=>d.has(t.entity),u=c.map((t=>a.find((e=>e.id===t)))).filter((t=>t.cards.length>0)),p=u.filter((t=>!l.has(t.id))),f=p.map((t=>({...t,cards:t.cards.filter((t=>!h(t)))}))).filter((t=>t.cards.length>0)),v=p.flatMap((t=>t.cards.filter(h)));return{areaId:e,name:o.name,icon:o.icon??void 0,temperatureEntity:o.temperature_entity_id??void 0,humidityEntity:o.humidity_entity_id??void 0,sections:f,sectionOrder:c,hiddenSections:u.filter((t=>l.has(t.id))).map((t=>t.id)),hidden:v}}const Ot=["friendly_name","device_class","entity_id"];const Pt="_none";function Tt(t){return t.floorId??Pt}function Mt(t){return t.map((t=>({...t,rooms:t.rooms.filter((t=>!t.hidden))}))).filter((t=>t.rooms.length>0))}const zt="hd-navigate";function It(t,e){t.dispatchEvent(new CustomEvent(zt,{detail:{areaId:e},bubbles:!0,composed:!0}))}class Dt{constructor(t,e){this._connection=t,this._onChange=e,this._revision=0,this._unsaved=!1,this._saving=!1,this._queue=Promise.resolve()}get config(){return this._shown}get settled(){return this._queue}connect(){this._unsubscribe||(this._unsubscribe=this._connection.subscribe((t=>this._receive(t))),this._unsubscribe.catch((t=>{console.error("Hub Dashboard: cannot load the configuration",t),this._unsubscribe=void 0})))}disconnect(){this._unsubscribe?.then((t=>t())).catch((()=>{})),this._unsubscribe=void 0}update(t){if(!this._shown)return;const e=t(this._shown);e!==this._shown&&(this._show(e),this._unsaved=!0,this._queue=this._queue.then((()=>this._save())))}_receive(t){this._received=t,this._unsaved||this._saving||this._adoptReceived()}_adoptReceived(){!this._received||this._received.revision<this._revision||(this._revision=this._received.revision,this._show(this._received))}async _save(){if(this._unsaved){this._unsaved=!1,this._saving=!0;try{const{revision:t}=await this._connection.save(this._revision,this._shown);this._revision=t}catch(t){return console.warn("Hub Dashboard: the change was not saved, showing the saved configuration again",t),this._unsaved=!1,this._revision=this._received?.revision??this._revision,this._saving=!1,void(this._received&&this._show(this._received))}this._saving=!1,this._unsaved||this._adoptReceived()}}_show(t){t!==this._shown&&(this._shown=t,this._onChange(t))}}const Rt="hd-config-update",jt="hd-edit-mode";function Lt(t,e){t.dispatchEvent(new CustomEvent(Rt,{detail:e,bubbles:!0,composed:!0}))}function Nt(t,e){t.dispatchEvent(new CustomEvent(jt,{detail:e,bubbles:!0,composed:!0}))}const Bt=a`
+ */;function vt(t,e){return(i,n,o)=>{const r=e=>e.renderRoot?.querySelector(t)??null;if(e){const{get:t,set:e}="object"==typeof n?i:o??(()=>{const t=Symbol();return{get(){return this[t]},set(e){this[t]=e}}})();return ft(i,n,{get(){let i=t.call(this);return void 0===i&&(i=r(this),(null!==i||this.hasUpdated)&&e.call(this,i)),i}})}return ft(i,n,{get(){return r(this)}})}}const gt=t=>t.substr(0,t.indexOf("."));function mt(t){return Object.fromEntries(Object.entries(t).filter((([,t])=>!(void 0===t||Array.isArray(t)&&0===t.length||function(t){return"object"==typeof t&&null!==t&&!Array.isArray(t)}(t)&&!Object.keys(t).length))))}function yt(t,e,i){const n={...t.room_views,[e]:mt(i)};return Object.keys(n[e]).length||delete n[e],mt({...t,room_views:n})}function bt(t,e){return t?.room_views?.[e]??{}}function _t(t,e){return i=>{const n=bt(i,t);return n.hidden?.includes(e)?i:yt(i,t,{...n,hidden:[...n.hidden??[],e]})}}function xt(t,e){return i=>{const n=bt(i,t);return n.hidden?.includes(e)?yt(i,t,{...n,hidden:n.hidden.filter((t=>t!==e))}):i}}function wt(t,e,i){return n=>Pt(t,i)(xt(t,e)(n))}function $t(t,e,i){return n=>{const o=wt(t,e,i)(n),r=bt(o,t);return r.added?.[e]===i?o:yt(o,t,{...r,added:{...r.added,[e]:i}})}}function kt(t,e){return i=>{const n=bt(i,t);if(!n.added||!(e in n.added))return i;const{[e]:o,...r}=n.added;return yt(i,t,{...n,added:r})}}function Et(t,e,i){const n=t.indexOf(e),o=t.indexOf(i);if(n<0||o<0||n===o)return t;const r=t.filter((t=>t!==e));return r.splice(o,0,e),r}function St(t,e=[]){return[...t,...e.filter((e=>!t.includes(e)))]}function Ct(t){return!!t.section_order?.length||Object.values(t.order??{}).some((t=>t.length>0))}function Pt(t,e){return i=>{const n=bt(i,t);return n.hidden_sections?.includes(e)?yt(i,t,{...n,hidden_sections:n.hidden_sections.filter((t=>t!==e))}):i}}const At="2x2";function Ot(t=At){const[e,i]=t.split("x").map(Number);return{columns:e,rows:i}}function Mt(t=At,e){return e[(e.indexOf(t)+1)%e.length]}function zt(t){const e=t.name?.trim(),i=t.icon?.trim();return mt({size:t.size&&t.size!==At?t.size:void 0,name:e||void 0,icon:i||void 0})}function Tt(t,e,i){return n=>{const o=bt(n,t),r=zt(i),s=o.placements?.[e]??{};if(JSON.stringify(r)===JSON.stringify(zt(s)))return n;const a={...o.placements,[e]:r};return Object.keys(r).length||delete a[e],yt(n,t,{...o,placements:a})}}function It(t,e,i){return n=>{const o=bt(n,t).placements?.[e]??{};return Tt(t,e,{...o,size:i})(n)}}function Dt(t,e){return mt({...t,chips:mt(e)})}function Rt(t){return!!t?.chips?.order?.length}function jt(){return t=>Rt(t)?Dt(t,{...t.chips,order:void 0}):t}function Lt(t,e){const i=mt(e.room_order??{});return mt({...t,navigation:mt({...e,room_order:i})})}const Nt="topic:";function Bt(t){const e=t?.start_page;return e?.startsWith(Nt)?e.slice(Nt.length):void 0}function Ft(t=[]){const e=new Set(t);for(;;){const t=[...crypto.getRandomValues(new Uint8Array(4))].map((t=>t.toString(16).padStart(2,"0"))).join("");if(!e.has(t))return t}}function Ut(t,e){return t?.topic_pages?.find((t=>t.id===e))}function Vt(t,e){return mt({...t,topic_pages:e})}function Ht(t,e,i){const n=Ut(t,e);if(!n)return t;const o=i(n);return o===n?t:Vt(t,t.topic_pages.map((t=>t.id===e?mt(o):t)))}function Wt({title:t,icon:e}){return mt({title:t.trim(),icon:e?.trim()||void 0})}function qt(t,e){return i=>Ut(i,t)?i:Vt(i,[...i.topic_pages??[],{id:t,...Wt(e)}])}function Kt(t,e){return i=>Ht(i,t,(t=>{const{title:i,icon:n}=Wt(e);return t.title===i&&(t.icon??void 0)===n?t:{...t,title:i,icon:n}}))}function Yt(t){return e=>Bt(e)!==t||!t&&e.start_page?t&&!Ut(e,t)?e:mt({...e,start_page:t?`${Nt}${t}`:void 0}):e}function Xt(t,e,i){return Ht(t,e,(t=>{const e=t.sections??[],n=i(e);return n===e?t:{...t,sections:n}}))}function Gt(t,e,i,n){return Xt(t,e,(t=>{const e=t.find((t=>t.id===i));if(!e)return t;const o=e.items??[],r=n(o);return r===o?t:t.map((t=>t.id===i?mt({...t,items:r}):t))}))}function Jt(t,e,i){return Ut(t,e)?.sections?.find((t=>t.items?.some((t=>t.entity===i))))}function Zt(t,e,i){const n=t&&Jt(t,e,i)?.items?.find((t=>t.entity===i));if(!n)return{};const{entity:o,...r}=n;return r}function Qt(t,e,i){return n=>{const o=Jt(n,t,e);if(!o)return n;const r=zt(i);return JSON.stringify(r)===JSON.stringify(zt(Zt(n,t,e)))?n:Gt(n,t,o.id,(t=>t.map((t=>t.entity===e?{entity:e,...r}:t))))}}function te(t,e,i){return n=>Qt(t,e,{...Zt(n,t,e),size:i})(n)}const ee=["1x1","2x1","2x2"],ie=["1x1","2x1","2x2","4x2","2x4","4x4"];function ne(t){return"weather"===t?ie:ee}function oe(t,e){return e&&ne(t).includes(e)?e:void 0}const re=["scenes","lights","covers","media","locks"],se={scene:{section:"scenes",card:"scene"},light:{section:"lights",card:"light"},switch:{section:"lights",card:"switch"},input_boolean:{section:"lights",card:"switch"},fan:{section:"lights",card:"switch"},cover:{section:"covers",card:"cover"},media_player:{section:"media",card:"media"},lock:{section:"locks",card:"lock"}};function ae(t,e){return"media_player"===gt(t)&&(!e||"unavailable"===e.state)}const ce=["damper","door","garage","gate","window"];function le(t,e=[]){const i=new Map(e.map(((t,e)=>[t,e]))),n=t.filter((t=>i.has(t))).sort(((t,e)=>i.get(t)-i.get(e)));return[...n,...t.filter((t=>!i.has(t)))]}function de(t,e){return t.area_id?t.area_id:t.device_id?e[t.device_id]?.area_id??void 0:void 0}function he(t){return!t.hidden&&!t.entity_category}function pe(t,e){const i=gt(t),n=se[i];if(n&&("cover"!==i||!ce.includes(e?.attributes.device_class??"")))return n}function ue(t){const e=t?.attributes.entity_id;return Array.isArray(e)?e:void 0}function fe(t,e){return e.states.get(t)?.attributes.friendly_name||e.entities[t]?.name||t}function ve(t,e){const i=new Map;for(const n of Object.values(t.entities)){if(!he(n))continue;if(de(n,t.devices)!==e)continue;const o=pe(n.entity_id,t.states.get(n.entity_id));o&&i.set(n.entity_id,o)}for(const e of[...i.keys()]){const n=ue(t.states.get(e));n?.some((t=>t!==e&&i.has(t)))&&i.delete(e)}return i}function ge(t,e,i,n={}){const o=t.areas[e];if(!o)return;const r=ve(t,e);for(const[e,i]of function(t,e){const i=new Map;for(const n of Object.keys(e.added??{})){if(!t.entities[n])continue;const e=pe(n,t.states.get(n));e&&i.set(n,e)}return i}(t,n))r.has(e)||r.set(e,{...i,added:!0});for(const e of[...r.keys()])ae(e,t.states.get(e))&&r.delete(e);const s=new Intl.Collator(i,{numeric:!0,sensitivity:"base"}),a=re.map((e=>{const i=function(t,e,i){const n=[...t].sort(((t,i)=>e.compare(t.sortName,i.sortName)||t.entity.localeCompare(i.entity))),o=le(n.map((t=>t.entity)),i);return o.map((t=>{const{sortName:e,...i}=n.find((e=>e.entity===t));return i}))}([...r].filter((([,t])=>t.section===e)).map((([e,i])=>{const{size:o,...r}=function(t,e){const{size:i,name:n,icon:o}=t.placements?.[e]??{};return{...i?{size:i}:{},...n?{name:n}:{},...o?{icon:o}:{}}}(n,e),s=oe(i.card,o);return{entity:e,card:i.card,...s?{size:s}:{},...r,...i.added?{added:!0}:{},sortName:r.name??fe(e,t)}})),s,n.order?.[e]);return{id:e,cards:i,order:i.map((t=>t.entity))}})),c=le(re,n.section_order),l=new Set(n.hidden_sections??[]),d=new Set(n.hidden??[]),h=t=>d.has(t.entity),p=c.map((t=>a.find((e=>e.id===t)))).filter((t=>t.cards.length>0)),u=p.filter((t=>!l.has(t.id))),f=u.map((t=>({...t,cards:t.cards.filter((t=>!h(t)))}))).filter((t=>t.cards.length>0)),v=u.flatMap((t=>t.cards.filter(h)));return{areaId:e,name:o.name,icon:o.icon??void 0,temperatureEntity:o.temperature_entity_id??void 0,humidityEntity:o.humidity_entity_id??void 0,sections:f,sectionOrder:c,hiddenSections:p.filter((t=>l.has(t.id))).map((t=>t.id)),hidden:v}}const me=["friendly_name","device_class","entity_id"];function ye(t,e){return t&&e?ae(e.entity_id,t)!==ae(e.entity_id,e)||me.some((i=>JSON.stringify(t.attributes[i])!==JSON.stringify(e.attributes[i]))):t!==e}const be="mdi:view-dashboard-outline";function _e(t,e){return"weather"===gt(t)?"weather":pe(t,e)?.card}const xe="_none";function we(t){return t.floorId??xe}function $e(t){return t.map((t=>({...t,rooms:t.rooms.filter((t=>!t.hidden))}))).filter((t=>t.rooms.length>0))}const ke="topic";function Ee(t,e,i=[]){const n=(t??"").split("/").filter(Boolean).map(decodeURIComponent);return 2===n.length&&n[0]===ke&&i.some((t=>t.id===n[1]))?{type:"topic",pageId:n[1]}:1===n.length&&e.some((t=>t.rooms.some((t=>t.areaId===n[0]))))?{type:"room",areaId:n[0]}:function(t,e=[]){const i=e.find((t=>t.start));if(i)return{type:"topic",pageId:i.id};const n=function(t){const e=t.flatMap((t=>t.rooms));return(e.find((t=>!t.hidden))??e[0])?.areaId}(t);return n?{type:"room",areaId:n}:void 0}(e,i)}const Se="hd-navigate";function Ce(t,e){t.dispatchEvent(new CustomEvent(Se,{detail:e,bubbles:!0,composed:!0}))}class Pe{constructor(t,e){this._connection=t,this._onChange=e,this._revision=0,this._unsaved=!1,this._saving=!1,this._queue=Promise.resolve()}get config(){return this._shown}get settled(){return this._queue}connect(){this._unsubscribe||(this._unsubscribe=this._connection.subscribe((t=>this._receive(t))),this._unsubscribe.catch((t=>{console.error("Hub Dashboard: cannot load the configuration",t),this._unsubscribe=void 0})))}disconnect(){this._unsubscribe?.then((t=>t())).catch((()=>{})),this._unsubscribe=void 0}update(t){if(!this._shown)return;const e=t(this._shown);e!==this._shown&&(this._show(e),this._unsaved=!0,this._queue=this._queue.then((()=>this._save())))}_receive(t){this._received=t,this._unsaved||this._saving||this._adoptReceived()}_adoptReceived(){!this._received||this._received.revision<this._revision||(this._revision=this._received.revision,this._show(this._received))}async _save(){if(this._unsaved){this._unsaved=!1,this._saving=!0;try{const{revision:t}=await this._connection.save(this._revision,this._shown);this._revision=t}catch(t){return console.warn("Hub Dashboard: the change was not saved, showing the saved configuration again",t),this._unsaved=!1,this._revision=this._received?.revision??this._revision,this._saving=!1,void(this._received&&this._show(this._received))}this._saving=!1,this._unsaved||this._adoptReceived()}}_show(t){t!==this._shown&&(this._shown=t,this._onChange(t))}}const Ae="hd-config-update",Oe="hd-edit-mode";function Me(t,e){t.dispatchEvent(new CustomEvent(Ae,{detail:e,bubbles:!0,composed:!0}))}function ze(t,e){t.dispatchEvent(new CustomEvent(Oe,{detail:e,bubbles:!0,composed:!0}))}const Te=a`
   .round-button {
     display: inline-flex;
     justify-content: center;
@@ -77,14 +77,76 @@ const lt=t=>(e,i)=>{void 0!==i?i.addInitializer((()=>{customElements.define(t,e)
     width: 24px;
     height: 24px;
   }
-`,Ft=a`
+`,Ie=a`
   :root {
     --viewport-sm: 480px;   /* Smartphones */
     --viewport-md: 768px;   /* Tablets */
     --viewport-lg: 1024px;  /* Desktops */
     --viewport-xl: 1280px;  /* Large Desktops */
   }
-`;const Ut={de:{state:{on:"An",off:"Aus",activated:"Aktiviert",unavailable:"Nicht verfügbar"},layout:{default_title:"Dashboard",menu:"Menü",close:"Schließen"},card:{light:{brightness:"Helligkeit",color_temp:"Farbtemperatur"},cover:{position:"Position",tilt_position:"Lamellen",open:"Offen",closed:"Geschlossen - {position}%"},media:{previous:"Zurück",next:"Weiter",play:"Abspielen",pause:"Pause",volume:"Lautstärke",source:"Quelle"},lock:{state:{locked:"Verriegelt",unlocked:"Entriegelt",jammed:"Klemmt",locking:"Wird verriegelt",unlocking:"Wird entriegelt",open:"Geöffnet",opening:"Wird geöffnet"},lock:"Verriegeln",unlock:"Entriegeln",open:"Öffnen",cancel:"Abbrechen",confirm_unlock:"{name} entriegeln?",confirm_open:"{name} öffnen?"},weather:{wind:"Wind",humidity:"Luftfeuchte",hours:"Nächste 12 Stunden",days:"Nächste 5 Tage",today:"Heute"}},chip:{lights:{name:"Licht",title:"Eingeschaltete Lichter",count_one:"1 Licht an",count_other:"{count} Lichter an",none:"Keine Lichter an",all_off:"Alle aus"},openings:{name:"Offen",title:"Offene Fenster und Türen",count_one:"1 offen",count_other:"{count} offen",none:"Alles zu"},climate:{name:"Klima",title:"Klima",heating_one:"1 heizt",heating_other:"{count} heizen",none:"Keine Temperatur"},covers:{name:"Rollos",title:"Offene Rollos",count:"{open} von {total} offen",none:"Alle Rollos zu"},locks:{name:"Schloss",title:"Entriegelte Schlösser",count_one:"1 entriegelt",count_other:"{count} entriegelt",none:"Alle verriegelt"},media:{name:"Medien",title:"Was läuft",count_one:"1 spielt",count_other:"{count} spielen",none:"Nichts läuft"},weather:{name:"Wetter",title:"Wetter"}},navigation:{other_rooms:"Weitere Räume",lights_none:"Keine Lichter an",hidden:"Ausgeblendet"},room_view:{section:{scenes:"Szenen",lights:"Licht & Schalter",covers:"Rollos",media:"Medien",locks:"Schloss"},temperature:"Temperatur",humidity:"Luftfeuchte",no_rooms:"Es gibt noch keine Räume. Lege in Home Assistant Bereiche an.",empty:"In diesem Raum gibt es nichts anzuzeigen."},edit:{title:"Bearbeiten",edit:"Bearbeiten",done:"Fertig",hide:"Ausblenden",unhide:"Einblenden",hidden_title:"Ausgeblendet",hidden_count_one:"1 ausgeblendet",hidden_count_other:"{count} ausgeblendet",move_left:"Nach links",move_right:"Nach rechts",hide_section:"Section ausblenden",reset_order:"Standard-Reihenfolge",next_size:"Größe ändern",card_settings:"Card-Einstellungen",card_settings_scope:"Gilt nur für diese Seite.",name:"Name",icon:"Icon",icon_hint:"Ein MDI-Icon, z. B. mdi:lamp. Leer lassen für das Standard-Icon.",size:"Größe",reset_card:"Zurücksetzen",apply:"Übernehmen",optional:"Optional",more_info:"Mehr Informationen",clear:"Leeren",add:"Hinzufügen",add_title:"Entität hinzufügen",add_none:"Nichts gefunden.",search:"Suchen",no_room:"Ohne Raum",remove:"Entfernen",move_previous:"Nach vorne",move_next:"Nach hinten"}},en:{state:{on:"On",off:"Off",activated:"Activated",unavailable:"Unavailable"},layout:{default_title:"Dashboard",menu:"Menu",close:"Close"},card:{light:{brightness:"Brightness",color_temp:"Color temperature"},cover:{position:"Position",tilt_position:"Tilt position",open:"Open",closed:"Closed - {position}%"},media:{previous:"Previous",next:"Next",play:"Play",pause:"Pause",volume:"Volume",source:"Source"},lock:{state:{locked:"Locked",unlocked:"Unlocked",jammed:"Jammed",locking:"Locking",unlocking:"Unlocking",open:"Open",opening:"Opening"},lock:"Lock",unlock:"Unlock",open:"Open",cancel:"Cancel",confirm_unlock:"Unlock {name}?",confirm_open:"Open {name}?"},weather:{wind:"Wind",humidity:"Humidity",hours:"Next 12 hours",days:"Next 5 days",today:"Today"}},chip:{lights:{name:"Lights",title:"Lights on",count_one:"1 light on",count_other:"{count} lights on",none:"No lights on",all_off:"All off"},openings:{name:"Open",title:"Open windows and doors",count_one:"1 open",count_other:"{count} open",none:"All closed"},climate:{name:"Climate",title:"Climate",heating_one:"1 heating",heating_other:"{count} heating",none:"No temperature"},covers:{name:"Covers",title:"Open covers",count:"{open} of {total} open",none:"All covers closed"},locks:{name:"Locks",title:"Unlocked locks",count_one:"1 unlocked",count_other:"{count} unlocked",none:"All locked"},media:{name:"Media",title:"Now playing",count_one:"1 playing",count_other:"{count} playing",none:"Nothing playing"},weather:{name:"Weather",title:"Weather"}},navigation:{other_rooms:"Other rooms",lights_none:"No lights on",hidden:"Hidden"},room_view:{section:{scenes:"Scenes",lights:"Lights & switches",covers:"Shades",media:"Media",locks:"Locks"},temperature:"Temperature",humidity:"Humidity",no_rooms:"There are no rooms yet. Create areas in Home Assistant.",empty:"There is nothing to show in this room."},edit:{title:"Editing",edit:"Edit",done:"Done",hide:"Hide",unhide:"Show again",hidden_title:"Hidden",hidden_count_one:"1 hidden",hidden_count_other:"{count} hidden",move_left:"Move left",move_right:"Move right",hide_section:"Hide section",reset_order:"Default order",next_size:"Change size",card_settings:"Card settings",card_settings_scope:"Applies to this page only.",name:"Name",icon:"Icon",icon_hint:"An MDI icon, such as mdi:lamp. Leave empty for the default icon.",size:"Size",reset_card:"Reset",apply:"Apply",optional:"Optional",more_info:"More information",clear:"Clear",add:"Add",add_title:"Add entity",add_none:"Nothing found.",search:"Search",no_room:"No room",remove:"Remove",move_previous:"Move earlier",move_next:"Move later"}}},Vt="en";function Ht(t,e){let i=t;for(const t of e.split(".")){if("object"!=typeof i)return;i=i[t]}return"string"==typeof i?i:void 0}function Wt(t){return function(t){const e=[t,t?.split("-")[0],Vt].filter((t=>!!t));return(t,i)=>{let n=t;for(const i of e){const e=Ht(Ut[i],t);if(void 0!==e){n=e;break}}return i?n.replace(/\{(\w+)\}/g,((t,e)=>e in i?String(i[e]):t)):n}}(t?.locale?.language)}let qt=class extends at{constructor(){super(...arguments),this.title="",this.dialog=null}firstUpdated(){this.dialog=this.renderRoot.querySelector("dialog"),this.dialog?.addEventListener("close",(()=>{this.dispatchEvent(new CustomEvent("modal-closed"))}))}showModal(){this.dialog?.showModal(),this.dispatchEvent(new CustomEvent("modal-opened"))}hideModal(){this.dialog?.close()}render(){const t=Wt(this.hass);return V`
+`,De=a`
+  .handle {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: #17161c;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+  }
+
+  .handle ha-icon {
+    --mdc-icon-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #ffffff;
+  }
+
+  .handle--inline {
+    position: static;
+  }
+
+  .handle:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .section-actions {
+    display: flex;
+    gap: 8px;
+  }
+`,Re=a`
+  .add-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    grid-column: span 1;
+    grid-row: span 1;
+    padding: 0;
+    border: 2px dashed #4a4a57;
+    border-radius: 28px;
+    background-color: transparent;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .add-tile:hover,
+  .add-tile:focus-visible {
+    border-color: #ffd300;
+  }
+
+  .add-tile ha-icon {
+    --mdc-icon-size: 28px;
+  }
+`;const je={de:{state:{on:"An",off:"Aus",activated:"Aktiviert",unavailable:"Nicht verfügbar"},layout:{default_title:"Dashboard",menu:"Menü",close:"Schließen"},card:{light:{brightness:"Helligkeit",color_temp:"Farbtemperatur"},cover:{position:"Position",tilt_position:"Lamellen",open:"Offen",closed:"Geschlossen - {position}%"},media:{previous:"Zurück",next:"Weiter",play:"Abspielen",pause:"Pause",volume:"Lautstärke",source:"Quelle"},lock:{state:{locked:"Verriegelt",unlocked:"Entriegelt",jammed:"Klemmt",locking:"Wird verriegelt",unlocking:"Wird entriegelt",open:"Geöffnet",opening:"Wird geöffnet"},lock:"Verriegeln",unlock:"Entriegeln",open:"Öffnen",cancel:"Abbrechen",confirm_unlock:"{name} entriegeln?",confirm_open:"{name} öffnen?"},weather:{wind:"Wind",humidity:"Luftfeuchte",hours:"Nächste 12 Stunden",days:"Nächste 5 Tage",today:"Heute"}},chip:{lights:{name:"Licht",title:"Eingeschaltete Lichter",count_one:"1 Licht an",count_other:"{count} Lichter an",none:"Keine Lichter an",all_off:"Alle aus"},openings:{name:"Offen",title:"Offene Fenster und Türen",count_one:"1 offen",count_other:"{count} offen",none:"Alles zu"},climate:{name:"Klima",title:"Klima",heating_one:"1 heizt",heating_other:"{count} heizen",none:"Keine Temperatur"},covers:{name:"Rollos",title:"Offene Rollos",count:"{open} von {total} offen",none:"Alle Rollos zu"},locks:{name:"Schloss",title:"Entriegelte Schlösser",count_one:"1 entriegelt",count_other:"{count} entriegelt",none:"Alle verriegelt"},media:{name:"Medien",title:"Was läuft",count_one:"1 spielt",count_other:"{count} spielen",none:"Nichts läuft"},weather:{name:"Wetter",title:"Wetter"}},navigation:{other_rooms:"Weitere Räume",lights_none:"Keine Lichter an",hidden:"Ausgeblendet",topic_pages:"Themenseiten",start_page:"Startseite"},room_view:{section:{scenes:"Szenen",lights:"Licht & Schalter",covers:"Rollos",media:"Medien",locks:"Schloss"},temperature:"Temperatur",humidity:"Luftfeuchte",no_rooms:"Es gibt noch keine Räume. Lege in Home Assistant Bereiche an.",empty:"In diesem Raum gibt es nichts anzuzeigen."},topic:{empty:"Diese Themenseite ist noch leer.",new_page:"Themenseite",page_settings:"Themenseite bearbeiten",as_start_page:"Als Startseite",icon_hint:"Ein MDI-Icon, z. B. mdi:fan. Leer lassen für das Standard-Icon.",section:"Section",new_section:"Neue Section",section_settings:"Section bearbeiten",create:"Anlegen",delete:"Löschen",delete_confirm:"Wirklich löschen",confirm_delete_page:"„{name}“ mit allen Sections und Cards löschen?",confirm_delete_section:"Section „{name}“ mit ihren Cards löschen?"},edit:{title:"Bearbeiten",edit:"Bearbeiten",done:"Fertig",hide:"Ausblenden",unhide:"Einblenden",hidden_title:"Ausgeblendet",hidden_count_one:"1 ausgeblendet",hidden_count_other:"{count} ausgeblendet",move_left:"Nach links",move_right:"Nach rechts",hide_section:"Section ausblenden",reset_order:"Standard-Reihenfolge",next_size:"Größe ändern: ziehen oder tippen",card_settings:"Card-Einstellungen",card_settings_scope:"Gilt nur für diese Seite.",name:"Name",icon:"Icon",icon_hint:"Ein MDI-Icon, z. B. mdi:lamp. Leer lassen für das Standard-Icon.",size:"Größe",reset_card:"Zurücksetzen",apply:"Übernehmen",optional:"Optional",more_info:"Mehr Informationen",clear:"Leeren",add:"Hinzufügen",add_title:"Entität hinzufügen",add_none:"Nichts gefunden.",search:"Suchen",no_room:"Ohne Raum",remove:"Entfernen",move_previous:"Nach vorne",move_next:"Nach hinten"}},en:{state:{on:"On",off:"Off",activated:"Activated",unavailable:"Unavailable"},layout:{default_title:"Dashboard",menu:"Menu",close:"Close"},card:{light:{brightness:"Brightness",color_temp:"Color temperature"},cover:{position:"Position",tilt_position:"Tilt position",open:"Open",closed:"Closed - {position}%"},media:{previous:"Previous",next:"Next",play:"Play",pause:"Pause",volume:"Volume",source:"Source"},lock:{state:{locked:"Locked",unlocked:"Unlocked",jammed:"Jammed",locking:"Locking",unlocking:"Unlocking",open:"Open",opening:"Opening"},lock:"Lock",unlock:"Unlock",open:"Open",cancel:"Cancel",confirm_unlock:"Unlock {name}?",confirm_open:"Open {name}?"},weather:{wind:"Wind",humidity:"Humidity",hours:"Next 12 hours",days:"Next 5 days",today:"Today"}},chip:{lights:{name:"Lights",title:"Lights on",count_one:"1 light on",count_other:"{count} lights on",none:"No lights on",all_off:"All off"},openings:{name:"Open",title:"Open windows and doors",count_one:"1 open",count_other:"{count} open",none:"All closed"},climate:{name:"Climate",title:"Climate",heating_one:"1 heating",heating_other:"{count} heating",none:"No temperature"},covers:{name:"Covers",title:"Open covers",count:"{open} of {total} open",none:"All covers closed"},locks:{name:"Locks",title:"Unlocked locks",count_one:"1 unlocked",count_other:"{count} unlocked",none:"All locked"},media:{name:"Media",title:"Now playing",count_one:"1 playing",count_other:"{count} playing",none:"Nothing playing"},weather:{name:"Weather",title:"Weather"}},navigation:{other_rooms:"Other rooms",lights_none:"No lights on",hidden:"Hidden",topic_pages:"Topic pages",start_page:"Start page"},room_view:{section:{scenes:"Scenes",lights:"Lights & switches",covers:"Shades",media:"Media",locks:"Locks"},temperature:"Temperature",humidity:"Humidity",no_rooms:"There are no rooms yet. Create areas in Home Assistant.",empty:"There is nothing to show in this room."},topic:{empty:"This topic page is still empty.",new_page:"Topic page",page_settings:"Edit topic page",as_start_page:"As start page",icon_hint:"An MDI icon, e.g. mdi:fan. Leave empty for the default icon.",section:"Section",new_section:"New section",section_settings:"Edit section",create:"Create",delete:"Delete",delete_confirm:"Delete for good",confirm_delete_page:"Delete “{name}” with all its sections and cards?",confirm_delete_section:"Delete the section “{name}” with its cards?"},edit:{title:"Editing",edit:"Edit",done:"Done",hide:"Hide",unhide:"Show again",hidden_title:"Hidden",hidden_count_one:"1 hidden",hidden_count_other:"{count} hidden",move_left:"Move left",move_right:"Move right",hide_section:"Hide section",reset_order:"Default order",next_size:"Resize: drag or tap",card_settings:"Card settings",card_settings_scope:"Applies to this page only.",name:"Name",icon:"Icon",icon_hint:"An MDI icon, such as mdi:lamp. Leave empty for the default icon.",size:"Size",reset_card:"Reset",apply:"Apply",optional:"Optional",more_info:"More information",clear:"Clear",add:"Add",add_title:"Add entity",add_none:"Nothing found.",search:"Search",no_room:"No room",remove:"Remove",move_previous:"Move earlier",move_next:"Move later"}}},Le="en";function Ne(t,e){let i=t;for(const t of e.split(".")){if("object"!=typeof i)return;i=i[t]}return"string"==typeof i?i:void 0}function Be(t){return function(t){const e=[t,t?.split("-")[0],Le].filter((t=>!!t));return(t,i)=>{let n=t;for(const i of e){const e=Ne(je[i],t);if(void 0!==e){n=e;break}}return i?n.replace(/\{(\w+)\}/g,((t,e)=>e in i?String(i[e]):t)):n}}(t?.locale?.language)}let Fe=class extends at{constructor(){super(...arguments),this.title="",this.dialog=null}firstUpdated(){this.dialog=this.renderRoot.querySelector("dialog"),this.dialog?.addEventListener("close",(()=>{this.dispatchEvent(new CustomEvent("modal-closed"))}))}showModal(){this.dialog?.showModal(),this.dispatchEvent(new CustomEvent("modal-opened"))}hideModal(){this.dialog?.close()}render(){const t=Be(this.hass);return V`
       <dialog>
         <div class="modal__inner">
           ${this.title?V`<h2 class="modal__title">${this.title}</h2>`:null}
@@ -106,7 +168,7 @@ const lt=t=>(e,i)=>{void 0!==i?i.addInitializer((()=>{customElements.define(t,e)
           </div>
         </div>
       </dialog>
-    `}static get styles(){return[Bt,a`
+    `}static get styles(){return[Te,a`
         dialog::backdrop {
           background: rgba(0, 0, 0, 0.3);
           backdrop-filter: blur(30px);
@@ -200,7 +262,7 @@ const lt=t=>(e,i)=>{void 0!==i?i.addInitializer((()=>{customElements.define(t,e)
           display: flex;
           gap: 0.5rem;
         }
-      `]}};t([ut({type:String})],qt.prototype,"title",void 0),t([ut({attribute:!1})],qt.prototype,"hass",void 0),t([pt()],qt.prototype,"dialog",void 0),qt=t([lt("hd-modal")],qt);let Kt=class extends at{constructor(){super(),this.heading="",this.leftShadow=!1,this.rightShadow=!1,this.addEventListener(zt,(()=>this._modal?.hideModal()))}firstUpdated(){this.scrollContainer.addEventListener("scroll",(()=>this.handleScroll())),this._resizeObserver=new ResizeObserver((()=>this.handleResize())),this._resizeObserver.observe(this),this.handleResize()}disconnectedCallback(){super.disconnectedCallback(),this._resizeObserver?.disconnect()}openNavigation(){this._modal?.showModal?.()}handleResize(){const t=this.layoutEl?.getBoundingClientRect()?.x??0;this.scrollContainer?.style.setProperty("--sidebar-width",`${t}px`),this.handleScroll()}handleScroll(){const t=this.scrollContainer;if(!t)return;const e=t.scrollLeft,i=t.scrollWidth-t.clientWidth;this.leftShadow=e>0,this.rightShadow=e<i}render(){const t=Wt(this.hass);return V`
+      `]}};t([pt({type:String})],Fe.prototype,"title",void 0),t([pt({attribute:!1})],Fe.prototype,"hass",void 0),t([ut()],Fe.prototype,"dialog",void 0),Fe=t([lt("hd-modal")],Fe);let Ue=class extends at{constructor(){super(),this.heading="",this.leftShadow=!1,this.rightShadow=!1,this.addEventListener(Se,(()=>this._modal?.hideModal()))}firstUpdated(){this.scrollContainer.addEventListener("scroll",(()=>this.handleScroll())),this._resizeObserver=new ResizeObserver((()=>this.handleResize())),this._resizeObserver.observe(this),this.handleResize()}disconnectedCallback(){super.disconnectedCallback(),this._resizeObserver?.disconnect()}openNavigation(){this._modal?.showModal?.()}handleResize(){const t=this.layoutEl?.getBoundingClientRect()?.x??0;this.scrollContainer?.style.setProperty("--sidebar-width",`${t}px`),this.handleScroll()}handleScroll(){const t=this.scrollContainer;if(!t)return;const e=t.scrollLeft,i=t.scrollWidth-t.clientWidth;this.leftShadow=e>0,this.rightShadow=e<i}render(){const t=Be(this.hass);return V`
       <div class="hd-layout">
         <aside class="sidebar">
           <nav class="nav nav--main">
@@ -239,7 +301,7 @@ const lt=t=>(e,i)=>{void 0!==i?i.addInitializer((()=>{customElements.define(t,e)
       <hd-modal id="navigationModal" .hass=${this.hass} title="${t("layout.menu")}">
         <slot name="navigation"></slot>
       </hd-modal>
-    `}static get styles(){return[Bt,Ft,a`
+    `}static get styles(){return[Te,Ie,a`
         :host {
           display: block;
           height: 100%;
@@ -374,1309 +436,35 @@ const lt=t=>(e,i)=>{void 0!==i?i.addInitializer((()=>{customElements.define(t,e)
             left: calc(var(--sidebar-width) + 104px);
           }
         }
-      `]}};t([ut({attribute:!1})],Kt.prototype,"hass",void 0),t([ut({type:String})],Kt.prototype,"heading",void 0),t([pt()],Kt.prototype,"leftShadow",void 0),t([pt()],Kt.prototype,"rightShadow",void 0),t([vt("#navigationModal")],Kt.prototype,"_modal",void 0),t([vt(".scroll")],Kt.prototype,"scrollContainer",void 0),t([vt(".hd-layout")],Kt.prototype,"layoutEl",void 0),Kt=t([lt("hd-layout")],Kt);
+      `]}};t([pt({attribute:!1})],Ue.prototype,"hass",void 0),t([pt({type:String})],Ue.prototype,"heading",void 0),t([ut()],Ue.prototype,"leftShadow",void 0),t([ut()],Ue.prototype,"rightShadow",void 0),t([vt("#navigationModal")],Ue.prototype,"_modal",void 0),t([vt(".scroll")],Ue.prototype,"scrollContainer",void 0),t([vt(".hd-layout")],Ue.prototype,"layoutEl",void 0),Ue=t([lt("hd-layout")],Ue);
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=class{constructor(t){}get _$AU(){return this._$AM._$AU}_$AT(t,e,i){this._$Ct=t,this._$AM=e,this._$Ci=i}_$AS(t,e){return this.update(t,e)}update(t,e){return this.render(...e)}};
+const Ve=1,He=2,We=3,qe=4,Ke=t=>(...e)=>({_$litDirective$:t,values:e});let Ye=class{constructor(t){}get _$AU(){return this._$AM._$AU}_$AT(t,e,i){this._$Ct=t,this._$AM=e,this._$Ci=i}_$AS(t,e){return this.update(t,e)}update(t,e){return this.render(...e)}};
 /**
  * @license
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const{I:te}=ot,ee=()=>document.createComment(""),ie=(t,e,i)=>{const n=t._$AA.parentNode,o=void 0===e?t._$AB:e._$AA;if(void 0===i){const e=n.insertBefore(ee(),o),r=n.insertBefore(ee(),o);i=new te(e,r,t,t.options)}else{const e=i._$AB.nextSibling,r=i._$AM,s=r!==t;if(s){let e;i._$AQ?.(t),i._$AM=t,void 0!==i._$AP&&(e=t._$AU)!==r._$AU&&i._$AP(e)}if(e!==o||s){let t=i._$AA;for(;t!==e;){const e=t.nextSibling;n.insertBefore(t,o),t=e}}}return i},ne=(t,e,i=t)=>(t._$AI(e,i),t),oe={},re=(t,e=oe)=>t._$AH=e,se=t=>{t._$AR(),t._$AA.remove()},ae=(t,e,i)=>{const n=new Map;for(let o=e;o<=i;o++)n.set(t[o],o);return n},ce=Jt(class extends Qt{constructor(t){if(super(t),t.type!==Xt)throw Error("repeat() can only be used in text expressions")}dt(t,e,i){let n;void 0===i?i=e:void 0!==e&&(n=e);const o=[],r=[];let s=0;for(const e of t)o[s]=n?n(e,s):s,r[s]=i(e,s),s++;return{values:r,keys:o}}render(t,e,i){return this.dt(t,e,i).values}update(t,[e,i,n]){const o=(t=>t._$AH)(t),{values:r,keys:s}=this.dt(e,i,n);if(!Array.isArray(o))return this.ut=s,r;const a=this.ut??=[],c=[];let l,d,h=0,u=o.length-1,p=0,f=r.length-1;for(;h<=u&&p<=f;)if(null===o[h])h++;else if(null===o[u])u--;else if(a[h]===s[p])c[p]=ne(o[h],r[p]),h++,p++;else if(a[u]===s[f])c[f]=ne(o[u],r[f]),u--,f--;else if(a[h]===s[f])c[f]=ne(o[h],r[f]),ie(t,c[f+1],o[h]),h++,f--;else if(a[u]===s[p])c[p]=ne(o[u],r[p]),ie(t,o[h],o[u]),u--,p++;else if(void 0===l&&(l=ae(s,p,f),d=ae(a,h,u)),l.has(a[h]))if(l.has(a[u])){const e=d.get(s[p]),i=void 0!==e?o[e]:null;if(null===i){const e=ie(t,o[h]);ne(e,r[p]),c[p]=e}else c[p]=ne(i,r[p]),ie(t,o[h],i),o[e]=null;p++}else se(o[u]),u--;else se(o[h]),h++;for(;p<=f;){const e=ie(t,c[f+1]);ne(e,r[p]),c[p++]=e}for(;h<=u;){const t=o[h++];null!==t&&se(t)}return this.ut=s,re(t,c),H}}),le="important",de=" !"+le,he=Jt(class extends Qt{constructor(t){if(super(t),t.type!==Yt||"style"!==t.name||t.strings?.length>2)throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.")}render(t){return Object.keys(t).reduce(((e,i)=>{const n=t[i];return null==n?e:e+`${i=i.includes("-")?i:i.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g,"-$&").toLowerCase()}:${n};`}),"")}update(t,[e]){const{style:i}=t.element;if(void 0===this.ft)return this.ft=new Set(Object.keys(e)),this.render(e);for(const t of this.ft)null==e[t]&&(this.ft.delete(t),t.includes("-")?i.removeProperty(t):i[t]=null);for(const t in e){const n=e[t];if(null!=n){this.ft.add(t);const e="string"==typeof n&&n.endsWith(de);t.includes("-")||e?i.setProperty(t,e?n.slice(0,-11):n,e?le:""):i[t]=n}}return H}}),ue=(t,e)=>t.length===e.length&&t.every(((t,i)=>Object.is(t,e[i]))),pe=(t,e)=>{if(!t||!e)return t===e;const i=Object.keys(t);return i.length===Object.keys(e).length&&i.every((i=>t[i]===e[i]))},fe=(t,e)=>t&&Object.prototype.hasOwnProperty.call(t,e)?t[e]:void 0,ve=t=>(...e)=>{try{t(...e)}catch(t){setTimeout((()=>{throw t}))}},ge=(t,e,i)=>{let n,o=!1;return t((t=>{const r=e(t);o&&Object.is(r,n)||(o=!0,n=r,i(r))}))},me="entityStatesHub",ye="states";
+ */const{I:Xe}=ot,Ge=()=>document.createComment(""),Je=(t,e,i)=>{const n=t._$AA.parentNode,o=void 0===e?t._$AB:e._$AA;if(void 0===i){const e=n.insertBefore(Ge(),o),r=n.insertBefore(Ge(),o);i=new Xe(e,r,t,t.options)}else{const e=i._$AB.nextSibling,r=i._$AM,s=r!==t;if(s){let e;i._$AQ?.(t),i._$AM=t,void 0!==i._$AP&&(e=t._$AU)!==r._$AU&&i._$AP(e)}if(e!==o||s){let t=i._$AA;for(;t!==e;){const e=t.nextSibling;n.insertBefore(t,o),t=e}}}return i},Ze=(t,e,i=t)=>(t._$AI(e,i),t),Qe={},ti=(t,e=Qe)=>t._$AH=e,ei=t=>{t._$AR(),t._$AA.remove()},ii=(t,e,i)=>{const n=new Map;for(let o=e;o<=i;o++)n.set(t[o],o);return n},ni=Ke(class extends Ye{constructor(t){if(super(t),t.type!==He)throw Error("repeat() can only be used in text expressions")}dt(t,e,i){let n;void 0===i?i=e:void 0!==e&&(n=e);const o=[],r=[];let s=0;for(const e of t)o[s]=n?n(e,s):s,r[s]=i(e,s),s++;return{values:r,keys:o}}render(t,e,i){return this.dt(t,e,i).values}update(t,[e,i,n]){const o=(t=>t._$AH)(t),{values:r,keys:s}=this.dt(e,i,n);if(!Array.isArray(o))return this.ut=s,r;const a=this.ut??=[],c=[];let l,d,h=0,p=o.length-1,u=0,f=r.length-1;for(;h<=p&&u<=f;)if(null===o[h])h++;else if(null===o[p])p--;else if(a[h]===s[u])c[u]=Ze(o[h],r[u]),h++,u++;else if(a[p]===s[f])c[f]=Ze(o[p],r[f]),p--,f--;else if(a[h]===s[f])c[f]=Ze(o[h],r[f]),Je(t,c[f+1],o[h]),h++,f--;else if(a[p]===s[u])c[u]=Ze(o[p],r[u]),Je(t,o[h],o[p]),p--,u++;else if(void 0===l&&(l=ii(s,u,f),d=ii(a,h,p)),l.has(a[h]))if(l.has(a[p])){const e=d.get(s[u]),i=void 0!==e?o[e]:null;if(null===i){const e=Je(t,o[h]);Ze(e,r[u]),c[u]=e}else c[u]=Ze(i,r[u]),Je(t,o[h],i),o[e]=null;u++}else ei(o[p]),p--;else ei(o[h]),h++;for(;u<=f;){const e=Je(t,c[f+1]);Ze(e,r[u]),c[u++]=e}for(;h<=p;){const t=o[h++];null!==t&&ei(t)}return this.ut=s,ti(t,c),H}}),oi=(t,e)=>t.length===e.length&&t.every(((t,i)=>Object.is(t,e[i]))),ri=(t,e)=>{if(!t||!e)return t===e;const i=Object.keys(t);return i.length===Object.keys(e).length&&i.every((i=>t[i]===e[i]))},si=(t,e)=>t&&Object.prototype.hasOwnProperty.call(t,e)?t[e]:void 0,ai=t=>(...e)=>{try{t(...e)}catch(t){setTimeout((()=>{throw t}))}},ci=(t,e,i)=>{let n,o=!1;return t((t=>{const r=e(t);o&&Object.is(r,n)||(o=!0,n=r,i(r))}))},li="entityStatesHub",di="states";
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */function be(t,e,i){return e in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}class _e extends Event{constructor(t,e,i,n){super("context-request",{bubbles:!0,composed:!0}),be(this,"context",void 0),be(this,"contextTarget",void 0),be(this,"callback",void 0),be(this,"subscribe",void 0),this.context=t,this.contextTarget=e,this.callback=i,this.subscribe=n}}const xe=(t,e,i)=>{let n,o=!0;return t.dispatchEvent(new _e(e,t,((t,e)=>{o?(n&&n!==e&&n(),n=e,i(t)):e?.()}),!0)),()=>{o=!1,n?.(),n=void 0}},we=Object.freeze({replace:!0,changed:new Map}),$e=(t,e)=>Object.prototype.hasOwnProperty.call(t,e),ke=new WeakMap,Ee=(t,e)=>{let i=ke.get(t);i||(i=new WeakMap,ke.set(t,i));let n=i.get(e);return n||(n=((t,e)=>{const i=new Map;for(const n of Object.keys(e)){const o=$e(t,n)?t[n]:void 0;o!==e[n]&&i.set(n,o)}for(const n of Object.keys(t))$e(e,n)||i.set(n,t[n]);return i})(t,e),i.set(e,n)),n},Se=t=>{const e=t;return"boolean"==typeof e?.ready&&"function"==typeof e.get&&"function"==typeof e.subscribe&&"function"==typeof e.subscribeEntities&&"function"==typeof e.states?.values},Ce=t=>{const e=((t,e)=>{let i={found:!1};return t.dispatchEvent(new _e(e,t,(t=>{i={found:!0,value:t}}),!1)),i})(t,me);return e.found&&(void 0===e.value||null===e.value||Se(e.value))},Ae=(t,e,i)=>{let n,o=0;const r=xe(t,me,(t=>{const r=++o;if(n?.(),n=void 0,!Se(t))return void i();const s=e(t);r===o?n=s:s()}));return()=>{o++,n?.(),n=void 0,r()}},Oe=(t,e,i)=>((t,e,i)=>Ae(t,(t=>{let n=!0;const o=e=>t.get(e),r=()=>{n&&i(t.ready?o:null)},s=[t.subscribeEntities(e,r)];if(!t.ready&&0===e.length){const e=t.subscribe((()=>{t.ready&&(e(),r())}));s.push(e)}return r(),()=>{n=!1,s.forEach((t=>t()))}}),(()=>i(null))))(t,[e],(t=>i(t?t(e):null)));function Pe(t,e,i){return e in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}function Te(t){return t&&"u">typeof Symbol&&t.constructor===Symbol?"symbol":typeof t}let Me;const ze=(t,e)=>{let i=!1;const n=xe(t,ye,(t=>{i=!0,e(t??null)}));return i||e(null),n};var Ie,De;Ie=Symbol.iterator,De=function(t,e){if("object"!==Te(t)||null===t)return t;var i=t[Symbol.toPrimitive];if(void 0!==i){var n=i.call(t,e);if("object"!==Te(n))return n;throw new TypeError("@@toPrimitive must return a primitive value.")}return("string"===e?String:Number)(t)}(Ie,"string"),Me="symbol"===Te(De)?De:String(De);let Re=Me;class je{get size(){return this._size??=Object.keys(this._states).length,this._size}get(t){return fe(this._states,t)}has(t){return Object.prototype.hasOwnProperty.call(this._states,t)}keys(){return Object.keys(this._states).values()}values(){return Object.values(this._states).values()}entries(){return Object.entries(this._states).values()}forEach(t,e){for(const[i,n]of Object.entries(this._states))t.call(e,n,i,this)}[Re](){return this.entries()}constructor(t){Pe(this,"_states",void 0),Pe(this,"_size",void 0),this._states=t}}const Le=(t,{callback:e})=>{const i=ve(e);if(Ce(t))return((t,e)=>Ae(t,(t=>{let i=!0;const n=n=>{i&&e(t.ready?t.states:null,n)},o=t.subscribe(((t,e)=>n(e)));return n(we),()=>{i=!1,o()}}),(()=>e(null,we))))(t,i);let n=null;return ge((e=>ze(t,e)),(t=>t),(t=>{const e=n&&t?((t,e)=>{let i;return{replace:!1,get changed(){return i??=Ee(t,e),i}}})(n,t):we;n=t,i((t=>t?new je(t):null)(t),e)}))},Ne=(t,{filter:e,callback:i})=>{const n=ve(i);let o=!1,r=!1,s=null;return Le(t,{callback:(t,i)=>{let a=null;if(t){const n=r;r=!1,a=((t,e,i,n)=>{if(!t||!i){const i={};for(const[t,o]of e)n(t,o)&&(i[t]=o);return t&&pe(t,i)?t:i}let o;for(const r of i){const i=e.get(r),s=void 0!==i&&n(r,i)?i:void 0;fe(o??t,r)!==s&&(o??={...t},void 0===s?delete o[r]:o[r]=s)}return o??t})(s,t,i.replace||!n?void 0:i.changed.keys(),e),r=!0}o&&a===s||(o=!0,s=a&&{...a},n(a))}})};function Be(t,e,i){return e in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}class Fe{setKey(t){this._isSameKey(t)||(this._key=t,this._connected&&this._subscribe())}connect(){this._connected||(this._connected=!0,this._subscribe())}disconnect(){this._connected=!1,this._generation++,this._unsubscribe?.(),this._unsubscribe=void 0}_subscribe(){this._unsubscribe?.(),this._unsubscribe=void 0;const t=++this._generation,e=this._key;if(void 0===e)return void(void 0===this._value||this._options.keepValueWithoutKey||this._set(void 0));const i=this._options.subscribe(this._host,e,(e=>{t===this._generation&&this._set(e)}));t===this._generation?this._unsubscribe=i:i()}_isSameKey(t){return void 0===t||void 0===this._key?t===this._key:(this._options.sameKey??Object.is)(t,this._key)}_set(t){void 0!==t&&void 0!==this._value&&this._options.sameValue?.(this._value,t)||(this._value=t,this._callback(t))}constructor(t,e,i){Be(this,"_host",void 0),Be(this,"_options",void 0),Be(this,"_callback",void 0),Be(this,"_connected",void 0),Be(this,"_key",void 0),Be(this,"_value",void 0),Be(this,"_unsubscribe",void 0),Be(this,"_generation",void 0),this._host=t,this._options=e,this._callback=i,this._connected=!1,this._generation=0}}function Ue(t,e,i){return e in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}class Ve{hostConnected(){this._subscription.setKey(this._options.key()),this._subscription.connect()}hostUpdate(){this._subscription.setKey(this._options.key())}hostDisconnected(){this._subscription.disconnect()}constructor(t,e){Ue(this,"_options",void 0),Ue(this,"_subscription",void 0),this._options=e,this._subscription=new Fe(t,e,e.assign),t.addController(this)}}const He=t=>(e,i)=>{const n=(e,i,n)=>{let o;return new Ve(e,{...t,key:()=>t.key(e),assign:r=>{const s=o;o=r,n(r),t.afterAssign?.(e,i,r,s)}})};if("object"!=typeof i)e.constructor.addInitializer((t=>{n(t,i,(e=>{t[i]=e}))}));else{const t=i;t.addInitializer((function(){const e=this;n(e,t.name,(i=>t.access.set(e,i)))}))}},We=t=>He({key:e=>((t,e)=>{const i=((t,e)=>{let i=t;for(const t of e){if(null==i)return;i=i[t]}return i})(t,e);return"string"==typeof i?i:void 0})(e,t.entityIdPath),subscribe:(t,e,i)=>((t,{entityId:e,callback:i})=>{const n=ve(i);return Ce(t)?ge((i=>Oe(t,e,i)),(t=>t),n):ge((e=>ze(t,e)),(t=>t?fe(t,e):null),n)})(t,{entityId:e,callback:i})}),qe=(t={})=>{const e=new WeakMap;return He({key:()=>!0,subscribe:(t,i,n)=>Le(t,{callback:(i,o)=>{e.set(t,o);try{n(i)}finally{e.delete(t)}}}),afterAssign:(i,n,o,r)=>{const s=e.get(i)??we;(t.shouldUpdate?.(o??null,s)??1)&&i.requestUpdate(n,r,{hasChanged:()=>!0})}})};function Ke(t){return Object.fromEntries(Object.entries(t).filter((([,t])=>!(void 0===t||Array.isArray(t)&&0===t.length||function(t){return"object"==typeof t&&null!==t&&!Array.isArray(t)}(t)&&!Object.keys(t).length))))}function Ye(t,e,i){const n={...t.room_views,[e]:Ke(i)};return Object.keys(n[e]).length||delete n[e],Ke({...t,room_views:n})}function Xe(t,e){return t?.room_views?.[e]??{}}function Ge(t,e){return i=>{const n=Xe(i,t);return n.hidden?.includes(e)?i:Ye(i,t,{...n,hidden:[...n.hidden??[],e]})}}function Ze(t,e){return i=>{const n=Xe(i,t);return n.hidden?.includes(e)?Ye(i,t,{...n,hidden:n.hidden.filter((t=>t!==e))}):i}}function Je(t,e,i){return n=>oi(t,i)(Ze(t,e)(n))}function Qe(t,e,i){return n=>{const o=Je(t,e,i)(n),r=Xe(o,t);return r.added?.[e]===i?o:Ye(o,t,{...r,added:{...r.added,[e]:i}})}}function ti(t,e){return i=>{const n=Xe(i,t);if(!n.added||!(e in n.added))return i;const{[e]:o,...r}=n.added;return Ye(i,t,{...n,added:r})}}function ei(t,e,i){const n=t.indexOf(e),o=t.indexOf(i);if(n<0||o<0||n===o)return t;const r=t.filter((t=>t!==e));return r.splice(o,0,e),r}function ii(t,e=[]){return[...t,...e.filter((e=>!t.includes(e)))]}function ni(t){return!!t.section_order?.length||Object.values(t.order??{}).some((t=>t.length>0))}function oi(t,e){return i=>{const n=Xe(i,t);return n.hidden_sections?.includes(e)?Ye(i,t,{...n,hidden_sections:n.hidden_sections.filter((t=>t!==e))}):i}}const ri=["1x1","2x1","2x2"],si="2x2";function ai(t=si){const[e,i]=t.split("x").map(Number);return{columns:e,rows:i}}function ci(t=si){return ri[(ri.indexOf(t)+1)%ri.length]}function li(t){const e=t.name?.trim(),i=t.icon?.trim();return Ke({size:t.size&&t.size!==si?t.size:void 0,name:e||void 0,icon:i||void 0})}function di(t,e,i){return n=>{const o=Xe(n,t),r=li(i),s=o.placements?.[e]??{};if(JSON.stringify(r)===JSON.stringify(li(s)))return n;const a={...o.placements,[e]:r};return Object.keys(r).length||delete a[e],Ye(n,t,{...o,placements:a})}}function hi(t,e){return Ke({...t,chips:Ke(e)})}function ui(t){return!!t?.chips?.order?.length}function pi(t,e){const i=Ke(e.room_order??{});return Ke({...t,navigation:Ke({...e,room_order:i})})}const fi="unavailable",vi=[fi,"unknown","off"];function gi(t){const e=gt(t.entity_id),i=t.state;if(["button","input_button","scene"].includes(e))return i!==fi;if(vi.includes(i))return!1;switch(e){case"cover":case"valve":return!["closed","closing"].includes(i);case"device_tracker":case"person":return"not_home"!==i;case"media_player":return"standby"!==i;case"vacuum":return!["idle","docked","paused"].includes(i);case"plant":return"problem"===i;default:return!0}}function mi(t){return t.state!==fi}const yi=["lights","openings","climate","covers","locks","media","weather"],bi=["door","window","opening","garage_door"];function _i(t){const e=new Set(t.map((t=>t.entity_id)));return t.filter((t=>{const i=t.attributes.entity_id;return!Array.isArray(i)||!i.some((i=>i!==t.entity_id&&e.has(i)))}))}function xi(t,e){return t.filter((t=>gt(t.entity_id)===e))}const wi=t=>({entity:t.entity_id});function $i(t){const e=_i(xi(t,"light"));if(!e.length)return;const i=e.filter((t=>"on"===t.state));return{id:"lights",count:i.length,reports:i.length>0,entities:i.map(wi)}}function ki(t){const e=_i(xi(t,"binary_sensor").filter((t=>bi.includes(t.attributes.device_class??""))));if(!e.length)return;const i=e.filter((t=>"on"===t.state));return{id:"openings",count:i.length,reports:i.length>0,entities:i.map(wi)}}function Ei(t,e){if(!t)return;const i=e?t.attributes[e]:t.state;if(null==i||""===i)return;const n=Number(i);return Number.isFinite(n)?n:void 0}function Si(t,e){const i=_i(xi(e,"climate")),n=function(t,e){const i=Object.values(t.areas).map((e=>({area:e,stateObj:t.states.get(e.temperature_entity_id??"")}))).filter((({stateObj:t})=>void 0!==Ei(t)));if(i.length){const t=i[0].stateObj.attributes.unit_of_measurement??"",e=i.filter((({stateObj:e})=>(e.attributes.unit_of_measurement??"")===t));return{entities:e.map((({area:t,stateObj:e})=>({entity:e.entity_id,label:t.name}))),values:e.map((({stateObj:t})=>Ei(t))),unit:t}}const n=e.filter((t=>void 0!==Ei(t,"current_temperature")));return{entities:n.map(wi),values:n.map((t=>Ei(t,"current_temperature"))),unit:""}}(t,i);if(!i.length&&!n.values.length)return;const o=i.filter((t=>"heating"===t.attributes.hvac_action));return{id:"climate",heating:o.length,...n.values.length?{temperatures:{min:Math.min(...n.values),max:Math.max(...n.values),unit:n.unit}}:{},reports:!0,entities:o.length?o.map(wi):n.entities}}function Ci(t){const e=_i(xi(t,"cover").filter((t=>"cover"===kt(t.entity_id,t)?.card)));if(!e.length)return;const i=e.filter((t=>gi(t)));return{id:"covers",open:i.length,total:e.length,reports:i.length>0,entities:i.map(wi)}}const Ai=["unlocked","unlocking","open","opening","jammed"];function Oi(t){const e=_i(xi(t,"lock"));if(!e.length)return;const i=e.filter((t=>Ai.includes(t.state)));return{id:"locks",count:i.length,reports:i.length>0,entities:i.map(wi)}}function Pi(t){const{media_title:e,app_name:i,friendly_name:n}=t.attributes;return e||i||n||t.entity_id}function Ti(t){const e=_i(xi(t,"media_player"));if(!e.length)return;const i=e.filter((t=>"playing"===t.state));return{id:"media",count:i.length,...1===i.length?{nowPlaying:Pi(i[0])}:{},reports:i.length>0,entities:i.map(wi)}}const Mi=["unavailable","unknown"];function zi(t){const e=xi(t,"weather").sort(((t,e)=>t.entity_id.localeCompare(e.entity_id))),i=e.find((t=>!Mi.includes(t.state)))??e[0];if(!i)return;const n=Mi.includes(i.state)?void 0:Ei(i,"temperature");return{id:"weather",entity:i.entity_id,condition:i.state,...void 0!==n?{temperature:{value:n,unit:i.attributes.temperature_unit??""}}:{},reports:!0,entities:[wi(i)]}}function Ii(t,e={}){const i=function(t){return[...t.states.values()].filter((e=>{const i=t.entities[e.entity_id];return!i||$t(i)}))}(t),n={lights:$i(i),openings:ki(i),climate:Si(t,i),covers:Ci(i),locks:Oi(i),media:Ti(i),weather:zi(i)},o=function(t=[]){const e=t.filter((t=>yi.includes(t)));return[...new Set([...e,...yi])]}(e.order),r=o.map((t=>n[t])).filter((t=>!!t)),s=new Set(e.hidden??[]);return{shown:r.filter((t=>!s.has(t.id))),hidden:r.filter((t=>s.has(t.id))),order:o}}function Di({min:t,max:e,unit:i},n){const o=new Intl.NumberFormat(n,{maximumFractionDigits:1}),r=o.format(t)===o.format(e)?o.format(t):`${o.format(t)}–${o.format(e)}`;return i?`${r} ${i}`:r}const Ri=["light","binary_sensor","climate","cover","lock","media_player","sensor","weather"];let ji=class extends at{constructor(){super(...arguments),this.label="",this.subline="",this.text="",this.active=!1,this.unavailable=!1,this.icon="emoji_objects",this.chevron=!1,this.chevronLabel="",this.image="",this.locked=!1,this.editMode=!1}handleChevronClick(t){t.stopPropagation(),this.dispatchEvent(new CustomEvent("chevron-click"))}handleClick(t){this.actionRef&&this.actionRef.contains(t.target)||this.baseActionCardRef&&this.labelRef&&this.dispatchEvent(new CustomEvent("click",{detail:t}))}render(){return V`
-      <div
-        class="base-action-card
-          ${this.active&&!this.editMode?"base-action-card--active":""}
-          ${this.chevron?"base-action-card--chevron":""}
-          ${this.editMode?"base-action-card--edit-mode":""}
-          ${this.unavailable&&!this.editMode?"base-action-card--unavailable":""}
-          ${this.image&&!this.editMode?"base-action-card--image":""}"
-        title=${this.label}
-        @click=${this.handleClick}
-      >
-        ${this.image&&!this.editMode?V`<img class="base-action-card__image" src=${this.image} alt="" draggable="false" />`:null}
-        ${this.locked?V`<div class="base-action-card__locked"><ha-icon icon="mdi:lock"></ha-icon></div>`:null}
-
-        <div class="base-action-card__inner">
-          <div class="base-action-card__content">
-            <slot name="overlay"></slot>
-            <slot name="icon">
-              ${this.icon?V`<ha-icon class="base-action-card__icon" .icon=${this.icon}></ha-icon>`:null}
-            </slot>
-            <div class="base-action-card__labels">
-              <h3 class="base-action-card__headline">${this.label}</h3>
-              <span class="base-action-card__subline">${this.subline}</span>
-              ${this.text?V`<span class="base-action-card__text text-size-sm">${this.text}</span>`:null}
-            </div>
-            <slot name="media"></slot>
-            ${this.editMode?null:V`
-                  <div class="base-action-card__actions">
-                    <slot name="action"></slot>
-                  </div>
-                `}
-          </div>
-          ${this.chevron||this.editMode?V`
-                <svg class="base-action-card__chevron" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M8,0 C8.55228475,0 9,0.44771525 9,1 L9,8 C9,8.55228475 8.55228475,9 8,9 L1,9 C0.44771525,9 0,8.55228475 0,8 C0,7.44771525 0.44771525,7 1,7 L7,7 L7,1 C7,0.487164161 7.38604019,0.0644928393 7.88337887,0.00672773133 L8,0 Z"
-                    fill="currentColor"
-                    fill-rule="nonzero"
-                  ></path>
-                </svg>
-              `:null}
-          ${this.chevron&&this.chevronLabel&&!this.editMode?V`<button
-                class="base-action-card__chevron-button"
-                title=${this.chevronLabel}
-                aria-label=${this.chevronLabel}
-                @click=${this.handleChevronClick}
-              ></button>`:null}
-        </div>
-      </div>
-    `}};ji.styles=a`
-    .base-action-card {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: var(--base-action-card-background, #363640);
-      color: var(--base-action-card-color, #fff);
-      border-radius: 24px;
-      display: flex;
-      flex-direction: column;
-      container-type: size;
-    }
-
-    .base-action-card.base-action-card--active {
-      background-color: var(--base-action-card-active-background, #ffd300);
-      color: var(--base-action-card-active-color, #17161c);
-    }
-
-    .base-action-card--active .base-action-card__subline,
-    .base-action-card--active .base-action-card__text {
-      color: var(--base-action-card-active-color, #23232a);
-    }
-    /* With an image the card keeps light text on a dark veil; active shows as a ring. */
-    .base-action-card__image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-    /* Comes after the image, so it lies over it. */
-    .base-action-card--image::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(0deg, rgba(23, 22, 28, 0.85) 0%, rgba(23, 22, 28, 0.45) 100%);
-      pointer-events: none;
-    }
-    .base-action-card--image.base-action-card--active {
-      color: var(--base-action-card-color, #fff);
-    }
-    .base-action-card--image.base-action-card--active::after {
-      box-shadow: inset 0 0 0 3px var(--base-action-card-active-background, #ffd300);
-    }
-    .base-action-card--image.base-action-card--active .base-action-card__subline,
-    .base-action-card--image.base-action-card--active .base-action-card__text {
-      color: inherit;
-    }
-    .base-action-card--image .base-action-card__text {
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    .base-action-card--unavailable {
-      opacity: 0.4;
-      pointer-events: none;
-    }
-    .base-action-card--chevron {
-      border-radius: 24px 24px 0 24px;
-    }
-    .base-action-card--edit-mode .base-action-card__headline,
-    .base-action-card--edit-mode .base-action-card__icon,
-    .base-action-card--edit-mode .base-action-card__text,
-    .base-action-card--edit-mode .base-action-card__subline {
-      color: #444;
-    }
-    .base-action-card--edit-mode .base-action-card__actions {
-      display: none;
-    }
-    .base-action-card__inner {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100%;
-      padding: 12px;
-      z-index: 1;
-    }
-    .base-action-card__content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0;
-      z-index: 1;
-    }
-    .base-action-card__labels {
-      z-index: 3;
-    }
-    .base-action-card__icon {
-      width: 48px;
-      height: 48px;
-      font-size: 2rem;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .base-action-card__headline {
-      font-size: 1rem;
-      line-height: 1rem;
-      margin-top: 0;
-      word-break: break-all;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      -webkit-box-orient: vertical;
-      margin-block-start: 0;
-      margin-block-end: 0;
-    }
-    .base-action-card__subline {
-      font-size: 0.875rem;
-      opacity: 0.7;
-    }
-    .base-action-card__text {
-      color: #888;
-      font-size: 0.875rem;
-      display: block;
-    }
-    .base-action-card__actions {
-      margin-top: 8px;
-      display: block;
-    }
-    .base-action-card__locked {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-    }
-    .base-action-card__chevron {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      left: auto;
-      width: 9px;
-      height: 9px;
-    }
-
-    .base-action-card__chevron-button {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 48px;
-      height: 48px;
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-      z-index: 4;
-    }
-
-    /* Low cards (2×1): icon beside the labels. */
-    @container (max-height: 120px) {
-      .base-action-card__inner {
-        align-items: flex-start;
-        padding: 8px 12px;
-      }
-      .base-action-card__content {
-        flex-direction: row;
-        gap: 8px;
-        text-align: left;
-      }
-      .base-action-card__icon {
-        flex: none;
-        width: 32px;
-        height: 32px;
-        --mdc-icon-size: 28px;
-      }
-      .base-action-card__headline {
-        -webkit-line-clamp: 1;
-        line-clamp: 1;
-      }
-      .base-action-card__actions {
-        display: none;
-      }
-    }
-
-    /* Small cards (1×1): the icon only; the name stays in the title. */
-    @container (max-width: 120px) and (max-height: 120px) {
-      .base-action-card__inner {
-        align-items: center;
-        padding: 0;
-      }
-      .base-action-card__labels {
-        display: none;
-      }
-    }
-  `,t([ut({type:String})],ji.prototype,"label",void 0),t([ut({type:String})],ji.prototype,"subline",void 0),t([ut({type:String})],ji.prototype,"text",void 0),t([ut({type:Boolean})],ji.prototype,"active",void 0),t([ut({type:Boolean})],ji.prototype,"unavailable",void 0),t([ut({type:String})],ji.prototype,"icon",void 0),t([ut({type:Boolean})],ji.prototype,"chevron",void 0),t([ut({type:String})],ji.prototype,"chevronLabel",void 0),t([ut({type:String})],ji.prototype,"image",void 0),t([ut({type:Boolean})],ji.prototype,"locked",void 0),t([ut({type:Boolean})],ji.prototype,"editMode",void 0),t([vt(".base-action-card")],ji.prototype,"baseActionCardRef",void 0),t([vt(".base-action-card__actions")],ji.prototype,"actionRef",void 0),t([vt(".base-action-card__headline")],ji.prototype,"labelRef",void 0),ji=t([lt("hd-base-action-card")],ji);let Li=class extends at{constructor(){super(...arguments),this.label="",this.subline="",this.icon="",this.chevron=!1,this.wide=!1,this.nowrap=!1}render(){return V`
-      <button class="hd-base-button-card">
-        <div class="hd-base-button-card__icon">
-          <ha-icon .icon="${this.icon}"></ha-icon>
-        </div>
-        <div class="hd-base-button-card__inner">
-          <slot>
-            <div class="text-size-base">${this.label}</div>
-            ${this.subline?V`<div class="hd-base-button-card__subline text-size-sm">${this.subline}</div>`:""}
-          </slot>
-        </div>
-        ${this.chevron?V`
-              <div class="button-card__chevron">
-                <ha-icon icon="mdi:chevron-right"></ha-icon>
-              </div>
-            `:""}
-        <md-ripple></md-ripple>
-      </button>
-    `}};Li.styles=a`
-    :host([wide]) {
-      display: block;
-    }
-    :host([wide]) .hd-base-button-card {
-      width: 100%;
-      text-align: left;
-    }
-    .hd-base-button-card {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      background-color: #363640;
-      gap: 12px;
-      border-radius: 999px;
-      border: 0;
-      padding: 8px 32px 8px 8px;
-      color: #ffffff;
-      cursor: pointer;
-    }
-    .hd-base-button-card__icon {
-      flex: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      color: #17161c;
-      border-radius: 999px;
-      background-color: #ffd300;
-    }
-    .hd-base-button-card__inner {
-      display: flex;
-      align-items: flex-start;
-      flex-direction: column;
-      flex: 1;
-    }
-    :host([nowrap]) .hd-base-button-card__inner > * {
-      max-width: var(--hd-base-button-card-max-text-width, 240px);
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-    .hd-base-button-card__subline {
-      font-size: 0.875rem;
-      opacity: 0.7;
-    }
-    .button-card__chevron {
-      margin-left: 8px;
-      display: flex;
-      align-items: center;
-    }
-  `,t([ut({type:String})],Li.prototype,"label",void 0),t([ut({type:String})],Li.prototype,"subline",void 0),t([ut({type:String})],Li.prototype,"icon",void 0),t([ut({type:Boolean})],Li.prototype,"chevron",void 0),t([ut({type:Boolean,reflect:!0})],Li.prototype,"wide",void 0),t([ut({type:Boolean,reflect:!0})],Li.prototype,"nowrap",void 0),Li=t([lt("hd-base-button-card")],Li);const Ni=(t,e)=>Bi(t.attributes,e),Bi=(t,e)=>0!=(t.supported_features&e),Fi=["hs","xy","rgb","rgbw","rgbww","color_temp","brightness","white"];let Ui=class extends at{constructor(){super(...arguments),this.value=0,this.unit="%",this.orientation="horizontal",this.flip=!1,this.min=0,this.max=100,this.size=200,this.height=64,this.step=1,this.tooltip=!1,this.disabled=!1,this.type="dimmable"}_onInput(t){const e=t.target.valueAsNumber;this.value=e,this.dispatchEvent(new CustomEvent("update",{detail:e}))}_onChange(t){const e=t.target.valueAsNumber;this.value=e,this.dispatchEvent(new CustomEvent("drag-end",{detail:e}))}render(){const t=["slider-input__input","vertical"===this.orientation?"slider-input__input--vertical":"",this.type?`slider-input__input--${this.type}`:"",this.flip?"slider-input__input--rtl":""].join(" "),e="vertical"===this.orientation?`height: ${this.size}px;`:`width: ${this.size}px;`;return V`
-      <div class="slider-input">
-        ${this.tooltip?V`<div class="slider-input__tooltip">${this.value}${this.unit}</div>`:null}
-        <input
-          type="range"
-          class="${t}"
-          style="${e}"
-          .value=${String(this.value)}
-          .min=${String(this.min)}
-          .max=${String(this.max)}
-          .step=${String(this.step)}
-          @input=${this._onInput}
-          @change=${this._onChange}
-          ?disabled=${this.disabled}
-        />
-      </div>
-    `}};Ui.styles=a`
-    .slider-input {
-      position: relative;
-      display: inline-block;
-    }
-    .slider-input__tooltip {
-      position: absolute;
-      top: -2.5em;
-      left: 50%;
-      width: 60px;
-      height: 1em;
-      text-align: center;
-      color: #81b5cc;
-      font-weight: bold;
-      white-space: nowrap;
-      transform: translateX(-50%);
-      pointer-events: none;
-      z-index: 2;
-    }
-    .slider-input__input {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      cursor: pointer;
-      outline: none;
-      overflow: hidden;
-      border-radius: 20px;
-      background: #b0b0b0;
-      height: 40px;
-      transition: background 0.2s;
-    }
-    .slider-input__input--vertical {
-      writing-mode: vertical-lr;
-      width: 40px;
-      height: 200px;
-    }
-    .slider-input__input--rtl {
-      direction: rtl;
-    }
-    /* Track */
-    .slider-input__input::-webkit-slider-runnable-track {
-      height: 40px;
-      background: #b0b0b0;
-      border-radius: 20px;
-    }
-    .slider-input__input::-moz-range-track {
-      height: 40px;
-      background: #b0b0b0;
-      border-radius: 20px;
-    }
-    /* Thumb */
-    .slider-input__input::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 40px;
-      width: 40px;
-      background-color: #fff;
-      border-radius: 20px;
-      box-shadow: -420px 0 0 400px #ffd300;
-      transition: box-shadow 0.2s;
-    }
-    .slider-input__input--shutter::-webkit-slider-thumb {
-      box-shadow: -420px 0 0 400px #85b639;
-    }
-    .slider-input__input--heating::-webkit-slider-thumb {
-      box-shadow: -420px 0 0 400px #2d8eff;
-    }
-    .slider-input__input--vertical::-webkit-slider-thumb {
-      box-shadow: 0 -420px 0 400px #85b639;
-    }
-    .slider-input__input::-moz-range-thumb {
-      height: 40px;
-      width: 40px;
-      background-color: #fff;
-      border-radius: 20px;
-      box-shadow: -420px 0 0 400px #ffd300;
-      transition: box-shadow 0.2s;
-    }
-    .slider-input__input--shutter::-moz-range-thumb {
-      box-shadow: -420px 0 0 400px #85b639;
-    }
-    .slider-input__input--heating::-moz-range-thumb {
-      box-shadow: -420px 0 0 400px #2d8eff;
-    }
-    .slider-input__input--vertical::-moz-range-thumb {
-      box-shadow: 0 -420px 0 400px #85b639;
-    }
-  `,t([ut({type:Number})],Ui.prototype,"value",void 0),t([ut({type:String})],Ui.prototype,"unit",void 0),t([ut({type:String})],Ui.prototype,"orientation",void 0),t([ut({type:Boolean})],Ui.prototype,"flip",void 0),t([ut({type:Number})],Ui.prototype,"min",void 0),t([ut({type:Number})],Ui.prototype,"max",void 0),t([ut({type:Number})],Ui.prototype,"size",void 0),t([ut({type:Number})],Ui.prototype,"height",void 0),t([ut({type:Number})],Ui.prototype,"step",void 0),t([ut({type:Boolean})],Ui.prototype,"tooltip",void 0),t([ut({type:Boolean})],Ui.prototype,"disabled",void 0),t([ut({type:String})],Ui.prototype,"type",void 0),Ui=t([lt("hd-slider-input")],Ui);const Vi=a`
-  .vertical-list {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .vertical-list__item {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-`;let Hi=class extends at{constructor(){super(...arguments),this.icon="mdi:lightbulb"}onChange(t){const e=t.detail;this.hass.callService("light","turn_on",{entity_id:this.entity.entity_id,brightness_pct:e/255*100})}colorTemperature(t){this.hass.callService("light","turn_on",{entity_id:this.entity.entity_id,color_temp_kelvin:t})}render(){const t=Wt(this.hass),e=this.entity.attributes.brightness||0;return V`
-      <div class="vertical-list">
-        <div class="vertical-list__item">
-            <div class="light-color-temp-controls__label">${t("card.light.brightness")}</div>
-            <div class="light-color-temp-controls__value">
-            <hd-slider-input
-                class="light-color-temp-control"
-                .value=${e}
-                .disabled=${!mi(this.entity)}
-                .inactive=${!gi(this.entity)}
-                .min=${0}
-                .max=${255}
-                @drag-end=${this.onChange}
-                .size=${350}
-            />
-            </div>
-        </div>
-        <div class="vertical-list__item">
-            <div class="light-color-temp-controls__label">${t("card.light.color_temp")}</div>
-            <div class="light-color-temp-controls__value">
-            <button class="round-button" style="color: #C1DFF7" @click=${()=>this.colorTemperature(6e3)}>
-                <ha-icon .icon="${this.icon}"></ha-icon>
-            </button>
-            <button class="round-button" style="color: #E4F2FD" @click=${()=>this.colorTemperature(5e3)}>
-                <ha-icon .icon="${this.icon}"></ha-icon>
-            </button>
-            <button class="round-button" style="color: #FAF4C2" @click=${()=>this.colorTemperature(4e3)}>
-                <ha-icon .icon="${this.icon}"></ha-icon>
-            </button>
-            <button class="round-button" style="color: #FBE59C" @click=${()=>this.colorTemperature(3300)}>
-                <ha-icon .icon="${this.icon}"></ha-icon>
-            </button>
-            <button class="round-button" style="color: #F5B549" @click=${()=>this.colorTemperature(2700)}>
-                <ha-icon .icon="${this.icon}"></ha-icon>
-            </button>
-            </div>
-        </div>
-      </div>
-    `}static get styles(){return[Bt,Vi,a``]}};function Wi(t){return t&&t.__esModule&&Object.prototype.hasOwnProperty.call(t,"default")?t.default:t}t([ut({attribute:!1})],Hi.prototype,"hass",void 0),t([ut({attribute:!1})],Hi.prototype,"entity",void 0),t([ut({type:String})],Hi.prototype,"icon",void 0),Hi=t([lt("hd-light-card-color-temp-controls")],Hi);var qi,Ki={exports:{}};function Yi(){return qi||(qi=1,(t=Ki).exports=function(){function e(t,e){var i=Object.keys(t);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(t);e&&(n=n.filter((function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable}))),i.push.apply(i,n)}return i}function i(t){for(var i=1;i<arguments.length;i++){var n=null!=arguments[i]?arguments[i]:{};i%2?e(Object(n),!0).forEach((function(e){a(t,e,n[e])})):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(n)):e(Object(n)).forEach((function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(n,e))}))}return t}function n(t){return n="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},n(t)}function o(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function r(t,e){for(var i=0;i<e.length;i++){var n=e[i];n.enumerable=n.enumerable||!1,n.configurable=!0,"value"in n&&(n.writable=!0),Object.defineProperty(t,f(n.key),n)}}function s(t,e,i){return e&&r(t.prototype,e),Object.defineProperty(t,"prototype",{writable:!1}),t}function a(t,e,i){return(e=f(e))in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}function c(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function");t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,writable:!0,configurable:!0}}),Object.defineProperty(t,"prototype",{writable:!1}),e&&d(t,e)}function l(t){return l=Object.setPrototypeOf?Object.getPrototypeOf.bind():function(t){return t.__proto__||Object.getPrototypeOf(t)},l(t)}function d(t,e){return d=Object.setPrototypeOf?Object.setPrototypeOf.bind():function(t,e){return t.__proto__=e,t},d(t,e)}function h(t){if(void 0===t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return t}function u(t){var e=function(){if("undefined"==typeof Reflect||!Reflect.construct)return!1;if(Reflect.construct.sham)return!1;if("function"==typeof Proxy)return!0;try{return Boolean.prototype.valueOf.call(Reflect.construct(Boolean,[],(function(){}))),!0}catch(t){return!1}}();return function(){var i,n=l(t);if(e){var o=l(this).constructor;i=Reflect.construct(n,arguments,o)}else i=n.apply(this,arguments);return function(t,e){if(e&&("object"==typeof e||"function"==typeof e))return e;if(void 0!==e)throw new TypeError("Derived constructors may only return object or undefined");return h(t)}(this,i)}}function p(){return p="undefined"!=typeof Reflect&&Reflect.get?Reflect.get.bind():function(t,e,i){var n=function(t,e){for(;!Object.prototype.hasOwnProperty.call(t,e)&&null!==(t=l(t)););return t}(t,e);if(n){var o=Object.getOwnPropertyDescriptor(n,e);return o.get?o.get.call(arguments.length<3?t:i):o.value}},p.apply(this,arguments)}function f(t){var e=function(t,e){if("object"!=typeof t||null===t)return t;var i=t[Symbol.toPrimitive];if(void 0!==i){var n=i.call(t,e);if("object"!=typeof n)return n;throw new TypeError("@@toPrimitive must return a primitive value.")}return String(t)}(t,"string");return"symbol"==typeof e?e:e+""}var v=function(t){return!(!t||!t.Window)&&t instanceof t.Window},g=void 0,m=void 0;function y(t){g=t;var e=t.document.createTextNode("");e.ownerDocument!==t.document&&"function"==typeof t.wrap&&t.wrap(e)===e&&(t=t.wrap(t)),m=t}function b(t){return v(t)?t:(t.ownerDocument||t).defaultView||m.window}"undefined"!=typeof window&&window&&y(window);var _=function(t){return!!t&&"object"===n(t)},x=function(t){return"function"==typeof t},w={window:function(t){return t===m||v(t)},docFrag:function(t){return _(t)&&11===t.nodeType},object:_,func:x,number:function(t){return"number"==typeof t},bool:function(t){return"boolean"==typeof t},string:function(t){return"string"==typeof t},element:function(t){if(!t||"object"!==n(t))return!1;var e=b(t)||m;return/object|function/.test("undefined"==typeof Element?"undefined":n(Element))?t instanceof Element||t instanceof e.Element:1===t.nodeType&&"string"==typeof t.nodeName},plainObject:function(t){return _(t)&&!!t.constructor&&/function Object\b/.test(t.constructor.toString())},array:function(t){return _(t)&&void 0!==t.length&&x(t.splice)}};function $(t){var e=t.interaction;if("drag"===e.prepared.name){var i=e.prepared.axis;"x"===i?(e.coords.cur.page.y=e.coords.start.page.y,e.coords.cur.client.y=e.coords.start.client.y,e.coords.velocity.client.y=0,e.coords.velocity.page.y=0):"y"===i&&(e.coords.cur.page.x=e.coords.start.page.x,e.coords.cur.client.x=e.coords.start.client.x,e.coords.velocity.client.x=0,e.coords.velocity.page.x=0)}}function k(t){var e=t.iEvent,i=t.interaction;if("drag"===i.prepared.name){var n=i.prepared.axis;if("x"===n||"y"===n){var o="x"===n?"y":"x";e.page[o]=i.coords.start.page[o],e.client[o]=i.coords.start.client[o],e.delta[o]=0}}}var E={id:"actions/drag",install:function(t){var e=t.actions,i=t.Interactable,n=t.defaults;i.prototype.draggable=E.draggable,e.map.drag=E,e.methodDict.drag="draggable",n.actions.drag=E.defaults},listeners:{"interactions:before-action-move":$,"interactions:action-resume":$,"interactions:action-move":k,"auto-start:check":function(t){var e=t.interaction,i=t.interactable,n=t.buttons,o=i.options.drag;if(o&&o.enabled&&(!e.pointerIsDown||!/mouse|pointer/.test(e.pointerType)||0!=(n&i.options.drag.mouseButtons)))return t.action={name:"drag",axis:"start"===o.lockAxis?o.startAxis:o.lockAxis},!1}},draggable:function(t){return w.object(t)?(this.options.drag.enabled=!1!==t.enabled,this.setPerAction("drag",t),this.setOnEvents("drag",t),/^(xy|x|y|start)$/.test(t.lockAxis)&&(this.options.drag.lockAxis=t.lockAxis),/^(xy|x|y)$/.test(t.startAxis)&&(this.options.drag.startAxis=t.startAxis),this):w.bool(t)?(this.options.drag.enabled=t,this):this.options.drag},beforeMove:$,move:k,defaults:{startAxis:"xy",lockAxis:"xy"},getCursor:function(){return"move"},filterEventType:function(t){return 0===t.search("drag")}},S=E,C={init:function(t){var e=t;C.document=e.document,C.DocumentFragment=e.DocumentFragment||A,C.SVGElement=e.SVGElement||A,C.SVGSVGElement=e.SVGSVGElement||A,C.SVGElementInstance=e.SVGElementInstance||A,C.Element=e.Element||A,C.HTMLElement=e.HTMLElement||C.Element,C.Event=e.Event,C.Touch=e.Touch||A,C.PointerEvent=e.PointerEvent||e.MSPointerEvent},document:null,DocumentFragment:null,SVGElement:null,SVGSVGElement:null,SVGElementInstance:null,Element:null,HTMLElement:null,Event:null,Touch:null,PointerEvent:null};function A(){}var O=C,P={init:function(t){var e=O.Element,i=t.navigator||{};P.supportsTouch="ontouchstart"in t||w.func(t.DocumentTouch)&&O.document instanceof t.DocumentTouch,P.supportsPointerEvent=!1!==i.pointerEnabled&&!!O.PointerEvent,P.isIOS=/iP(hone|od|ad)/.test(i.platform),P.isIOS7=/iP(hone|od|ad)/.test(i.platform)&&/OS 7[^\d]/.test(i.appVersion),P.isIe9=/MSIE 9/.test(i.userAgent),P.isOperaMobile="Opera"===i.appName&&P.supportsTouch&&/Presto/.test(i.userAgent),P.prefixedMatchesSelector="matches"in e.prototype?"matches":"webkitMatchesSelector"in e.prototype?"webkitMatchesSelector":"mozMatchesSelector"in e.prototype?"mozMatchesSelector":"oMatchesSelector"in e.prototype?"oMatchesSelector":"msMatchesSelector",P.pEventTypes=P.supportsPointerEvent?O.PointerEvent===t.MSPointerEvent?{up:"MSPointerUp",down:"MSPointerDown",over:"mouseover",out:"mouseout",move:"MSPointerMove",cancel:"MSPointerCancel"}:{up:"pointerup",down:"pointerdown",over:"pointerover",out:"pointerout",move:"pointermove",cancel:"pointercancel"}:null,P.wheelEvent=O.document&&"onmousewheel"in O.document?"mousewheel":"wheel"},supportsTouch:null,supportsPointerEvent:null,isIOS7:null,isIOS:null,isIe9:null,isOperaMobile:null,prefixedMatchesSelector:null,pEventTypes:null,wheelEvent:null},T=P;function M(t,e){if(t.contains)return t.contains(e);for(;e;){if(e===t)return!0;e=e.parentNode}return!1}function z(t,e){for(;w.element(t);){if(D(t,e))return t;t=I(t)}return null}function I(t){var e=t.parentNode;if(w.docFrag(e)){for(;(e=e.host)&&w.docFrag(e););return e}return e}function D(t,e){return m!==g&&(e=e.replace(/\/deep\//g," ")),t[T.prefixedMatchesSelector](e)}var R=function(t){return t.parentNode||t.host};function j(t,e){for(var i,n=[],o=t;(i=R(o))&&o!==e&&i!==o.ownerDocument;)n.unshift(o),o=i;return n}function L(t,e,i){for(;w.element(t);){if(D(t,e))return!0;if((t=I(t))===i)return D(t,e)}return!1}function N(t){return t.correspondingUseElement||t}function B(t){var e=t instanceof O.SVGElement?t.getBoundingClientRect():t.getClientRects()[0];return e&&{left:e.left,right:e.right,top:e.top,bottom:e.bottom,width:e.width||e.right-e.left,height:e.height||e.bottom-e.top}}function F(t){var e,i=B(t);if(!T.isIOS7&&i){var n={x:(e=(e=b(t))||m).scrollX||e.document.documentElement.scrollLeft,y:e.scrollY||e.document.documentElement.scrollTop};i.left+=n.x,i.right+=n.x,i.top+=n.y,i.bottom+=n.y}return i}function U(t){for(var e=[];t;)e.push(t),t=I(t);return e}function V(t){return!!w.string(t)&&(O.document.querySelector(t),!0)}function H(t,e){for(var i in e)t[i]=e[i];return t}function W(t,e,i){return"parent"===t?I(i):"self"===t?e.getRect(i):z(i,t)}function q(t,e,i,n){var o=t;return w.string(o)?o=W(o,e,i):w.func(o)&&(o=o.apply(void 0,n)),w.element(o)&&(o=F(o)),o}function K(t){return t&&{x:"x"in t?t.x:t.left,y:"y"in t?t.y:t.top}}function Y(t){return!t||"x"in t&&"y"in t||((t=H({},t)).x=t.left||0,t.y=t.top||0,t.width=t.width||(t.right||0)-t.x,t.height=t.height||(t.bottom||0)-t.y),t}function X(t,e,i){t.left&&(e.left+=i.x),t.right&&(e.right+=i.x),t.top&&(e.top+=i.y),t.bottom&&(e.bottom+=i.y),e.width=e.right-e.left,e.height=e.bottom-e.top}function G(t,e,i){var n=i&&t.options[i];return K(q(n&&n.origin||t.options.origin,t,e,[t&&e]))||{x:0,y:0}}function Z(t,e){var i=arguments.length>2&&void 0!==arguments[2]?arguments[2]:function(t){return!0},n=arguments.length>3?arguments[3]:void 0;if(n=n||{},w.string(t)&&-1!==t.search(" ")&&(t=J(t)),w.array(t))return t.forEach((function(t){return Z(t,e,i,n)})),n;if(w.object(t)&&(e=t,t=""),w.func(e)&&i(t))n[t]=n[t]||[],n[t].push(e);else if(w.array(e))for(var o=0,r=e;o<r.length;o++){var s=r[o];Z(t,s,i,n)}else if(w.object(e))for(var a in e)Z(J(a).map((function(e){return"".concat(t).concat(e)})),e[a],i,n);return n}function J(t){return t.trim().split(/ +/)}var Q=function(t,e){return Math.sqrt(t*t+e*e)},tt=["webkit","moz"];function et(t,e){t.__set||(t.__set={});var i=function(i){if(tt.some((function(t){return 0===i.indexOf(t)})))return 1;"function"!=typeof t[i]&&"__set"!==i&&Object.defineProperty(t,i,{get:function(){return i in t.__set?t.__set[i]:t.__set[i]=e[i]},set:function(e){t.__set[i]=e},configurable:!0})};for(var n in e)i(n);return t}function it(t,e){t.page=t.page||{},t.page.x=e.page.x,t.page.y=e.page.y,t.client=t.client||{},t.client.x=e.client.x,t.client.y=e.client.y,t.timeStamp=e.timeStamp}function nt(t){t.page.x=0,t.page.y=0,t.client.x=0,t.client.y=0}function ot(t){return t instanceof O.Event||t instanceof O.Touch}function rt(t,e,i){return t=t||"page",(i=i||{}).x=e[t+"X"],i.y=e[t+"Y"],i}function st(t,e){return e=e||{x:0,y:0},T.isOperaMobile&&ot(t)?(rt("screen",t,e),e.x+=window.scrollX,e.y+=window.scrollY):rt("page",t,e),e}function at(t){return w.number(t.pointerId)?t.pointerId:t.identifier}function ct(t,e,i){var n=e.length>1?dt(e):e[0];st(n,t.page),function(t,e){e=e||{},T.isOperaMobile&&ot(t)?rt("screen",t,e):rt("client",t,e)}(n,t.client),t.timeStamp=i}function lt(t){var e=[];return w.array(t)?(e[0]=t[0],e[1]=t[1]):"touchend"===t.type?1===t.touches.length?(e[0]=t.touches[0],e[1]=t.changedTouches[0]):0===t.touches.length&&(e[0]=t.changedTouches[0],e[1]=t.changedTouches[1]):(e[0]=t.touches[0],e[1]=t.touches[1]),e}function dt(t){for(var e={pageX:0,pageY:0,clientX:0,clientY:0,screenX:0,screenY:0},i=0;i<t.length;i++){var n=t[i];for(var o in e)e[o]+=n[o]}for(var r in e)e[r]/=t.length;return e}function ht(t){if(!t.length)return null;var e=lt(t),i=Math.min(e[0].pageX,e[1].pageX),n=Math.min(e[0].pageY,e[1].pageY),o=Math.max(e[0].pageX,e[1].pageX),r=Math.max(e[0].pageY,e[1].pageY);return{x:i,y:n,left:i,top:n,right:o,bottom:r,width:o-i,height:r-n}}function ut(t,e){var i=e+"X",n=e+"Y",o=lt(t),r=o[0][i]-o[1][i],s=o[0][n]-o[1][n];return Q(r,s)}function pt(t,e){var i=e+"X",n=e+"Y",o=lt(t),r=o[1][i]-o[0][i],s=o[1][n]-o[0][n];return 180*Math.atan2(s,r)/Math.PI}function ft(t){return w.string(t.pointerType)?t.pointerType:w.number(t.pointerType)?[void 0,void 0,"touch","pen","mouse"][t.pointerType]:/touch/.test(t.type||"")||t instanceof O.Touch?"touch":"mouse"}function vt(t){var e=w.func(t.composedPath)?t.composedPath():t.path;return[N(e?e[0]:t.target),N(t.currentTarget)]}var gt=function(){function t(e){o(this,t),this.immediatePropagationStopped=!1,this.propagationStopped=!1,this._interaction=e}return s(t,[{key:"preventDefault",value:function(){}},{key:"stopPropagation",value:function(){this.propagationStopped=!0}},{key:"stopImmediatePropagation",value:function(){this.immediatePropagationStopped=this.propagationStopped=!0}}]),t}();Object.defineProperty(gt.prototype,"interaction",{get:function(){return this._interaction._proxy},set:function(){}});var mt=function(t,e){for(var i=0;i<e.length;i++){var n=e[i];t.push(n)}return t},yt=function(t){return mt([],t)},bt=function(t,e){for(var i=0;i<t.length;i++)if(e(t[i],i,t))return i;return-1},_t=function(t,e){return t[bt(t,e)]},xt=function(t){c(i,t);var e=u(i);function i(t,n,r){var s;o(this,i),(s=e.call(this,n._interaction)).dropzone=void 0,s.dragEvent=void 0,s.relatedTarget=void 0,s.draggable=void 0,s.propagationStopped=!1,s.immediatePropagationStopped=!1;var a="dragleave"===r?t.prev:t.cur,c=a.element,l=a.dropzone;return s.type=r,s.target=c,s.currentTarget=c,s.dropzone=l,s.dragEvent=n,s.relatedTarget=n.target,s.draggable=n.interactable,s.timeStamp=n.timeStamp,s}return s(i,[{key:"reject",value:function(){var t=this,e=this._interaction.dropState;if("dropactivate"===this.type||this.dropzone&&e.cur.dropzone===this.dropzone&&e.cur.element===this.target)if(e.prev.dropzone=this.dropzone,e.prev.element=this.target,e.rejected=!0,e.events.enter=null,this.stopImmediatePropagation(),"dropactivate"===this.type){var n=e.activeDrops,o=bt(n,(function(e){var i=e.dropzone,n=e.element;return i===t.dropzone&&n===t.target}));e.activeDrops.splice(o,1);var r=new i(e,this.dragEvent,"dropdeactivate");r.dropzone=this.dropzone,r.target=this.target,this.dropzone.fire(r)}else this.dropzone.fire(new i(e,this.dragEvent,"dragleave"))}},{key:"preventDefault",value:function(){}},{key:"stopPropagation",value:function(){this.propagationStopped=!0}},{key:"stopImmediatePropagation",value:function(){this.immediatePropagationStopped=this.propagationStopped=!0}}]),i}(gt);function wt(t,e){for(var i=0,n=t.slice();i<n.length;i++){var o=n[i],r=o.dropzone,s=o.element;e.dropzone=r,e.target=s,r.fire(e),e.propagationStopped=e.immediatePropagationStopped=!1}}function $t(t,e){for(var i=function(t,e){for(var i=[],n=0,o=t.interactables.list;n<o.length;n++){var r=o[n];if(r.options.drop.enabled){var s=r.options.drop.accept;if(!(w.element(s)&&s!==e||w.string(s)&&!D(e,s)||w.func(s)&&!s({dropzone:r,draggableElement:e})))for(var a=0,c=r.getAllElements();a<c.length;a++){var l=c[a];l!==e&&i.push({dropzone:r,element:l,rect:r.getRect(l)})}}}return i}(t,e),n=0;n<i.length;n++){var o=i[n];o.rect=o.dropzone.getRect(o.element)}return i}function kt(t,e,i){for(var n=t.dropState,o=t.interactable,r=t.element,s=[],a=0,c=n.activeDrops;a<c.length;a++){var l=c[a],d=l.dropzone,h=l.element,u=l.rect,p=d.dropCheck(e,i,o,r,h,u);s.push(p?h:null)}var f=function(t){for(var e,i,n,o=[],r=0;r<t.length;r++){var s=t[r],a=t[e];if(s&&r!==e)if(a){var c=R(s),l=R(a);if(c!==s.ownerDocument)if(l!==s.ownerDocument)if(c!==l){o=o.length?o:j(a);var d=void 0;if(a instanceof O.HTMLElement&&s instanceof O.SVGElement&&!(s instanceof O.SVGSVGElement)){if(s===l)continue;d=s.ownerSVGElement}else d=s;for(var h=j(d,a.ownerDocument),u=0;h[u]&&h[u]===o[u];)u++;var p=[h[u-1],h[u],o[u]];if(p[0])for(var f=p[0].lastChild;f;){if(f===p[1]){e=r,o=h;break}if(f===p[2])break;f=f.previousSibling}}else n=a,(parseInt(b(i=s).getComputedStyle(i).zIndex,10)||0)>=(parseInt(b(n).getComputedStyle(n).zIndex,10)||0)&&(e=r);else e=r}else e=r}return e}(s);return n.activeDrops[f]||null}function Et(t,e,i){var n=t.dropState,o={enter:null,leave:null,activate:null,deactivate:null,move:null,drop:null};return"dragstart"===i.type&&(o.activate=new xt(n,i,"dropactivate"),o.activate.target=null,o.activate.dropzone=null),"dragend"===i.type&&(o.deactivate=new xt(n,i,"dropdeactivate"),o.deactivate.target=null,o.deactivate.dropzone=null),n.rejected||(n.cur.element!==n.prev.element&&(n.prev.dropzone&&(o.leave=new xt(n,i,"dragleave"),i.dragLeave=o.leave.target=n.prev.element,i.prevDropzone=o.leave.dropzone=n.prev.dropzone),n.cur.dropzone&&(o.enter=new xt(n,i,"dragenter"),i.dragEnter=n.cur.element,i.dropzone=n.cur.dropzone)),"dragend"===i.type&&n.cur.dropzone&&(o.drop=new xt(n,i,"drop"),i.dropzone=n.cur.dropzone,i.relatedTarget=n.cur.element),"dragmove"===i.type&&n.cur.dropzone&&(o.move=new xt(n,i,"dropmove"),i.dropzone=n.cur.dropzone)),o}function St(t,e){var i=t.dropState,n=i.activeDrops,o=i.cur,r=i.prev;e.leave&&r.dropzone.fire(e.leave),e.enter&&o.dropzone.fire(e.enter),e.move&&o.dropzone.fire(e.move),e.drop&&o.dropzone.fire(e.drop),e.deactivate&&wt(n,e.deactivate),i.prev.dropzone=o.dropzone,i.prev.element=o.element}function Ct(t,e){var i=t.interaction,n=t.iEvent,o=t.event;if("dragmove"===n.type||"dragend"===n.type){var r=i.dropState;e.dynamicDrop&&(r.activeDrops=$t(e,i.element));var s=n,a=kt(i,s,o);r.rejected=r.rejected&&!!a&&a.dropzone===r.cur.dropzone&&a.element===r.cur.element,r.cur.dropzone=a&&a.dropzone,r.cur.element=a&&a.element,r.events=Et(i,0,s)}}var At={id:"actions/drop",install:function(t){var e=t.actions,i=t.interactStatic,n=t.Interactable,o=t.defaults;t.usePlugin(S),n.prototype.dropzone=function(t){return function(t,e){if(w.object(e)){if(t.options.drop.enabled=!1!==e.enabled,e.listeners){var i=Z(e.listeners),n=Object.keys(i).reduce((function(t,e){return t[/^(enter|leave)/.test(e)?"drag".concat(e):/^(activate|deactivate|move)/.test(e)?"drop".concat(e):e]=i[e],t}),{}),o=t.options.drop.listeners;o&&t.off(o),t.on(n),t.options.drop.listeners=n}return w.func(e.ondrop)&&t.on("drop",e.ondrop),w.func(e.ondropactivate)&&t.on("dropactivate",e.ondropactivate),w.func(e.ondropdeactivate)&&t.on("dropdeactivate",e.ondropdeactivate),w.func(e.ondragenter)&&t.on("dragenter",e.ondragenter),w.func(e.ondragleave)&&t.on("dragleave",e.ondragleave),w.func(e.ondropmove)&&t.on("dropmove",e.ondropmove),/^(pointer|center)$/.test(e.overlap)?t.options.drop.overlap=e.overlap:w.number(e.overlap)&&(t.options.drop.overlap=Math.max(Math.min(1,e.overlap),0)),"accept"in e&&(t.options.drop.accept=e.accept),"checker"in e&&(t.options.drop.checker=e.checker),t}return w.bool(e)?(t.options.drop.enabled=e,t):t.options.drop}(this,t)},n.prototype.dropCheck=function(t,e,i,n,o,r){return function(t,e,i,n,o,r,s){var a=!1;if(!(s=s||t.getRect(r)))return!!t.options.drop.checker&&t.options.drop.checker(e,i,a,t,r,n,o);var c=t.options.drop.overlap;if("pointer"===c){var l=G(n,o,"drag"),d=st(e);d.x+=l.x,d.y+=l.y;var h=d.x>s.left&&d.x<s.right,u=d.y>s.top&&d.y<s.bottom;a=h&&u}var p=n.getRect(o);if(p&&"center"===c){var f=p.left+p.width/2,v=p.top+p.height/2;a=f>=s.left&&f<=s.right&&v>=s.top&&v<=s.bottom}return p&&w.number(c)&&(a=Math.max(0,Math.min(s.right,p.right)-Math.max(s.left,p.left))*Math.max(0,Math.min(s.bottom,p.bottom)-Math.max(s.top,p.top))/(p.width*p.height)>=c),t.options.drop.checker&&(a=t.options.drop.checker(e,i,a,t,r,n,o)),a}(this,t,e,i,n,o,r)},i.dynamicDrop=function(e){return w.bool(e)?(t.dynamicDrop=e,i):t.dynamicDrop},H(e.phaselessTypes,{dragenter:!0,dragleave:!0,dropactivate:!0,dropdeactivate:!0,dropmove:!0,drop:!0}),e.methodDict.drop="dropzone",t.dynamicDrop=!1,o.actions.drop=At.defaults},listeners:{"interactions:before-action-start":function(t){var e=t.interaction;"drag"===e.prepared.name&&(e.dropState={cur:{dropzone:null,element:null},prev:{dropzone:null,element:null},rejected:null,events:null,activeDrops:[]})},"interactions:after-action-start":function(t,e){var i=t.interaction,n=(t.event,t.iEvent);if("drag"===i.prepared.name){var o=i.dropState;o.activeDrops=[],o.events={},o.activeDrops=$t(e,i.element),o.events=Et(i,0,n),o.events.activate&&(wt(o.activeDrops,o.events.activate),e.fire("actions/drop:start",{interaction:i,dragEvent:n}))}},"interactions:action-move":Ct,"interactions:after-action-move":function(t,e){var i=t.interaction,n=t.iEvent;if("drag"===i.prepared.name){var o=i.dropState;St(i,o.events),e.fire("actions/drop:move",{interaction:i,dragEvent:n}),o.events={}}},"interactions:action-end":function(t,e){if("drag"===t.interaction.prepared.name){var i=t.interaction,n=t.iEvent;Ct(t,e),St(i,i.dropState.events),e.fire("actions/drop:end",{interaction:i,dragEvent:n})}},"interactions:stop":function(t){var e=t.interaction;if("drag"===e.prepared.name){var i=e.dropState;i&&(i.activeDrops=null,i.events=null,i.cur.dropzone=null,i.cur.element=null,i.prev.dropzone=null,i.prev.element=null,i.rejected=!1)}}},getActiveDrops:$t,getDrop:kt,getDropEvents:Et,fireDropEvents:St,filterEventType:function(t){return 0===t.search("drag")||0===t.search("drop")},defaults:{enabled:!1,accept:null,overlap:"pointer"}},Ot=At;function Pt(t){var e=t.interaction,i=t.iEvent,n=t.phase;if("gesture"===e.prepared.name){var o=e.pointers.map((function(t){return t.pointer})),r="start"===n,s="end"===n,a=e.interactable.options.deltaSource;if(i.touches=[o[0],o[1]],r)i.distance=ut(o,a),i.box=ht(o),i.scale=1,i.ds=0,i.angle=pt(o,a),i.da=0,e.gesture.startDistance=i.distance,e.gesture.startAngle=i.angle;else if(s||e.pointers.length<2){var c=e.prevEvent;i.distance=c.distance,i.box=c.box,i.scale=c.scale,i.ds=0,i.angle=c.angle,i.da=0}else i.distance=ut(o,a),i.box=ht(o),i.scale=i.distance/e.gesture.startDistance,i.angle=pt(o,a),i.ds=i.scale-e.gesture.scale,i.da=i.angle-e.gesture.angle;e.gesture.distance=i.distance,e.gesture.angle=i.angle,w.number(i.scale)&&i.scale!==1/0&&!isNaN(i.scale)&&(e.gesture.scale=i.scale)}}var Tt={id:"actions/gesture",before:["actions/drag","actions/resize"],install:function(t){var e=t.actions,i=t.Interactable,n=t.defaults;i.prototype.gesturable=function(t){return w.object(t)?(this.options.gesture.enabled=!1!==t.enabled,this.setPerAction("gesture",t),this.setOnEvents("gesture",t),this):w.bool(t)?(this.options.gesture.enabled=t,this):this.options.gesture},e.map.gesture=Tt,e.methodDict.gesture="gesturable",n.actions.gesture=Tt.defaults},listeners:{"interactions:action-start":Pt,"interactions:action-move":Pt,"interactions:action-end":Pt,"interactions:new":function(t){t.interaction.gesture={angle:0,distance:0,scale:1,startAngle:0,startDistance:0}},"auto-start:check":function(t){if(!(t.interaction.pointers.length<2)){var e=t.interactable.options.gesture;if(e&&e.enabled)return t.action={name:"gesture"},!1}}},defaults:{},getCursor:function(){return""},filterEventType:function(t){return 0===t.search("gesture")}},Mt=Tt;function zt(t,e,i,n,o,r,s){if(!e)return!1;if(!0===e){var a=w.number(r.width)?r.width:r.right-r.left,c=w.number(r.height)?r.height:r.bottom-r.top;if(s=Math.min(s,Math.abs(("left"===t||"right"===t?a:c)/2)),a<0&&("left"===t?t="right":"right"===t&&(t="left")),c<0&&("top"===t?t="bottom":"bottom"===t&&(t="top")),"left"===t){var l=a>=0?r.left:r.right;return i.x<l+s}if("top"===t){var d=c>=0?r.top:r.bottom;return i.y<d+s}if("right"===t)return i.x>(a>=0?r.right:r.left)-s;if("bottom"===t)return i.y>(c>=0?r.bottom:r.top)-s}return!!w.element(n)&&(w.element(e)?e===n:L(n,e,o))}function It(t){var e=t.iEvent,i=t.interaction;if("resize"===i.prepared.name&&i.resizeAxes){var n=e;i.interactable.options.resize.square?("y"===i.resizeAxes?n.delta.x=n.delta.y:n.delta.y=n.delta.x,n.axes="xy"):(n.axes=i.resizeAxes,"x"===i.resizeAxes?n.delta.y=0:"y"===i.resizeAxes&&(n.delta.x=0))}}var Dt,Rt,jt={id:"actions/resize",before:["actions/drag"],install:function(t){var e=t.actions,i=t.browser,n=t.Interactable,o=t.defaults;jt.cursors=function(t){return t.isIe9?{x:"e-resize",y:"s-resize",xy:"se-resize",top:"n-resize",left:"w-resize",bottom:"s-resize",right:"e-resize",topleft:"se-resize",bottomright:"se-resize",topright:"ne-resize",bottomleft:"ne-resize"}:{x:"ew-resize",y:"ns-resize",xy:"nwse-resize",top:"ns-resize",left:"ew-resize",bottom:"ns-resize",right:"ew-resize",topleft:"nwse-resize",bottomright:"nwse-resize",topright:"nesw-resize",bottomleft:"nesw-resize"}}(i),jt.defaultMargin=i.supportsTouch||i.supportsPointerEvent?20:10,n.prototype.resizable=function(e){return function(t,e,i){return w.object(e)?(t.options.resize.enabled=!1!==e.enabled,t.setPerAction("resize",e),t.setOnEvents("resize",e),w.string(e.axis)&&/^x$|^y$|^xy$/.test(e.axis)?t.options.resize.axis=e.axis:null===e.axis&&(t.options.resize.axis=i.defaults.actions.resize.axis),w.bool(e.preserveAspectRatio)?t.options.resize.preserveAspectRatio=e.preserveAspectRatio:w.bool(e.square)&&(t.options.resize.square=e.square),t):w.bool(e)?(t.options.resize.enabled=e,t):t.options.resize}(this,e,t)},e.map.resize=jt,e.methodDict.resize="resizable",o.actions.resize=jt.defaults},listeners:{"interactions:new":function(t){t.interaction.resizeAxes="xy"},"interactions:action-start":function(t){!function(t){var e=t.iEvent,i=t.interaction;if("resize"===i.prepared.name&&i.prepared.edges){var n=e,o=i.rect;i._rects={start:H({},o),corrected:H({},o),previous:H({},o),delta:{left:0,right:0,width:0,top:0,bottom:0,height:0}},n.edges=i.prepared.edges,n.rect=i._rects.corrected,n.deltaRect=i._rects.delta}}(t),It(t)},"interactions:action-move":function(t){!function(t){var e=t.iEvent,i=t.interaction;if("resize"===i.prepared.name&&i.prepared.edges){var n=e,o=i.interactable.options.resize.invert,r="reposition"===o||"negate"===o,s=i.rect,a=i._rects,c=a.start,l=a.corrected,d=a.delta,h=a.previous;if(H(h,l),r){if(H(l,s),"reposition"===o){if(l.top>l.bottom){var u=l.top;l.top=l.bottom,l.bottom=u}if(l.left>l.right){var p=l.left;l.left=l.right,l.right=p}}}else l.top=Math.min(s.top,c.bottom),l.bottom=Math.max(s.bottom,c.top),l.left=Math.min(s.left,c.right),l.right=Math.max(s.right,c.left);for(var f in l.width=l.right-l.left,l.height=l.bottom-l.top,l)d[f]=l[f]-h[f];n.edges=i.prepared.edges,n.rect=l,n.deltaRect=d}}(t),It(t)},"interactions:action-end":function(t){var e=t.iEvent,i=t.interaction;if("resize"===i.prepared.name&&i.prepared.edges){var n=e;n.edges=i.prepared.edges,n.rect=i._rects.corrected,n.deltaRect=i._rects.delta}},"auto-start:check":function(t){var e=t.interaction,i=t.interactable,n=t.element,o=t.rect,r=t.buttons;if(o){var s=H({},e.coords.cur.page),a=i.options.resize;if(a&&a.enabled&&(!e.pointerIsDown||!/mouse|pointer/.test(e.pointerType)||0!=(r&a.mouseButtons))){if(w.object(a.edges)){var c={left:!1,right:!1,top:!1,bottom:!1};for(var l in c)c[l]=zt(l,a.edges[l],s,e._latestPointer.eventTarget,n,o,a.margin||jt.defaultMargin);c.left=c.left&&!c.right,c.top=c.top&&!c.bottom,(c.left||c.right||c.top||c.bottom)&&(t.action={name:"resize",edges:c})}else{var d="y"!==a.axis&&s.x>o.right-jt.defaultMargin,h="x"!==a.axis&&s.y>o.bottom-jt.defaultMargin;(d||h)&&(t.action={name:"resize",axes:(d?"x":"")+(h?"y":"")})}return!t.action&&void 0}}}},defaults:{square:!1,preserveAspectRatio:!1,axis:"xy",margin:NaN,edges:null,invert:"none"},cursors:null,getCursor:function(t){var e=t.edges,i=t.axis,n=t.name,o=jt.cursors,r=null;if(i)r=o[n+i];else if(e){for(var s="",a=0,c=["top","bottom","left","right"];a<c.length;a++){var l=c[a];e[l]&&(s+=l)}r=o[s]}return r},filterEventType:function(t){return 0===t.search("resize")},defaultMargin:null},Lt=jt,Nt={id:"actions",install:function(t){t.usePlugin(Mt),t.usePlugin(Lt),t.usePlugin(S),t.usePlugin(Ot)}},Bt=0,Ft={request:function(t){return Dt(t)},cancel:function(t){return Rt(t)},init:function(t){if(Dt=t.requestAnimationFrame,Rt=t.cancelAnimationFrame,!Dt)for(var e=["ms","moz","webkit","o"],i=0;i<e.length;i++){var n=e[i];Dt=t["".concat(n,"RequestAnimationFrame")],Rt=t["".concat(n,"CancelAnimationFrame")]||t["".concat(n,"CancelRequestAnimationFrame")]}Dt=Dt&&Dt.bind(t),Rt=Rt&&Rt.bind(t),Dt||(Dt=function(e){var i=Date.now(),n=Math.max(0,16-(i-Bt)),o=t.setTimeout((function(){e(i+n)}),n);return Bt=i+n,o},Rt=function(t){return clearTimeout(t)})}},Ut={defaults:{enabled:!1,margin:60,container:null,speed:300},now:Date.now,interaction:null,i:0,x:0,y:0,isScrolling:!1,prevTime:0,margin:0,speed:0,start:function(t){Ut.isScrolling=!0,Ft.cancel(Ut.i),t.autoScroll=Ut,Ut.interaction=t,Ut.prevTime=Ut.now(),Ut.i=Ft.request(Ut.scroll)},stop:function(){Ut.isScrolling=!1,Ut.interaction&&(Ut.interaction.autoScroll=null),Ft.cancel(Ut.i)},scroll:function(){var t=Ut.interaction,e=t.interactable,i=t.element,n=t.prepared.name,o=e.options[n].autoScroll,r=Vt(o.container,e,i),s=Ut.now(),a=(s-Ut.prevTime)/1e3,c=o.speed*a;if(c>=1){var l={x:Ut.x*c,y:Ut.y*c};if(l.x||l.y){var d=Ht(r);w.window(r)?r.scrollBy(l.x,l.y):r&&(r.scrollLeft+=l.x,r.scrollTop+=l.y);var h=Ht(r),u={x:h.x-d.x,y:h.y-d.y};(u.x||u.y)&&e.fire({type:"autoscroll",target:i,interactable:e,delta:u,interaction:t,container:r})}Ut.prevTime=s}Ut.isScrolling&&(Ft.cancel(Ut.i),Ut.i=Ft.request(Ut.scroll))},check:function(t,e){var i;return null==(i=t.options[e].autoScroll)?void 0:i.enabled},onInteractionMove:function(t){var e=t.interaction,i=t.pointer;if(e.interacting()&&Ut.check(e.interactable,e.prepared.name))if(e.simulation)Ut.x=Ut.y=0;else{var n,o,r,s,a=e.interactable,c=e.element,l=e.prepared.name,d=a.options[l].autoScroll,h=Vt(d.container,a,c);if(w.window(h))s=i.clientX<Ut.margin,n=i.clientY<Ut.margin,o=i.clientX>h.innerWidth-Ut.margin,r=i.clientY>h.innerHeight-Ut.margin;else{var u=B(h);s=i.clientX<u.left+Ut.margin,n=i.clientY<u.top+Ut.margin,o=i.clientX>u.right-Ut.margin,r=i.clientY>u.bottom-Ut.margin}Ut.x=o?1:s?-1:0,Ut.y=r?1:n?-1:0,Ut.isScrolling||(Ut.margin=d.margin,Ut.speed=d.speed,Ut.start(e))}}};function Vt(t,e,i){return(w.string(t)?W(t,e,i):t)||b(i)}function Ht(t){return w.window(t)&&(t=window.document.body),{x:t.scrollLeft,y:t.scrollTop}}var Wt={id:"auto-scroll",install:function(t){var e=t.defaults,i=t.actions;t.autoScroll=Ut,Ut.now=function(){return t.now()},i.phaselessTypes.autoscroll=!0,e.perAction.autoScroll=Ut.defaults},listeners:{"interactions:new":function(t){t.interaction.autoScroll=null},"interactions:destroy":function(t){t.interaction.autoScroll=null,Ut.stop(),Ut.interaction&&(Ut.interaction=null)},"interactions:stop":Ut.stop,"interactions:action-move":function(t){return Ut.onInteractionMove(t)}}},qt=Wt;function Kt(t,e){var i=!1;return function(){return i||(m.console.warn(e),i=!0),t.apply(this,arguments)}}function Yt(t,e){return t.name=e.name,t.axis=e.axis,t.edges=e.edges,t}function Xt(t){return w.bool(t)?(this.options.styleCursor=t,this):null===t?(delete this.options.styleCursor,this):this.options.styleCursor}function Gt(t){return w.func(t)?(this.options.actionChecker=t,this):null===t?(delete this.options.actionChecker,this):this.options.actionChecker}var Zt={id:"auto-start/interactableMethods",install:function(t){var e=t.Interactable;e.prototype.getAction=function(e,i,n,o){var r=function(t,e,i,n,o){var r=t.getRect(n),s={action:null,interactable:t,interaction:i,element:n,rect:r,buttons:e.buttons||{0:1,1:4,3:8,4:16}[e.button]};return o.fire("auto-start:check",s),s.action}(this,i,n,o,t);return this.options.actionChecker?this.options.actionChecker(e,i,r,this,o,n):r},e.prototype.ignoreFrom=Kt((function(t){return this._backCompatOption("ignoreFrom",t)}),"Interactable.ignoreFrom() has been deprecated. Use Interactble.draggable({ignoreFrom: newValue})."),e.prototype.allowFrom=Kt((function(t){return this._backCompatOption("allowFrom",t)}),"Interactable.allowFrom() has been deprecated. Use Interactble.draggable({allowFrom: newValue})."),e.prototype.actionChecker=Gt,e.prototype.styleCursor=Xt}};function Jt(t,e,i,n,o){return e.testIgnoreAllow(e.options[t.name],i,n)&&e.options[t.name].enabled&&ie(e,i,t,o)?t:null}function Qt(t,e,i,n,o,r,s){for(var a=0,c=n.length;a<c;a++){var l=n[a],d=o[a],h=l.getAction(e,i,t,d);if(h){var u=Jt(h,l,d,r,s);if(u)return{action:u,interactable:l,element:d}}}return{action:null,interactable:null,element:null}}function te(t,e,i,n,o){var r=[],s=[],a=n;function c(t){r.push(t),s.push(a)}for(;w.element(a);){r=[],s=[],o.interactables.forEachMatch(a,c);var l=Qt(t,e,i,r,s,n,o);if(l.action&&!l.interactable.options[l.action.name].manualStart)return l;a=I(a)}return{action:null,interactable:null,element:null}}function ee(t,e,i){var n=e.action,o=e.interactable,r=e.element;n=n||{name:null},t.interactable=o,t.element=r,Yt(t.prepared,n),t.rect=o&&n.name?o.getRect(r):null,re(t,i),i.fire("autoStart:prepared",{interaction:t})}function ie(t,e,i,n){var o=t.options,r=o[i.name].max,s=o[i.name].maxPerElement,a=n.autoStart.maxInteractions,c=0,l=0,d=0;if(!(r&&s&&a))return!1;for(var h=0,u=n.interactions.list;h<u.length;h++){var p=u[h],f=p.prepared.name;if(p.interacting()){if(++c>=a)return!1;if(p.interactable===t){if((l+=f===i.name?1:0)>=r)return!1;if(p.element===e&&(d++,f===i.name&&d>=s))return!1}}}return a>0}function ne(t,e){return w.number(t)?(e.autoStart.maxInteractions=t,this):e.autoStart.maxInteractions}function oe(t,e,i){var n=i.autoStart.cursorElement;n&&n!==t&&(n.style.cursor=""),t.ownerDocument.documentElement.style.cursor=e,t.style.cursor=e,i.autoStart.cursorElement=e?t:null}function re(t,e){var i=t.interactable,n=t.element,o=t.prepared;if("mouse"===t.pointerType&&i&&i.options.styleCursor){var r="";if(o.name){var s=i.options[o.name].cursorChecker;r=w.func(s)?s(o,i,n,t._interacting):e.actions.map[o.name].getCursor(o)}oe(t.element,r||"",e)}else e.autoStart.cursorElement&&oe(e.autoStart.cursorElement,"",e)}var se={id:"auto-start/base",before:["actions"],install:function(t){var e=t.interactStatic,i=t.defaults;t.usePlugin(Zt),i.base.actionChecker=null,i.base.styleCursor=!0,H(i.perAction,{manualStart:!1,max:1/0,maxPerElement:1,allowFrom:null,ignoreFrom:null,mouseButtons:1}),e.maxInteractions=function(e){return ne(e,t)},t.autoStart={maxInteractions:1/0,withinInteractionLimit:ie,cursorElement:null}},listeners:{"interactions:down":function(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget;i.interacting()||ee(i,te(i,n,o,r,e),e)},"interactions:move":function(t,e){!function(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget;"mouse"!==i.pointerType||i.pointerIsDown||i.interacting()||ee(i,te(i,n,o,r,e),e)}(t,e),function(t,e){var i=t.interaction;if(i.pointerIsDown&&!i.interacting()&&i.pointerWasMoved&&i.prepared.name){e.fire("autoStart:before-start",t);var n=i.interactable,o=i.prepared.name;o&&n&&(n.options[o].manualStart||!ie(n,i.element,i.prepared,e)?i.stop():(i.start(i.prepared,n,i.element),re(i,e)))}}(t,e)},"interactions:stop":function(t,e){var i=t.interaction,n=i.interactable;n&&n.options.styleCursor&&oe(i.element,"",e)}},maxInteractions:ne,withinInteractionLimit:ie,validateAction:Jt},ae=se,ce={id:"auto-start/dragAxis",listeners:{"autoStart:before-start":function(t,e){var i=t.interaction,n=t.eventTarget,o=t.dx,r=t.dy;if("drag"===i.prepared.name){var s=Math.abs(o),a=Math.abs(r),c=i.interactable.options.drag,l=c.startAxis,d=s>a?"x":s<a?"y":"xy";if(i.prepared.axis="start"===c.lockAxis?d[0]:c.lockAxis,"xy"!==d&&"xy"!==l&&l!==d){i.prepared.name=null;for(var h=n,u=function(t){if(t!==i.interactable){var o=i.interactable.options.drag;if(!o.manualStart&&t.testIgnoreAllow(o,h,n)){var r=t.getAction(i.downPointer,i.downEvent,i,h);if(r&&"drag"===r.name&&function(t,e){if(!e)return!1;var i=e.options.drag.startAxis;return"xy"===t||"xy"===i||i===t}(d,t)&&ae.validateAction(r,t,h,n,e))return t}}};w.element(h);){var p=e.interactables.forEachMatch(h,u);if(p){i.prepared.name="drag",i.interactable=p,i.element=h;break}h=I(h)}}}}}};function le(t){var e=t.prepared&&t.prepared.name;if(!e)return null;var i=t.interactable.options;return i[e].hold||i[e].delay}var de={id:"auto-start/hold",install:function(t){var e=t.defaults;t.usePlugin(ae),e.perAction.hold=0,e.perAction.delay=0},listeners:{"interactions:new":function(t){t.interaction.autoStartHoldTimer=null},"autoStart:prepared":function(t){var e=t.interaction,i=le(e);i>0&&(e.autoStartHoldTimer=setTimeout((function(){e.start(e.prepared,e.interactable,e.element)}),i))},"interactions:move":function(t){var e=t.interaction,i=t.duplicate;e.autoStartHoldTimer&&e.pointerWasMoved&&!i&&(clearTimeout(e.autoStartHoldTimer),e.autoStartHoldTimer=null)},"autoStart:before-start":function(t){var e=t.interaction;le(e)>0&&(e.prepared.name=null)}},getHoldDuration:le},he=de,ue={id:"auto-start",install:function(t){t.usePlugin(ae),t.usePlugin(he),t.usePlugin(ce)}},pe=function(t){return/^(always|never|auto)$/.test(t)?(this.options.preventDefault=t,this):w.bool(t)?(this.options.preventDefault=t?"always":"never",this):this.options.preventDefault};function fe(t){var e=t.interaction,i=t.event;e.interactable&&e.interactable.checkAndPreventDefault(i)}var ve={id:"core/interactablePreventDefault",install:function(t){var e=t.Interactable;e.prototype.preventDefault=pe,e.prototype.checkAndPreventDefault=function(e){return function(t,e,i){var n=t.options.preventDefault;if("never"!==n)if("always"!==n){if(e.events.supportsPassive&&/^touch(start|move)$/.test(i.type)){var o=b(i.target).document,r=e.getDocOptions(o);if(!r||!r.events||!1!==r.events.passive)return}/^(mouse|pointer|touch)*(down|start)/i.test(i.type)||w.element(i.target)&&D(i.target,"input,select,textarea,[contenteditable=true],[contenteditable=true] *")||i.preventDefault()}else i.preventDefault()}(this,t,e)},t.interactions.docEvents.push({type:"dragstart",listener:function(e){for(var i=0,n=t.interactions.list;i<n.length;i++){var o=n[i];if(o.element&&(o.element===e.target||M(o.element,e.target)))return void o.interactable.checkAndPreventDefault(e)}}})},listeners:["down","move","up","cancel"].reduce((function(t,e){return t["interactions:".concat(e)]=fe,t}),{})};function ge(t,e){if(e.phaselessTypes[t])return!0;for(var i in e.map)if(0===t.indexOf(i)&&t.substr(i.length)in e.phases)return!0;return!1}function me(t){var e={};for(var i in t){var n=t[i];w.plainObject(n)?e[i]=me(n):w.array(n)?e[i]=yt(n):e[i]=n}return e}var ye=function(){function t(e){o(this,t),this.states=[],this.startOffset={left:0,right:0,top:0,bottom:0},this.startDelta=void 0,this.result=void 0,this.endResult=void 0,this.startEdges=void 0,this.edges=void 0,this.interaction=void 0,this.interaction=e,this.result=be(),this.edges={left:!1,right:!1,top:!1,bottom:!1}}return s(t,[{key:"start",value:function(t,e){var i,n,o=t.phase,r=this.interaction,s=function(t){var e=t.interactable.options[t.prepared.name],i=e.modifiers;return i&&i.length?i:["snap","snapSize","snapEdges","restrict","restrictEdges","restrictSize"].map((function(t){var i=e[t];return i&&i.enabled&&{options:i,methods:i._methods}})).filter((function(t){return!!t}))}(r);this.prepareStates(s),this.startEdges=H({},r.edges),this.edges=H({},this.startEdges),this.startOffset=(n=e,(i=r.rect)?{left:n.x-i.left,top:n.y-i.top,right:i.right-n.x,bottom:i.bottom-n.y}:{left:0,top:0,right:0,bottom:0}),this.startDelta={x:0,y:0};var a=this.fillArg({phase:o,pageCoords:e,preEnd:!1});return this.result=be(),this.startAll(a),this.result=this.setAll(a)}},{key:"fillArg",value:function(t){var e=this.interaction;return t.interaction=e,t.interactable=e.interactable,t.element=e.element,t.rect||(t.rect=e.rect),t.edges||(t.edges=this.startEdges),t.startOffset=this.startOffset,t}},{key:"startAll",value:function(t){for(var e=0,i=this.states;e<i.length;e++){var n=i[e];n.methods.start&&(t.state=n,n.methods.start(t))}}},{key:"setAll",value:function(t){var e=t.phase,i=t.preEnd,n=t.skipModifiers,o=t.rect,r=t.edges;t.coords=H({},t.pageCoords),t.rect=H({},o),t.edges=H({},r);for(var s=n?this.states.slice(n):this.states,a=be(t.coords,t.rect),c=0;c<s.length;c++){var l,d=s[c],h=d.options,u=H({},t.coords),p=null;null!=(l=d.methods)&&l.set&&this.shouldDo(h,i,e)&&(t.state=d,p=d.methods.set(t),X(t.edges,t.rect,{x:t.coords.x-u.x,y:t.coords.y-u.y})),a.eventProps.push(p)}H(this.edges,t.edges),a.delta.x=t.coords.x-t.pageCoords.x,a.delta.y=t.coords.y-t.pageCoords.y,a.rectDelta.left=t.rect.left-o.left,a.rectDelta.right=t.rect.right-o.right,a.rectDelta.top=t.rect.top-o.top,a.rectDelta.bottom=t.rect.bottom-o.bottom;var f=this.result.coords,v=this.result.rect;if(f&&v){var g=a.rect.left!==v.left||a.rect.right!==v.right||a.rect.top!==v.top||a.rect.bottom!==v.bottom;a.changed=g||f.x!==a.coords.x||f.y!==a.coords.y}return a}},{key:"applyToInteraction",value:function(t){var e=this.interaction,i=t.phase,n=e.coords.cur,o=e.coords.start,r=this.result,s=this.startDelta,a=r.delta;"start"===i&&H(this.startDelta,r.delta);for(var c=0,l=[[o,s],[n,a]];c<l.length;c++){var d=l[c],h=d[0],u=d[1];h.page.x+=u.x,h.page.y+=u.y,h.client.x+=u.x,h.client.y+=u.y}var p=this.result.rectDelta,f=t.rect||e.rect;f.left+=p.left,f.right+=p.right,f.top+=p.top,f.bottom+=p.bottom,f.width=f.right-f.left,f.height=f.bottom-f.top}},{key:"setAndApply",value:function(t){var e=this.interaction,i=t.phase,n=t.preEnd,o=t.skipModifiers,r=this.setAll(this.fillArg({preEnd:n,phase:i,pageCoords:t.modifiedCoords||e.coords.cur.page}));if(this.result=r,!r.changed&&(!o||o<this.states.length)&&e.interacting())return!1;if(t.modifiedCoords){var s=e.coords.cur.page,a={x:t.modifiedCoords.x-s.x,y:t.modifiedCoords.y-s.y};r.coords.x+=a.x,r.coords.y+=a.y,r.delta.x+=a.x,r.delta.y+=a.y}this.applyToInteraction(t)}},{key:"beforeEnd",value:function(t){var e=t.interaction,i=t.event,n=this.states;if(n&&n.length){for(var o=!1,r=0;r<n.length;r++){var s=n[r];t.state=s;var a=s.options,c=s.methods,l=c.beforeEnd&&c.beforeEnd(t);if(l)return this.endResult=l,!1;o=o||!o&&this.shouldDo(a,!0,t.phase,!0)}o&&e.move({event:i,preEnd:!0})}}},{key:"stop",value:function(t){var e=t.interaction;if(this.states&&this.states.length){var i=H({states:this.states,interactable:e.interactable,element:e.element,rect:null},t);this.fillArg(i);for(var n=0,o=this.states;n<o.length;n++){var r=o[n];i.state=r,r.methods.stop&&r.methods.stop(i)}this.states=null,this.endResult=null}}},{key:"prepareStates",value:function(t){this.states=[];for(var e=0;e<t.length;e++){var i=t[e],n=i.options,o=i.methods,r=i.name;this.states.push({options:n,methods:o,index:e,name:r})}return this.states}},{key:"restoreInteractionCoords",value:function(t){var e=t.interaction,i=e.coords,n=e.rect,o=e.modification;if(o.result){for(var r=o.startDelta,s=o.result,a=s.delta,c=s.rectDelta,l=0,d=[[i.start,r],[i.cur,a]];l<d.length;l++){var h=d[l],u=h[0],p=h[1];u.page.x-=p.x,u.page.y-=p.y,u.client.x-=p.x,u.client.y-=p.y}n.left-=c.left,n.right-=c.right,n.top-=c.top,n.bottom-=c.bottom}}},{key:"shouldDo",value:function(t,e,i,n){return!(!t||!1===t.enabled||n&&!t.endOnly||t.endOnly&&!e||"start"===i&&!t.setStart)}},{key:"copyFrom",value:function(t){this.startOffset=t.startOffset,this.startDelta=t.startDelta,this.startEdges=t.startEdges,this.edges=t.edges,this.states=t.states.map((function(t){return me(t)})),this.result=be(H({},t.result.coords),H({},t.result.rect))}},{key:"destroy",value:function(){for(var t in this)this[t]=null}}]),t}();function be(t,e){return{rect:e,coords:t,delta:{x:0,y:0},rectDelta:{left:0,right:0,top:0,bottom:0},eventProps:[],changed:!0}}function _e(t,e){var i=t.defaults,n={start:t.start,set:t.set,beforeEnd:t.beforeEnd,stop:t.stop},o=function(t){var o=t||{};for(var r in o.enabled=!1!==o.enabled,i)r in o||(o[r]=i[r]);var s={options:o,methods:n,name:e,enable:function(){return o.enabled=!0,s},disable:function(){return o.enabled=!1,s}};return s};return e&&"string"==typeof e&&(o._defaults=i,o._methods=n),o}function xe(t){var e=t.iEvent,i=t.interaction.modification.result;i&&(e.modifiers=i.eventProps)}var we={id:"modifiers/base",before:["actions"],install:function(t){t.defaults.perAction.modifiers=[]},listeners:{"interactions:new":function(t){var e=t.interaction;e.modification=new ye(e)},"interactions:before-action-start":function(t){var e=t.interaction,i=t.interaction.modification;i.start(t,e.coords.start.page),e.edges=i.edges,i.applyToInteraction(t)},"interactions:before-action-move":function(t){var e=t.interaction,i=e.modification,n=i.setAndApply(t);return e.edges=i.edges,n},"interactions:before-action-end":function(t){var e=t.interaction,i=e.modification,n=i.beforeEnd(t);return e.edges=i.startEdges,n},"interactions:action-start":xe,"interactions:action-move":xe,"interactions:action-end":xe,"interactions:after-action-start":function(t){return t.interaction.modification.restoreInteractionCoords(t)},"interactions:after-action-move":function(t){return t.interaction.modification.restoreInteractionCoords(t)},"interactions:stop":function(t){return t.interaction.modification.stop(t)}}},$e=we,ke={base:{preventDefault:"auto",deltaSource:"page"},perAction:{enabled:!1,origin:{x:0,y:0}},actions:{}},Ee=function(t){c(i,t);var e=u(i);function i(t,n,r,s,a,c,l){var d;o(this,i),(d=e.call(this,t)).relatedTarget=null,d.screenX=void 0,d.screenY=void 0,d.button=void 0,d.buttons=void 0,d.ctrlKey=void 0,d.shiftKey=void 0,d.altKey=void 0,d.metaKey=void 0,d.page=void 0,d.client=void 0,d.delta=void 0,d.rect=void 0,d.x0=void 0,d.y0=void 0,d.t0=void 0,d.dt=void 0,d.duration=void 0,d.clientX0=void 0,d.clientY0=void 0,d.velocity=void 0,d.speed=void 0,d.swipe=void 0,d.axes=void 0,d.preEnd=void 0,a=a||t.element;var u=t.interactable,p=(u&&u.options||ke).deltaSource,f=G(u,a,r),v="start"===s,g="end"===s,m=v?h(d):t.prevEvent,y=v?t.coords.start:g?{page:m.page,client:m.client,timeStamp:t.coords.cur.timeStamp}:t.coords.cur;return d.page=H({},y.page),d.client=H({},y.client),d.rect=H({},t.rect),d.timeStamp=y.timeStamp,g||(d.page.x-=f.x,d.page.y-=f.y,d.client.x-=f.x,d.client.y-=f.y),d.ctrlKey=n.ctrlKey,d.altKey=n.altKey,d.shiftKey=n.shiftKey,d.metaKey=n.metaKey,d.button=n.button,d.buttons=n.buttons,d.target=a,d.currentTarget=a,d.preEnd=c,d.type=l||r+(s||""),d.interactable=u,d.t0=v?t.pointers[t.pointers.length-1].downTime:m.t0,d.x0=t.coords.start.page.x-f.x,d.y0=t.coords.start.page.y-f.y,d.clientX0=t.coords.start.client.x-f.x,d.clientY0=t.coords.start.client.y-f.y,d.delta=v||g?{x:0,y:0}:{x:d[p].x-m[p].x,y:d[p].y-m[p].y},d.dt=t.coords.delta.timeStamp,d.duration=d.timeStamp-d.t0,d.velocity=H({},t.coords.velocity[p]),d.speed=Q(d.velocity.x,d.velocity.y),d.swipe=g||"inertiastart"===s?d.getSwipe():null,d}return s(i,[{key:"getSwipe",value:function(){var t=this._interaction;if(t.prevEvent.speed<600||this.timeStamp-t.prevEvent.timeStamp>150)return null;var e=180*Math.atan2(t.prevEvent.velocityY,t.prevEvent.velocityX)/Math.PI;e<0&&(e+=360);var i=112.5<=e&&e<247.5,n=202.5<=e&&e<337.5;return{up:n,down:!n&&22.5<=e&&e<157.5,left:i,right:!i&&(292.5<=e||e<67.5),angle:e,speed:t.prevEvent.speed,velocity:{x:t.prevEvent.velocityX,y:t.prevEvent.velocityY}}}},{key:"preventDefault",value:function(){}},{key:"stopImmediatePropagation",value:function(){this.immediatePropagationStopped=this.propagationStopped=!0}},{key:"stopPropagation",value:function(){this.propagationStopped=!0}}]),i}(gt);Object.defineProperties(Ee.prototype,{pageX:{get:function(){return this.page.x},set:function(t){this.page.x=t}},pageY:{get:function(){return this.page.y},set:function(t){this.page.y=t}},clientX:{get:function(){return this.client.x},set:function(t){this.client.x=t}},clientY:{get:function(){return this.client.y},set:function(t){this.client.y=t}},dx:{get:function(){return this.delta.x},set:function(t){this.delta.x=t}},dy:{get:function(){return this.delta.y},set:function(t){this.delta.y=t}},velocityX:{get:function(){return this.velocity.x},set:function(t){this.velocity.x=t}},velocityY:{get:function(){return this.velocity.y},set:function(t){this.velocity.y=t}}});var Se=s((function t(e,i,n,r,s){o(this,t),this.id=void 0,this.pointer=void 0,this.event=void 0,this.downTime=void 0,this.downTarget=void 0,this.id=e,this.pointer=i,this.event=n,this.downTime=r,this.downTarget=s})),Ce=function(t){return t.interactable="",t.element="",t.prepared="",t.pointerIsDown="",t.pointerWasMoved="",t._proxy="",t}({}),Ae=function(t){return t.start="",t.move="",t.end="",t.stop="",t.interacting="",t}({}),Oe=0,Pe=function(){function t(e){var i=this,n=e.pointerType,r=e.scopeFire;o(this,t),this.interactable=null,this.element=null,this.rect=null,this._rects=void 0,this.edges=null,this._scopeFire=void 0,this.prepared={name:null,axis:null,edges:null},this.pointerType=void 0,this.pointers=[],this.downEvent=null,this.downPointer={},this._latestPointer={pointer:null,event:null,eventTarget:null},this.prevEvent=null,this.pointerIsDown=!1,this.pointerWasMoved=!1,this._interacting=!1,this._ending=!1,this._stopped=!0,this._proxy=void 0,this.simulation=null,this.doMove=Kt((function(t){this.move(t)}),"The interaction.doMove() method has been renamed to interaction.move()"),this.coords={start:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0},prev:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0},cur:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0},delta:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0},velocity:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0}},this._id=Oe++,this._scopeFire=r,this.pointerType=n;var s=this;this._proxy={};var a=function(t){Object.defineProperty(i._proxy,t,{get:function(){return s[t]}})};for(var c in Ce)a(c);var l=function(t){Object.defineProperty(i._proxy,t,{value:function(){return s[t].apply(s,arguments)}})};for(var d in Ae)l(d);this._scopeFire("interactions:new",{interaction:this})}return s(t,[{key:"pointerMoveTolerance",get:function(){return 1}},{key:"pointerDown",value:function(t,e,i){var n=this.updatePointer(t,e,i,!0),o=this.pointers[n];this._scopeFire("interactions:down",{pointer:t,event:e,eventTarget:i,pointerIndex:n,pointerInfo:o,type:"down",interaction:this})}},{key:"start",value:function(t,e,i){return!(this.interacting()||!this.pointerIsDown||this.pointers.length<("gesture"===t.name?2:1)||!e.options[t.name].enabled)&&(Yt(this.prepared,t),this.interactable=e,this.element=i,this.rect=e.getRect(i),this.edges=this.prepared.edges?H({},this.prepared.edges):{left:!0,right:!0,top:!0,bottom:!0},this._stopped=!1,this._interacting=this._doPhase({interaction:this,event:this.downEvent,phase:"start"})&&!this._stopped,this._interacting)}},{key:"pointerMove",value:function(t,e,i){this.simulation||this.modification&&this.modification.endResult||this.updatePointer(t,e,i,!1);var n,o,r=this.coords.cur.page.x===this.coords.prev.page.x&&this.coords.cur.page.y===this.coords.prev.page.y&&this.coords.cur.client.x===this.coords.prev.client.x&&this.coords.cur.client.y===this.coords.prev.client.y;this.pointerIsDown&&!this.pointerWasMoved&&(n=this.coords.cur.client.x-this.coords.start.client.x,o=this.coords.cur.client.y-this.coords.start.client.y,this.pointerWasMoved=Q(n,o)>this.pointerMoveTolerance);var s,a,c,l=this.getPointerIndex(t),d={pointer:t,pointerIndex:l,pointerInfo:this.pointers[l],event:e,type:"move",eventTarget:i,dx:n,dy:o,duplicate:r,interaction:this};r||(s=this.coords.velocity,a=this.coords.delta,c=Math.max(a.timeStamp/1e3,.001),s.page.x=a.page.x/c,s.page.y=a.page.y/c,s.client.x=a.client.x/c,s.client.y=a.client.y/c,s.timeStamp=c),this._scopeFire("interactions:move",d),r||this.simulation||(this.interacting()&&(d.type=null,this.move(d)),this.pointerWasMoved&&it(this.coords.prev,this.coords.cur))}},{key:"move",value:function(t){t&&t.event||nt(this.coords.delta),(t=H({pointer:this._latestPointer.pointer,event:this._latestPointer.event,eventTarget:this._latestPointer.eventTarget,interaction:this},t||{})).phase="move",this._doPhase(t)}},{key:"pointerUp",value:function(t,e,i,n){var o=this.getPointerIndex(t);-1===o&&(o=this.updatePointer(t,e,i,!1));var r=/cancel$/i.test(e.type)?"cancel":"up";this._scopeFire("interactions:".concat(r),{pointer:t,pointerIndex:o,pointerInfo:this.pointers[o],event:e,eventTarget:i,type:r,curEventTarget:n,interaction:this}),this.simulation||this.end(e),this.removePointer(t,e)}},{key:"documentBlur",value:function(t){this.end(t),this._scopeFire("interactions:blur",{event:t,type:"blur",interaction:this})}},{key:"end",value:function(t){var e;this._ending=!0,t=t||this._latestPointer.event,this.interacting()&&(e=this._doPhase({event:t,interaction:this,phase:"end"})),this._ending=!1,!0===e&&this.stop()}},{key:"currentAction",value:function(){return this._interacting?this.prepared.name:null}},{key:"interacting",value:function(){return this._interacting}},{key:"stop",value:function(){this._scopeFire("interactions:stop",{interaction:this}),this.interactable=this.element=null,this._interacting=!1,this._stopped=!0,this.prepared.name=this.prevEvent=null}},{key:"getPointerIndex",value:function(t){var e=at(t);return"mouse"===this.pointerType||"pen"===this.pointerType?this.pointers.length-1:bt(this.pointers,(function(t){return t.id===e}))}},{key:"getPointerInfo",value:function(t){return this.pointers[this.getPointerIndex(t)]}},{key:"updatePointer",value:function(t,e,i,n){var o,r,s,a=at(t),c=this.getPointerIndex(t),l=this.pointers[c];return n=!1!==n&&(n||/(down|start)$/i.test(e.type)),l?l.pointer=t:(l=new Se(a,t,e,null,null),c=this.pointers.length,this.pointers.push(l)),ct(this.coords.cur,this.pointers.map((function(t){return t.pointer})),this._now()),o=this.coords.delta,r=this.coords.prev,s=this.coords.cur,o.page.x=s.page.x-r.page.x,o.page.y=s.page.y-r.page.y,o.client.x=s.client.x-r.client.x,o.client.y=s.client.y-r.client.y,o.timeStamp=s.timeStamp-r.timeStamp,n&&(this.pointerIsDown=!0,l.downTime=this.coords.cur.timeStamp,l.downTarget=i,et(this.downPointer,t),this.interacting()||(it(this.coords.start,this.coords.cur),it(this.coords.prev,this.coords.cur),this.downEvent=e,this.pointerWasMoved=!1)),this._updateLatestPointer(t,e,i),this._scopeFire("interactions:update-pointer",{pointer:t,event:e,eventTarget:i,down:n,pointerInfo:l,pointerIndex:c,interaction:this}),c}},{key:"removePointer",value:function(t,e){var i=this.getPointerIndex(t);if(-1!==i){var n=this.pointers[i];this._scopeFire("interactions:remove-pointer",{pointer:t,event:e,eventTarget:null,pointerIndex:i,pointerInfo:n,interaction:this}),this.pointers.splice(i,1),this.pointerIsDown=!1}}},{key:"_updateLatestPointer",value:function(t,e,i){this._latestPointer.pointer=t,this._latestPointer.event=e,this._latestPointer.eventTarget=i}},{key:"destroy",value:function(){this._latestPointer.pointer=null,this._latestPointer.event=null,this._latestPointer.eventTarget=null}},{key:"_createPreparedEvent",value:function(t,e,i,n){return new Ee(this,t,this.prepared.name,e,this.element,i,n)}},{key:"_fireEvent",value:function(t){var e;null==(e=this.interactable)||e.fire(t),(!this.prevEvent||t.timeStamp>=this.prevEvent.timeStamp)&&(this.prevEvent=t)}},{key:"_doPhase",value:function(t){var e=t.event,i=t.phase,n=t.preEnd,o=t.type,r=this.rect;if(r&&"move"===i&&(X(this.edges,r,this.coords.delta[this.interactable.options.deltaSource]),r.width=r.right-r.left,r.height=r.bottom-r.top),!1===this._scopeFire("interactions:before-action-".concat(i),t))return!1;var s=t.iEvent=this._createPreparedEvent(e,i,n,o);return this._scopeFire("interactions:action-".concat(i),t),"start"===i&&(this.prevEvent=s),this._fireEvent(s),this._scopeFire("interactions:after-action-".concat(i),t),!0}},{key:"_now",value:function(){return Date.now()}}]),t}();function Te(t){Me(t.interaction)}function Me(t){if(!function(t){return!(!t.offset.pending.x&&!t.offset.pending.y)}(t))return!1;var e=t.offset.pending;return Ie(t.coords.cur,e),Ie(t.coords.delta,e),X(t.edges,t.rect,e),e.x=0,e.y=0,!0}function ze(t){var e=t.x,i=t.y;this.offset.pending.x+=e,this.offset.pending.y+=i,this.offset.total.x+=e,this.offset.total.y+=i}function Ie(t,e){var i=t.page,n=t.client,o=e.x,r=e.y;i.x+=o,i.y+=r,n.x+=o,n.y+=r}Ae.offsetBy="";var De={id:"offset",before:["modifiers","pointer-events","actions","inertia"],install:function(t){t.Interaction.prototype.offsetBy=ze},listeners:{"interactions:new":function(t){t.interaction.offset={total:{x:0,y:0},pending:{x:0,y:0}}},"interactions:update-pointer":function(t){return function(t){t.pointerIsDown&&(Ie(t.coords.cur,t.offset.total),t.offset.pending.x=0,t.offset.pending.y=0)}(t.interaction)},"interactions:before-action-start":Te,"interactions:before-action-move":Te,"interactions:before-action-end":function(t){var e=t.interaction;if(Me(e))return e.move({offset:!0}),e.end(),!1},"interactions:stop":function(t){var e=t.interaction;e.offset.total.x=0,e.offset.total.y=0,e.offset.pending.x=0,e.offset.pending.y=0}}},Re=De,je=function(){function t(e){o(this,t),this.active=!1,this.isModified=!1,this.smoothEnd=!1,this.allowResume=!1,this.modification=void 0,this.modifierCount=0,this.modifierArg=void 0,this.startCoords=void 0,this.t0=0,this.v0=0,this.te=0,this.targetOffset=void 0,this.modifiedOffset=void 0,this.currentOffset=void 0,this.lambda_v0=0,this.one_ve_v0=0,this.timeout=void 0,this.interaction=void 0,this.interaction=e}return s(t,[{key:"start",value:function(t){var e=this.interaction,i=Le(e);if(!i||!i.enabled)return!1;var n=e.coords.velocity.client,o=Q(n.x,n.y),r=this.modification||(this.modification=new ye(e));if(r.copyFrom(e.modification),this.t0=e._now(),this.allowResume=i.allowResume,this.v0=o,this.currentOffset={x:0,y:0},this.startCoords=e.coords.cur.page,this.modifierArg=r.fillArg({pageCoords:this.startCoords,preEnd:!0,phase:"inertiastart"}),this.t0-e.coords.cur.timeStamp<50&&o>i.minSpeed&&o>i.endSpeed)this.startInertia();else{if(r.result=r.setAll(this.modifierArg),!r.result.changed)return!1;this.startSmoothEnd()}return e.modification.result.rect=null,e.offsetBy(this.targetOffset),e._doPhase({interaction:e,event:t,phase:"inertiastart"}),e.offsetBy({x:-this.targetOffset.x,y:-this.targetOffset.y}),e.modification.result.rect=null,this.active=!0,e.simulation=this,!0}},{key:"startInertia",value:function(){var t=this,e=this.interaction.coords.velocity.client,i=Le(this.interaction),n=i.resistance,o=-Math.log(i.endSpeed/this.v0)/n;this.targetOffset={x:(e.x-o)/n,y:(e.y-o)/n},this.te=o,this.lambda_v0=n/this.v0,this.one_ve_v0=1-i.endSpeed/this.v0;var r=this.modification,s=this.modifierArg;s.pageCoords={x:this.startCoords.x+this.targetOffset.x,y:this.startCoords.y+this.targetOffset.y},r.result=r.setAll(s),r.result.changed&&(this.isModified=!0,this.modifiedOffset={x:this.targetOffset.x+r.result.delta.x,y:this.targetOffset.y+r.result.delta.y}),this.onNextFrame((function(){return t.inertiaTick()}))}},{key:"startSmoothEnd",value:function(){var t=this;this.smoothEnd=!0,this.isModified=!0,this.targetOffset={x:this.modification.result.delta.x,y:this.modification.result.delta.y},this.onNextFrame((function(){return t.smoothEndTick()}))}},{key:"onNextFrame",value:function(t){var e=this;this.timeout=Ft.request((function(){e.active&&t()}))}},{key:"inertiaTick",value:function(){var t,e,i,n,o,r,s,a=this,c=this.interaction,l=Le(c).resistance,d=(c._now()-this.t0)/1e3;if(d<this.te){var h,u=1-(Math.exp(-l*d)-this.lambda_v0)/this.one_ve_v0;this.isModified?(t=0,e=0,i=this.targetOffset.x,n=this.targetOffset.y,o=this.modifiedOffset.x,r=this.modifiedOffset.y,h={x:Be(s=u,t,i,o),y:Be(s,e,n,r)}):h={x:this.targetOffset.x*u,y:this.targetOffset.y*u};var p={x:h.x-this.currentOffset.x,y:h.y-this.currentOffset.y};this.currentOffset.x+=p.x,this.currentOffset.y+=p.y,c.offsetBy(p),c.move(),this.onNextFrame((function(){return a.inertiaTick()}))}else c.offsetBy({x:this.modifiedOffset.x-this.currentOffset.x,y:this.modifiedOffset.y-this.currentOffset.y}),this.end()}},{key:"smoothEndTick",value:function(){var t=this,e=this.interaction,i=e._now()-this.t0,n=Le(e).smoothEndDuration;if(i<n){var o={x:Fe(i,0,this.targetOffset.x,n),y:Fe(i,0,this.targetOffset.y,n)},r={x:o.x-this.currentOffset.x,y:o.y-this.currentOffset.y};this.currentOffset.x+=r.x,this.currentOffset.y+=r.y,e.offsetBy(r),e.move({skipModifiers:this.modifierCount}),this.onNextFrame((function(){return t.smoothEndTick()}))}else e.offsetBy({x:this.targetOffset.x-this.currentOffset.x,y:this.targetOffset.y-this.currentOffset.y}),this.end()}},{key:"resume",value:function(t){var e=t.pointer,i=t.event,n=t.eventTarget,o=this.interaction;o.offsetBy({x:-this.currentOffset.x,y:-this.currentOffset.y}),o.updatePointer(e,i,n,!0),o._doPhase({interaction:o,event:i,phase:"resume"}),it(o.coords.prev,o.coords.cur),this.stop()}},{key:"end",value:function(){this.interaction.move(),this.interaction.end(),this.stop()}},{key:"stop",value:function(){this.active=this.smoothEnd=!1,this.interaction.simulation=null,Ft.cancel(this.timeout)}}]),t}();function Le(t){var e=t.interactable,i=t.prepared;return e&&e.options&&i.name&&e.options[i.name].inertia}var Ne={id:"inertia",before:["modifiers","actions"],install:function(t){var e=t.defaults;t.usePlugin(Re),t.usePlugin($e),t.actions.phases.inertiastart=!0,t.actions.phases.resume=!0,e.perAction.inertia={enabled:!1,resistance:10,minSpeed:100,endSpeed:10,allowResume:!0,smoothEndDuration:300}},listeners:{"interactions:new":function(t){var e=t.interaction;e.inertia=new je(e)},"interactions:before-action-end":function(t){var e=t.interaction,i=t.event;return(!e._interacting||e.simulation||!e.inertia.start(i))&&null},"interactions:down":function(t){var e=t.interaction,i=t.eventTarget,n=e.inertia;if(n.active)for(var o=i;w.element(o);){if(o===e.element){n.resume(t);break}o=I(o)}},"interactions:stop":function(t){var e=t.interaction.inertia;e.active&&e.stop()},"interactions:before-action-resume":function(t){var e=t.interaction.modification;e.stop(t),e.start(t,t.interaction.coords.cur.page),e.applyToInteraction(t)},"interactions:before-action-inertiastart":function(t){return t.interaction.modification.setAndApply(t)},"interactions:action-resume":xe,"interactions:action-inertiastart":xe,"interactions:after-action-inertiastart":function(t){return t.interaction.modification.restoreInteractionCoords(t)},"interactions:after-action-resume":function(t){return t.interaction.modification.restoreInteractionCoords(t)}}};function Be(t,e,i,n){var o=1-t;return o*o*e+2*o*t*i+t*t*n}function Fe(t,e,i,n){return-i*(t/=n)*(t-2)+e}var Ue=Ne;function Ve(t,e){for(var i=0;i<e.length;i++){var n=e[i];if(t.immediatePropagationStopped)break;n(t)}}var He=function(){function t(e){o(this,t),this.options=void 0,this.types={},this.propagationStopped=!1,this.immediatePropagationStopped=!1,this.global=void 0,this.options=H({},e||{})}return s(t,[{key:"fire",value:function(t){var e,i=this.global;(e=this.types[t.type])&&Ve(t,e),!t.propagationStopped&&i&&(e=i[t.type])&&Ve(t,e)}},{key:"on",value:function(t,e){var i=Z(t,e);for(t in i)this.types[t]=mt(this.types[t]||[],i[t])}},{key:"off",value:function(t,e){var i=Z(t,e);for(t in i){var n=this.types[t];if(n&&n.length)for(var o=0,r=i[t];o<r.length;o++){var s=r[o],a=n.indexOf(s);-1!==a&&n.splice(a,1)}}}},{key:"getRect",value:function(t){return null}}]),t}(),We=function(){function t(e){o(this,t),this.currentTarget=void 0,this.originalEvent=void 0,this.type=void 0,this.originalEvent=e,et(this,e)}return s(t,[{key:"preventOriginalDefault",value:function(){this.originalEvent.preventDefault()}},{key:"stopPropagation",value:function(){this.originalEvent.stopPropagation()}},{key:"stopImmediatePropagation",value:function(){this.originalEvent.stopImmediatePropagation()}}]),t}();function qe(t){return w.object(t)?{capture:!!t.capture,passive:!!t.passive}:{capture:!!t,passive:!1}}function Ke(t,e){return t===e||("boolean"==typeof t?!!e.capture===t&&0==!!e.passive:!!t.capture==!!e.capture&&!!t.passive==!!e.passive)}var Ye={id:"events",install:function(t){var e,i=[],n={},o=[],r={add:s,remove:a,addDelegate:function(t,e,i,r,a){var d=qe(a);if(!n[i]){n[i]=[];for(var h=0;h<o.length;h++){var u=o[h];s(u,i,c),s(u,i,l,!0)}}var p=n[i],f=_t(p,(function(i){return i.selector===t&&i.context===e}));f||(f={selector:t,context:e,listeners:[]},p.push(f)),f.listeners.push({func:r,options:d})},removeDelegate:function(t,e,i,o,r){var s,d=qe(r),h=n[i],u=!1;if(h)for(s=h.length-1;s>=0;s--){var p=h[s];if(p.selector===t&&p.context===e){for(var f=p.listeners,v=f.length-1;v>=0;v--){var g=f[v];if(g.func===o&&Ke(g.options,d)){f.splice(v,1),f.length||(h.splice(s,1),a(e,i,c),a(e,i,l,!0)),u=!0;break}}if(u)break}}},delegateListener:c,delegateUseCapture:l,delegatedEvents:n,documents:o,targets:i,supportsOptions:!1,supportsPassive:!1};function s(t,e,n,o){if(t.addEventListener){var s=qe(o),a=_t(i,(function(e){return e.eventTarget===t}));a||(a={eventTarget:t,events:{}},i.push(a)),a.events[e]||(a.events[e]=[]),_t(a.events[e],(function(t){return t.func===n&&Ke(t.options,s)}))||(t.addEventListener(e,n,r.supportsOptions?s:s.capture),a.events[e].push({func:n,options:s}))}}function a(t,e,n,o){if(t.addEventListener&&t.removeEventListener){var s=bt(i,(function(e){return e.eventTarget===t})),c=i[s];if(c&&c.events)if("all"!==e){var l=!1,d=c.events[e];if(d){if("all"===n){for(var h=d.length-1;h>=0;h--){var u=d[h];a(t,e,u.func,u.options)}return}for(var p=qe(o),f=0;f<d.length;f++){var v=d[f];if(v.func===n&&Ke(v.options,p)){t.removeEventListener(e,n,r.supportsOptions?p:p.capture),d.splice(f,1),0===d.length&&(delete c.events[e],l=!0);break}}}l&&!Object.keys(c.events).length&&i.splice(s,1)}else for(e in c.events)c.events.hasOwnProperty(e)&&a(t,e,"all")}}function c(t,e){for(var i=qe(e),o=new We(t),r=n[t.type],s=vt(t)[0],a=s;w.element(a);){for(var c=0;c<r.length;c++){var l=r[c],d=l.selector,h=l.context;if(D(a,d)&&M(h,s)&&M(h,a)){var u=l.listeners;o.currentTarget=a;for(var p=0;p<u.length;p++){var f=u[p];Ke(f.options,i)&&f.func(o)}}}a=I(a)}}function l(t){return c(t,!0)}return null==(e=t.document)||e.createElement("div").addEventListener("test",null,{get capture(){return r.supportsOptions=!0},get passive(){return r.supportsPassive=!0}}),t.events=r,r}},Xe={methodOrder:["simulationResume","mouseOrPen","hasPointer","idle"],search:function(t){for(var e=0,i=Xe.methodOrder;e<i.length;e++){var n=i[e],o=Xe[n](t);if(o)return o}return null},simulationResume:function(t){var e=t.pointerType,i=t.eventType,n=t.eventTarget,o=t.scope;if(!/down|start/i.test(i))return null;for(var r=0,s=o.interactions.list;r<s.length;r++){var a=s[r],c=n;if(a.simulation&&a.simulation.allowResume&&a.pointerType===e)for(;c;){if(c===a.element)return a;c=I(c)}}return null},mouseOrPen:function(t){var e,i=t.pointerId,n=t.pointerType,o=t.eventType,r=t.scope;if("mouse"!==n&&"pen"!==n)return null;for(var s=0,a=r.interactions.list;s<a.length;s++){var c=a[s];if(c.pointerType===n){if(c.simulation&&!Ge(c,i))continue;if(c.interacting())return c;e||(e=c)}}if(e)return e;for(var l=0,d=r.interactions.list;l<d.length;l++){var h=d[l];if(!(h.pointerType!==n||/down/i.test(o)&&h.simulation))return h}return null},hasPointer:function(t){for(var e=t.pointerId,i=0,n=t.scope.interactions.list;i<n.length;i++){var o=n[i];if(Ge(o,e))return o}return null},idle:function(t){for(var e=t.pointerType,i=0,n=t.scope.interactions.list;i<n.length;i++){var o=n[i];if(1===o.pointers.length){var r=o.interactable;if(r&&(!r.options.gesture||!r.options.gesture.enabled))continue}else if(o.pointers.length>=2)continue;if(!o.interacting()&&e===o.pointerType)return o}return null}};function Ge(t,e){return t.pointers.some((function(t){return t.id===e}))}var Ze=Xe,Je=["pointerDown","pointerMove","pointerUp","updatePointer","removePointer","windowBlur"];function Qe(t,e){return function(i){var n=e.interactions.list,o=ft(i),r=vt(i),s=r[0],a=r[1],c=[];if(/^touch/.test(i.type)){e.prevTouchTime=e.now();for(var l=0,d=i.changedTouches;l<d.length;l++){var h=d[l],u={pointer:h,pointerId:at(h),pointerType:o,eventType:i.type,eventTarget:s,curEventTarget:a,scope:e},p=ti(u);c.push([u.pointer,u.eventTarget,u.curEventTarget,p])}}else{var f=!1;if(!T.supportsPointerEvent&&/mouse/.test(i.type)){for(var v=0;v<n.length&&!f;v++)f="mouse"!==n[v].pointerType&&n[v].pointerIsDown;f=f||e.now()-e.prevTouchTime<500||0===i.timeStamp}if(!f){var g={pointer:i,pointerId:at(i),pointerType:o,eventType:i.type,curEventTarget:a,eventTarget:s,scope:e},m=ti(g);c.push([g.pointer,g.eventTarget,g.curEventTarget,m])}}for(var y=0;y<c.length;y++){var b=c[y],_=b[0],x=b[1],w=b[2];b[3][t](_,i,x,w)}}}function ti(t){var e=t.pointerType,i=t.scope,n={interaction:Ze.search(t),searchDetails:t};return i.fire("interactions:find",n),n.interaction||i.interactions.new({pointerType:e})}function ei(t,e){var i=t.doc,n=t.scope,o=t.options,r=n.interactions.docEvents,s=n.events,a=s[e];for(var c in n.browser.isIOS&&!o.events&&(o.events={passive:!1}),s.delegatedEvents)a(i,c,s.delegateListener),a(i,c,s.delegateUseCapture,!0);for(var l=o&&o.events,d=0;d<r.length;d++){var h=r[d];a(i,h.type,h.listener,l)}}var ii={id:"core/interactions",install:function(t){for(var e={},i=0;i<Je.length;i++){var n=Je[i];e[n]=Qe(n,t)}var r,a=T.pEventTypes;function l(){for(var e=0,i=t.interactions.list;e<i.length;e++){var n=i[e];if(n.pointerIsDown&&"touch"===n.pointerType&&!n._interacting)for(var o=function(){var e=s[r];t.documents.some((function(t){return M(t.doc,e.downTarget)}))||n.removePointer(e.pointer,e.event)},r=0,s=n.pointers;r<s.length;r++)o()}}(r=O.PointerEvent?[{type:a.down,listener:l},{type:a.down,listener:e.pointerDown},{type:a.move,listener:e.pointerMove},{type:a.up,listener:e.pointerUp},{type:a.cancel,listener:e.pointerUp}]:[{type:"mousedown",listener:e.pointerDown},{type:"mousemove",listener:e.pointerMove},{type:"mouseup",listener:e.pointerUp},{type:"touchstart",listener:l},{type:"touchstart",listener:e.pointerDown},{type:"touchmove",listener:e.pointerMove},{type:"touchend",listener:e.pointerUp},{type:"touchcancel",listener:e.pointerUp}]).push({type:"blur",listener:function(e){for(var i=0,n=t.interactions.list;i<n.length;i++)n[i].documentBlur(e)}}),t.prevTouchTime=0,t.Interaction=function(e){c(n,e);var i=u(n);function n(){return o(this,n),i.apply(this,arguments)}return s(n,[{key:"pointerMoveTolerance",get:function(){return t.interactions.pointerMoveTolerance},set:function(e){t.interactions.pointerMoveTolerance=e}},{key:"_now",value:function(){return t.now()}}]),n}(Pe),t.interactions={list:[],new:function(e){e.scopeFire=function(e,i){return t.fire(e,i)};var i=new t.Interaction(e);return t.interactions.list.push(i),i},listeners:e,docEvents:r,pointerMoveTolerance:1},t.usePlugin(ve)},listeners:{"scope:add-document":function(t){return ei(t,"add")},"scope:remove-document":function(t){return ei(t,"remove")},"interactable:unset":function(t,e){for(var i=t.interactable,n=e.interactions.list.length-1;n>=0;n--){var o=e.interactions.list[n];o.interactable===i&&(o.stop(),e.fire("interactions:destroy",{interaction:o}),o.destroy(),e.interactions.list.length>2&&e.interactions.list.splice(n,1))}}},onDocSignal:ei,doOnInteractions:Qe,methodNames:Je},ni=ii,oi=function(t){return t[t.On=0]="On",t[t.Off=1]="Off",t}(oi||{}),ri=function(){function t(e,i,n,r){o(this,t),this.target=void 0,this.options=void 0,this._actions=void 0,this.events=new He,this._context=void 0,this._win=void 0,this._doc=void 0,this._scopeEvents=void 0,this._actions=i.actions,this.target=e,this._context=i.context||n,this._win=b(V(e)?this._context:e),this._doc=this._win.document,this._scopeEvents=r,this.set(i)}return s(t,[{key:"_defaults",get:function(){return{base:{},perAction:{},actions:{}}}},{key:"setOnEvents",value:function(t,e){return w.func(e.onstart)&&this.on("".concat(t,"start"),e.onstart),w.func(e.onmove)&&this.on("".concat(t,"move"),e.onmove),w.func(e.onend)&&this.on("".concat(t,"end"),e.onend),w.func(e.oninertiastart)&&this.on("".concat(t,"inertiastart"),e.oninertiastart),this}},{key:"updatePerActionListeners",value:function(t,e,i){var n,o=this,r=null==(n=this._actions.map[t])?void 0:n.filterEventType,s=function(t){return(null==r||r(t))&&ge(t,o._actions)};(w.array(e)||w.object(e))&&this._onOff(oi.Off,t,e,void 0,s),(w.array(i)||w.object(i))&&this._onOff(oi.On,t,i,void 0,s)}},{key:"setPerAction",value:function(t,e){var i=this._defaults;for(var n in e){var o=n,r=this.options[t],s=e[o];"listeners"===o&&this.updatePerActionListeners(t,r.listeners,s),w.array(s)?r[o]=yt(s):w.plainObject(s)?(r[o]=H(r[o]||{},me(s)),w.object(i.perAction[o])&&"enabled"in i.perAction[o]&&(r[o].enabled=!1!==s.enabled)):w.bool(s)&&w.object(i.perAction[o])?r[o].enabled=s:r[o]=s}}},{key:"getRect",value:function(t){return t=t||(w.element(this.target)?this.target:null),w.string(this.target)&&(t=t||this._context.querySelector(this.target)),F(t)}},{key:"rectChecker",value:function(t){var e=this;return w.func(t)?(this.getRect=function(i){var n=H({},t.apply(e,i));return"width"in n||(n.width=n.right-n.left,n.height=n.bottom-n.top),n},this):null===t?(delete this.getRect,this):this.getRect}},{key:"_backCompatOption",value:function(t,e){if(V(e)||w.object(e)){for(var i in this.options[t]=e,this._actions.map)this.options[i][t]=e;return this}return this.options[t]}},{key:"origin",value:function(t){return this._backCompatOption("origin",t)}},{key:"deltaSource",value:function(t){return"page"===t||"client"===t?(this.options.deltaSource=t,this):this.options.deltaSource}},{key:"getAllElements",value:function(){var t=this.target;return w.string(t)?Array.from(this._context.querySelectorAll(t)):w.func(t)&&t.getAllElements?t.getAllElements():w.element(t)?[t]:[]}},{key:"context",value:function(){return this._context}},{key:"inContext",value:function(t){return this._context===t.ownerDocument||M(this._context,t)}},{key:"testIgnoreAllow",value:function(t,e,i){return!this.testIgnore(t.ignoreFrom,e,i)&&this.testAllow(t.allowFrom,e,i)}},{key:"testAllow",value:function(t,e,i){return!t||!!w.element(i)&&(w.string(t)?L(i,t,e):!!w.element(t)&&M(t,i))}},{key:"testIgnore",value:function(t,e,i){return!(!t||!w.element(i))&&(w.string(t)?L(i,t,e):!!w.element(t)&&M(t,i))}},{key:"fire",value:function(t){return this.events.fire(t),this}},{key:"_onOff",value:function(t,e,i,n,o){w.object(e)&&!w.array(e)&&(n=i,i=null);var r=Z(e,i,o);for(var s in r){"wheel"===s&&(s=T.wheelEvent);for(var a=0,c=r[s];a<c.length;a++){var l=c[a];ge(s,this._actions)?this.events[t===oi.On?"on":"off"](s,l):w.string(this.target)?this._scopeEvents[t===oi.On?"addDelegate":"removeDelegate"](this.target,this._context,s,l,n):this._scopeEvents[t===oi.On?"add":"remove"](this.target,s,l,n)}}return this}},{key:"on",value:function(t,e,i){return this._onOff(oi.On,t,e,i)}},{key:"off",value:function(t,e,i){return this._onOff(oi.Off,t,e,i)}},{key:"set",value:function(t){var e=this._defaults;for(var i in w.object(t)||(t={}),this.options=me(e.base),this._actions.methodDict){var n=i,o=this._actions.methodDict[n];this.options[n]={},this.setPerAction(n,H(H({},e.perAction),e.actions[n])),this[o](t[n])}for(var r in t)"getRect"!==r?w.func(this[r])&&this[r](t[r]):this.rectChecker(t.getRect);return this}},{key:"unset",value:function(){if(w.string(this.target))for(var t in this._scopeEvents.delegatedEvents)for(var e=this._scopeEvents.delegatedEvents[t],i=e.length-1;i>=0;i--){var n=e[i],o=n.selector,r=n.context,s=n.listeners;o===this.target&&r===this._context&&e.splice(i,1);for(var a=s.length-1;a>=0;a--)this._scopeEvents.removeDelegate(this.target,this._context,t,s[a][0],s[a][1])}else this._scopeEvents.remove(this.target,"all")}}]),t}(),si=function(){function t(e){var i=this;o(this,t),this.list=[],this.selectorMap={},this.scope=void 0,this.scope=e,e.addListeners({"interactable:unset":function(t){var e=t.interactable,n=e.target,o=w.string(n)?i.selectorMap[n]:n[i.scope.id],r=bt(o,(function(t){return t===e}));o.splice(r,1)}})}return s(t,[{key:"new",value:function(t,e){e=H(e||{},{actions:this.scope.actions});var i=new this.scope.Interactable(t,e,this.scope.document,this.scope.events);return this.scope.addDocument(i._doc),this.list.push(i),w.string(t)?(this.selectorMap[t]||(this.selectorMap[t]=[]),this.selectorMap[t].push(i)):(i.target[this.scope.id]||Object.defineProperty(t,this.scope.id,{value:[],configurable:!0}),t[this.scope.id].push(i)),this.scope.fire("interactable:new",{target:t,options:e,interactable:i,win:this.scope._win}),i}},{key:"getExisting",value:function(t,e){var i=e&&e.context||this.scope.document,n=w.string(t),o=n?this.selectorMap[t]:t[this.scope.id];if(o)return _t(o,(function(e){return e._context===i&&(n||e.inContext(t))}))}},{key:"forEachMatch",value:function(t,e){for(var i=0,n=this.list;i<n.length;i++){var o=n[i],r=void 0;if((w.string(o.target)?w.element(t)&&D(t,o.target):t===o.target)&&o.inContext(t)&&(r=e(o)),void 0!==r)return r}}}]),t}(),ai=function(){function t(){var e=this;o(this,t),this.id="__interact_scope_".concat(Math.floor(100*Math.random())),this.isInitialized=!1,this.listenerMaps=[],this.browser=T,this.defaults=me(ke),this.Eventable=He,this.actions={map:{},phases:{start:!0,move:!0,end:!0},methodDict:{},phaselessTypes:{}},this.interactStatic=function(t){var e=function e(i,n){var o=t.interactables.getExisting(i,n);return o||((o=t.interactables.new(i,n)).events.global=e.globalEvents),o};return e.getPointerAverage=dt,e.getTouchBBox=ht,e.getTouchDistance=ut,e.getTouchAngle=pt,e.getElementRect=F,e.getElementClientRect=B,e.matchesSelector=D,e.closest=z,e.globalEvents={},e.version="1.10.27",e.scope=t,e.use=function(t,e){return this.scope.usePlugin(t,e),this},e.isSet=function(t,e){return!!this.scope.interactables.get(t,e&&e.context)},e.on=Kt((function(t,e,i){if(w.string(t)&&-1!==t.search(" ")&&(t=t.trim().split(/ +/)),w.array(t)){for(var n=0,o=t;n<o.length;n++){var r=o[n];this.on(r,e,i)}return this}if(w.object(t)){for(var s in t)this.on(s,t[s],e);return this}return ge(t,this.scope.actions)?this.globalEvents[t]?this.globalEvents[t].push(e):this.globalEvents[t]=[e]:this.scope.events.add(this.scope.document,t,e,{options:i}),this}),"The interact.on() method is being deprecated"),e.off=Kt((function(t,e,i){if(w.string(t)&&-1!==t.search(" ")&&(t=t.trim().split(/ +/)),w.array(t)){for(var n=0,o=t;n<o.length;n++){var r=o[n];this.off(r,e,i)}return this}if(w.object(t)){for(var s in t)this.off(s,t[s],e);return this}var a;return ge(t,this.scope.actions)?t in this.globalEvents&&-1!==(a=this.globalEvents[t].indexOf(e))&&this.globalEvents[t].splice(a,1):this.scope.events.remove(this.scope.document,t,e,i),this}),"The interact.off() method is being deprecated"),e.debug=function(){return this.scope},e.supportsTouch=function(){return T.supportsTouch},e.supportsPointerEvent=function(){return T.supportsPointerEvent},e.stop=function(){for(var t=0,e=this.scope.interactions.list;t<e.length;t++)e[t].stop();return this},e.pointerMoveTolerance=function(t){return w.number(t)?(this.scope.interactions.pointerMoveTolerance=t,this):this.scope.interactions.pointerMoveTolerance},e.addDocument=function(t,e){this.scope.addDocument(t,e)},e.removeDocument=function(t){this.scope.removeDocument(t)},e}(this),this.InteractEvent=Ee,this.Interactable=void 0,this.interactables=new si(this),this._win=void 0,this.document=void 0,this.window=void 0,this.documents=[],this._plugins={list:[],map:{}},this.onWindowUnload=function(t){return e.removeDocument(t.target)};var i=this;this.Interactable=function(t){c(n,t);var e=u(n);function n(){return o(this,n),e.apply(this,arguments)}return s(n,[{key:"_defaults",get:function(){return i.defaults}},{key:"set",value:function(t){return p(l(n.prototype),"set",this).call(this,t),i.fire("interactable:set",{options:t,interactable:this}),this}},{key:"unset",value:function(){p(l(n.prototype),"unset",this).call(this);var t=i.interactables.list.indexOf(this);t<0||(i.interactables.list.splice(t,1),i.fire("interactable:unset",{interactable:this}))}}]),n}(ri)}return s(t,[{key:"addListeners",value:function(t,e){this.listenerMaps.push({id:e,map:t})}},{key:"fire",value:function(t,e){for(var i=0,n=this.listenerMaps;i<n.length;i++){var o=n[i].map[t];if(o&&!1===o(e,this,t))return!1}}},{key:"init",value:function(t){return this.isInitialized?this:function(t,e){return t.isInitialized=!0,w.window(e)&&y(e),O.init(e),T.init(e),Ft.init(e),t.window=e,t.document=e.document,t.usePlugin(ni),t.usePlugin(Ye),t}(this,t)}},{key:"pluginIsInstalled",value:function(t){var e=t.id;return e?!!this._plugins.map[e]:-1!==this._plugins.list.indexOf(t)}},{key:"usePlugin",value:function(t,e){if(!this.isInitialized)return this;if(this.pluginIsInstalled(t))return this;if(t.id&&(this._plugins.map[t.id]=t),this._plugins.list.push(t),t.install&&t.install(this,e),t.listeners&&t.before){for(var i=0,n=this.listenerMaps.length,o=t.before.reduce((function(t,e){return t[e]=!0,t[ci(e)]=!0,t}),{});i<n;i++){var r=this.listenerMaps[i].id;if(r&&(o[r]||o[ci(r)]))break}this.listenerMaps.splice(i,0,{id:t.id,map:t.listeners})}else t.listeners&&this.listenerMaps.push({id:t.id,map:t.listeners});return this}},{key:"addDocument",value:function(t,e){if(-1!==this.getDocIndex(t))return!1;var i=b(t);e=e?H({},e):{},this.documents.push({doc:t,options:e}),this.events.documents.push(t),t!==this.document&&this.events.add(i,"unload",this.onWindowUnload),this.fire("scope:add-document",{doc:t,window:i,scope:this,options:e})}},{key:"removeDocument",value:function(t){var e=this.getDocIndex(t),i=b(t),n=this.documents[e].options;this.events.remove(i,"unload",this.onWindowUnload),this.documents.splice(e,1),this.events.documents.splice(e,1),this.fire("scope:remove-document",{doc:t,window:i,scope:this,options:n})}},{key:"getDocIndex",value:function(t){for(var e=0;e<this.documents.length;e++)if(this.documents[e].doc===t)return e;return-1}},{key:"getDocOptions",value:function(t){var e=this.getDocIndex(t);return-1===e?null:this.documents[e].options}},{key:"now",value:function(){return(this.window.Date||Date).now()}}]),t}();function ci(t){return t&&t.replace(/\/.*$/,"")}var li=new ai,di=li.interactStatic,hi="undefined"!=typeof globalThis?globalThis:window;li.init(hi);var ui=Object.freeze({__proto__:null,edgeTarget:function(){},elements:function(){},grid:function(t){var e=[["x","y"],["left","top"],["right","bottom"],["width","height"]].filter((function(e){var i=e[0],n=e[1];return i in t||n in t})),i=function(i,n){for(var o=t.range,r=t.limits,s=void 0===r?{left:-1/0,right:1/0,top:-1/0,bottom:1/0}:r,a=t.offset,c=void 0===a?{x:0,y:0}:a,l={range:o,grid:t,x:null,y:null},d=0;d<e.length;d++){var h=e[d],u=h[0],p=h[1],f=Math.round((i-c.x)/t[u]),v=Math.round((n-c.y)/t[p]);l[u]=Math.max(s.left,Math.min(s.right,f*t[u]+c.x)),l[p]=Math.max(s.top,Math.min(s.bottom,v*t[p]+c.y))}return l};return i.grid=t,i.coordFields=e,i}}),pi={id:"snappers",install:function(t){var e=t.interactStatic;e.snappers=H(e.snappers||{},ui),e.createSnapGrid=e.snappers.grid}},fi=pi,vi={start:function(t){var e=t.state,n=t.rect,o=t.edges,r=t.pageCoords,s=e.options,a=s.ratio,c=s.enabled,l=e.options,d=l.equalDelta,h=l.modifiers;"preserve"===a&&(a=n.width/n.height),e.startCoords=H({},r),e.startRect=H({},n),e.ratio=a,e.equalDelta=d;var u=e.linkedEdges={top:o.top||o.left&&!o.bottom,left:o.left||o.top&&!o.right,bottom:o.bottom||o.right&&!o.top,right:o.right||o.bottom&&!o.left};if(e.xIsPrimaryAxis=!(!o.left&&!o.right),e.equalDelta){var p=(u.left?1:-1)*(u.top?1:-1);e.edgeSign={x:p,y:p}}else e.edgeSign={x:u.left?-1:1,y:u.top?-1:1};if(!1!==c&&H(o,u),null!=h&&h.length){var f=new ye(t.interaction);f.copyFrom(t.interaction.modification),f.prepareStates(h),e.subModification=f,f.startAll(i({},t))}},set:function(t){var e=t.state,n=t.rect,o=t.coords,r=e.linkedEdges,s=H({},o),a=e.equalDelta?gi:mi;if(H(t.edges,r),a(e,e.xIsPrimaryAxis,o,n),!e.subModification)return null;var c=H({},n);X(r,c,{x:o.x-s.x,y:o.y-s.y});var l=e.subModification.setAll(i(i({},t),{},{rect:c,edges:r,pageCoords:o,prevCoords:o,prevRect:c})),d=l.delta;return l.changed&&(a(e,Math.abs(d.x)>Math.abs(d.y),l.coords,l.rect),H(o,l.coords)),l.eventProps},defaults:{ratio:"preserve",equalDelta:!1,modifiers:[],enabled:!1}};function gi(t,e,i){var n=t.startCoords,o=t.edgeSign;e?i.y=n.y+(i.x-n.x)*o.y:i.x=n.x+(i.y-n.y)*o.x}function mi(t,e,i,n){var o=t.startRect,r=t.startCoords,s=t.ratio,a=t.edgeSign;if(e){var c=n.width/s;i.y=r.y+(c-o.height)*a.y}else{var l=n.height*s;i.x=r.x+(l-o.width)*a.x}}var yi=_e(vi,"aspectRatio"),bi=function(){};bi._defaults={};var _i=bi;function xi(t,e,i){return w.func(t)?q(t,e.interactable,e.element,[i.x,i.y,e]):q(t,e.interactable,e.element)}var wi={start:function(t){var e=t.rect,i=t.startOffset,n=t.state,o=t.interaction,r=t.pageCoords,s=n.options,a=s.elementRect,c=H({left:0,top:0,right:0,bottom:0},s.offset||{});if(e&&a){var l=xi(s.restriction,o,r);if(l){var d=l.right-l.left-e.width,h=l.bottom-l.top-e.height;d<0&&(c.left+=d,c.right+=d),h<0&&(c.top+=h,c.bottom+=h)}c.left+=i.left-e.width*a.left,c.top+=i.top-e.height*a.top,c.right+=i.right-e.width*(1-a.right),c.bottom+=i.bottom-e.height*(1-a.bottom)}n.offset=c},set:function(t){var e=t.coords,i=t.interaction,n=t.state,o=n.options,r=n.offset,s=xi(o.restriction,i,e);if(s){var a=function(t){return!t||"left"in t&&"top"in t||((t=H({},t)).left=t.x||0,t.top=t.y||0,t.right=t.right||t.left+t.width,t.bottom=t.bottom||t.top+t.height),t}(s);e.x=Math.max(Math.min(a.right-r.right,e.x),a.left+r.left),e.y=Math.max(Math.min(a.bottom-r.bottom,e.y),a.top+r.top)}},defaults:{restriction:null,elementRect:null,offset:null,endOnly:!1,enabled:!1}},$i=_e(wi,"restrict"),ki={top:1/0,left:1/0,bottom:-1/0,right:-1/0},Ei={top:-1/0,left:-1/0,bottom:1/0,right:1/0};function Si(t,e){for(var i=0,n=["top","left","bottom","right"];i<n.length;i++){var o=n[i];o in t||(t[o]=e[o])}return t}var Ci={noInner:ki,noOuter:Ei,start:function(t){var e,i=t.interaction,n=t.startOffset,o=t.state,r=o.options;r&&(e=K(xi(r.offset,i,i.coords.start.page))),e=e||{x:0,y:0},o.offset={top:e.y+n.top,left:e.x+n.left,bottom:e.y-n.bottom,right:e.x-n.right}},set:function(t){var e=t.coords,i=t.edges,n=t.interaction,o=t.state,r=o.offset,s=o.options;if(i){var a=H({},e),c=xi(s.inner,n,a)||{},l=xi(s.outer,n,a)||{};Si(c,ki),Si(l,Ei),i.top?e.y=Math.min(Math.max(l.top+r.top,a.y),c.top+r.top):i.bottom&&(e.y=Math.max(Math.min(l.bottom+r.bottom,a.y),c.bottom+r.bottom)),i.left?e.x=Math.min(Math.max(l.left+r.left,a.x),c.left+r.left):i.right&&(e.x=Math.max(Math.min(l.right+r.right,a.x),c.right+r.right))}},defaults:{inner:null,outer:null,offset:null,endOnly:!1,enabled:!1}},Ai=_e(Ci,"restrictEdges"),Oi=H({get elementRect(){return{top:0,left:0,bottom:1,right:1}},set elementRect(t){}},wi.defaults),Pi=_e({start:wi.start,set:wi.set,defaults:Oi},"restrictRect"),Ti={width:-1/0,height:-1/0},Mi={width:1/0,height:1/0},zi=_e({start:function(t){return Ci.start(t)},set:function(t){var e=t.interaction,i=t.state,n=t.rect,o=t.edges,r=i.options;if(o){var s=Y(xi(r.min,e,t.coords))||Ti,a=Y(xi(r.max,e,t.coords))||Mi;i.options={endOnly:r.endOnly,inner:H({},Ci.noInner),outer:H({},Ci.noOuter)},o.top?(i.options.inner.top=n.bottom-s.height,i.options.outer.top=n.bottom-a.height):o.bottom&&(i.options.inner.bottom=n.top+s.height,i.options.outer.bottom=n.top+a.height),o.left?(i.options.inner.left=n.right-s.width,i.options.outer.left=n.right-a.width):o.right&&(i.options.inner.right=n.left+s.width,i.options.outer.right=n.left+a.width),Ci.set(t),i.options=r}},defaults:{min:null,max:null,endOnly:!1,enabled:!1}},"restrictSize"),Ii={start:function(t){var e,i=t.interaction,n=t.interactable,o=t.element,r=t.rect,s=t.state,a=t.startOffset,c=s.options,l=c.offsetWithOrigin?function(t){var e=t.interaction.element;return K(q(t.state.options.origin,null,null,[e]))||G(t.interactable,e,t.interaction.prepared.name)}(t):{x:0,y:0};if("startCoords"===c.offset)e={x:i.coords.start.page.x,y:i.coords.start.page.y};else{var d=q(c.offset,n,o,[i]);(e=K(d)||{x:0,y:0}).x+=l.x,e.y+=l.y}var h=c.relativePoints;s.offsets=r&&h&&h.length?h.map((function(t,i){return{index:i,relativePoint:t,x:a.left-r.width*t.x+e.x,y:a.top-r.height*t.y+e.y}})):[{index:0,relativePoint:null,x:e.x,y:e.y}]},set:function(t){var e=t.interaction,i=t.coords,n=t.state,o=n.options,r=n.offsets,s=G(e.interactable,e.element,e.prepared.name),a=H({},i),c=[];o.offsetWithOrigin||(a.x-=s.x,a.y-=s.y);for(var l=0,d=r;l<d.length;l++)for(var h=d[l],u=a.x-h.x,p=a.y-h.y,f=0,v=o.targets.length;f<v;f++){var g=o.targets[f],m=void 0;(m=w.func(g)?g(u,p,e._proxy,h,f):g)&&c.push({x:(w.number(m.x)?m.x:u)+h.x,y:(w.number(m.y)?m.y:p)+h.y,range:w.number(m.range)?m.range:o.range,source:g,index:f,offset:h})}for(var y={target:null,inRange:!1,distance:0,range:0,delta:{x:0,y:0}},b=0;b<c.length;b++){var _=c[b],x=_.range,$=_.x-a.x,k=_.y-a.y,E=Q($,k),S=E<=x;x===1/0&&y.inRange&&y.range!==1/0&&(S=!1),y.target&&!(S?y.inRange&&x!==1/0?E/x<y.distance/y.range:x===1/0&&y.range!==1/0||E<y.distance:!y.inRange&&E<y.distance)||(y.target=_,y.distance=E,y.range=x,y.inRange=S,y.delta.x=$,y.delta.y=k)}return y.inRange&&(i.x=y.target.x,i.y=y.target.y),n.closest=y,y},defaults:{range:1/0,targets:null,offset:null,offsetWithOrigin:!0,origin:null,relativePoints:null,endOnly:!1,enabled:!1}},Di=_e(Ii,"snap"),Ri={start:function(t){var e=t.state,i=t.edges,n=e.options;if(!i)return null;t.state={options:{targets:null,relativePoints:[{x:i.left?0:1,y:i.top?0:1}],offset:n.offset||"self",origin:{x:0,y:0},range:n.range}},e.targetFields=e.targetFields||[["width","height"],["x","y"]],Ii.start(t),e.offsets=t.state.offsets,t.state=e},set:function(t){var e=t.interaction,i=t.state,n=t.coords,o=i.options,r=i.offsets,s={x:n.x-r[0].x,y:n.y-r[0].y};i.options=H({},o),i.options.targets=[];for(var a=0,c=o.targets||[];a<c.length;a++){var l=c[a],d=void 0;if(d=w.func(l)?l(s.x,s.y,e):l){for(var h=0,u=i.targetFields;h<u.length;h++){var p=u[h],f=p[0],v=p[1];if(f in d||v in d){d.x=d[f],d.y=d[v];break}}i.options.targets.push(d)}}var g=Ii.set(t);return i.options=o,g},defaults:{range:1/0,targets:null,offset:null,endOnly:!1,enabled:!1}},ji=_e(Ri,"snapSize"),Li={aspectRatio:yi,restrictEdges:Ai,restrict:$i,restrictRect:Pi,restrictSize:zi,snapEdges:_e({start:function(t){var e=t.edges;return e?(t.state.targetFields=t.state.targetFields||[[e.left?"left":"right",e.top?"top":"bottom"]],Ri.start(t)):null},set:Ri.set,defaults:H(me(Ri.defaults),{targets:void 0,range:void 0,offset:{x:0,y:0}})},"snapEdges"),snap:Di,snapSize:ji,spring:_i,avoid:_i,transform:_i,rubberband:_i},Ni={id:"modifiers",install:function(t){var e=t.interactStatic;for(var i in t.usePlugin($e),t.usePlugin(fi),e.modifiers=Li,Li){var n=Li[i],o=n._defaults,r=n._methods;o._methods=r,t.defaults.perAction[i]=o}}},Bi=Ni,Fi=function(t){c(i,t);var e=u(i);function i(t,n,r,s,a,c){var l;if(o(this,i),et(h(l=e.call(this,a)),r),r!==n&&et(h(l),n),l.timeStamp=c,l.originalEvent=r,l.type=t,l.pointerId=at(n),l.pointerType=ft(n),l.target=s,l.currentTarget=null,"tap"===t){var d=a.getPointerIndex(n);l.dt=l.timeStamp-a.pointers[d].downTime;var u=l.timeStamp-a.tapTime;l.double=!!a.prevTap&&"doubletap"!==a.prevTap.type&&a.prevTap.target===l.target&&u<500}else"doubletap"===t&&(l.dt=n.timeStamp-a.tapTime,l.double=!0);return l}return s(i,[{key:"_subtractOrigin",value:function(t){var e=t.x,i=t.y;return this.pageX-=e,this.pageY-=i,this.clientX-=e,this.clientY-=i,this}},{key:"_addOrigin",value:function(t){var e=t.x,i=t.y;return this.pageX+=e,this.pageY+=i,this.clientX+=e,this.clientY+=i,this}},{key:"preventDefault",value:function(){this.originalEvent.preventDefault()}}]),i}(gt),Ui={id:"pointer-events/base",before:["inertia","modifiers","auto-start","actions"],install:function(t){t.pointerEvents=Ui,t.defaults.actions.pointerEvents=Ui.defaults,H(t.actions.phaselessTypes,Ui.types)},listeners:{"interactions:new":function(t){var e=t.interaction;e.prevTap=null,e.tapTime=0},"interactions:update-pointer":function(t){var e=t.down,i=t.pointerInfo;!e&&i.hold||(i.hold={duration:1/0,timeout:null})},"interactions:move":function(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget;t.duplicate||i.pointerIsDown&&!i.pointerWasMoved||(i.pointerIsDown&&Wi(t),Vi({interaction:i,pointer:n,event:o,eventTarget:r,type:"move"},e))},"interactions:down":function(t,e){!function(t,e){for(var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget,s=t.pointerIndex,a=i.pointers[s].hold,c=U(r),l={interaction:i,pointer:n,event:o,eventTarget:r,type:"hold",targets:[],path:c,node:null},d=0;d<c.length;d++){var h=c[d];l.node=h,e.fire("pointerEvents:collect-targets",l)}if(l.targets.length){for(var u=1/0,p=0,f=l.targets;p<f.length;p++){var v=f[p].eventable.options.holdDuration;v<u&&(u=v)}a.duration=u,a.timeout=setTimeout((function(){Vi({interaction:i,eventTarget:r,pointer:n,event:o,type:"hold"},e)}),u)}}(t,e),Vi(t,e)},"interactions:up":function(t,e){Wi(t),Vi(t,e),function(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget;i.pointerWasMoved||Vi({interaction:i,eventTarget:r,pointer:n,event:o,type:"tap"},e)}(t,e)},"interactions:cancel":function(t,e){Wi(t),Vi(t,e)}},PointerEvent:Fi,fire:Vi,collectEventTargets:Hi,defaults:{holdDuration:600,ignoreFrom:null,allowFrom:null,origin:{x:0,y:0}},types:{down:!0,move:!0,up:!0,cancel:!0,tap:!0,doubletap:!0,hold:!0}};function Vi(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget,s=t.type,a=t.targets,c=void 0===a?Hi(t,e):a,l=new Fi(s,n,o,r,i,e.now());e.fire("pointerEvents:new",{pointerEvent:l});for(var d={interaction:i,pointer:n,event:o,eventTarget:r,targets:c,type:s,pointerEvent:l},h=0;h<c.length;h++){var u=c[h];for(var p in u.props||{})l[p]=u.props[p];var f=G(u.eventable,u.node);if(l._subtractOrigin(f),l.eventable=u.eventable,l.currentTarget=u.node,u.eventable.fire(l),l._addOrigin(f),l.immediatePropagationStopped||l.propagationStopped&&h+1<c.length&&c[h+1].node!==l.currentTarget)break}if(e.fire("pointerEvents:fired",d),"tap"===s){var v=l.double?Vi({interaction:i,pointer:n,event:o,eventTarget:r,type:"doubletap"},e):l;i.prevTap=v,i.tapTime=v.timeStamp}return l}function Hi(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget,s=t.type,a=i.getPointerIndex(n),c=i.pointers[a];if("tap"===s&&(i.pointerWasMoved||!c||c.downTarget!==r))return[];for(var l=U(r),d={interaction:i,pointer:n,event:o,eventTarget:r,type:s,path:l,targets:[],node:null},h=0;h<l.length;h++){var u=l[h];d.node=u,e.fire("pointerEvents:collect-targets",d)}return"hold"===s&&(d.targets=d.targets.filter((function(t){var e,n;return t.eventable.options.holdDuration===(null==(e=i.pointers[a])||null==(n=e.hold)?void 0:n.duration)}))),d.targets}function Wi(t){var e=t.interaction,i=t.pointerIndex,n=e.pointers[i].hold;n&&n.timeout&&(clearTimeout(n.timeout),n.timeout=null)}var qi=Object.freeze({__proto__:null,default:Ui});function Ki(t){var e=t.interaction;e.holdIntervalHandle&&(clearInterval(e.holdIntervalHandle),e.holdIntervalHandle=null)}var Yi={id:"pointer-events/holdRepeat",install:function(t){t.usePlugin(Ui);var e=t.pointerEvents;e.defaults.holdRepeatInterval=0,e.types.holdrepeat=t.actions.phaselessTypes.holdrepeat=!0},listeners:["move","up","cancel","endall"].reduce((function(t,e){return t["pointerEvents:".concat(e)]=Ki,t}),{"pointerEvents:new":function(t){var e=t.pointerEvent;"hold"===e.type&&(e.count=(e.count||0)+1)},"pointerEvents:fired":function(t,e){var i=t.interaction,n=t.pointerEvent,o=t.eventTarget,r=t.targets;if("hold"===n.type&&r.length){var s=r[0].eventable.options.holdRepeatInterval;s<=0||(i.holdIntervalHandle=setTimeout((function(){e.pointerEvents.fire({interaction:i,eventTarget:o,type:"hold",pointer:n,event:n},e)}),s))}}})},Xi=Yi,Gi={id:"pointer-events/interactableTargets",install:function(t){var e=t.Interactable;e.prototype.pointerEvents=function(t){return H(this.events.options,t),this};var i=e.prototype._backCompatOption;e.prototype._backCompatOption=function(t,e){var n=i.call(this,t,e);return n===this&&(this.events.options[t]=e),n}},listeners:{"pointerEvents:collect-targets":function(t,e){var i=t.targets,n=t.node,o=t.type,r=t.eventTarget;e.interactables.forEachMatch(n,(function(t){var e=t.events,s=e.options;e.types[o]&&e.types[o].length&&t.testIgnoreAllow(s,n,r)&&i.push({node:n,eventable:e,props:{interactable:t}})}))},"interactable:new":function(t){var e=t.interactable;e.events.getRect=function(t){return e.getRect(t)}},"interactable:set":function(t,e){var i=t.interactable,n=t.options;H(i.events.options,e.pointerEvents.defaults),H(i.events.options,n.pointerEvents||{})}}},Zi=Gi,Ji={id:"pointer-events",install:function(t){t.usePlugin(qi),t.usePlugin(Xi),t.usePlugin(Zi)}},Qi=Ji,tn={id:"reflow",install:function(t){var e=t.Interactable;t.actions.phases.reflow=!0,e.prototype.reflow=function(e){return function(t,e,i){for(var n=t.getAllElements(),o=i.window.Promise,r=o?[]:null,s=function(){var s=n[a],c=t.getRect(s);if(!c)return 1;var l,d=_t(i.interactions.list,(function(i){return i.interacting()&&i.interactable===t&&i.element===s&&i.prepared.name===e.name}));if(d)d.move(),r&&(l=d._reflowPromise||new o((function(t){d._reflowResolve=t})));else{var h=Y(c),u=function(t){return{coords:t,get page(){return this.coords.page},get client(){return this.coords.client},get timeStamp(){return this.coords.timeStamp},get pageX(){return this.coords.page.x},get pageY(){return this.coords.page.y},get clientX(){return this.coords.client.x},get clientY(){return this.coords.client.y},get pointerId(){return this.coords.pointerId},get target(){return this.coords.target},get type(){return this.coords.type},get pointerType(){return this.coords.pointerType},get buttons(){return this.coords.buttons},preventDefault:function(){}}}({page:{x:h.x,y:h.y},client:{x:h.x,y:h.y},timeStamp:i.now()});l=function(t,e,i,n,o){var r=t.interactions.new({pointerType:"reflow"}),s={interaction:r,event:o,pointer:o,eventTarget:i,phase:"reflow"};r.interactable=e,r.element=i,r.prevEvent=o,r.updatePointer(o,o,i,!0),nt(r.coords.delta),Yt(r.prepared,n),r._doPhase(s);var a=t.window.Promise,c=a?new a((function(t){r._reflowResolve=t})):void 0;return r._reflowPromise=c,r.start(n,e,i),r._interacting?(r.move(s),r.end(o)):(r.stop(),r._reflowResolve()),r.removePointer(o,o),c}(i,t,s,e,u)}r&&r.push(l)},a=0;a<n.length&&!s();a++);return r&&o.all(r).then((function(){return t}))}(this,e,t)}},listeners:{"interactions:stop":function(t,e){var i=t.interaction;"reflow"===i.pointerType&&(i._reflowResolve&&i._reflowResolve(),function(t,e){t.splice(t.indexOf(e),1)}(e.interactions.list,i))}}},en=tn;if(di.use(ve),di.use(Re),di.use(Qi),di.use(Ue),di.use(Bi),di.use(ue),di.use(Nt),di.use(qt),di.use(en),di.default=di,"object"===n(t)&&t)try{t.exports=di}catch(e){}return di.default=di,di}()),Ki.exports;var t}var Xi=Wi(Yi());let Gi=class extends at{constructor(){super(...arguments),this.progress=0,this.reverse=!1,this.min=0,this.max=100,this.showStipes=!1,this.tiltProgress=0,this.height=0,this.startY=0,this.currentProgress=0,this.active=!1,this.moved=!1}async updated(t){t.has("progress")&&(this.currentProgress=this.progress,await this.requestUpdate()),t.has("tiltProgress")&&this.targetRef.style.setProperty("--jalousie-stripe-percentage",`${this.tiltProgress}%`)}initComponent(){if(!this.targetRef)return;this.height=this.targetRef.offsetHeight;const t=Xi(this.targetRef);t.draggable({listeners:{onstart:this.onDragStart.bind(this),move:this.onDragMove.bind(this),onend:this.onDragEnd.bind(this)}}),t.on("dragmove",this.onDragMove.bind(this)),t.on("dragend",this.onDragEnd.bind(this)),t.on("dragstart",this.onDragStart.bind(this)),this.targetRef.addEventListener("click",(t=>{this.moved&&(t.preventDefault(),t.stopImmediatePropagation(),this.moved=!1)}),!0)}connectedCallback(){super.connectedCallback(),this.initComponent()}firstUpdated(){this.initComponent()}calculateValue(t){const e=t.pageY-this.startY;Math.abs(e)>5&&(this.moved=!0);const i=(this.reverse?e:-e)/this.height*(this.max-this.min),n=this.progress+i;return Math.min(Math.max(n,this.min),this.max)}onDragStart(t){this.startY=t.page.y,this.active=!0,this.moved=!1}async onDragMove(t){this.currentProgress=this.calculateValue(t),await this.requestUpdate()}async onDragEnd(t){t.stopPropagation(),t.preventDefault(),this.currentProgress=this.calculateValue(t),this.dispatchEvent(new CustomEvent("update",{detail:this.currentProgress})),this.active=!0,await this.requestUpdate()}disconnectedCallback(){super.disconnectedCallback(),this.targetRef&&Xi(this.targetRef).unset()}render(){const t=this.reverse?`bottom: ${100-this.currentProgress}%;`:`top: ${100-this.currentProgress}%;`;return V`
-      <div class="progress-overlay ${this.reverse?"progress-overlay--reverse":""}">
-        <div
-          class="progress-overlay__bar ${this.active?"progress-overlay__bar--active":""} ${this.showStipes&&this.tiltProgress<100?"progress-overlay__bar--tilt":""}"
-          .style="${t}"
-        ></div>
-      </div>
-    `}};Gi.styles=a`
-    .progress-overlay {
-      position: absolute;
-      inset: 0;
-      height: 100%;
-      width: 100%;
-      touch-action: none;
-    }
-
-    .progress-overlay__bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(0deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 100%);
-    }
-
-    .progress-overlay__bar--tilt::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(0deg,
-        #FFFFFF22 calc(var(--jalousie-stripe-percentage) / 2),
-          transparent calc(var(--jalousie-stripe-percentage) / 2),
-          transparent 50%,
-        #FFFFFF22 50%,
-        #FFFFFF22 calc(50% + calc(var(--jalousie-stripe-percentage) / 2)),
-          transparent calc(50% + calc(var(--jalousie-stripe-percentage) / 2)),
-          transparent 100%
-      );
-      background-size: 100px 100px; 
-    }
-
-
-    .progress-overlay__bar--active::after {
-      opacity: 1;
-    }
-
-    .progress-overlay__bar::after {
-      content: "";
-      position: absolute;
-      width: 30px;
-      height: 4px;
-      background: #18181b;
-      border-radius: 2px;
-      left: 50%;
-      transform: translateX(-50%) translateY(10px);
-      opacity: 0.3;
-      transition: all 0.25s ease-out;
-    }
-
-    .progress-overlay--reverse .progress-overlay__bar {
-      top: 0;
-      bottom: unset;
-      background: linear-gradient(0deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 100%);
-    }
-
-    .progress-overlay--reverse .progress-overlay__bar::after {
-      bottom: 0;
-      transform: translateX(-50%) translateY(-10px);
-    }
-  `,t([ut({type:Number})],Gi.prototype,"progress",void 0),t([ut({type:Boolean})],Gi.prototype,"reverse",void 0),t([ut({type:Number})],Gi.prototype,"min",void 0),t([ut({type:Number})],Gi.prototype,"max",void 0),t([ut({type:Boolean})],Gi.prototype,"showStipes",void 0),t([ut({type:Number})],Gi.prototype,"tiltProgress",void 0),t([vt(".progress-overlay")],Gi.prototype,"targetRef",void 0),Gi=t([lt("hd-progress-overlay")],Gi);let Zi=class extends at{constructor(){super(...arguments),this.model=!1,this.size="default",this.colored=!1}_toggle(){this.model=!this.model,this.dispatchEvent(new Event("change",{bubbles:!0,composed:!0}))}render(){return V`
-      <button
-        type="button"
-        class="toggle
-          ${this.model?"toggle--active":""}
-          ${this.colored?"toggle--colored":""}"
-        role="switch"
-        aria-checked="${this.model}"
-        @click=${this._toggle}
-      >
-        <span aria-hidden="true" class="toggle__pin"></span>
-      </button>
-    `}};Zi.styles=a`
-    .toggle {
-      display: inline-flex;
-      position: relative;
-      border-radius: 9999px;
-      border-color: transparent;
-      transition: all ease-in-out 200ms;
-      cursor: pointer;
-      background-color: rgba(0, 0, 0, 0.5);
-      height: 40px;
-      width: 80px;
-      border: none;
-      outline: none;
-      padding: 0;
-    }
-    .toggle__pin {
-      display: inline-block;
-      border-radius: 9999px;
-      background-color: #ffffff;
-      transition: all ease-in-out 200ms;
-      pointer-events: none;
-      width: 40px;
-      height: 40px;
-      position: absolute;
-      left: 0;
-      top: 0;
-    }
-    .toggle.toggle--active .toggle__pin {
-      transform: translateX(40px);
-    }
-    .toggle.toggle--active.toggle--colored {
-      background-color: #ffd300;
-    }
-  `,t([ut({type:Boolean,reflect:!0})],Zi.prototype,"model",void 0),t([ut({type:String})],Zi.prototype,"size",void 0),t([ut({type:Boolean})],Zi.prototype,"colored",void 0),Zi=t([lt("hd-toggle-switch")],Zi);const Ji={light:["mdi:lightbulb","mdi:lightbulb-off"],switch:["mdi:toggle-switch-variant","mdi:toggle-switch-variant-off"],input_boolean:["mdi:check-circle-outline","mdi:close-circle-outline"],fan:["mdi:fan","mdi:fan-off"],cover:["mdi:window-open","mdi:window-closed"],scene:["mdi:palette","mdi:palette"],media_player:["mdi:cast-connected","mdi:cast-off"]},Qi={outlet:["mdi:power-plug","mdi:power-plug-off"]},tn={awning:["mdi:awning-outline","mdi:storefront-outline"],blind:["mdi:blinds-horizontal","mdi:blinds-horizontal-closed"],curtain:["mdi:curtains","mdi:curtains-closed"],damper:["mdi:circle","mdi:circle-slice-8"],door:["mdi:door-open","mdi:door-closed"],garage:["mdi:garage-open","mdi:garage"],gate:["mdi:gate-open","mdi:gate"],shade:["mdi:roller-shade","mdi:roller-shade-closed"],shutter:["mdi:window-shutter-open","mdi:window-shutter"],window:["mdi:window-open","mdi:window-closed"]},en={tv:["mdi:television","mdi:television-off"],speaker:["mdi:speaker","mdi:speaker-off"],receiver:["mdi:audio-video","mdi:audio-video-off"]},nn=["off","standby","unavailable","unknown"],on={locked:"mdi:lock",unlocked:"mdi:lock-open-variant",open:"mdi:lock-open-variant",jammed:"mdi:lock-alert",locking:"mdi:lock-clock",unlocking:"mdi:lock-clock",opening:"mdi:lock-clock"},rn={"clear-night":"mdi:weather-night",cloudy:"mdi:weather-cloudy",exceptional:"mdi:alert-circle-outline",fog:"mdi:weather-fog",hail:"mdi:weather-hail",lightning:"mdi:weather-lightning","lightning-rainy":"mdi:weather-lightning-rainy",partlycloudy:"mdi:weather-partly-cloudy",pouring:"mdi:weather-pouring",rainy:"mdi:weather-rainy",snowy:"mdi:weather-snowy","snowy-rainy":"mdi:weather-snowy-rainy",sunny:"mdi:weather-sunny",windy:"mdi:weather-windy","windy-variant":"mdi:weather-windy-variant"};function sn(t){return rn[t??""]??"mdi:weather-cloudy-alert"}function an(t,e,i){if(i)return i;const n=e?.attributes.icon;if("string"==typeof n&&n)return n;const o=gt(t);if("lock"===o)return on[e?.state??""]??"mdi:lock";if("weather"===o)return sn(e?.state);const r=e?.attributes.device_class,s=r&&({cover:tn,switch:Qi,media_player:en}[o]??{})[r]||Ji[o];return s?function(t,e){return"cover"===t?"open"===e||"opening"===e||"closing"===e:"media_player"===t?!!e&&!nn.includes(e):"on"===e}(o,e?.state)?s[0]:s[1]:"mdi:bookmark"}class cn extends at{setConfig(t){if(!t.entity)throw new Error("Entity must be specified");this.config=t}get entity(){return this.stateObj??void 0}get displayName(){return this.config.name||this.entity?.attributes.friendly_name||this.hass?.entities?.[this.config.entity]?.name||this.config.entity}get icon(){return this.config.icon||an(this.config.entity,this.stateObj,this.hass?.entities?.[this.config.entity]?.icon)}get unavailable(){return void 0===this.stateObj||this.stateObj?.state===fi}get stateText(){return null===this.stateObj?"":this.stateObj?this.hass.formatEntityState(this.stateObj):Wt(this.hass)("state.unavailable")}}t([ut({attribute:!1})],cn.prototype,"hass",void 0),t([ut({attribute:!1})],cn.prototype,"config",void 0),t([pt(),We({entityIdPath:["config","entity"]})],cn.prototype,"stateObj",void 0);let ln=class extends cn{constructor(){super(...arguments),this.supportsBrightness=!1,this.supportsColorTemp=!1,this.brightness=0,this.colorTempKelvin=0}get _brightnessPercentage(){return this.brightness/255*100}initComponent(){var t;this.entity&&this.baseActionCardRef&&(this.supportsBrightness=(t=this.entity,t.attributes.supported_color_modes?.some((t=>Fi.includes(t)))||!1),this.supportsColorTemp=((t,e)=>t.attributes.supported_color_modes?.includes(e)||!1)(this.entity,"color_temp"),this.brightness=this.entity.attributes.brightness||0,this.colorTempKelvin=this.entity.attributes.color_temp_kelvin||0)}connectedCallback(){super.connectedCallback(),this.initComponent()}firstUpdated(){this.initComponent()}updated(t){t.has("stateObj")&&(this.brightness=this.entity?.attributes?.brightness||0,this.colorTempKelvin=this.entity?.attributes?.color_temp_kelvin||0)}handleDimmableClick(){this.supportsColorTemp?this.openModal():this.handleClick()}handleCardClick(){this.supportsBrightness||this.handleClick()}handleClick(){const t=this.config.entity.split(".")[0];this.hass.callService(t,"on"===this.entity?.state?"turn_off":"turn_on",{entity_id:this.config.entity})}handleProgressOverlayChange(t){null!==t.detail&&this.updateBrightness(t.detail)}updateBrightness(t){const e=this.config.entity.split(".")[0];this.hass.callService(e,"turn_on",{entity_id:this.config.entity,brightness_pct:t})}openModal(){this.modalRef?.showModal()}render(){if(!this.hass||!this.config)return V``;const t=this.displayName,e=this.icon,i="on"===this.entity?.state;return V`
-      <hd-base-action-card
-        class="light-card"
-        @click="${this.handleCardClick}"
-        .active=${i}
-        .unavailable=${this.unavailable}
-        .icon=${e}
-        .label=${t}
-        .subline=${this.stateText}
-        .chevron=${this.supportsColorTemp}
-      >
-        ${this.config?.quick_action?V` <hd-toggle-switch slot="action" .model="${i}" @change="${this.handleClick}" size="large" /> `:""}
-        ${this.supportsBrightness?V` 
-            <hd-progress-overlay 
-              slot="overlay" 
-              .progress="${this._brightnessPercentage}" 
-              @update="${this.handleProgressOverlayChange}" 
-              @click="${this.handleDimmableClick}"
-            /> `:""}
-      </hd-base-action-card>
-
-      <hd-modal .title=${t} .hass=${this.hass}>
-        ${this.supportsColorTemp?V`
-              <hd-light-card-color-temp-controls
-                .entity=${this.entity}
-                .hass=${this.hass}
-                .icon=${e}
-              />
-            `:""}
-      </hd-modal>
-    `}disconnectedCallback(){super.disconnectedCallback()}};ln.styles=a`
-    .light-card {
-      --base-action-card-active-background: #ffd300;
-      --base-action-card-active-color: #17161c;
-    }
-  `,t([vt("hd-base-action-card")],ln.prototype,"baseActionCardRef",void 0),t([vt("hd-modal")],ln.prototype,"modalRef",void 0),t([pt()],ln.prototype,"supportsBrightness",void 0),t([pt()],ln.prototype,"supportsColorTemp",void 0),t([pt()],ln.prototype,"brightness",void 0),t([pt()],ln.prototype,"colorTempKelvin",void 0),ln=t([lt("hd-light-card")],ln);const dn=a`
-  .horizontal-list {
-    display: flex;
-    flex-direction: row;
-    gap: 40px;
-  }
-
-  .horizontal-list__item {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-`;let hn=class extends at{onChange(t){const e=t.detail;this.hass.callService("cover","set_cover_position",{entity_id:this.entity?.entity_id,position:100-e})}onTiltChange(t){const e=t.detail;this.hass.callService("cover","set_cover_tilt_position",{entity_id:this.entity?.entity_id,tilt_position:100-e})}onOpen(t){t.stopPropagation(),this.hass.callService("cover","open_cover",{entity_id:this.entity.entity_id})}onClose(t){t.stopPropagation(),this.hass.callService("cover","close_cover",{entity_id:this.entity.entity_id})}onStop(t){t.stopPropagation(),this.hass.callService("cover","stop_cover",{entity_id:this.entity.entity_id})}render(){const t=Wt(this.hass),e=100-(this.entity?.attributes?.current_position||0),i=100-(this.entity?.attributes?.current_tilt_position||0);return V`
-      <div class="vertical-list">
-        <div class="horizontal-list">
-          <div class="horizontal-list__item">
-              <div class="light-color-temp-controls__label">${t("card.cover.position")}</div>
-              <div class="light-color-temp-controls__value">
-                <hd-slider-input
-                    orientation="vertical"
-                    class="light-color-temp-control"
-                    .value=${e}
-                    .disabled=${!mi(this.entity)}
-                    .inactive=${!gi(this.entity)}
-                    .min=${0}
-                    .max=${100}
-                    @drag-end=${this.onChange}
-                    .size=${200}
-                />
-              </div>
-          </div>
-          <div class="horizontal-list__item">
-              <div class="light-color-temp-controls__label">${t("card.cover.tilt_position")}</div>
-              <div class="light-color-temp-controls__value">
-                <hd-slider-input
-                    orientation="vertical"
-                    class="light-color-temp-control"
-                    .value=${i}
-                    .disabled=${!mi(this.entity)}
-                    .inactive=${!gi(this.entity)}
-                    .min=${0}
-                    .max=${100}
-                    @drag-end=${this.onTiltChange}
-                    .size=${200}
-                />
-              </div>
-          </div>
-        </div>
-        <div class="horizontal-list">
-          <div class="horozonzal-list__item">
-            <button class="round-button" @click=${this.onOpen}>
-                <ha-icon icon="mdi:arrow-up"></ha-icon>
-            </button>
-            <button class="round-button" @click=${this.onStop}>
-                <ha-icon icon="mdi:pause"></ha-icon>
-            </button>
-            <button class="round-button" @click=${this.onClose}>
-                <ha-icon icon="mdi:arrow-down"></ha-icon>
-            </button>
-          </div>
-        </div>
-      </div>
-    `}static get styles(){return[Bt,dn,a``]}};t([ut({attribute:!1})],hn.prototype,"hass",void 0),t([ut({attribute:!1})],hn.prototype,"entity",void 0),hn=t([lt("hd-cover-card-tilt-controls")],hn);let un=class extends cn{constructor(){super(...arguments),this.position=0,this.tiltPosition=0}initComponent(){this.entity&&this.baseActionCardRef&&(this.position=100-this.entity?.attributes?.current_position||0,this.tiltPosition=this.entity?.attributes?.current_tilt_position||0)}get supportsTilt(){return!!this.entity&&(Ni(this.entity,16)||Ni(this.entity,32)||Ni(this.entity,64))}connectedCallback(){super.connectedCallback(),this.initComponent()}firstUpdated(){this.initComponent()}updated(t){if(t.has("stateObj")){const t=this.entity?.attributes?.current_position||0;this.position=100-t,this.tiltPosition=this.entity?.attributes?.current_tilt_position||0}}handleProgressOverlayChange(t){null!==t.detail&&this.updatePosition(100-t.detail)}updatePosition(t){const e=this.config.entity.split(".")[0];this.hass.callService(e,"set_cover_position",{entity_id:this.entity?.entity_id,position:t})}handleDimmableClick(){this.supportsTilt&&this.openModal()}openModal(){this.modalRef?.showModal()}render(){if(!this.hass||!this.config)return V``;const t=Wt(this.hass),e=this.displayName,i=this.icon,n=this.config?.min_position||5,o=this.position>n;return V`
-      <hd-base-action-card
-        class="cover-card"
-        .active=${o&&!this.unavailable}
-        .unavailable=${this.unavailable}
-        .icon=${i}
-        .label=${e}
-        .subline=${this.unavailable?this.stateText:o?t("card.cover.closed",{position:this.position}):t("card.cover.open")}
-        .chevron=${this.supportsTilt}
-      >
-        <hd-progress-overlay 
-          slot="overlay" 
-          .progress="${this.position}" 
-          @update="${this.handleProgressOverlayChange}" 
-          @click="${this.handleDimmableClick}"
-          .reverse=${!0}
-          .min=${n}
-          .showStipes="${this.supportsTilt}"
-          .tiltProgress="${this.tiltPosition}"
-        /> 
-      </hd-base-action-card>
-
-      <hd-modal .title=${e} .hass=${this.hass}>
-        ${this.supportsTilt?V` 
-            <hd-cover-card-tilt-controls 
-              .entity=${this.entity}
-              .hass=${this.hass}
-              .icon=${i}
-            /> `:""}
-      </hd-modal>
-    `}disconnectedCallback(){super.disconnectedCallback()}};un.styles=a`
-    .cover-card {
-      --base-action-card-active-background: #85B639;
-      --base-action-card-active-color: #17161c;
-    }
-  `,t([vt("hd-base-action-card")],un.prototype,"baseActionCardRef",void 0),t([vt("hd-modal")],un.prototype,"modalRef",void 0),t([pt()],un.prototype,"position",void 0),t([pt()],un.prototype,"tiltPosition",void 0),un=t([lt("hd-cover-card")],un);const pn=["locked","unlocked","jammed","locking","unlocking","open","opening"],fn=["unlocked","unlocking","open","opening","jammed"];let vn=class extends cn{get lockState(){return this.entity?.state}get isLocked(){return"locked"===this.lockState||"locking"===this.lockState}get supportsOpen(){return!!this.entity&&Ni(this.entity,1)}callLock(t){this.hass.callService("lock",t,{entity_id:this.config.entity})}handleClick(){this.isLocked?this.openModal():this.callLock("lock")}openModal(){this._confirm=void 0,this._modal?.showModal()}confirm(){this._confirm&&(this.callLock(this._confirm),this._confirm=void 0,this._modal?.hideModal())}lockFromModal(){this.callLock("lock"),this._modal?.hideModal()}get statusText(){const t=this.lockState;return!this.unavailable&&t&&pn.includes(t)?Wt(this.hass)(`card.lock.state.${t}`):this.stateText}renderModalContent(t){const e=Wt(this.hass);if(this._confirm)return V`
-        <div class="lock-modal">
-          <ha-icon class="lock-modal__icon" .icon=${this.icon}></ha-icon>
-          <p class="lock-modal__question">${e(`card.lock.confirm_${this._confirm}`,{name:t})}</p>
-          <div class="lock-modal__buttons">
-            <hd-base-button-card
-              wide
-              icon="mdi:close"
-              label=${e("card.lock.cancel")}
-              @click=${()=>this._confirm=void 0}
-            ></hd-base-button-card>
-            <hd-base-button-card
-              wide
-              class="lock-modal__confirm"
-              icon=${"open"===this._confirm?"mdi:door-open":"mdi:lock-open-variant"}
-              label=${e(`card.lock.${this._confirm}`)}
-              @click=${this.confirm}
-            ></hd-base-button-card>
-          </div>
-        </div>
-      `;const i="unlocked"===this.lockState||"open"===this.lockState;return V`
-      <div class="lock-modal">
-        <ha-icon class="lock-modal__icon" .icon=${this.icon}></ha-icon>
-        <p class="lock-modal__status">${this.statusText}</p>
-        <div class="lock-modal__buttons">
-          ${this.isLocked?W:V`<hd-base-button-card
-                wide
-                icon="mdi:lock"
-                label=${e("card.lock.lock")}
-                @click=${this.lockFromModal}
-              ></hd-base-button-card>`}
-          ${i?W:V`<hd-base-button-card
-                wide
-                icon="mdi:lock-open-variant"
-                label=${e("card.lock.unlock")}
-                @click=${()=>this._confirm="unlock"}
-              ></hd-base-button-card>`}
-          ${this.supportsOpen?V`<hd-base-button-card
-                wide
-                icon="mdi:door-open"
-                label=${e("card.lock.open")}
-                @click=${()=>this._confirm="open"}
-              ></hd-base-button-card>`:W}
-        </div>
-      </div>
-    `}render(){if(!this.hass||!this.config)return V``;const t=Wt(this.hass),e=this.displayName,i=this.lockState??"";return V`
-      <hd-base-action-card
-        class="lock-card ${"jammed"===i?"lock-card--jammed":""}"
-        @click=${this.handleClick}
-        @chevron-click=${this.openModal}
-        .active=${fn.includes(i)}
-        .unavailable=${this.unavailable}
-        .icon=${this.icon}
-        .label=${e}
-        .subline=${this.statusText}
-        .chevron=${!0}
-        .chevronLabel=${t("edit.more_info")}
-      >
-      </hd-base-action-card>
-
-      <hd-modal .title=${e} .hass=${this.hass} @modal-closed=${()=>this._confirm=void 0}>
-        ${this.renderModalContent(e)}
-      </hd-modal>
-    `}};vn.styles=a`
-    .lock-card {
-      --base-action-card-active-background: #ffd300;
-      --base-action-card-active-color: #17161c;
-    }
-    .lock-card--jammed {
-      --base-action-card-active-background: #e45e65;
-      --base-action-card-active-color: #17161c;
-    }
-
-    .lock-modal {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      width: 100%;
-      max-width: 360px;
-      text-align: center;
-    }
-    .lock-modal__icon {
-      --mdc-icon-size: 64px;
-      width: 64px;
-      height: 64px;
-    }
-    .lock-modal__status,
-    .lock-modal__question {
-      margin: 0;
-      font-size: 1.25rem;
-    }
-    .lock-modal__buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-    }
-  `,t([vt("hd-modal")],vn.prototype,"_modal",void 0),t([pt()],vn.prototype,"_confirm",void 0),vn=t([lt("hd-lock-card")],vn);const gn=["off","standby"];let mn=class extends cn{supports(t){return!!this.entity&&Ni(this.entity,t)}get isPlaying(){return"playing"===this.entity?.state}get isOff(){return gn.includes(this.entity?.state??"")}get volume(){const t=this.entity?.attributes.volume_level;return"number"==typeof t?Math.round(100*t):void 0}get dragsVolume(){return!this.isOff&&!this.unavailable&&this.supports(4)}get mediaTitle(){return this.entity?.attributes.media_title||this.entity?.attributes.app_name||void 0}get artist(){const{media_artist:t,media_series_title:e}=this.entity?.attributes??{};return t||e||void 0}get cover(){return!this.entity||this.isOff?"":((t=this.entity).attributes.entity_picture_local||t.attributes.entity_picture)??"";var t}callMediaPlayer(t,e={}){this.hass.callService("media_player",t,{entity_id:this.config.entity,...e})}playPause(){this.isOff?this.supports(128)&&this.callMediaPlayer("turn_on"):this.isPlaying?this.callMediaPlayer(this.supports(1)||!this.supports(4096)?"media_pause":"media_stop"):this.callMediaPlayer("media_play")}handleCardClick(){this.dragsVolume||this.playPause()}setVolume(t){this.callMediaPlayer("volume_set",{volume_level:Math.min(Math.max(t,0),100)/100})}openModal(){this._modal?.showModal()}get subline(){return this.unavailable||this.isOff?this.stateText:this.mediaTitle??this.stateText}renderControls(){const t=Wt(this.hass),e=(t,e,i)=>V`<button class="round-button" title=${e} aria-label=${e} @click=${i}>
-        <ha-icon .icon=${t}></ha-icon>
-      </button>`;return V`<div class="media-modal__controls">
-      ${this.supports(16)?e("mdi:skip-previous",t("card.media.previous"),(()=>this.callMediaPlayer("media_previous_track"))):W}
-      ${this.isPlaying?e("mdi:pause",t("card.media.pause"),(()=>this.playPause())):e("mdi:play",t("card.media.play"),(()=>this.playPause()))}
-      ${this.supports(32)?e("mdi:skip-next",t("card.media.next"),(()=>this.callMediaPlayer("media_next_track"))):W}
-    </div>`}renderSources(){const t=this.entity?.attributes.source_list;if(!this.supports(2048)||!t?.length)return W;const e=Wt(this.hass),i=this.entity?.attributes.source;return V`<div class="media-modal__item">
-      <div class="media-modal__label">${e("card.media.source")}</div>
-      <div class="media-modal__sources">
-        ${t.map((t=>V`<hd-base-button-card
-              wide
-              icon=${t===i?"mdi:radiobox-marked":"mdi:radiobox-blank"}
-              label=${t}
-              @click=${()=>this.callMediaPlayer("select_source",{source:t})}
-            ></hd-base-button-card>`))}
-      </div>
-    </div>`}renderModalContent(){const t=Wt(this.hass),e=this.cover,i=this.volume;return V`<div class="media-modal">
-      <div class="media-modal__now-playing">
-        ${e?V`<img class="media-modal__cover" src=${e} alt="" />`:V`<ha-icon class="media-modal__icon" .icon=${this.icon}></ha-icon>`}
-        <p class="media-modal__title">${this.subline}</p>
-        ${this.artist&&!this.isOff?V`<p class="media-modal__artist">${this.artist}</p>`:W}
-      </div>
-      ${this.isOff?W:this.renderControls()}
-      ${this.dragsVolume?V`<div class="media-modal__item">
-            <div class="media-modal__label">${t("card.media.volume")}</div>
-            <hd-slider-input
-              .value=${i??0}
-              .min=${0}
-              .max=${100}
-              .size=${360}
-              @drag-end=${t=>this.setVolume(t.detail)}
-            ></hd-slider-input>
-          </div>`:W}
-      ${this.renderSources()}
-    </div>`}render(){if(!this.hass||!this.config)return V``;const t=Wt(this.hass),e=this.displayName;return V`
-      <hd-base-action-card
-        class="media-card"
-        @click=${this.handleCardClick}
-        @chevron-click=${this.openModal}
-        .active=${this.isPlaying}
-        .unavailable=${this.unavailable}
-        .icon=${this.icon}
-        .label=${e}
-        .subline=${this.subline}
-        .text=${this.isOff?"":this.artist??""}
-        .image=${this.cover}
-        .chevron=${!0}
-        .chevronLabel=${t("edit.more_info")}
-      >
-        ${this.dragsVolume?V`<hd-progress-overlay
-              slot="overlay"
-              .progress=${this.volume??0}
-              @update=${t=>{null!==t.detail&&this.setVolume(t.detail)}}
-              @click=${this.playPause}
-            ></hd-progress-overlay>`:W}
-      </hd-base-action-card>
-
-      <hd-modal .title=${e} .hass=${this.hass}>${this.renderModalContent()}</hd-modal>
-    `}};mn.styles=[Bt,a`
-      .media-card {
-        --base-action-card-active-background: #ffd300;
-        --base-action-card-active-color: #17161c;
-      }
-
-      .media-modal {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 24px;
-        width: 100%;
-        max-width: 360px;
-        text-align: center;
-      }
-      .media-modal__now-playing {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-      }
-      .media-modal__cover {
-        width: 200px;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 24px;
-      }
-      .media-modal__icon {
-        --mdc-icon-size: 64px;
-        width: 64px;
-        height: 64px;
-      }
-      .media-modal__title,
-      .media-modal__artist {
-        margin: 0;
-      }
-      .media-modal__title {
-        font-size: 1.25rem;
-      }
-      .media-modal__artist {
-        opacity: 0.7;
-      }
-      .media-modal__controls {
-        display: flex;
-        gap: 16px;
-      }
-      .media-modal__item {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        width: 100%;
-        text-align: left;
-      }
-      .media-modal__sources {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-    `],t([vt("hd-modal")],mn.prototype,"_modal",void 0),mn=t([lt("hd-media-card")],mn);let yn=class extends cn{constructor(){super(...arguments),this._unsubscribe=[]}disconnectedCallback(){super.disconnectedCallback(),this.unsubscribe()}updated(t){super.updated(t),this.subscribe()}subscribe(){const t=this.hass?.connection,e=this.entity;if(!this.isConnected||!t||!e)return;const i=function(t){const e=Ni(t,1)?"daily":Ni(t,4)?"twice_daily":void 0;return{...Ni(t,2)?{hours:"hourly"}:{},...e?{days:e}:{}}}(e),n=`${e.entity_id}|${i.hours??""}|${i.days??""}`;if(n===this._subscribedKey)return;this.unsubscribe(),this._subscribedKey=n;const o=(i,o)=>{const r=t=>{this._subscribedKey===n&&o(t)},s=function(t,e,i,n){return t.subscribeMessage(n,{type:"weather/subscribe_forecast",entity_id:e,forecast_type:i})}(t,e.entity_id,i,(t=>r(t.forecast??[])));s.catch((()=>r([]))),this._unsubscribe.push(s)};i.hours&&o(i.hours,(t=>this._hours=t)),i.days&&o(i.days,(t=>this._days=t))}unsubscribe(){for(const t of this._unsubscribe)t.then((t=>t())).catch((()=>{}));this._unsubscribe=[],this._subscribedKey=void 0,this._hours&&(this._hours=void 0),this._days&&(this._days=void 0)}get language(){return this.hass?.locale?.language}degrees(t){return null==t?"":`${new Intl.NumberFormat(this.language,{maximumFractionDigits:0}).format(t)}°`}attribute(t){const e=this.entity;return e&&void 0!==e.attributes[t]&&null!==e.attributes[t]?this.hass.formatEntityAttributeValue(e,t):""}renderCurrent(){const t=Wt(this.hass),e=this.attribute("wind_speed"),i=this.attribute("humidity");return V`<div class="weather__current">
-      <ha-icon class="weather__icon" .icon=${sn(this.entity?.state)}></ha-icon>
-      <div class="weather__now">
-        <span class="weather__temperature">${this.attribute("temperature")}</span>
-        <span class="weather__condition">${this.stateText}</span>
-      </div>
-      <dl class="weather__details">
-        ${e?V`<div class="weather__detail">
-              <dt><ha-icon icon="mdi:weather-windy" title=${t("card.weather.wind")}></ha-icon></dt>
-              <dd>${e}</dd>
-            </div>`:W}
-        ${i?V`<div class="weather__detail">
-              <dt><ha-icon icon="mdi:water-percent" title=${t("card.weather.humidity")}></ha-icon></dt>
-              <dd>${i}</dd>
-            </div>`:W}
-      </dl>
-    </div>`}renderHours(t){const e=this._hours&&function(t,e,i=12){return t.filter((t=>Date.parse(t.datetime)+36e5>e.getTime())).slice(0,i)}(this._hours,t);if(!e?.length)return W;const i=new Intl.DateTimeFormat(this.language,{hour:"2-digit",minute:"2-digit"});return V`<section class="weather__section">
-      <h3 class="weather__heading">${Wt(this.hass)("card.weather.hours")}</h3>
-      <ol class="weather__hours">
-        ${e.map((t=>V`<li class="weather__hour">
-              <span class="weather__label">${i.format(new Date(t.datetime))}</span>
-              <ha-icon .icon=${sn(t.condition)}></ha-icon>
-              <span>${this.degrees(t.temperature)}</span>
-            </li>`))}
-      </ol>
-    </section>`}renderDays(t){const e=this._days&&function(t,e,i=5){const n=new Date(e);return n.setHours(0,0,0,0),t.filter((t=>!1!==t.is_daytime&&Date.parse(t.datetime)>=n.getTime())).slice(0,i)}(this._days,t);if(!e?.length)return W;const i=Wt(this.hass),n=new Intl.DateTimeFormat(this.language,{weekday:"short"}),o=t.toDateString();return V`<section class="weather__section">
-      <h3 class="weather__heading">${i("card.weather.days")}</h3>
-      <ol class="weather__days">
-        ${e.map((t=>{const e=new Date(t.datetime);return V`<li class="weather__day">
-            <span class="weather__label">
-              ${e.toDateString()===o?i("card.weather.today"):n.format(e)}
-            </span>
-            <ha-icon .icon=${sn(t.condition)}></ha-icon>
-            <span class="weather__range">
-              <span>${this.degrees(t.temperature)}</span>
-              ${void 0!==t.templow&&null!==t.templow?V`<span class="weather__low">${this.degrees(t.templow)}</span>`:W}
-            </span>
-          </li>`}))}
-      </ol>
-    </section>`}render(){if(!this.hass||!this.config)return V``;const t=new Date;return V`<article class="weather ${this.unavailable?"weather--unavailable":""}">
-      <h2 class="weather__name">${this.displayName}</h2>
-      ${this.renderCurrent()} ${this.unavailable?W:V`${this.renderHours(t)} ${this.renderDays(t)}`}
-    </article>`}};function bn(t){switch(t.id){case"lights":return"mdi:lightbulb-group";case"openings":return"mdi:door-open";case"climate":return t.heating?"mdi:radiator":"mdi:thermometer";case"covers":return"mdi:window-shutter-open";case"locks":return t.count?"mdi:lock-open-variant":"mdi:lock";case"media":return t.count?"mdi:music":"mdi:music-off";case"weather":return sn(t.condition)}}yn.styles=a`
-    :host {
-      display: block;
-      width: 100%;
-      min-width: 0;
-    }
-
-    .weather {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      box-sizing: border-box;
-      height: 100%;
-      padding: 20px;
-      border-radius: 24px;
-      background-color: var(--base-action-card-background, #363640);
-      color: var(--base-action-card-color, #fff);
-    }
-
-    .weather--unavailable {
-      opacity: 0.5;
-    }
-
-    .weather__name,
-    .weather__heading {
-      margin: 0;
-      font-weight: 500;
-    }
-
-    .weather__name {
-      font-size: 1rem;
-      opacity: 0.7;
-    }
-
-    .weather__heading {
-      font-size: 0.875rem;
-      opacity: 0.7;
-      margin-bottom: 12px;
-    }
-
-    .weather__current {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px 24px;
-    }
-
-    .weather__icon {
-      --mdc-icon-size: 64px;
-      width: 64px;
-      height: 64px;
-      color: #ffd300;
-    }
-
-    .weather__now {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .weather__temperature {
-      font-size: 2.5rem;
-      line-height: 1.1;
-    }
-
-    .weather__details {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin: 0 0 0 auto;
-    }
-
-    .weather__detail {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .weather__detail dt {
-      display: flex;
-      opacity: 0.7;
-    }
-
-    .weather__detail dd {
-      margin: 0;
-    }
-
-    ol {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .weather__hours {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .weather__hour {
-      display: flex;
-      flex: 0 0 auto;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      min-width: 52px;
-      padding: 10px 4px;
-      border-radius: 16px;
-      background-color: rgba(255, 255, 255, 0.06);
-    }
-
-    .weather__days {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .weather__day {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 8px 0;
-    }
-
-    .weather__label {
-      font-size: 0.875rem;
-      opacity: 0.7;
-    }
-
-    .weather__day .weather__label {
-      font-size: 1rem;
-      opacity: 1;
-    }
-
-    .weather__range {
-      display: flex;
-      justify-content: flex-end;
-      gap: 12px;
-    }
-
-    .weather__low {
-      opacity: 0.6;
-    }
-  `,t([pt()],yn.prototype,"_hours",void 0),t([pt()],yn.prototype,"_days",void 0),yn=t([lt("hd-weather-card")],yn);const _n={door:"mdi:door-open",window:"mdi:window-open-variant",garage_door:"mdi:garage-open",opening:"mdi:square-outline"};let xn=class extends at{constructor(){super(),this.editMode=!1,this._cardConfigs=new Map,this._resizeObserver=new ResizeObserver((()=>this._updateFades())),this.addEventListener("scroll",(()=>this._updateFades()),{passive:!0}),this.addEventListener("wheel",(t=>this._scrollByWheel(t)))}connectedCallback(){super.connectedCallback(),this._resizeObserver.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._resizeObserver.disconnect()}_updateFades(){const t=this.scrollWidth-this.clientWidth;this.toggleAttribute("fade-start",this.scrollLeft>1),this.toggleAttribute("fade-end",this.scrollLeft<t-1)}_scrollByWheel(t){this.scrollWidth<=this.clientWidth||Math.abs(t.deltaX)>=Math.abs(t.deltaY)||(t.preventDefault(),this.scrollLeft+=t.deltaY)}willUpdate(t){if(super.willUpdate(t),!this.hass||!this._states)return this._chips=void 0,void(this._chipsKey=void 0);const e=Ii({areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states},this.config?.chips),i=JSON.stringify(e);i!==this._chipsKey&&(this._chips=e,this._chipsKey=i)}updated(t){super.updated(t),this._updateFades(),this._open&&!this.visibleChips.some((t=>t.id===this._open))&&this._modal?.hideModal(),t.has("editMode")&&this.editMode&&this._modal?.hideModal()}get visibleChips(){const t=this._chips?.shown??[];return this.editMode?t:t.filter((t=>t.reports))}_openChip(t){this.editMode||(this._open=t.id,this._modal?.showModal())}_move(t,e){var i,n,o;e&&this._chips&&Lt(this,(i=this._chips.order,n=t.id,o=e.id,t=>{const e=ei(i,n,o);if(e===i)return t;const r=t.chips??{};return hi(t,{...r,order:ii(e,r.order)})}))}_turnLightsOff(t){const e=t.entities.map((t=>t.entity));e.length&&this.hass?.callService("light","turn_off",{entity_id:e}),this._modal?.hideModal()}stateText(t){const e=this._states?.get(t);return e&&this.hass?this.hass.formatEntityState(e):""}cardConfig(t){let e=this._cardConfigs.get(t);return e||(e={entity:t},this._cardConfigs.set(t,e)),e}renderChip(t,e,i,n){const o=(t,e,i,n,o=!1)=>V`<button
-        class="handle ${t}"
-        title=${i}
-        aria-label=${i}
-        ?disabled=${o}
-        @click=${n}
-      >
-        <ha-icon icon=${e}></ha-icon>
-      </button>`,r=i[e-1],s=i[e+1],a=n(`chip.${t.id}.name`),c=function(t,e,i,n=(()=>"")){const o=(i,n)=>e(`chip.${t.id}.${i}_${1===n?"one":"other"}`,{count:n});switch(t.id){case"lights":case"openings":case"locks":return t.count?o("count",t.count):e(`chip.${t.id}.none`);case"climate":return t.heating?o("heating",t.heating):t.temperatures?Di(t.temperatures,i):e("chip.climate.none");case"covers":return t.open?e("chip.covers.count",{open:t.open,total:t.total}):e("chip.covers.none");case"media":return t.nowPlaying?t.nowPlaying:t.count?o("count",t.count):e("chip.media.none");case"weather":{const{temperature:e}=t;return[e?Di({min:e.value,max:e.value,unit:e.unit},i):"",n(t.entity)||t.condition].filter(Boolean).join(" · ")}}}(t,n,this.hass?.locale?.language,(t=>this.stateText(t)));return V`<div class="chip" data-chip=${t.id}>
-      <hd-base-button-card
-        nowrap
-        .icon=${bn(t)}
-        .label=${a}
-        .subline=${c}
-        title=${`${a}: ${c}`}
-        @click=${()=>this._openChip(t)}
-      ></hd-base-button-card>
-      ${this.editMode?V`<div class="chip-handles">
-            ${o("handle--hide","mdi:close",n("edit.hide"),(()=>{return Lt(this,(e=t.id,t=>{const i=t.chips??{};return i.hidden?.includes(e)?t:hi(t,{...i,hidden:[...i.hidden??[],e]})}));var e}))}
-            ${o("handle--left","mdi:chevron-left",n("edit.move_left"),(()=>this._move(t,r)),!r)}
-            ${o("handle--right","mdi:chevron-right",n("edit.move_right"),(()=>this._move(t,s)),!s)}
-          </div>`:W}
-    </div>`}renderEntity({entity:t,label:e}){const i=gt(t);if("light"===i)return V`<hd-light-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-light-card>`;if("cover"===i)return V`<hd-cover-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-cover-card>`;if("lock"===i)return V`<hd-lock-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-lock-card>`;if("media_player"===i)return V`<hd-media-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-media-card>`;const n=this._states?.get(t);if(!n||!this.hass)return V``;let o=this.hass.formatEntityState(n);"climate"===i&&null!=n.attributes.current_temperature&&(o+=` · ${this.hass.formatEntityAttributeValue(n,"current_temperature")}`);const r=this.hass.entities[t]?.icon||("binary_sensor"===i?_n[n.attributes.device_class??""]??"mdi:door-open":"climate"===i?"mdi:thermostat":"mdi:thermometer");return V`<hd-base-action-card
-      .active=${"binary_sensor"===i||"climate"===i&&gi(n)}
-      .icon=${r}
-      .label=${e??n.attributes.friendly_name??t}
-      .subline=${o}
-    ></hd-base-action-card>`}renderModal(t){const e=this._chips?.shown.find((t=>t.id===this._open));return V`<hd-modal
-      .hass=${this.hass}
-      title=${e?t(`chip.${e.id}.title`):""}
-      @modal-closed=${()=>this._open=void 0}
-    >
-      ${"weather"===e?.id?V`<hd-weather-card
-            class="weather"
-            .hass=${this.hass}
-            .config=${this.cardConfig(e.entity)}
-          ></hd-weather-card>`:e?V`<div class="entities">
-              ${ce(e.entities,(t=>t.entity),(t=>this.renderEntity(t)))}
-            </div>`:W}
-      ${"lights"===e?.id?V`<div slot="actions">
-            <hd-base-button-card
-              icon="mdi:light-switch-off"
-              label=${t("chip.lights.all_off")}
-              @click=${()=>this._turnLightsOff(e)}
-            ></hd-base-button-card>
-          </div>`:W}
-    </hd-modal>`}render(){const t=Wt(this.hass),e=this.visibleChips;return V`
-      ${ce(e,(t=>t.id),((i,n)=>this.renderChip(i,n,e,t)))}
-      ${this.renderModal(t)}
-    `}};function wn(t,e){const i=[],n=(t,e,n,o)=>{for(let r=t;r<t+o;r++)for(let t=e;t<e+n;t++)if(i[r]?.[t])return!1;return!0};let o=0,r=0,s=0;for(const a of t){const t=ai(a),c=Math.min(t.columns,e);let l=o,d=r;for(;d+c>e||!n(l,d,c,t.rows);)d++,d+c>e&&(l++,d=0);for(let e=l;e<l+t.rows;e++){i[e]??=[];for(let t=d;t<d+c;t++)i[e][t]=!0}o=l,r=d+c,s=Math.max(s,l+t.rows)}return s}function $n(t,e){if(!t.length)return 0;const i=t.map((t=>ai(t))),n=i.reduce(((t,e)=>t+e.columns*e.rows),0);let o=Math.max(Math.ceil(n/e),...i.map((t=>t.columns)));for(;wn(t,o)>e;)o++;return o}
+ */function hi(t,e,i){return e in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}class pi extends Event{constructor(t,e,i,n){super("context-request",{bubbles:!0,composed:!0}),hi(this,"context",void 0),hi(this,"contextTarget",void 0),hi(this,"callback",void 0),hi(this,"subscribe",void 0),this.context=t,this.contextTarget=e,this.callback=i,this.subscribe=n}}const ui=(t,e,i)=>{let n,o=!0;return t.dispatchEvent(new pi(e,t,((t,e)=>{o?(n&&n!==e&&n(),n=e,i(t)):e?.()}),!0)),()=>{o=!1,n?.(),n=void 0}},fi=Object.freeze({replace:!0,changed:new Map}),vi=(t,e)=>Object.prototype.hasOwnProperty.call(t,e),gi=new WeakMap,mi=(t,e)=>{let i=gi.get(t);i||(i=new WeakMap,gi.set(t,i));let n=i.get(e);return n||(n=((t,e)=>{const i=new Map;for(const n of Object.keys(e)){const o=vi(t,n)?t[n]:void 0;o!==e[n]&&i.set(n,o)}for(const n of Object.keys(t))vi(e,n)||i.set(n,t[n]);return i})(t,e),i.set(e,n)),n},yi=t=>{const e=t;return"boolean"==typeof e?.ready&&"function"==typeof e.get&&"function"==typeof e.subscribe&&"function"==typeof e.subscribeEntities&&"function"==typeof e.states?.values},bi=t=>{const e=((t,e)=>{let i={found:!1};return t.dispatchEvent(new pi(e,t,(t=>{i={found:!0,value:t}}),!1)),i})(t,li);return e.found&&(void 0===e.value||null===e.value||yi(e.value))},_i=(t,e,i)=>{let n,o=0;const r=ui(t,li,(t=>{const r=++o;if(n?.(),n=void 0,!yi(t))return void i();const s=e(t);r===o?n=s:s()}));return()=>{o++,n?.(),n=void 0,r()}},xi=(t,e,i)=>((t,e,i)=>_i(t,(t=>{let n=!0;const o=e=>t.get(e),r=()=>{n&&i(t.ready?o:null)},s=[t.subscribeEntities(e,r)];if(!t.ready&&0===e.length){const e=t.subscribe((()=>{t.ready&&(e(),r())}));s.push(e)}return r(),()=>{n=!1,s.forEach((t=>t()))}}),(()=>i(null))))(t,[e],(t=>i(t?t(e):null)));function wi(t,e,i){return e in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}function $i(t){return t&&"u">typeof Symbol&&t.constructor===Symbol?"symbol":typeof t}let ki;const Ei=(t,e)=>{let i=!1;const n=ui(t,di,(t=>{i=!0,e(t??null)}));return i||e(null),n};var Si,Ci;Si=Symbol.iterator,Ci=function(t,e){if("object"!==$i(t)||null===t)return t;var i=t[Symbol.toPrimitive];if(void 0!==i){var n=i.call(t,e);if("object"!==$i(n))return n;throw new TypeError("@@toPrimitive must return a primitive value.")}return("string"===e?String:Number)(t)}(Si,"string"),ki="symbol"===$i(Ci)?Ci:String(Ci);let Pi=ki;class Ai{get size(){return this._size??=Object.keys(this._states).length,this._size}get(t){return si(this._states,t)}has(t){return Object.prototype.hasOwnProperty.call(this._states,t)}keys(){return Object.keys(this._states).values()}values(){return Object.values(this._states).values()}entries(){return Object.entries(this._states).values()}forEach(t,e){for(const[i,n]of Object.entries(this._states))t.call(e,n,i,this)}[Pi](){return this.entries()}constructor(t){wi(this,"_states",void 0),wi(this,"_size",void 0),this._states=t}}const Oi=(t,{callback:e})=>{const i=ai(e);if(bi(t))return((t,e)=>_i(t,(t=>{let i=!0;const n=n=>{i&&e(t.ready?t.states:null,n)},o=t.subscribe(((t,e)=>n(e)));return n(fi),()=>{i=!1,o()}}),(()=>e(null,fi))))(t,i);let n=null;return ci((e=>Ei(t,e)),(t=>t),(t=>{const e=n&&t?((t,e)=>{let i;return{replace:!1,get changed(){return i??=mi(t,e),i}}})(n,t):fi;n=t,i((t=>t?new Ai(t):null)(t),e)}))},Mi=(t,{filter:e,callback:i})=>{const n=ai(i);let o=!1,r=!1,s=null;return Oi(t,{callback:(t,i)=>{let a=null;if(t){const n=r;r=!1,a=((t,e,i,n)=>{if(!t||!i){const i={};for(const[t,o]of e)n(t,o)&&(i[t]=o);return t&&ri(t,i)?t:i}let o;for(const r of i){const i=e.get(r),s=void 0!==i&&n(r,i)?i:void 0;si(o??t,r)!==s&&(o??={...t},void 0===s?delete o[r]:o[r]=s)}return o??t})(s,t,i.replace||!n?void 0:i.changed.keys(),e),r=!0}o&&a===s||(o=!0,s=a&&{...a},n(a))}})};function zi(t,e,i){return e in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}class Ti{setKey(t){this._isSameKey(t)||(this._key=t,this._connected&&this._subscribe())}connect(){this._connected||(this._connected=!0,this._subscribe())}disconnect(){this._connected=!1,this._generation++,this._unsubscribe?.(),this._unsubscribe=void 0}_subscribe(){this._unsubscribe?.(),this._unsubscribe=void 0;const t=++this._generation,e=this._key;if(void 0===e)return void(void 0===this._value||this._options.keepValueWithoutKey||this._set(void 0));const i=this._options.subscribe(this._host,e,(e=>{t===this._generation&&this._set(e)}));t===this._generation?this._unsubscribe=i:i()}_isSameKey(t){return void 0===t||void 0===this._key?t===this._key:(this._options.sameKey??Object.is)(t,this._key)}_set(t){void 0!==t&&void 0!==this._value&&this._options.sameValue?.(this._value,t)||(this._value=t,this._callback(t))}constructor(t,e,i){zi(this,"_host",void 0),zi(this,"_options",void 0),zi(this,"_callback",void 0),zi(this,"_connected",void 0),zi(this,"_key",void 0),zi(this,"_value",void 0),zi(this,"_unsubscribe",void 0),zi(this,"_generation",void 0),this._host=t,this._options=e,this._callback=i,this._connected=!1,this._generation=0}}function Ii(t,e,i){return e in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}class Di{hostConnected(){this._subscription.setKey(this._options.key()),this._subscription.connect()}hostUpdate(){this._subscription.setKey(this._options.key())}hostDisconnected(){this._subscription.disconnect()}constructor(t,e){Ii(this,"_options",void 0),Ii(this,"_subscription",void 0),this._options=e,this._subscription=new Ti(t,e,e.assign),t.addController(this)}}const Ri=t=>(e,i)=>{const n=(e,i,n)=>{let o;return new Di(e,{...t,key:()=>t.key(e),assign:r=>{const s=o;o=r,n(r),t.afterAssign?.(e,i,r,s)}})};if("object"!=typeof i)e.constructor.addInitializer((t=>{n(t,i,(e=>{t[i]=e}))}));else{const t=i;t.addInitializer((function(){const e=this;n(e,t.name,(i=>t.access.set(e,i)))}))}},ji=t=>Ri({key:e=>((t,e)=>{const i=((t,e)=>{let i=t;for(const t of e){if(null==i)return;i=i[t]}return i})(t,e);return"string"==typeof i?i:void 0})(e,t.entityIdPath),subscribe:(t,e,i)=>((t,{entityId:e,callback:i})=>{const n=ai(i);return bi(t)?ci((i=>xi(t,e,i)),(t=>t),n):ci((e=>Ei(t,e)),(t=>t?si(t,e):null),n)})(t,{entityId:e,callback:i})}),Li=(t={})=>{const e=new WeakMap;return Ri({key:()=>!0,subscribe:(t,i,n)=>Oi(t,{callback:(i,o)=>{e.set(t,o);try{n(i)}finally{e.delete(t)}}}),afterAssign:(i,n,o,r)=>{const s=e.get(i)??fi;(t.shouldUpdate?.(o??null,s)??1)&&i.requestUpdate(n,r,{hasChanged:()=>!0})}})},Ni={light:["mdi:lightbulb","mdi:lightbulb-off"],switch:["mdi:toggle-switch-variant","mdi:toggle-switch-variant-off"],input_boolean:["mdi:check-circle-outline","mdi:close-circle-outline"],fan:["mdi:fan","mdi:fan-off"],cover:["mdi:window-open","mdi:window-closed"],scene:["mdi:palette","mdi:palette"],media_player:["mdi:cast-connected","mdi:cast-off"]},Bi={outlet:["mdi:power-plug","mdi:power-plug-off"]},Fi={awning:["mdi:awning-outline","mdi:storefront-outline"],blind:["mdi:blinds-horizontal","mdi:blinds-horizontal-closed"],curtain:["mdi:curtains","mdi:curtains-closed"],damper:["mdi:circle","mdi:circle-slice-8"],door:["mdi:door-open","mdi:door-closed"],garage:["mdi:garage-open","mdi:garage"],gate:["mdi:gate-open","mdi:gate"],shade:["mdi:roller-shade","mdi:roller-shade-closed"],shutter:["mdi:window-shutter-open","mdi:window-shutter"],window:["mdi:window-open","mdi:window-closed"]},Ui={tv:["mdi:television","mdi:television-off"],speaker:["mdi:speaker","mdi:speaker-off"],receiver:["mdi:audio-video","mdi:audio-video-off"]},Vi=["off","standby","unavailable","unknown"],Hi={locked:"mdi:lock",unlocked:"mdi:lock-open-variant",open:"mdi:lock-open-variant",jammed:"mdi:lock-alert",locking:"mdi:lock-clock",unlocking:"mdi:lock-clock",opening:"mdi:lock-clock"},Wi={"clear-night":"mdi:weather-night",cloudy:"mdi:weather-cloudy",exceptional:"mdi:alert-circle-outline",fog:"mdi:weather-fog",hail:"mdi:weather-hail",lightning:"mdi:weather-lightning","lightning-rainy":"mdi:weather-lightning-rainy",partlycloudy:"mdi:weather-partly-cloudy",pouring:"mdi:weather-pouring",rainy:"mdi:weather-rainy",snowy:"mdi:weather-snowy","snowy-rainy":"mdi:weather-snowy-rainy",sunny:"mdi:weather-sunny",windy:"mdi:weather-windy","windy-variant":"mdi:weather-windy-variant"};function qi(t){return Wi[t??""]??"mdi:weather-cloudy-alert"}function Ki(t,e,i){if(i)return i;const n=e?.attributes.icon;if("string"==typeof n&&n)return n;const o=gt(t);if("lock"===o)return Hi[e?.state??""]??"mdi:lock";if("weather"===o)return qi(e?.state);const r=e?.attributes.device_class,s=r&&({cover:Fi,switch:Bi,media_player:Ui}[o]??{})[r]||Ni[o];return s?function(t,e){return"cover"===t?"open"===e||"opening"===e||"closing"===e:"media_player"===t?!!e&&!Vi.includes(e):"on"===e}(o,e?.state)?s[0]:s[1]:"mdi:bookmark"}
 /**
  * @license
  * Copyright 2018 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */xn.styles=a`
-    :host {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      min-width: 0;
-      /* Room for the handles of the Bearbeitungsmodus, which stick out of the chips. */
-      padding: 10px;
-      margin: -10px;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: none;
-      overscroll-behavior-x: contain;
-      --fade: 48px;
-    }
-
-    :host::-webkit-scrollbar {
-      display: none;
-    }
-
-    :host([fade-start]) {
-      mask-image: linear-gradient(to right, transparent, #000 var(--fade));
-    }
-
-    :host([fade-end]) {
-      mask-image: linear-gradient(to left, transparent, #000 var(--fade));
-    }
-
-    :host([fade-start][fade-end]) {
-      mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-    }
-
-    .chip {
-      position: relative;
-      flex: none;
-    }
-
-    :host([edit-mode]) .chip {
-      animation: wiggle 0.35s infinite alternate ease-in-out;
-    }
-
-    :host([edit-mode]) .chip:nth-child(even) {
-      animation-delay: -0.17s;
-    }
-
-    @keyframes wiggle {
-      from {
-        transform: rotate(-0.6deg);
-      }
-      to {
-        transform: rotate(0.6deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      :host([edit-mode]) .chip {
-        animation: none;
-      }
-    }
-
-    /* In the Bearbeitungsmodus the handles take the taps. */
-    .chip-handles {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    .handle {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      border: 0;
-      border-radius: 999px;
-      background-color: #17161c;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-      cursor: pointer;
-    }
-
-    .handle ha-icon {
-      --mdc-icon-size: 16px;
-      width: 16px;
-      height: 16px;
-      color: #ffffff;
-    }
-
-    .handle:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-
-    .handle--hide {
-      top: -8px;
-      right: -8px;
-    }
-
-    .handle--left {
-      bottom: -8px;
-      left: -8px;
-    }
-
-    .handle--right {
-      bottom: -8px;
-      right: 24px;
-    }
-
-    .weather {
-      max-width: 640px;
-    }
-
-    .entities {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-auto-rows: 160px;
-      width: 100%;
-      gap: 20px;
-    }
-  `,t([ut({attribute:!1})],xn.prototype,"hass",void 0),t([ut({attribute:!1})],xn.prototype,"config",void 0),t([ut({type:Boolean,reflect:!0,attribute:"edit-mode"})],xn.prototype,"editMode",void 0),t([qe({shouldUpdate:(t,e)=>e.replace||[...e.changed.keys()].some((t=>Ri.includes(gt(t))))})],xn.prototype,"_states",void 0),t([pt()],xn.prototype,"_open",void 0),t([vt("hd-modal")],xn.prototype,"_modal",void 0),xn=t([lt("hd-status-chips")],xn);const kn=t=>t??W,En=(t,e,i=customElements)=>{i.get(t)||i.define(t,e)};let Sn;const Cn=()=>{if(Sn)return Sn;if("CustomElementRegistryPolyfill"in globalThis)Sn="polyfill";else try{new CustomElementRegistry,Sn="native"}catch{Sn="none"}return Sn},An=t=>{if(!Array.isArray(t))throw new TypeError("@home-assistant/components: pass the elements to register, e.g. [hacCard]");const e=("none"===Cn()?void 0:new CustomElementRegistry)??customElements,i=t=>{for(const{tagName:n,element:o,dependencies:r}of t)En(n,o,e),i(r??[])};return i(t),e},On=(t,e)=>e===customElements?t:((t,e)=>"polyfill"===Cn()?{...t,registry:e}:{...t,customElementRegistry:e})(t,e),Pn=new WeakMap,Tn=(t,e)=>{let i;const n=()=>(i??=An(e),i);return class extends t{attachShadow(t){const e=super.attachShadow(On(t,n()));return Pn.set(e,n()),e}createRenderRoot(){const t=super.createRenderRoot(),e=n();return e!==customElements&&t instanceof ShadowRoot&&(this.renderOptions.creationScope=((t,e)=>"polyfill"===Cn()?t:{importNode:(t,i)=>document.importNode(t,{selfOnly:!i,customElementRegistry:e})})(t,e)),t}}},Mn=(t,e)=>{let i=e;for(;i;){if(i===t)return!0;i=i.assignedSlot??i.parentNode??i.host??null}return!1},zn=(t=document)=>{let e=t.activeElement;for(;e?.shadowRoot?.activeElement;)e=e.shadowRoot.activeElement;return e},In=(t,e)=>{const i=null===e?null:String(e);"ariaExpanded"in t?t.ariaExpanded=i:null===i?t.removeAttribute("aria-expanded"):t.setAttribute("aria-expanded",i)},Dn=(t,e,i,n)=>(t.addEventListener(e,i,n),()=>t.removeEventListener(e,i,n)),Rn=["top","right","bottom","left"],jn=Math.min,Ln=Math.max,Nn=Math.round,Bn=Math.floor,Fn=t=>({x:t,y:t}),Un={left:"right",right:"left",bottom:"top",top:"bottom"};function Vn(t,e,i){return Ln(t,jn(e,i))}function Hn(t,e){return"function"==typeof t?t(e):t}function Wn(t){return t.split("-")[0]}function qn(t){return t.split("-")[1]}function Kn(t){return"x"===t?"y":"x"}function Yn(t){return"y"===t?"height":"width"}function Xn(t){const e=t[0];return"t"===e||"b"===e?"y":"x"}function Gn(t){return Kn(Xn(t))}function Zn(t){return t.includes("start")?t.replace("start","end"):t.replace("end","start")}function Jn(t,e,i,n){const o=qn(t);let r=function(t,e,i){return"y"===Xn(t)?e!==!!i?["left","right"]:["right","left"]:e?["top","bottom"]:["bottom","top"]}(t,"start"===i,n);return o&&(r=r.map((t=>t+"-"+o)),e&&(r=r.concat(r.map(Zn)))),r}function Qn(t){const e=Wn(t);return Un[e]+t.slice(e.length)}function to(t){const{x:e,y:i,width:n,height:o}=t;return{width:n,height:o,top:i,left:e,right:e+n,bottom:i+o,x:e,y:i}}function eo(t,e,i){let{reference:n,floating:o}=t;const r=Xn(e),s=Gn(e),a=Yn(r),c=Yn(s),l=Wn(e),d=qn(e),h=n[c]/2-o[c]/2;return{[r]:"top"===l||"left"===l?n[r]-o[a]:n[r]+n[a],[s]:n[s]+n[c]/2-o[c]/2+(d?h*("end"===d?1:-1)*(i&&"y"===r?-1:1):0)}}async function io(t,e){var i;void 0===e&&(e={});const{x:n,y:o,platform:r,rects:s,elements:a,strategy:c}=t,{boundary:l="clippingAncestors",rootBoundary:d="viewport",elementContext:h="floating",altBoundary:u=!1,padding:p=0}=Hn(e,t),f=function(t){return"number"!=typeof t?function(t){var e,i,n,o;return{top:null!=(e=t.top)?e:0,right:null!=(i=t.right)?i:0,bottom:null!=(n=t.bottom)?n:0,left:null!=(o=t.left)?o:0}}(t):{top:t,right:t,bottom:t,left:t}}(p),v=a[u?"floating"===h?"reference":"floating":h],g=to(await r.getClippingRect({element:null==(i=await(null==r.isElement?void 0:r.isElement(v)))||i?v:v.contextElement||await(null==r.getDocumentElement?void 0:r.getDocumentElement(a.floating)),boundary:l,rootBoundary:d,strategy:c})),m="floating"===h?{x:n,y:o,width:s.floating.width,height:s.floating.height}:s.reference,y=await(null==r.getOffsetParent?void 0:r.getOffsetParent(a.floating)),b=to(r.convertOffsetParentRelativeRectToViewportRelativeRect?await r.convertOffsetParentRelativeRectToViewportRelativeRect({elements:a,rect:m,offsetParent:y,strategy:c}):m),_=m.width?b.width/m.width:0,x=m.height?b.height/m.height:0,w=await(null==r.isElement?void 0:r.isElement(y))&&await(null==r.getScale?void 0:r.getScale(y))||{x:_||x||1,y:x||_||1};return{top:(g.top-b.top+f.top)/w.y,bottom:(b.bottom-g.bottom+f.bottom)/w.y,left:(g.left-b.left+f.left)/w.x,right:(b.right-g.right+f.right)/w.x}}function no(t){return Rn.some((e=>t[e]>=0))}const oo=new Set(["left","top"]);function ro(){return"undefined"!=typeof window}function so(t){return lo(t)?(t.nodeName||"").toLowerCase():"#document"}function ao(t){var e;return(null==t||null==(e=t.ownerDocument)?void 0:e.defaultView)||window}function co(t){var e;return null==(e=(lo(t)?t.ownerDocument:t.document)||window.document)?void 0:e.documentElement}function lo(t){return!!ro()&&(t instanceof Node||t instanceof ao(t).Node)}function ho(t){return!!ro()&&(t instanceof Element||t instanceof ao(t).Element)}function uo(t){return!!ro()&&(t instanceof HTMLElement||t instanceof ao(t).HTMLElement)}function po(t){return!(!ro()||"undefined"==typeof ShadowRoot)&&(t instanceof ShadowRoot||t instanceof ao(t).ShadowRoot)}function fo(t){const{overflow:e,overflowX:i,overflowY:n,display:o}=Eo(t);return/auto|scroll|overlay|hidden|clip/.test(e+n+i)&&"inline"!==o&&"contents"!==o}function vo(t){return/^(table|td|th)$/.test(so(t))}const go=[":popover-open",":modal"];function mo(t){if("function"!=typeof t.matches)return!1;for(let e=0;e<go.length;)try{if(t.matches(go[e]))return!0;e++}catch(t){go.splice(e,1)}return!1}const yo=/transform|translate|scale|rotate|perspective|filter/,bo=/paint|layout|strict|content/,_o=t=>!!t&&"none"!==t;let xo;function wo(t){const e=ho(t)?Eo(t):t;return _o(e.transform)||_o(e.translate)||_o(e.scale)||_o(e.rotate)||_o(e.perspective)||!$o()&&(_o(e.backdropFilter)||_o(e.filter))||yo.test(e.willChange||"")||bo.test(e.contain||"")}function $o(){return null==xo&&(xo="undefined"!=typeof CSS&&CSS.supports&&CSS.supports("-webkit-backdrop-filter","none")),xo}function ko(t){return/^(html|body|#document)$/.test(so(t))}function Eo(t){return ao(t).getComputedStyle(t)}function So(t){return ho(t)?{scrollLeft:t.scrollLeft,scrollTop:t.scrollTop}:{scrollLeft:t.scrollX,scrollTop:t.scrollY}}function Co(t){if("html"===so(t))return t;const e=t.assignedSlot||t.parentNode||po(t)&&t.host||co(t);return po(e)?e.host:e}function Ao(t){const e=Co(t);return ko(e)?(t.ownerDocument||t).body||co(t):uo(e)&&fo(e)?e:Ao(e)}function Oo(t,e,i){var n;void 0===e&&(e=[]),void 0===i&&(i=!0);const o=Ao(t),r=o===(null==(n=t.ownerDocument)?void 0:n.body)||o===co(t),s=ao(o);if(r){const t=Po(s);return e.concat(s,s.visualViewport||[],o&&fo(o)?o:[],t&&i?Oo(t):[])}return e.concat(o,Oo(o,[],i))}function Po(t){return t.parent&&Object.getPrototypeOf(t.parent)?t.frameElement:null}function To(t){const e=Eo(t);let i=parseFloat(e.width)||0,n=parseFloat(e.height)||0;const o=uo(t),r=o?t.offsetWidth:i,s=o?t.offsetHeight:n,a=Nn(i)!==r||Nn(n)!==s;return a&&(i=r,n=s),{width:i,height:n,$:a}}function Mo(t){return ho(t)?t:t.contextElement}function zo(t){const e=Mo(t);if(!uo(e))return Fn(1);const i=e.getBoundingClientRect(),{width:n,height:o,$:r}=To(e),s=(r?Nn(i.width):i.width)/n,a=(r?Nn(i.height):i.height)/o;return{x:s&&Number.isFinite(s)?s:1,y:a&&Number.isFinite(a)?a:1}}const Io=Fn(0);function Do(t){const e=ao(t);return $o()&&e.visualViewport?{x:e.visualViewport.offsetLeft,y:e.visualViewport.offsetTop}:Io}function Ro(t,e,i,n){void 0===e&&(e=!1),void 0===i&&(i=!1);const o=t.getBoundingClientRect(),r=Mo(t),s=!e||n&&!ho(n)?Fn(1):zo(n||t),a=function(t,e,i){return void 0===e&&(e=!1),!!i&&e&&i===ao(t)}(r,i,n)?Do(r):Fn(0);let c=(o.left+a.x)/s.x,l=(o.top+a.y)/s.y,d=o.width/s.x,h=o.height/s.y;if(r&&n){const t=ao(r),e=ho(n)?ao(n):n;let i=t,o=Po(i);for(;o&&e!==i;){const t=zo(o),e=o.getBoundingClientRect(),n=Eo(o),r=e.left+(o.clientLeft+parseFloat(n.paddingLeft))*t.x,s=e.top+(o.clientTop+parseFloat(n.paddingTop))*t.y;c*=t.x,l*=t.y,d*=t.x,h*=t.y,c+=r,l+=s,i=ao(o),o=Po(i)}}return to({width:d,height:h,x:c,y:l})}function jo(t){return t.currentCSSZoom||1}function Lo(t,e){return void 0===e&&(e=t.getBoundingClientRect()),e.left+t.scrollLeft}function No(t,e){const i=t.getBoundingClientRect();return{x:i.left+e.scrollLeft-Lo(t,i),y:i.top+e.scrollTop}}const Bo=25;function Fo(t,e,i){let n;if("viewport"===e||"layoutViewport"===e)n=function(t,e,i){void 0===i&&(i="viewport");const n="layoutViewport"===i,o=ao(t),r=co(t),s=o.visualViewport;let a=r.clientWidth,c=r.clientHeight,l=0,d=0;if(s){const t=!$o()||"fixed"===e;n?t||(l=-s.offsetLeft,d=-s.offsetTop):(a=s.width,c=s.height,t&&(l=s.offsetLeft,d=s.offsetTop))}const h=r.getBoundingClientRect(),u=Lo(r,h),p="BackCompat"===o.document.compatMode?a-r.clientWidth:r.clientWidth-r.offsetWidth*jo(r);if(u<=0&&p>0&&p/jo(r.ownerDocument.body||r)<=Bo){const t=Eo(r).scrollbarGutter;t&&"auto"!==t&&(a-=p)}return{width:a,height:c,x:l,y:d}}(t,i,e);else if("document"===e)n=function(t){const e=So(t),i=t.ownerDocument.body||t,n=Ln(t.scrollWidth,t.clientWidth,i.scrollWidth,i.clientWidth),o=Ln(t.scrollHeight,t.clientHeight,i.scrollHeight,i.clientHeight);let r=-e.scrollLeft+Lo(t);const s=-e.scrollTop;return"rtl"===Eo(i).direction&&(r+=Ln(t.clientWidth,i.clientWidth)-n),{width:n,height:o,x:r,y:s}}(co(t));else if(ho(e))n=function(t,e){const i=Ro(t,!0,"fixed"===e),n=i.top+t.clientTop,o=i.left+t.clientLeft,r=zo(t);return{width:t.clientWidth*r.x,height:t.clientHeight*r.y,x:o*r.x,y:n*r.y}}(e,i);else{const i=Do(t);n={x:e.x-i.x,y:e.y-i.y,width:e.width,height:e.height}}return to(n)}function Uo(t,e,i,n){const o=uo(e),r=co(e),s="fixed"===i,a=Ro(t,!0,s,e);let c={scrollLeft:0,scrollTop:0},l=0,d=0;if((o||!s)&&(("body"!==so(e)||fo(r))&&(c=So(e)),o)){const t=Ro(e,!0,s,e);l=t.x+e.clientLeft,d=t.y+e.clientTop}o||(l=Lo(r));const h=o||s?Fn(0):No(r,c),u=ho(e)?1:jo(n);return{x:(a.left+c.scrollLeft-l-h.x)/u,y:(a.top+c.scrollTop-d-h.y)/u,width:a.width/u,height:a.height/u}}function Vo(t){return"static"===Eo(t).position}function Ho(t,e){if(!uo(t)||"fixed"===Eo(t).position)return null;if(e)return e(t);let i=t.offsetParent;return co(t)===i&&(i=i.ownerDocument.body),i}function Wo(t,e){const i=ao(t);if(mo(t))return i;if(!uo(t)){let e=Co(t);for(;e&&!ko(e);){if(ho(e)&&!Vo(e))return e;e=Co(e)}return i}let n=Ho(t,e);for(;n&&vo(n)&&Vo(n);)n=Ho(n,e);return n&&ko(n)&&Vo(n)&&!wo(n)?i:n||function(t){let e=Co(t);for(;uo(e)&&!ko(e);){if(wo(e))return e;if(mo(e))return null;e=Co(e)}return null}(t)||i}const qo={convertOffsetParentRelativeRectToViewportRelativeRect:function(t){let{elements:e,rect:i,offsetParent:n,strategy:o}=t;const r="fixed"===o,s=co(n);if(n===s)return i;let a={scrollLeft:0,scrollTop:0},c=Fn(1),l=0,d=0;const h=uo(n);if((h||!r)&&(("body"!==so(n)||fo(s))&&(a=So(n)),h)){const t=Ro(n);c=zo(n),l=t.x+n.clientLeft*c.x,d=t.y+n.clientTop*c.y}const u=h||r?Fn(0):No(s,a);return!ho(n)&&e&&(c=Fn(jo(e.floating))),{width:i.width*c.x,height:i.height*c.y,x:i.x*c.x-a.scrollLeft*(h?c.x:1)+l+u.x,y:i.y*c.y-a.scrollTop*(h?c.y:1)+d+u.y}},getDocumentElement:co,getClippingRect:function(t){let{element:e,boundary:i,rootBoundary:n,strategy:o}=t;const r=[..."clippingAncestors"===i?mo(e)?[]:function(t,e){const i=e.get(t);if(i)return i;let n=Oo(t,[],!1).filter((t=>ho(t)&&!ko(t))),o=null;const r="fixed"===Eo(t).position;let s=r?Co(t):t;for(;ho(s)&&!ko(s);){const t=Eo(s),e=wo(s),i=o?o.position:r?"fixed":"";if(e||"fixed"!==i&&("absolute"!==i||"static"!==t.position)?o=t:n=n.filter((t=>t!==s)),mo(s)){const t=Oo(s,[],!1);n=n.filter((e=>!t.includes(e)));break}s=Co(s)}return e.set(t,n),n}(e,this._c):[].concat(i),n],s=Fo(e,r[0],o);let a=s.top,c=s.right,l=s.bottom,d=s.left;for(let t=1;t<r.length;t++){const i=Fo(e,r[t],o);a=Ln(i.top,a),c=jn(i.right,c),l=jn(i.bottom,l),d=Ln(i.left,d)}return{width:c-d,height:l-a,x:d,y:a}},getOffsetParent:Wo,getElementRects:async function(t){const e=this.getOffsetParent||Wo,i=this.getDimensions,n=await i(t.floating);return{reference:Uo(t.reference,await e(t.floating),t.strategy,t.floating),floating:{x:0,y:0,width:n.width,height:n.height}}},getClientRects:function(t){return t.getClientRects?Array.from(t.getClientRects()):[]},getDimensions:function(t){const{width:e,height:i}=To(t);return{width:e,height:i}},getScale:zo,isElement:ho,isRTL:function(t){return"rtl"===Eo(t).direction}};function Ko(t,e){return t.x===e.x&&t.y===e.y&&t.width===e.width&&t.height===e.height}function Yo(t,e,i,n){void 0===n&&(n={});const{ancestorScroll:o=!0,ancestorResize:r=!0,elementResize:s="function"==typeof ResizeObserver,layoutShift:a="function"==typeof IntersectionObserver,animationFrame:c=!1}=n,l=Mo(t),d=o||r?[...l?Oo(l):[],...e?Oo(e):[]]:[];d.forEach((t=>{o&&t.addEventListener("scroll",i),r&&t.addEventListener("resize",i)}));const h=l&&a?function(t,e,i){let n,o=null;const r=co(t);function s(){var t;clearTimeout(n),null==(t=o)||t.disconnect(),o=null}function a(i,c){void 0===i&&(i=!1),void 0===c&&(c=1),s();const l=t.getBoundingClientRect(),{left:d,top:h,width:u,height:p}=l;if(i||e(),!u||!p)return;const f={rootMargin:-Bn(h)+"px "+-Bn(r.clientWidth-(d+u))+"px "+-Bn(r.clientHeight-(h+p))+"px "+-Bn(d)+"px",threshold:Vn(0,c,1)||1};let v=!0;function g(e){const i=e[0].intersectionRatio;if(!Ko(l,t.getBoundingClientRect()))return a();if(i!==c){if(!v)return a();i?a(!1,i):n=setTimeout((()=>{a(!1,1e-7)}),1e3)}v=!1}try{o=new IntersectionObserver(g,{...f,root:r.ownerDocument})}catch(t){o=new IntersectionObserver(g,f)}o.observe(t)}const c=ao(t),l=()=>a(i);return c.addEventListener("resize",l),a(!0),()=>{c.removeEventListener("resize",l),s()}}(l,i,r):null;let u,p=-1,f=null,v=-1,g=-1,m=!1;s&&(f=new ResizeObserver((t=>{let n=!1,o=!1;t.forEach((t=>{let{target:i,contentRect:r}=t;if(i!==e)return n=!0,void(o=!0);m&&(m=!1,n=!0);const{width:s,height:a}=r;s===v&&a===g||(n=!0),v=s,g=a})),n&&(f&&e&&(f.unobserve(e),cancelAnimationFrame(p),p=requestAnimationFrame((()=>{var t;null==(t=f)||t.observe(e)})),m=o),i())})),l&&!c&&f.observe(l),e&&f.observe(e));let y=null,b=!1;return c&&function e(){const n=Ro(t);y&&!Ko(y,n)&&i();y=n,b||(u=requestAnimationFrame(e))}(),i(),()=>{var t;d.forEach((t=>{o&&t.removeEventListener("scroll",i),r&&t.removeEventListener("resize",i)})),null==h||h(),null==(t=f)||t.disconnect(),f=null,c&&(b=!0,cancelAnimationFrame(u))}}const Xo=function(t){return void 0===t&&(t=0),{name:"offset",options:t,async fn(e){var i,n;const{x:o,y:r,placement:s,middlewareData:a}=e,c=await async function(t,e){const{placement:i,platform:n,elements:o}=t,r=await(null==n.isRTL?void 0:n.isRTL(o.floating)),s=Wn(i),a=qn(i),c="y"===Xn(i),l=oo.has(s)?-1:1,d=r&&c?-1:1,h=Hn(e,t);let u,p,f=0;return"number"==typeof h?u=h:(u=h.mainAxis||0,f=h.crossAxis||0,p=h.alignmentAxis),a&&"number"==typeof p&&(f="end"===a?-1*p:p),c?{x:f*d,y:u*l}:{x:u*l,y:f*d}}(e,t);return s===(null==(i=a.offset)?void 0:i.placement)&&null!=(n=a.arrow)&&n.alignmentOffset?{}:{x:o+c.x,y:r+c.y,data:{...c,placement:s}}}}},Go=function(t){return void 0===t&&(t={}),{name:"shift",options:t,async fn(e){const{x:i,y:n,placement:o,platform:r}=e,{mainAxis:s=!0,crossAxis:a=!1,limiter:c={fn:t=>{let{x:e,y:i}=t;return{x:e,y:i}}},...l}=Hn(t,e),d=await r.detectOverflow(e,l),h=Xn(o),u=Kn(h);let p=e[u],f=e[h];const v=(t,e)=>Vn(e+d["y"===t?"top":"left"],e,e-d["y"===t?"bottom":"right"]);s&&(p=v(u,p)),a&&(f=v(h,f));const g=c.fn({...e,[u]:p,[h]:f});return{...g,data:{x:g.x-i,y:g.y-n,enabled:{[u]:s,[h]:a}}}}}},Zo=function(t){return void 0===t&&(t={}),{name:"flip",options:t,async fn(e){var i,n;const{placement:o,middlewareData:r,rects:s,initialPlacement:a,platform:c,elements:l}=e,{mainAxis:d=!0,crossAxis:h=!0,fallbackPlacements:u,fallbackStrategy:p="bestFit",fallbackAxisSideDirection:f="none",flipAlignment:v=!0,...g}=Hn(t,e);if(null!=(i=r.arrow)&&i.alignmentOffset)return{};const m=Wn(o),y=Xn(a),b=Wn(a)===a,_=await(null==c.isRTL?void 0:c.isRTL(l.floating)),x=u||(b||!v?[Qn(a)]:function(t){const e=Qn(t);return[Zn(t),e,Zn(e)]}(a)),w="none"!==f;!u&&w&&x.push(...Jn(a,v,f,_));const $=[a,...x],k=await c.detectOverflow(e,g),E=[];let S=(null==(n=r.flip)?void 0:n.overflows)||[];if(d&&E.push(k[m]),h){const t=function(t,e,i){void 0===i&&(i=!1);const n=qn(t),o=Gn(t),r=Yn(o);let s="x"===o?n===(i?"end":"start")?"right":"left":"start"===n?"bottom":"top";return e.reference[r]>e.floating[r]&&(s=Qn(s)),[s,Qn(s)]}(o,s,_);E.push(k[t[0]],k[t[1]])}if(S=[...S,{placement:o,overflows:E}],!E.every((t=>t<=0))){var C,A;const t=((null==(C=r.flip)?void 0:C.index)||0)+1,e=$[t];if(e){if(!("alignment"===h&&y!==Xn(e))||S.every((t=>Xn(t.placement)!==y||t.overflows[0]>0)))return{data:{index:t,overflows:S},reset:{placement:e}}}let i=null==(A=S.filter((t=>t.overflows[0]<=0)).sort(((t,e)=>t.overflows[1]-e.overflows[1]))[0])?void 0:A.placement;var O;if(!i)if("bestFit"===p)i=null==(O=S.filter((t=>{const e=Xn(t.placement);return!w||e===y||"y"===e})).map((t=>[t.placement,t.overflows.reduce(((t,e)=>t+(e>0?e:0)),0)])).sort(((t,e)=>t[1]-e[1]))[0])?void 0:O[0];else"initialPlacement"===p&&(i=a);if(o!==i)return{reset:{placement:i}}}return{}}}},Jo=function(t){return void 0===t&&(t={}),{name:"size",options:t,async fn(e){const{placement:i,rects:n,platform:o,elements:r}=e,{apply:s=(()=>{}),...a}=Hn(t,e),c=await o.detectOverflow(e,a),l=Wn(i),d=qn(i),h="y"===Xn(i),{width:u,height:p}=n.floating;let f,v;h?(f=l,v=d===(await(null==o.isRTL?void 0:o.isRTL(r.floating))?"start":"end")?"left":"right"):(v=l,f="end"===d?"top":"bottom");const g=p-c.top-c.bottom,m=u-c.left-c.right,y=jn(p-c[f],g),b=jn(u-c[v],m),_=e.middlewareData.shift,x=!_;let w=y,$=b;null!=_&&_.enabled.x&&($=m),null!=_&&_.enabled.y&&(w=g),x&&!d&&(h?$=u-2*Ln(c.left,c.right):w=p-2*Ln(c.top,c.bottom)),await s({...e,availableWidth:$,availableHeight:w});const k=await o.getDimensions(r.floating);return u!==k.width||p!==k.height?{reset:{rects:!0}}:{}}}},Qo=function(t){return void 0===t&&(t={}),{name:"hide",options:t,async fn(e){const{rects:i,platform:n}=e,{strategy:o="referenceHidden",...r}=Hn(t,e),s="escaped"===o,a=function(t,e){return{top:t.top-e.height,right:t.right-e.width,bottom:t.bottom-e.height,left:t.left-e.width}}(await n.detectOverflow(e,{...r,...s?{altBoundary:!0}:{elementContext:"reference"}}),s?i.floating:i.reference);return{data:{[o+"Offsets"]:a,[o]:no(a)}}}}},tr=function(t){return void 0===t&&(t={}),{options:t,fn(e){const{placement:i,rects:n,middlewareData:o}=e,{offset:r=0,mainAxis:s=!0,crossAxis:a=!0}=Hn(t,e),c=Xn(i),l=Kn(c);let d=e[l],h=e[c];const u=Hn(r,e),{mainAxis:p=0,crossAxis:f=0}="number"==typeof u?{mainAxis:u}:u;if(s){const t="y"===l?"height":"width",e=n.reference[l]-n.floating[t]+p,i=n.reference[l]+n.reference[t]-p;d<e?d=e:d>i&&(d=i)}if(a){var v;const t="y"===l?"width":"height",e=oo.has(Wn(i)),r=(null==(v=o.offset)?void 0:v[c])||0,s=n.reference[c]-n.floating[t]+(e?r:f),a=n.reference[c]+n.reference[t]+(e?-f:r);h<s?h=s:h>a&&(h=a)}return{[l]:d,[c]:h}}}},er=(t,e,i)=>{const n=new Map,o=null!=i?i:{},r={...qo,...o.platform,_c:n};return(async(t,e,i)=>{const{placement:n="bottom",strategy:o="absolute",middleware:r=[],platform:s}=i,a=s.detectOverflow?s:{...s,detectOverflow:io},c=await(null==s.isRTL?void 0:s.isRTL(e));let l=await s.getElementRects({reference:t,floating:e,strategy:o}),{x:d,y:h}=eo(l,n,c),u=n,p=0;const f={};for(let i=0;i<r.length;i++){const v=r[i];if(!v)continue;const{name:g,fn:m}=v,{x:y,y:b,data:_,reset:x}=await m({x:d,y:h,initialPlacement:n,placement:u,strategy:o,middlewareData:f,rects:l,platform:a,elements:{reference:t,floating:e}});d=null!=y?y:d,h=null!=b?b:h,f[g]={...f[g],..._},x&&p<50&&(p++,"object"==typeof x&&(x.placement&&(u=x.placement),x.rects&&(l=!0===x.rects?await s.getElementRects({reference:t,floating:e,strategy:o}):x.rects),({x:d,y:h}=eo(l,u,c))),i=-1)}return{x:d,y:h,placement:u,strategy:o,middlewareData:f}})(t,e,{...o,platform:r})};function ir(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}const nr="u">typeof HTMLElement&&Object.prototype.hasOwnProperty.call(HTMLElement.prototype,"popover"),or="u"<typeof window?{}:window,rr=Symbol.for("hac-open-popups");or[rr]??=[];const sr=or[rr],ar=["top","right","bottom","left"];class cr extends at{show(){this.open=!0}hide(){this.open=!1}connectedCallback(){super.connectedCallback();const t=this.getRootNode();this._detachRoot=[Dn(t,"click",this._refreshAnchor,!0),Dn(t,"pointerover",this._refreshAnchor,!0),Dn(t,"focusin",this._refreshAnchor,!0),Dn(this,"pointerdown",this._markInsidePress,!0)],this.hasUpdated&&this._resolveAnchor()}disconnectedCallback(){super.disconnectedCallback(),this._detachRoot.forEach((t=>t())),this._detachRoot=[],this._setAnchor(null),this._teardownOpen()}updated(t){super.updated(t),(t.has("for")||this.for&&!this.anchor?.isConnected)&&this._resolveAnchor(),t.has("disabled")&&this.disabled&&this.open&&(this.open=!1),t.has("open")&&this._syncOpen(),this._shown&&(t.has("placement")||t.has("distance")||t.has("skidding"))&&this._reposition()}anchorChanged(t,e){}close(t){this.open&&(this._hideReason=t,this.open=!1)}handleEscape(){this.close("escape-key")}renderBody(){return V`<slot></slot>`}render(){return V`<div
+ */const Yi=t=>t??W,Xi=(t,e,i=customElements)=>{i.get(t)||i.define(t,e)};let Gi;const Ji=()=>{if(Gi)return Gi;if("CustomElementRegistryPolyfill"in globalThis)Gi="polyfill";else try{new CustomElementRegistry,Gi="native"}catch{Gi="none"}return Gi},Zi=t=>{if(!Array.isArray(t))throw new TypeError("@home-assistant/components: pass the elements to register, e.g. [hacCard]");const e=("none"===Ji()?void 0:new CustomElementRegistry)??customElements,i=t=>{for(const{tagName:n,element:o,dependencies:r}of t)Xi(n,o,e),i(r??[])};return i(t),e},Qi=(t,e)=>e===customElements?t:((t,e)=>"polyfill"===Ji()?{...t,registry:e}:{...t,customElementRegistry:e})(t,e),tn=new WeakMap,en=(t,e)=>{let i;const n=()=>(i??=Zi(e),i);return class extends t{attachShadow(t){const e=super.attachShadow(Qi(t,n()));return tn.set(e,n()),e}createRenderRoot(){const t=super.createRenderRoot(),e=n();return e!==customElements&&t instanceof ShadowRoot&&(this.renderOptions.creationScope=((t,e)=>"polyfill"===Ji()?t:{importNode:(t,i)=>document.importNode(t,{selfOnly:!i,customElementRegistry:e})})(t,e)),t}}},nn=(t,e)=>{let i=e;for(;i;){if(i===t)return!0;i=i.assignedSlot??i.parentNode??i.host??null}return!1},on=(t=document)=>{let e=t.activeElement;for(;e?.shadowRoot?.activeElement;)e=e.shadowRoot.activeElement;return e},rn=(t,e)=>{const i=null===e?null:String(e);"ariaExpanded"in t?t.ariaExpanded=i:null===i?t.removeAttribute("aria-expanded"):t.setAttribute("aria-expanded",i)},sn=(t,e,i,n)=>(t.addEventListener(e,i,n),()=>t.removeEventListener(e,i,n)),an=["top","right","bottom","left"],cn=Math.min,ln=Math.max,dn=Math.round,hn=Math.floor,pn=t=>({x:t,y:t}),un={left:"right",right:"left",bottom:"top",top:"bottom"};function fn(t,e,i){return ln(t,cn(e,i))}function vn(t,e){return"function"==typeof t?t(e):t}function gn(t){return t.split("-")[0]}function mn(t){return t.split("-")[1]}function yn(t){return"x"===t?"y":"x"}function bn(t){return"y"===t?"height":"width"}function _n(t){const e=t[0];return"t"===e||"b"===e?"y":"x"}function xn(t){return yn(_n(t))}function wn(t){return t.includes("start")?t.replace("start","end"):t.replace("end","start")}function $n(t,e,i,n){const o=mn(t);let r=function(t,e,i){return"y"===_n(t)?e!==!!i?["left","right"]:["right","left"]:e?["top","bottom"]:["bottom","top"]}(t,"start"===i,n);return o&&(r=r.map((t=>t+"-"+o)),e&&(r=r.concat(r.map(wn)))),r}function kn(t){const e=gn(t);return un[e]+t.slice(e.length)}function En(t){const{x:e,y:i,width:n,height:o}=t;return{width:n,height:o,top:i,left:e,right:e+n,bottom:i+o,x:e,y:i}}function Sn(t,e,i){let{reference:n,floating:o}=t;const r=_n(e),s=xn(e),a=bn(r),c=bn(s),l=gn(e),d=mn(e),h=n[c]/2-o[c]/2;return{[r]:"top"===l||"left"===l?n[r]-o[a]:n[r]+n[a],[s]:n[s]+n[c]/2-o[c]/2+(d?h*("end"===d?1:-1)*(i&&"y"===r?-1:1):0)}}async function Cn(t,e){var i;void 0===e&&(e={});const{x:n,y:o,platform:r,rects:s,elements:a,strategy:c}=t,{boundary:l="clippingAncestors",rootBoundary:d="viewport",elementContext:h="floating",altBoundary:p=!1,padding:u=0}=vn(e,t),f=function(t){return"number"!=typeof t?function(t){var e,i,n,o;return{top:null!=(e=t.top)?e:0,right:null!=(i=t.right)?i:0,bottom:null!=(n=t.bottom)?n:0,left:null!=(o=t.left)?o:0}}(t):{top:t,right:t,bottom:t,left:t}}(u),v=a[p?"floating"===h?"reference":"floating":h],g=En(await r.getClippingRect({element:null==(i=await(null==r.isElement?void 0:r.isElement(v)))||i?v:v.contextElement||await(null==r.getDocumentElement?void 0:r.getDocumentElement(a.floating)),boundary:l,rootBoundary:d,strategy:c})),m="floating"===h?{x:n,y:o,width:s.floating.width,height:s.floating.height}:s.reference,y=await(null==r.getOffsetParent?void 0:r.getOffsetParent(a.floating)),b=En(r.convertOffsetParentRelativeRectToViewportRelativeRect?await r.convertOffsetParentRelativeRectToViewportRelativeRect({elements:a,rect:m,offsetParent:y,strategy:c}):m),_=m.width?b.width/m.width:0,x=m.height?b.height/m.height:0,w=await(null==r.isElement?void 0:r.isElement(y))&&await(null==r.getScale?void 0:r.getScale(y))||{x:_||x||1,y:x||_||1};return{top:(g.top-b.top+f.top)/w.y,bottom:(b.bottom-g.bottom+f.bottom)/w.y,left:(g.left-b.left+f.left)/w.x,right:(b.right-g.right+f.right)/w.x}}function Pn(t){return an.some((e=>t[e]>=0))}const An=new Set(["left","top"]);function On(){return"undefined"!=typeof window}function Mn(t){return In(t)?(t.nodeName||"").toLowerCase():"#document"}function zn(t){var e;return(null==t||null==(e=t.ownerDocument)?void 0:e.defaultView)||window}function Tn(t){var e;return null==(e=(In(t)?t.ownerDocument:t.document)||window.document)?void 0:e.documentElement}function In(t){return!!On()&&(t instanceof Node||t instanceof zn(t).Node)}function Dn(t){return!!On()&&(t instanceof Element||t instanceof zn(t).Element)}function Rn(t){return!!On()&&(t instanceof HTMLElement||t instanceof zn(t).HTMLElement)}function jn(t){return!(!On()||"undefined"==typeof ShadowRoot)&&(t instanceof ShadowRoot||t instanceof zn(t).ShadowRoot)}function Ln(t){const{overflow:e,overflowX:i,overflowY:n,display:o}=Xn(t);return/auto|scroll|overlay|hidden|clip/.test(e+n+i)&&"inline"!==o&&"contents"!==o}function Nn(t){return/^(table|td|th)$/.test(Mn(t))}const Bn=[":popover-open",":modal"];function Fn(t){if("function"!=typeof t.matches)return!1;for(let e=0;e<Bn.length;)try{if(t.matches(Bn[e]))return!0;e++}catch(t){Bn.splice(e,1)}return!1}const Un=/transform|translate|scale|rotate|perspective|filter/,Vn=/paint|layout|strict|content/,Hn=t=>!!t&&"none"!==t;let Wn;function qn(t){const e=Dn(t)?Xn(t):t;return Hn(e.transform)||Hn(e.translate)||Hn(e.scale)||Hn(e.rotate)||Hn(e.perspective)||!Kn()&&(Hn(e.backdropFilter)||Hn(e.filter))||Un.test(e.willChange||"")||Vn.test(e.contain||"")}function Kn(){return null==Wn&&(Wn="undefined"!=typeof CSS&&CSS.supports&&CSS.supports("-webkit-backdrop-filter","none")),Wn}function Yn(t){return/^(html|body|#document)$/.test(Mn(t))}function Xn(t){return zn(t).getComputedStyle(t)}function Gn(t){return Dn(t)?{scrollLeft:t.scrollLeft,scrollTop:t.scrollTop}:{scrollLeft:t.scrollX,scrollTop:t.scrollY}}function Jn(t){if("html"===Mn(t))return t;const e=t.assignedSlot||t.parentNode||jn(t)&&t.host||Tn(t);return jn(e)?e.host:e}function Zn(t){const e=Jn(t);return Yn(e)?(t.ownerDocument||t).body||Tn(t):Rn(e)&&Ln(e)?e:Zn(e)}function Qn(t,e,i){var n;void 0===e&&(e=[]),void 0===i&&(i=!0);const o=Zn(t),r=o===(null==(n=t.ownerDocument)?void 0:n.body)||o===Tn(t),s=zn(o);if(r){const t=to(s);return e.concat(s,s.visualViewport||[],o&&Ln(o)?o:[],t&&i?Qn(t):[])}return e.concat(o,Qn(o,[],i))}function to(t){return t.parent&&Object.getPrototypeOf(t.parent)?t.frameElement:null}function eo(t){const e=Xn(t);let i=parseFloat(e.width)||0,n=parseFloat(e.height)||0;const o=Rn(t),r=o?t.offsetWidth:i,s=o?t.offsetHeight:n,a=dn(i)!==r||dn(n)!==s;return a&&(i=r,n=s),{width:i,height:n,$:a}}function io(t){return Dn(t)?t:t.contextElement}function no(t){const e=io(t);if(!Rn(e))return pn(1);const i=e.getBoundingClientRect(),{width:n,height:o,$:r}=eo(e),s=(r?dn(i.width):i.width)/n,a=(r?dn(i.height):i.height)/o;return{x:s&&Number.isFinite(s)?s:1,y:a&&Number.isFinite(a)?a:1}}const oo=pn(0);function ro(t){const e=zn(t);return Kn()&&e.visualViewport?{x:e.visualViewport.offsetLeft,y:e.visualViewport.offsetTop}:oo}function so(t,e,i,n){void 0===e&&(e=!1),void 0===i&&(i=!1);const o=t.getBoundingClientRect(),r=io(t),s=!e||n&&!Dn(n)?pn(1):no(n||t),a=function(t,e,i){return void 0===e&&(e=!1),!!i&&e&&i===zn(t)}(r,i,n)?ro(r):pn(0);let c=(o.left+a.x)/s.x,l=(o.top+a.y)/s.y,d=o.width/s.x,h=o.height/s.y;if(r&&n){const t=zn(r),e=Dn(n)?zn(n):n;let i=t,o=to(i);for(;o&&e!==i;){const t=no(o),e=o.getBoundingClientRect(),n=Xn(o),r=e.left+(o.clientLeft+parseFloat(n.paddingLeft))*t.x,s=e.top+(o.clientTop+parseFloat(n.paddingTop))*t.y;c*=t.x,l*=t.y,d*=t.x,h*=t.y,c+=r,l+=s,i=zn(o),o=to(i)}}return En({width:d,height:h,x:c,y:l})}function ao(t){return t.currentCSSZoom||1}function co(t,e){return void 0===e&&(e=t.getBoundingClientRect()),e.left+t.scrollLeft}function lo(t,e){const i=t.getBoundingClientRect();return{x:i.left+e.scrollLeft-co(t,i),y:i.top+e.scrollTop}}const ho=25;function po(t,e,i){let n;if("viewport"===e||"layoutViewport"===e)n=function(t,e,i){void 0===i&&(i="viewport");const n="layoutViewport"===i,o=zn(t),r=Tn(t),s=o.visualViewport;let a=r.clientWidth,c=r.clientHeight,l=0,d=0;if(s){const t=!Kn()||"fixed"===e;n?t||(l=-s.offsetLeft,d=-s.offsetTop):(a=s.width,c=s.height,t&&(l=s.offsetLeft,d=s.offsetTop))}const h=r.getBoundingClientRect(),p=co(r,h),u="BackCompat"===o.document.compatMode?a-r.clientWidth:r.clientWidth-r.offsetWidth*ao(r);if(p<=0&&u>0&&u/ao(r.ownerDocument.body||r)<=ho){const t=Xn(r).scrollbarGutter;t&&"auto"!==t&&(a-=u)}return{width:a,height:c,x:l,y:d}}(t,i,e);else if("document"===e)n=function(t){const e=Gn(t),i=t.ownerDocument.body||t,n=ln(t.scrollWidth,t.clientWidth,i.scrollWidth,i.clientWidth),o=ln(t.scrollHeight,t.clientHeight,i.scrollHeight,i.clientHeight);let r=-e.scrollLeft+co(t);const s=-e.scrollTop;return"rtl"===Xn(i).direction&&(r+=ln(t.clientWidth,i.clientWidth)-n),{width:n,height:o,x:r,y:s}}(Tn(t));else if(Dn(e))n=function(t,e){const i=so(t,!0,"fixed"===e),n=i.top+t.clientTop,o=i.left+t.clientLeft,r=no(t);return{width:t.clientWidth*r.x,height:t.clientHeight*r.y,x:o*r.x,y:n*r.y}}(e,i);else{const i=ro(t);n={x:e.x-i.x,y:e.y-i.y,width:e.width,height:e.height}}return En(n)}function uo(t,e,i,n){const o=Rn(e),r=Tn(e),s="fixed"===i,a=so(t,!0,s,e);let c={scrollLeft:0,scrollTop:0},l=0,d=0;if((o||!s)&&(("body"!==Mn(e)||Ln(r))&&(c=Gn(e)),o)){const t=so(e,!0,s,e);l=t.x+e.clientLeft,d=t.y+e.clientTop}o||(l=co(r));const h=o||s?pn(0):lo(r,c),p=Dn(e)?1:ao(n);return{x:(a.left+c.scrollLeft-l-h.x)/p,y:(a.top+c.scrollTop-d-h.y)/p,width:a.width/p,height:a.height/p}}function fo(t){return"static"===Xn(t).position}function vo(t,e){if(!Rn(t)||"fixed"===Xn(t).position)return null;if(e)return e(t);let i=t.offsetParent;return Tn(t)===i&&(i=i.ownerDocument.body),i}function go(t,e){const i=zn(t);if(Fn(t))return i;if(!Rn(t)){let e=Jn(t);for(;e&&!Yn(e);){if(Dn(e)&&!fo(e))return e;e=Jn(e)}return i}let n=vo(t,e);for(;n&&Nn(n)&&fo(n);)n=vo(n,e);return n&&Yn(n)&&fo(n)&&!qn(n)?i:n||function(t){let e=Jn(t);for(;Rn(e)&&!Yn(e);){if(qn(e))return e;if(Fn(e))return null;e=Jn(e)}return null}(t)||i}const mo={convertOffsetParentRelativeRectToViewportRelativeRect:function(t){let{elements:e,rect:i,offsetParent:n,strategy:o}=t;const r="fixed"===o,s=Tn(n);if(n===s)return i;let a={scrollLeft:0,scrollTop:0},c=pn(1),l=0,d=0;const h=Rn(n);if((h||!r)&&(("body"!==Mn(n)||Ln(s))&&(a=Gn(n)),h)){const t=so(n);c=no(n),l=t.x+n.clientLeft*c.x,d=t.y+n.clientTop*c.y}const p=h||r?pn(0):lo(s,a);return!Dn(n)&&e&&(c=pn(ao(e.floating))),{width:i.width*c.x,height:i.height*c.y,x:i.x*c.x-a.scrollLeft*(h?c.x:1)+l+p.x,y:i.y*c.y-a.scrollTop*(h?c.y:1)+d+p.y}},getDocumentElement:Tn,getClippingRect:function(t){let{element:e,boundary:i,rootBoundary:n,strategy:o}=t;const r=[..."clippingAncestors"===i?Fn(e)?[]:function(t,e){const i=e.get(t);if(i)return i;let n=Qn(t,[],!1).filter((t=>Dn(t)&&!Yn(t))),o=null;const r="fixed"===Xn(t).position;let s=r?Jn(t):t;for(;Dn(s)&&!Yn(s);){const t=Xn(s),e=qn(s),i=o?o.position:r?"fixed":"";if(e||"fixed"!==i&&("absolute"!==i||"static"!==t.position)?o=t:n=n.filter((t=>t!==s)),Fn(s)){const t=Qn(s,[],!1);n=n.filter((e=>!t.includes(e)));break}s=Jn(s)}return e.set(t,n),n}(e,this._c):[].concat(i),n],s=po(e,r[0],o);let a=s.top,c=s.right,l=s.bottom,d=s.left;for(let t=1;t<r.length;t++){const i=po(e,r[t],o);a=ln(i.top,a),c=cn(i.right,c),l=cn(i.bottom,l),d=ln(i.left,d)}return{width:c-d,height:l-a,x:d,y:a}},getOffsetParent:go,getElementRects:async function(t){const e=this.getOffsetParent||go,i=this.getDimensions,n=await i(t.floating);return{reference:uo(t.reference,await e(t.floating),t.strategy,t.floating),floating:{x:0,y:0,width:n.width,height:n.height}}},getClientRects:function(t){return t.getClientRects?Array.from(t.getClientRects()):[]},getDimensions:function(t){const{width:e,height:i}=eo(t);return{width:e,height:i}},getScale:no,isElement:Dn,isRTL:function(t){return"rtl"===Xn(t).direction}};function yo(t,e){return t.x===e.x&&t.y===e.y&&t.width===e.width&&t.height===e.height}function bo(t,e,i,n){void 0===n&&(n={});const{ancestorScroll:o=!0,ancestorResize:r=!0,elementResize:s="function"==typeof ResizeObserver,layoutShift:a="function"==typeof IntersectionObserver,animationFrame:c=!1}=n,l=io(t),d=o||r?[...l?Qn(l):[],...e?Qn(e):[]]:[];d.forEach((t=>{o&&t.addEventListener("scroll",i),r&&t.addEventListener("resize",i)}));const h=l&&a?function(t,e,i){let n,o=null;const r=Tn(t);function s(){var t;clearTimeout(n),null==(t=o)||t.disconnect(),o=null}function a(i,c){void 0===i&&(i=!1),void 0===c&&(c=1),s();const l=t.getBoundingClientRect(),{left:d,top:h,width:p,height:u}=l;if(i||e(),!p||!u)return;const f={rootMargin:-hn(h)+"px "+-hn(r.clientWidth-(d+p))+"px "+-hn(r.clientHeight-(h+u))+"px "+-hn(d)+"px",threshold:fn(0,c,1)||1};let v=!0;function g(e){const i=e[0].intersectionRatio;if(!yo(l,t.getBoundingClientRect()))return a();if(i!==c){if(!v)return a();i?a(!1,i):n=setTimeout((()=>{a(!1,1e-7)}),1e3)}v=!1}try{o=new IntersectionObserver(g,{...f,root:r.ownerDocument})}catch(t){o=new IntersectionObserver(g,f)}o.observe(t)}const c=zn(t),l=()=>a(i);return c.addEventListener("resize",l),a(!0),()=>{c.removeEventListener("resize",l),s()}}(l,i,r):null;let p,u=-1,f=null,v=-1,g=-1,m=!1;s&&(f=new ResizeObserver((t=>{let n=!1,o=!1;t.forEach((t=>{let{target:i,contentRect:r}=t;if(i!==e)return n=!0,void(o=!0);m&&(m=!1,n=!0);const{width:s,height:a}=r;s===v&&a===g||(n=!0),v=s,g=a})),n&&(f&&e&&(f.unobserve(e),cancelAnimationFrame(u),u=requestAnimationFrame((()=>{var t;null==(t=f)||t.observe(e)})),m=o),i())})),l&&!c&&f.observe(l),e&&f.observe(e));let y=null,b=!1;return c&&function e(){const n=so(t);y&&!yo(y,n)&&i();y=n,b||(p=requestAnimationFrame(e))}(),i(),()=>{var t;d.forEach((t=>{o&&t.removeEventListener("scroll",i),r&&t.removeEventListener("resize",i)})),null==h||h(),null==(t=f)||t.disconnect(),f=null,c&&(b=!0,cancelAnimationFrame(p))}}const _o=function(t){return void 0===t&&(t=0),{name:"offset",options:t,async fn(e){var i,n;const{x:o,y:r,placement:s,middlewareData:a}=e,c=await async function(t,e){const{placement:i,platform:n,elements:o}=t,r=await(null==n.isRTL?void 0:n.isRTL(o.floating)),s=gn(i),a=mn(i),c="y"===_n(i),l=An.has(s)?-1:1,d=r&&c?-1:1,h=vn(e,t);let p,u,f=0;return"number"==typeof h?p=h:(p=h.mainAxis||0,f=h.crossAxis||0,u=h.alignmentAxis),a&&"number"==typeof u&&(f="end"===a?-1*u:u),c?{x:f*d,y:p*l}:{x:p*l,y:f*d}}(e,t);return s===(null==(i=a.offset)?void 0:i.placement)&&null!=(n=a.arrow)&&n.alignmentOffset?{}:{x:o+c.x,y:r+c.y,data:{...c,placement:s}}}}},xo=function(t){return void 0===t&&(t={}),{name:"shift",options:t,async fn(e){const{x:i,y:n,placement:o,platform:r}=e,{mainAxis:s=!0,crossAxis:a=!1,limiter:c={fn:t=>{let{x:e,y:i}=t;return{x:e,y:i}}},...l}=vn(t,e),d=await r.detectOverflow(e,l),h=_n(o),p=yn(h);let u=e[p],f=e[h];const v=(t,e)=>fn(e+d["y"===t?"top":"left"],e,e-d["y"===t?"bottom":"right"]);s&&(u=v(p,u)),a&&(f=v(h,f));const g=c.fn({...e,[p]:u,[h]:f});return{...g,data:{x:g.x-i,y:g.y-n,enabled:{[p]:s,[h]:a}}}}}},wo=function(t){return void 0===t&&(t={}),{name:"flip",options:t,async fn(e){var i,n;const{placement:o,middlewareData:r,rects:s,initialPlacement:a,platform:c,elements:l}=e,{mainAxis:d=!0,crossAxis:h=!0,fallbackPlacements:p,fallbackStrategy:u="bestFit",fallbackAxisSideDirection:f="none",flipAlignment:v=!0,...g}=vn(t,e);if(null!=(i=r.arrow)&&i.alignmentOffset)return{};const m=gn(o),y=_n(a),b=gn(a)===a,_=await(null==c.isRTL?void 0:c.isRTL(l.floating)),x=p||(b||!v?[kn(a)]:function(t){const e=kn(t);return[wn(t),e,wn(e)]}(a)),w="none"!==f;!p&&w&&x.push(...$n(a,v,f,_));const $=[a,...x],k=await c.detectOverflow(e,g),E=[];let S=(null==(n=r.flip)?void 0:n.overflows)||[];if(d&&E.push(k[m]),h){const t=function(t,e,i){void 0===i&&(i=!1);const n=mn(t),o=xn(t),r=bn(o);let s="x"===o?n===(i?"end":"start")?"right":"left":"start"===n?"bottom":"top";return e.reference[r]>e.floating[r]&&(s=kn(s)),[s,kn(s)]}(o,s,_);E.push(k[t[0]],k[t[1]])}if(S=[...S,{placement:o,overflows:E}],!E.every((t=>t<=0))){var C,P;const t=((null==(C=r.flip)?void 0:C.index)||0)+1,e=$[t];if(e){if(!("alignment"===h&&y!==_n(e))||S.every((t=>_n(t.placement)!==y||t.overflows[0]>0)))return{data:{index:t,overflows:S},reset:{placement:e}}}let i=null==(P=S.filter((t=>t.overflows[0]<=0)).sort(((t,e)=>t.overflows[1]-e.overflows[1]))[0])?void 0:P.placement;var A;if(!i)if("bestFit"===u)i=null==(A=S.filter((t=>{const e=_n(t.placement);return!w||e===y||"y"===e})).map((t=>[t.placement,t.overflows.reduce(((t,e)=>t+(e>0?e:0)),0)])).sort(((t,e)=>t[1]-e[1]))[0])?void 0:A[0];else"initialPlacement"===u&&(i=a);if(o!==i)return{reset:{placement:i}}}return{}}}},$o=function(t){return void 0===t&&(t={}),{name:"size",options:t,async fn(e){const{placement:i,rects:n,platform:o,elements:r}=e,{apply:s=(()=>{}),...a}=vn(t,e),c=await o.detectOverflow(e,a),l=gn(i),d=mn(i),h="y"===_n(i),{width:p,height:u}=n.floating;let f,v;h?(f=l,v=d===(await(null==o.isRTL?void 0:o.isRTL(r.floating))?"start":"end")?"left":"right"):(v=l,f="end"===d?"top":"bottom");const g=u-c.top-c.bottom,m=p-c.left-c.right,y=cn(u-c[f],g),b=cn(p-c[v],m),_=e.middlewareData.shift,x=!_;let w=y,$=b;null!=_&&_.enabled.x&&($=m),null!=_&&_.enabled.y&&(w=g),x&&!d&&(h?$=p-2*ln(c.left,c.right):w=u-2*ln(c.top,c.bottom)),await s({...e,availableWidth:$,availableHeight:w});const k=await o.getDimensions(r.floating);return p!==k.width||u!==k.height?{reset:{rects:!0}}:{}}}},ko=function(t){return void 0===t&&(t={}),{name:"hide",options:t,async fn(e){const{rects:i,platform:n}=e,{strategy:o="referenceHidden",...r}=vn(t,e),s="escaped"===o,a=function(t,e){return{top:t.top-e.height,right:t.right-e.width,bottom:t.bottom-e.height,left:t.left-e.width}}(await n.detectOverflow(e,{...r,...s?{altBoundary:!0}:{elementContext:"reference"}}),s?i.floating:i.reference);return{data:{[o+"Offsets"]:a,[o]:Pn(a)}}}}},Eo=function(t){return void 0===t&&(t={}),{options:t,fn(e){const{placement:i,rects:n,middlewareData:o}=e,{offset:r=0,mainAxis:s=!0,crossAxis:a=!0}=vn(t,e),c=_n(i),l=yn(c);let d=e[l],h=e[c];const p=vn(r,e),{mainAxis:u=0,crossAxis:f=0}="number"==typeof p?{mainAxis:p}:p;if(s){const t="y"===l?"height":"width",e=n.reference[l]-n.floating[t]+u,i=n.reference[l]+n.reference[t]-u;d<e?d=e:d>i&&(d=i)}if(a){var v;const t="y"===l?"width":"height",e=An.has(gn(i)),r=(null==(v=o.offset)?void 0:v[c])||0,s=n.reference[c]-n.floating[t]+(e?r:f),a=n.reference[c]+n.reference[t]+(e?-f:r);h<s?h=s:h>a&&(h=a)}return{[l]:d,[c]:h}}}},So=(t,e,i)=>{const n=new Map,o=null!=i?i:{},r={...mo,...o.platform,_c:n};return(async(t,e,i)=>{const{placement:n="bottom",strategy:o="absolute",middleware:r=[],platform:s}=i,a=s.detectOverflow?s:{...s,detectOverflow:Cn},c=await(null==s.isRTL?void 0:s.isRTL(e));let l=await s.getElementRects({reference:t,floating:e,strategy:o}),{x:d,y:h}=Sn(l,n,c),p=n,u=0;const f={};for(let i=0;i<r.length;i++){const v=r[i];if(!v)continue;const{name:g,fn:m}=v,{x:y,y:b,data:_,reset:x}=await m({x:d,y:h,initialPlacement:n,placement:p,strategy:o,middlewareData:f,rects:l,platform:a,elements:{reference:t,floating:e}});d=null!=y?y:d,h=null!=b?b:h,f[g]={...f[g],..._},x&&u<50&&(u++,"object"==typeof x&&(x.placement&&(p=x.placement),x.rects&&(l=!0===x.rects?await s.getElementRects({reference:t,floating:e,strategy:o}):x.rects),({x:d,y:h}=Sn(l,p,c))),i=-1)}return{x:d,y:h,placement:p,strategy:o,middlewareData:f}})(t,e,{...o,platform:r})};function Co(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}const Po="u">typeof HTMLElement&&Object.prototype.hasOwnProperty.call(HTMLElement.prototype,"popover"),Ao="u"<typeof window?{}:window,Oo=Symbol.for("hac-open-popups");Ao[Oo]??=[];const Mo=Ao[Oo],zo=["top","right","bottom","left"];class To extends at{show(){this.open=!0}hide(){this.open=!1}connectedCallback(){super.connectedCallback();const t=this.getRootNode();this._detachRoot=[sn(t,"click",this._refreshAnchor,!0),sn(t,"pointerover",this._refreshAnchor,!0),sn(t,"focusin",this._refreshAnchor,!0),sn(this,"pointerdown",this._markInsidePress,!0)],this.hasUpdated&&this._resolveAnchor()}disconnectedCallback(){super.disconnectedCallback(),this._detachRoot.forEach((t=>t())),this._detachRoot=[],this._setAnchor(null),this._teardownOpen()}updated(t){super.updated(t),(t.has("for")||this.for&&!this.anchor?.isConnected)&&this._resolveAnchor(),t.has("disabled")&&this.disabled&&this.open&&(this.open=!1),t.has("open")&&this._syncOpen(),this._shown&&(t.has("placement")||t.has("distance")||t.has("skidding"))&&this._reposition()}anchorChanged(t,e){}close(t){this.open&&(this._hideReason=t,this.open=!1)}handleEscape(){this.close("escape-key")}renderBody(){return V`<slot></slot>`}render(){return V`<div
       part="body"
       class="body"
-      popover=${nr?"manual":W}
+      popover=${Po?"manual":W}
       ?hidden=${!this.open}
     >
       ${this.renderBody()}
-    </div>`}_resolveAnchor(){const t=this.getRootNode(),e=this.for&&(t instanceof Document||t instanceof ShadowRoot)?t.getElementById(this.for):null;e!==this.anchor&&this._setAnchor(e)}_setAnchor(t){const e=this.anchor;this._detachAnchor.forEach((t=>t())),this.anchor=t,this._detachAnchor=t?[...this.attachAnchor(t),Dn(t,"pointerdown",this._markInsidePress,!0)]:[],this.anchorChanged(t,e),!t&&this.open&&(this.open=!1),t&&this._shown&&this._startAutoUpdate()}_syncOpen(){const t=this._hideReason??"programmatic";if(this._hideReason=void 0,this.open===this._shown)return;if(this.open){if(this.anchor?.isConnected||this._resolveAnchor(),this.disabled||!this.anchor)return void(this.open=!1);return this._fire("show",!0)?void(this.open=!1):(this._showBody(),void this._fire("after-show"))}const e={reason:t};this._fire("hide",!0,e)?this.open=!0:(this._teardownOpen(),this._fire("after-hide",!1,e))}_showBody(){const t=this.body;t&&(this._shown=!0,nr&&!t.matches(":popover-open")&&t.showPopover(),sr.push(this),this._detachDocument=[Dn(window,"keydown",this._handleKeyDown,!0),Dn(document,"pointerdown",this._handlePointerDown,!0)],this._startAutoUpdate())}_startAutoUpdate(){this._stopAutoUpdate?.();const t=this.body;this._stopAutoUpdate=this.anchor&&t?Yo(this.anchor,t,(()=>this._reposition())):void 0}_teardownOpen(){if(!this._shown)return;this._shown=!1,this._detachDocument.forEach((t=>t())),this._detachDocument=[],this._stopAutoUpdate?.(),this._stopAutoUpdate=void 0;const t=sr.indexOf(this);-1!==t&&sr.splice(t,1);const e=this.body;nr&&e?.matches(":popover-open")&&e.hidePopover()}async _reposition(){if(this.anchor&&!this.anchor.isConnected)return void this._refreshAnchor();const t=this.anchor,e=this.body;if(!t||!e||!this._shown)return;const i=(t=>{const e=getComputedStyle(t),i={};for(const t of ar)i[t]=8+(parseFloat(e.getPropertyValue(`--_safe-area-${t}`))||0);return i})(e),n=await er(t,e,{strategy:"fixed",placement:this.placement,middleware:[Xo({mainAxis:this.distance,crossAxis:this.skidding}),Zo({padding:i}),Go({padding:i,limiter:tr()}),Jo({padding:i,apply:({availableWidth:t,availableHeight:i})=>{e.style.setProperty("--available-width",`${Math.max(0,t)}px`),e.style.setProperty("--available-height",`${Math.max(0,i)}px`)}}),Qo()]}),{x:o,y:r,placement:s,middlewareData:a}=n;e.style.left=`${o}px`,e.style.top=`${r}px`,e.style.visibility=a.hide?.referenceHidden?"hidden":"",e.dataset.placement=s}_fire(t,e=!1,i=null){return!this.dispatchEvent(new CustomEvent(`${this.eventPrefix}-${t}`,{bubbles:!0,composed:!0,cancelable:e,detail:i}))}constructor(...t){super(...t),this.open=!1,this.placement="top",this.distance=8,this.skidding=0,this.disabled=!1,this.anchor=null,this._shown=!1,this._detachAnchor=[],this._detachDocument=[],this._detachRoot=[],this._refreshAnchor=()=>{this.for&&!this.anchor?.isConnected&&this._resolveAnchor()},this._handleKeyDown=t=>{"Escape"!==t.key||t.isComposing||sr[sr.length-1]!==this||(t.preventDefault(),t.stopPropagation(),this.handleEscape())},this._markInsidePress=t=>{this._insidePress=t},this._handlePointerDown=t=>{const e=t.composedPath();if(e.includes(this)||this.anchor&&e.includes(this.anchor))return;const i=t.target;i&&Mn(i,this)?setTimeout((()=>{this._insidePress!==t&&this.close("click-outside")})):this.close("click-outside")}}}function lr(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}cr.styles=a`
+    </div>`}_resolveAnchor(){const t=this.getRootNode(),e=this.for&&(t instanceof Document||t instanceof ShadowRoot)?t.getElementById(this.for):null;e!==this.anchor&&this._setAnchor(e)}_setAnchor(t){const e=this.anchor;this._detachAnchor.forEach((t=>t())),this.anchor=t,this._detachAnchor=t?[...this.attachAnchor(t),sn(t,"pointerdown",this._markInsidePress,!0)]:[],this.anchorChanged(t,e),!t&&this.open&&(this.open=!1),t&&this._shown&&this._startAutoUpdate()}_syncOpen(){const t=this._hideReason??"programmatic";if(this._hideReason=void 0,this.open===this._shown)return;if(this.open){if(this.anchor?.isConnected||this._resolveAnchor(),this.disabled||!this.anchor)return void(this.open=!1);return this._fire("show",!0)?void(this.open=!1):(this._showBody(),void this._fire("after-show"))}const e={reason:t};this._fire("hide",!0,e)?this.open=!0:(this._teardownOpen(),this._fire("after-hide",!1,e))}_showBody(){const t=this.body;t&&(this._shown=!0,Po&&!t.matches(":popover-open")&&t.showPopover(),Mo.push(this),this._detachDocument=[sn(window,"keydown",this._handleKeyDown,!0),sn(document,"pointerdown",this._handlePointerDown,!0)],this._startAutoUpdate())}_startAutoUpdate(){this._stopAutoUpdate?.();const t=this.body;this._stopAutoUpdate=this.anchor&&t?bo(this.anchor,t,(()=>this._reposition())):void 0}_teardownOpen(){if(!this._shown)return;this._shown=!1,this._detachDocument.forEach((t=>t())),this._detachDocument=[],this._stopAutoUpdate?.(),this._stopAutoUpdate=void 0;const t=Mo.indexOf(this);-1!==t&&Mo.splice(t,1);const e=this.body;Po&&e?.matches(":popover-open")&&e.hidePopover()}async _reposition(){if(this.anchor&&!this.anchor.isConnected)return void this._refreshAnchor();const t=this.anchor,e=this.body;if(!t||!e||!this._shown)return;const i=(t=>{const e=getComputedStyle(t),i={};for(const t of zo)i[t]=8+(parseFloat(e.getPropertyValue(`--_safe-area-${t}`))||0);return i})(e),n=await So(t,e,{strategy:"fixed",placement:this.placement,middleware:[_o({mainAxis:this.distance,crossAxis:this.skidding}),wo({padding:i}),xo({padding:i,limiter:Eo()}),$o({padding:i,apply:({availableWidth:t,availableHeight:i})=>{e.style.setProperty("--available-width",`${Math.max(0,t)}px`),e.style.setProperty("--available-height",`${Math.max(0,i)}px`)}}),ko()]}),{x:o,y:r,placement:s,middlewareData:a}=n;e.style.left=`${o}px`,e.style.top=`${r}px`,e.style.visibility=a.hide?.referenceHidden?"hidden":"",e.dataset.placement=s}_fire(t,e=!1,i=null){return!this.dispatchEvent(new CustomEvent(`${this.eventPrefix}-${t}`,{bubbles:!0,composed:!0,cancelable:e,detail:i}))}constructor(...t){super(...t),this.open=!1,this.placement="top",this.distance=8,this.skidding=0,this.disabled=!1,this.anchor=null,this._shown=!1,this._detachAnchor=[],this._detachDocument=[],this._detachRoot=[],this._refreshAnchor=()=>{this.for&&!this.anchor?.isConnected&&this._resolveAnchor()},this._handleKeyDown=t=>{"Escape"!==t.key||t.isComposing||Mo[Mo.length-1]!==this||(t.preventDefault(),t.stopPropagation(),this.handleEscape())},this._markInsidePress=t=>{this._insidePress=t},this._handlePointerDown=t=>{const e=t.composedPath();if(e.includes(this)||this.anchor&&e.includes(this.anchor))return;const i=t.target;i&&nn(i,this)?setTimeout((()=>{this._insidePress!==t&&this.close("click-outside")})):this.close("click-outside")}}}function Io(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}To.styles=a`
     :host {
       display: contents;
       /* Home Assistant's insets include the companion app's */
@@ -1715,7 +503,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
     .body[hidden] {
       display: none;
     }
-  `,ir([ut()],cr.prototype,"for",void 0),ir([ut({type:Boolean,reflect:!0})],cr.prototype,"open",void 0),ir([ut({reflect:!0})],cr.prototype,"placement",void 0),ir([ut({type:Number})],cr.prototype,"distance",void 0),ir([ut({type:Number})],cr.prototype,"skidding",void 0),ir([ut({type:Boolean,reflect:!0})],cr.prototype,"disabled",void 0),ir([vt(".body",!0)],cr.prototype,"body",void 0);const dr="hac-popover";class hr extends cr{disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._timer)}willUpdate(t){super.willUpdate(t),t.has("open")&&this.anchor&&In(this.anchor,this.open)}updated(t){super.updated(t),t.has("open")&&!this.open&&(this._pinned=!1)}anchorChanged(t,e){e&&e!==t&&In(e,null),t&&In(t,this.open)}attachAnchor(t){return[Dn(t,"click",this._handleClick),Dn(t,"pointerenter",this._handleEnter),Dn(t,"pointerleave",this._handleLeave),Dn(t,"focusout",this._handleFocusOut),Dn(this,"pointerenter",this._handleEnter),Dn(this,"pointerleave",this._handleLeave),Dn(this,"focusout",this._handleFocusOut)]}async handleEscape(){const t=this._focusInside();this.close("escape-key"),await this.updateComplete,t&&!this.open&&this.anchor?.focus()}_focusInside(){const t=(t=>{let e=t.getRootNode();for(;e instanceof ShadowRoot;){const t=zn(e);if(t)return t;e=e.host.getRootNode()}return zn(document)})(this);return Mn(this,t)||!!this.anchor&&Mn(this.anchor,t)}_opensOnClick(){return"manual"!==this.trigger}constructor(...t){super(...t),this.trigger="click",this.placement="bottom-start",this.eventPrefix=dr,this._pinned=!1,this._handleClick=()=>{this._opensOnClick()&&(clearTimeout(this._timer),!this.open||!this._pinned&&"hover"===this.trigger?(this._pinned=!0,this.open=!0):this.close("anchor-click"))},this._handleEnter=t=>{"mouse"===t.pointerType&&"hover"===this.trigger&&(clearTimeout(this._timer),this.open||(this._timer=window.setTimeout((()=>{"hover"===this.trigger&&(this.open=!0)}),150)))},this._handleLeave=t=>{"mouse"!==t.pointerType||"hover"!==this.trigger||this._pinned||(clearTimeout(this._timer),this._timer=window.setTimeout((()=>{"hover"!==this.trigger||this._focusInside()||this.close("mouse-leave")}),150))},this._handleFocusOut=t=>{const e=t.relatedTarget;if(!this.open||!e)return;const i=!!this.anchor&&Mn(this.anchor,e),n=Mn(this,e);i||n||this.close("focus-out")}}}hr.styles=[cr.styles,a`
+  `,Co([pt()],To.prototype,"for",void 0),Co([pt({type:Boolean,reflect:!0})],To.prototype,"open",void 0),Co([pt({reflect:!0})],To.prototype,"placement",void 0),Co([pt({type:Number})],To.prototype,"distance",void 0),Co([pt({type:Number})],To.prototype,"skidding",void 0),Co([pt({type:Boolean,reflect:!0})],To.prototype,"disabled",void 0),Co([vt(".body",!0)],To.prototype,"body",void 0);const Do="hac-popover";class Ro extends To{disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._timer)}willUpdate(t){super.willUpdate(t),t.has("open")&&this.anchor&&rn(this.anchor,this.open)}updated(t){super.updated(t),t.has("open")&&!this.open&&(this._pinned=!1)}anchorChanged(t,e){e&&e!==t&&rn(e,null),t&&rn(t,this.open)}attachAnchor(t){return[sn(t,"click",this._handleClick),sn(t,"pointerenter",this._handleEnter),sn(t,"pointerleave",this._handleLeave),sn(t,"focusout",this._handleFocusOut),sn(this,"pointerenter",this._handleEnter),sn(this,"pointerleave",this._handleLeave),sn(this,"focusout",this._handleFocusOut)]}async handleEscape(){const t=this._focusInside();this.close("escape-key"),await this.updateComplete,t&&!this.open&&this.anchor?.focus()}_focusInside(){const t=(t=>{let e=t.getRootNode();for(;e instanceof ShadowRoot;){const t=on(e);if(t)return t;e=e.host.getRootNode()}return on(document)})(this);return nn(this,t)||!!this.anchor&&nn(this.anchor,t)}_opensOnClick(){return"manual"!==this.trigger}constructor(...t){super(...t),this.trigger="click",this.placement="bottom-start",this.eventPrefix=Do,this._pinned=!1,this._handleClick=()=>{this._opensOnClick()&&(clearTimeout(this._timer),!this.open||!this._pinned&&"hover"===this.trigger?(this._pinned=!0,this.open=!0):this.close("anchor-click"))},this._handleEnter=t=>{"mouse"===t.pointerType&&"hover"===this.trigger&&(clearTimeout(this._timer),this.open||(this._timer=window.setTimeout((()=>{"hover"===this.trigger&&(this.open=!0)}),150)))},this._handleLeave=t=>{"mouse"!==t.pointerType||"hover"!==this.trigger||this._pinned||(clearTimeout(this._timer),this._timer=window.setTimeout((()=>{"hover"!==this.trigger||this._focusInside()||this.close("mouse-leave")}),150))},this._handleFocusOut=t=>{const e=t.relatedTarget;if(!this.open||!e)return;const i=!!this.anchor&&nn(this.anchor,e),n=nn(this,e);i||n||this.close("focus-out")}}}Ro.styles=[To.styles,a`
       .body {
         max-width: min(
           var(--hac-popover-max-width, 280px),
@@ -1771,14 +559,14 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
           animation: none;
         }
       }
-    `],lr([ut()],hr.prototype,"trigger",void 0),lr([ut({reflect:!0})],hr.prototype,"placement",void 0);const ur={tagName:dr,element:hr},pr=t=>V`<svg
+    `],Io([pt()],Ro.prototype,"trigger",void 0),Io([pt({reflect:!0})],Ro.prototype,"placement",void 0);const jo={tagName:Do,element:Ro},Lo=t=>V`<svg
     class="icon"
     viewBox="0 0 24 24"
     aria-hidden="true"
     focusable="false"
   >
     <path d=${t}></path>
-  </svg>`;function fr(t,e,i,n){var o,r=arguments.length,s=r<3?e:null===n?n=Object.getOwnPropertyDescriptor(e,i):n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}class vr extends at{get open(){return this._popover?.open??this._openOnRender}set open(t){this._popover?(this._popover.open=t,this._popover.updateComplete.then(this._reflectOpen)):this._openOnRender=t}defaultLabel(){return"More info"}show(){this.open=!0}hide(){this.open=!1}disconnectedCallback(){super.disconnectedCallback(),this.hasUpdated&&this.removeAttribute("open")}focus(t){this._button?.focus(t)}render(){return V`
+  </svg>`;function No(t,e,i,n){var o,r=arguments.length,s=r<3?e:null===n?n=Object.getOwnPropertyDescriptor(e,i):n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}class Bo extends at{get open(){return this._popover?.open??this._openOnRender}set open(t){this._popover?(this._popover.open=t,this._popover.updateComplete.then(this._reflectOpen)):this._openOnRender=t}defaultLabel(){return"More info"}show(){this.open=!0}hide(){this.open=!1}disconnectedCallback(){super.disconnectedCallback(),this.hasUpdated&&this.removeAttribute("open")}focus(t){this._button?.focus(t)}render(){return V`
       <button
         id="button"
         part="button"
@@ -1786,7 +574,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         aria-label=${this.accessibleLabel||this.defaultLabel()}
         ?disabled=${this.disabled}
       >
-        <slot name="icon">${pr("M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z")}</slot>
+        <slot name="icon">${Lo("M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z")}</slot>
       </button>
       <hac-popover
         part="popover"
@@ -1800,7 +588,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       >
         <slot></slot>
       </hac-popover>
-    `}firstUpdated(t){super.firstUpdated(t),this.open=this._openOnRender}constructor(...t){super(...t),this.trigger="hover",this.placement="bottom-start",this.disabled=!1,this._openOnRender=!1,this._reflectOpen=()=>{this.toggleAttribute("open",this.open)}}}vr.styles=a`
+    `}firstUpdated(t){super.firstUpdated(t),this.open=this._openOnRender}constructor(...t){super(...t),this.trigger="hover",this.placement="bottom-start",this.disabled=!1,this._openOnRender=!1,this._reflectOpen=()=>{this.toggleAttribute("open",this.open)}}}Bo.styles=a`
     :host {
       display: inline-flex;
       vertical-align: middle;
@@ -1881,7 +669,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
     .icon {
       fill: currentColor;
     }
-  `,fr([ut({attribute:"accessible-label"})],vr.prototype,"accessibleLabel",void 0),fr([ut()],vr.prototype,"trigger",void 0),fr([ut({reflect:!0})],vr.prototype,"placement",void 0),fr([ut({type:Boolean})],vr.prototype,"open",null),fr([ut({type:Boolean,reflect:!0})],vr.prototype,"disabled",void 0),fr([vt("button",!0)],vr.prototype,"_button",void 0),fr([vt("hac-popover")],vr.prototype,"_popover",void 0);class gr extends(Tn(vr,[ur])){}const mr={tagName:"hac-info-button",element:gr},yr=Jt(class extends Qt{constructor(t){if(super(t),t.type!==Gt&&t.type!==Yt&&t.type!==Zt)throw Error("The `live` directive is not allowed on child or event bindings");if(!(t=>void 0===t.strings)(t))throw Error("`live` bindings can only contain a single expression")}render(t){return t}update(t,[e]){if(e===H||e===W)return e;const i=t.element,n=t.name;if(t.type===Gt){if(e===i[n])return H}else if(t.type===Zt){if(!!e===i.hasAttribute(n))return H}else if(t.type===Yt&&i.getAttribute(n)===e+"")return H;return re(t),e}}),br=new Set(["text","search","tel","url","email","password","date","month","week","time","datetime-local","number"]),_r=t=>{const e=t.type;return"string"==typeof e&&br.has(e)&&(t instanceof HTMLInputElement||t.localName.includes("-"))},xr=Jt(class extends Qt{constructor(t){if(super(t),t.type!==Yt||"class"!==t.name||t.strings?.length>2)throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.")}render(t){return" "+Object.keys(t).filter((e=>t[e])).join(" ")+" "}update(t,[e]){if(void 0===this.st){this.st=new Set,void 0!==t.strings&&(this.nt=new Set(t.strings.join(" ").split(/\s/).filter((t=>""!==t))));for(const t in e)e[t]&&!this.nt?.has(t)&&this.st.add(t);return this.render(e)}const i=t.element.classList;for(const t of this.st)t in e||(i.remove(t),this.st.delete(t));for(const t in e){const n=!!e[t];n===this.st.has(t)||this.nt?.has(t)||(n?(i.add(t),this.st.add(t)):(i.remove(t),this.st.delete(t)))}return H}}),wr=((t=":host")=>{const e=":host"===t,i=s(e?"":`${t} `),n=s(e?":host([hidden])":`${t}[hidden]`),o=e?a`
+  `,No([pt({attribute:"accessible-label"})],Bo.prototype,"accessibleLabel",void 0),No([pt()],Bo.prototype,"trigger",void 0),No([pt({reflect:!0})],Bo.prototype,"placement",void 0),No([pt({type:Boolean})],Bo.prototype,"open",null),No([pt({type:Boolean,reflect:!0})],Bo.prototype,"disabled",void 0),No([vt("button",!0)],Bo.prototype,"_button",void 0),No([vt("hac-popover")],Bo.prototype,"_popover",void 0);class Fo extends(en(Bo,[jo])){}const Uo={tagName:"hac-info-button",element:Fo},Vo=Ke(class extends Ye{constructor(t){if(super(t),t.type!==We&&t.type!==Ve&&t.type!==qe)throw Error("The `live` directive is not allowed on child or event bindings");if(!(t=>void 0===t.strings)(t))throw Error("`live` bindings can only contain a single expression")}render(t){return t}update(t,[e]){if(e===H||e===W)return e;const i=t.element,n=t.name;if(t.type===We){if(e===i[n])return H}else if(t.type===qe){if(!!e===i.hasAttribute(n))return H}else if(t.type===Ve&&i.getAttribute(n)===e+"")return H;return ti(t),e}}),Ho=new Set(["text","search","tel","url","email","password","date","month","week","time","datetime-local","number"]),Wo=t=>{const e=t.type;return"string"==typeof e&&Ho.has(e)&&(t instanceof HTMLInputElement||t.localName.includes("-"))},qo=Ke(class extends Ye{constructor(t){if(super(t),t.type!==Ve||"class"!==t.name||t.strings?.length>2)throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.")}render(t){return" "+Object.keys(t).filter((e=>t[e])).join(" ")+" "}update(t,[e]){if(void 0===this.st){this.st=new Set,void 0!==t.strings&&(this.nt=new Set(t.strings.join(" ").split(/\s/).filter((t=>""!==t))));for(const t in e)e[t]&&!this.nt?.has(t)&&this.st.add(t);return this.render(e)}const i=t.element.classList;for(const t of this.st)t in e||(i.remove(t),this.st.delete(t));for(const t in e){const n=!!e[t];n===this.st.has(t)||this.nt?.has(t)||(n?(i.add(t),this.st.add(t)):(i.remove(t),this.st.delete(t)))}return H}}),Ko=((t=":host")=>{const e=":host"===t,i=s(e?"":`${t} `),n=s(e?":host([hidden])":`${t}[hidden]`),o=e?a`
         ::slotted([slot="start"]),
         ::slotted([slot="end"]) {
           flex: none;
@@ -2080,15 +868,15 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
  * @license
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */function $r(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}class kr extends at{connectedCallback(){super.connectedCallback(),this._slotted&&(this._childObserver??=new MutationObserver((t=>{t.some((t=>("childList"===t.type?t.target:t.target.parentNode)===this))&&this.requestUpdate()})),this._childObserver.observe(this,{childList:!0,subtree:!0,attributeFilter:["slot"]}))}disconnectedCallback(){super.disconnectedCallback(),this._childObserver?.disconnect()}defaultTranslations(){return{optional:"Optional",moreInfo:"More info"}}get texts(){const t=this.defaultTranslations();for(const[e,i]of Object.entries(this.translations??{}))i&&(t[e]=i);return t}idFor(t){return t}controlId(){return"control"}isDisabled(){return this.disabled}errorText(){return this.error||void 0}focusControl(){}hasSlotted(t){return this._slotted&&Array.from(this.children).some((e=>e.slot===t))}renderSlot(t,e=W){return this._slotted?V`<slot name=${t}>${e}</slot>`:e}get _slotted(){return this.constructor.slotted}get hasDescription(){return Boolean(this.description)||this.hasSlotted("description")}describedByIds(){const t=[];return this.errorText()?t.push(this.idFor("error")):(this.hint||this.hasSlotted("hint"))&&t.push(this.idFor("hint")),t.push(...this.extraDescribedByIds()),this.hasDescription&&t.push(this.idFor("description")),t}extraDescribedByIds(){return[]}hasEndButtons(){return this.hasSlotted("end")}render(){return V`
+ */function Yo(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}class Xo extends at{connectedCallback(){super.connectedCallback(),this._slotted&&(this._childObserver??=new MutationObserver((t=>{t.some((t=>("childList"===t.type?t.target:t.target.parentNode)===this))&&this.requestUpdate()})),this._childObserver.observe(this,{childList:!0,subtree:!0,attributeFilter:["slot"]}))}disconnectedCallback(){super.disconnectedCallback(),this._childObserver?.disconnect()}defaultTranslations(){return{optional:"Optional",moreInfo:"More info"}}get texts(){const t=this.defaultTranslations();for(const[e,i]of Object.entries(this.translations??{}))i&&(t[e]=i);return t}idFor(t){return t}controlId(){return"control"}isDisabled(){return this.disabled}errorText(){return this.error||void 0}focusControl(){}hasSlotted(t){return this._slotted&&Array.from(this.children).some((e=>e.slot===t))}renderSlot(t,e=W){return this._slotted?V`<slot name=${t}>${e}</slot>`:e}get _slotted(){return this.constructor.slotted}get hasDescription(){return Boolean(this.description)||this.hasSlotted("description")}describedByIds(){const t=[];return this.errorText()?t.push(this.idFor("error")):(this.hint||this.hasSlotted("hint"))&&t.push(this.idFor("hint")),t.push(...this.extraDescribedByIds()),this.hasDescription&&t.push(this.idFor("description")),t}extraDescribedByIds(){return[]}hasEndButtons(){return this.hasSlotted("end")}render(){return V`
       <div
         part="form-control"
-        class=${xr({field:!0,invalid:Boolean(this.errorText()),disabled:this.isDisabled(),readonly:this.readonly})}
+        class=${qo({field:!0,invalid:Boolean(this.errorText()),disabled:this.isDisabled(),readonly:this.readonly})}
       >
         ${this.renderLabelRow()}
         <div
           part="input-wrapper"
-          class=${xr({box:!0,"with-end":this.hasEndButtons()})}
+          class=${qo({box:!0,"with-end":this.hasEndButtons()})}
           @pointerdown=${this._handleBoxPointerDown}
         >
           ${this.renderStart()}${this.renderControl()}${this.renderEnd()}
@@ -2098,7 +886,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
     `}renderLabelRow(){const t=Boolean(this.label)||this.hasSlotted("label"),e=t&&!this.hideLabel;return V`
       <div
         part="label-row"
-        class=${xr({"label-row":!0,"screen-reader-only":!e})}
+        class=${qo({"label-row":!0,"screen-reader-only":!e})}
         ?hidden=${!t}
       >
         <label
@@ -2121,7 +909,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
     `}renderStart(){return this.renderSlot("start")}renderControl(){return W}renderEnd(){return this.renderSlot("end")}renderSupport(){const t=this.errorText();return V`<div
         part="error"
         id=${this.idFor("error")}
-        class=${xr({support:!0,error:!0,"screen-reader-only":!t})}
+        class=${qo({support:!0,error:!0,"screen-reader-only":!t})}
         aria-live="polite"
       >
         ${t}
@@ -2130,7 +918,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
               ${this.renderSlot("hint",this.hint)}
             </div>`}`}_renderDescription(){return V`<div id=${this.idFor("description")}>
       ${this.renderSlot("description",this.description)}
-    </div>`}_handleBoxPointerDown(t){if(this.isDisabled())return;const e=t.composedPath();e.slice(0,e.indexOf(t.currentTarget)).some((t=>t instanceof Element&&t.matches("a[href], button, input, select, textarea, [tabindex]")))||(t.preventDefault(),this.focusControl())}constructor(...t){super(...t),this.hideLabel=!1,this.required=!1,this.disabled=!1,this.readonly=!1,this.hideOptional=!1}}function Er(t,e,i,n){var o,r=arguments.length,s=r<3?e:null===n?n=Object.getOwnPropertyDescriptor(e,i):n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}kr.slotted=!0,kr.styles=wr,$r([ut()],kr.prototype,"label",void 0),$r([ut({type:Boolean,reflect:!0,attribute:"hide-label"})],kr.prototype,"hideLabel",void 0),$r([ut({attribute:"accessible-label"})],kr.prototype,"accessibleLabel",void 0),$r([ut()],kr.prototype,"description",void 0),$r([ut()],kr.prototype,"hint",void 0),$r([ut()],kr.prototype,"error",void 0),$r([ut({type:Boolean,reflect:!0})],kr.prototype,"required",void 0),$r([ut({type:Boolean,reflect:!0})],kr.prototype,"disabled",void 0),$r([ut({type:Boolean,reflect:!0})],kr.prototype,"readonly",void 0),$r([ut({type:Boolean,attribute:"hide-optional"})],kr.prototype,"hideOptional",void 0),$r([ut({attribute:!1})],kr.prototype,"translations",void 0);const Sr=["valueMissing","typeMismatch","patternMismatch","tooLong","tooShort","rangeUnderflow","rangeOverflow","stepMismatch","badInput"];class Cr extends kr{get value(){return this._value??this.defaultValue}set value(t){this._value=t??"",this._valueSet=!0,this.requestUpdate()}get form(){return this._internals?.form??this.control?.form??null}get validity(){return this._internals?.validity??this.control?.validity}get validationMessage(){return this.error||this._customValidity||this._constraintMessage()}focus(t){this.control?.focus(t)}blur(){this.control?.blur()}select(){this.renderPending(),this.control?.select()}setSelectionRange(t,e,i){this.renderPending(),this.control?.setSelectionRange(t,e,i)}setRangeText(t,e,i,n){this.renderPending();const o=this.control;o&&(void 0===e||void 0===i?o.setRangeText(t):o.setRangeText(t,e,i,n),this.value=o.value)}setCustomValidity(t){this._customValidity=t,this.syncValidity()}checkValidity(){this.syncFromNativeControl(),this.renderPending();const t=this.control;if(this.syncValidity(),!this._internals)return!(!t||t.willValidate)||!(this.error||this._customValidity||this._failedConstraint);this._checking=!0;try{return this._internals.checkValidity()}finally{this._checking=!1}}reportValidity(){const t=this.checkValidity();return t||(this._showError(),this.focus()),t}formResetCallback(){this._value=void 0,this.dirty=!1,this._userInvalid=!1,this.control&&(this.control.value=this.defaultValue),this.requestUpdate("value")}formStateRestoreCallback(t){this.value=t}formDisabledCallback(t){this._formDisabled=t,this.isUpdatePending&&this.updateComplete.then((()=>this.requestUpdate()))}isDisabled(){return this.disabled||this._formDisabled}errorText(){return this.error?this.error:!this._userInvalid||this.isDisabled()||this.readonly?void 0:this._customValidity||this._constraintMessage()||void 0}focusControl(){this.control?.focus()}formState(t){return t}firstUpdated(t){super.firstUpdated(t),this.autofocus&&this.control?.focus()}willUpdate(t){super.willUpdate(t),this.hasUpdated&&!t.has("value")&&this._adoptNativeValue()&&(this._adoptedBeforeRender=!0)}updated(t){super.updated(t),this._valueSet=!1;const e=this.control;e&&e.value!==this.value&&(this._value=e.value,this.requestUpdate("value")),this._renderedValue=e?.value??this.value,this.syncValidity(),this._adoptedBeforeRender&&(this._adoptedBeforeRender=!1,this.dispatchEvent(new Event("input",{bubbles:!0,composed:!0})))}syncValidity(){const t=this.control;if(!t)return;const e=this.error||this._customValidity,i=this._internals;i||t.setCustomValidity(e);const n=Sr.find((e=>t.validity[e]));if(n!==this._failedConstraint&&(this._failedConstraint=n),!n||i||!e){const e=n?t.validationMessage:"";e!==this._nativeMessage&&(this._nativeMessage=e)}if(!i)return;i.setFormValue(t.value,this.formState(t.value));const o={};for(const e of Sr)t.validity[e]&&(o[e]=!0);e&&(o.customError=!0),e||n?i.setValidity(o,e||this._constraintMessage()||" ",t):i.setValidity({}),this._setState("user-invalid",Boolean(this.errorText())),this._setState("blank",!t.value)}handleInput(t){this._value=t.target.value,this._renderedValue=this._value,this.dirty=!0,this.requestUpdate("value"),this.syncValidity()}handleChange(){this.syncFromNativeControl(),this.dispatchEvent(new Event("change",{bubbles:!0,composed:!0}))}handleBlur(){this.dirty&&(this._userInvalid=!0)}handleAnimationStart(t){"hac-autofill"===t.animationName&&this.syncFromNativeControl()}renderPending(){this.hasUpdated&&this.isUpdatePending&&this.performUpdate()}_adoptNativeValue(){const t=this.control;return!(!t||this._valueSet||this.value!==this._renderedValue||t.value===this._renderedValue)&&(this._value=t.value,this._renderedValue=t.value,this.requestUpdate("value"),!0)}_constraintMessage(){const t=this._failedConstraint;return t?this.texts[t]||this._nativeMessage:""}_setState(t,e){try{e?this._internals?.states.add(t):this._internals?.states.delete(t)}catch{}}_showError(){this._userInvalid=!0,this.hasUpdated&&this.performUpdate()}constructor(){super(),this.defaultValue="",this.autocapitalize="",this.autofocus=!1,this.spellcheck=!0,this.dirty=!1,this._userInvalid=!1,this._nativeMessage="",this._customValidity="",this._formDisabled=!1,this._valueSet=!1,this._adoptedBeforeRender=!1,this._checking=!1,this.syncFromNativeControl=()=>{this._adoptNativeValue()&&(this._adoptedBeforeRender=!0,this.renderPending())},this._handleInvalid=t=>{this._checking||t.target!==this&&t.target!==this.control||this._showError()},this.constructor.formAssociated&&"u">typeof ElementInternals&&"setFormValue"in ElementInternals.prototype&&"[object ElementInternals]"===Object.prototype.toString.call(ElementInternals.prototype)&&(this._internals=this.attachInternals()),this.addEventListener("invalid",this._handleInvalid,!0),this.addEventListener("focusin",this.syncFromNativeControl)}}function Ar(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}Cr.formAssociated=!0,Cr.styles=[kr.styles,a`
+    </div>`}_handleBoxPointerDown(t){if(this.isDisabled())return;const e=t.composedPath();e.slice(0,e.indexOf(t.currentTarget)).some((t=>t instanceof Element&&t.matches("a[href], button, input, select, textarea, [tabindex]")))||(t.preventDefault(),this.focusControl())}constructor(...t){super(...t),this.hideLabel=!1,this.required=!1,this.disabled=!1,this.readonly=!1,this.hideOptional=!1}}function Go(t,e,i,n){var o,r=arguments.length,s=r<3?e:null===n?n=Object.getOwnPropertyDescriptor(e,i):n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}Xo.slotted=!0,Xo.styles=Ko,Yo([pt()],Xo.prototype,"label",void 0),Yo([pt({type:Boolean,reflect:!0,attribute:"hide-label"})],Xo.prototype,"hideLabel",void 0),Yo([pt({attribute:"accessible-label"})],Xo.prototype,"accessibleLabel",void 0),Yo([pt()],Xo.prototype,"description",void 0),Yo([pt()],Xo.prototype,"hint",void 0),Yo([pt()],Xo.prototype,"error",void 0),Yo([pt({type:Boolean,reflect:!0})],Xo.prototype,"required",void 0),Yo([pt({type:Boolean,reflect:!0})],Xo.prototype,"disabled",void 0),Yo([pt({type:Boolean,reflect:!0})],Xo.prototype,"readonly",void 0),Yo([pt({type:Boolean,attribute:"hide-optional"})],Xo.prototype,"hideOptional",void 0),Yo([pt({attribute:!1})],Xo.prototype,"translations",void 0);const Jo=["valueMissing","typeMismatch","patternMismatch","tooLong","tooShort","rangeUnderflow","rangeOverflow","stepMismatch","badInput"];class Zo extends Xo{get value(){return this._value??this.defaultValue}set value(t){this._value=t??"",this._valueSet=!0,this.requestUpdate()}get form(){return this._internals?.form??this.control?.form??null}get validity(){return this._internals?.validity??this.control?.validity}get validationMessage(){return this.error||this._customValidity||this._constraintMessage()}focus(t){this.control?.focus(t)}blur(){this.control?.blur()}select(){this.renderPending(),this.control?.select()}setSelectionRange(t,e,i){this.renderPending(),this.control?.setSelectionRange(t,e,i)}setRangeText(t,e,i,n){this.renderPending();const o=this.control;o&&(void 0===e||void 0===i?o.setRangeText(t):o.setRangeText(t,e,i,n),this.value=o.value)}setCustomValidity(t){this._customValidity=t,this.syncValidity()}checkValidity(){this.syncFromNativeControl(),this.renderPending();const t=this.control;if(this.syncValidity(),!this._internals)return!(!t||t.willValidate)||!(this.error||this._customValidity||this._failedConstraint);this._checking=!0;try{return this._internals.checkValidity()}finally{this._checking=!1}}reportValidity(){const t=this.checkValidity();return t||(this._showError(),this.focus()),t}formResetCallback(){this._value=void 0,this.dirty=!1,this._userInvalid=!1,this.control&&(this.control.value=this.defaultValue),this.requestUpdate("value")}formStateRestoreCallback(t){this.value=t}formDisabledCallback(t){this._formDisabled=t,this.isUpdatePending&&this.updateComplete.then((()=>this.requestUpdate()))}isDisabled(){return this.disabled||this._formDisabled}errorText(){return this.error?this.error:!this._userInvalid||this.isDisabled()||this.readonly?void 0:this._customValidity||this._constraintMessage()||void 0}focusControl(){this.control?.focus()}formState(t){return t}firstUpdated(t){super.firstUpdated(t),this.autofocus&&this.control?.focus()}willUpdate(t){super.willUpdate(t),this.hasUpdated&&!t.has("value")&&this._adoptNativeValue()&&(this._adoptedBeforeRender=!0)}updated(t){super.updated(t),this._valueSet=!1;const e=this.control;e&&e.value!==this.value&&(this._value=e.value,this.requestUpdate("value")),this._renderedValue=e?.value??this.value,this.syncValidity(),this._adoptedBeforeRender&&(this._adoptedBeforeRender=!1,this.dispatchEvent(new Event("input",{bubbles:!0,composed:!0})))}syncValidity(){const t=this.control;if(!t)return;const e=this.error||this._customValidity,i=this._internals;i||t.setCustomValidity(e);const n=Jo.find((e=>t.validity[e]));if(n!==this._failedConstraint&&(this._failedConstraint=n),!n||i||!e){const e=n?t.validationMessage:"";e!==this._nativeMessage&&(this._nativeMessage=e)}if(!i)return;i.setFormValue(t.value,this.formState(t.value));const o={};for(const e of Jo)t.validity[e]&&(o[e]=!0);e&&(o.customError=!0),e||n?i.setValidity(o,e||this._constraintMessage()||" ",t):i.setValidity({}),this._setState("user-invalid",Boolean(this.errorText())),this._setState("blank",!t.value)}handleInput(t){this._value=t.target.value,this._renderedValue=this._value,this.dirty=!0,this.requestUpdate("value"),this.syncValidity()}handleChange(){this.syncFromNativeControl(),this.dispatchEvent(new Event("change",{bubbles:!0,composed:!0}))}handleBlur(){this.dirty&&(this._userInvalid=!0)}handleAnimationStart(t){"hac-autofill"===t.animationName&&this.syncFromNativeControl()}renderPending(){this.hasUpdated&&this.isUpdatePending&&this.performUpdate()}_adoptNativeValue(){const t=this.control;return!(!t||this._valueSet||this.value!==this._renderedValue||t.value===this._renderedValue)&&(this._value=t.value,this._renderedValue=t.value,this.requestUpdate("value"),!0)}_constraintMessage(){const t=this._failedConstraint;return t?this.texts[t]||this._nativeMessage:""}_setState(t,e){try{e?this._internals?.states.add(t):this._internals?.states.delete(t)}catch{}}_showError(){this._userInvalid=!0,this.hasUpdated&&this.performUpdate()}constructor(){super(),this.defaultValue="",this.autocapitalize="",this.autofocus=!1,this.spellcheck=!0,this.dirty=!1,this._userInvalid=!1,this._nativeMessage="",this._customValidity="",this._formDisabled=!1,this._valueSet=!1,this._adoptedBeforeRender=!1,this._checking=!1,this.syncFromNativeControl=()=>{this._adoptNativeValue()&&(this._adoptedBeforeRender=!0,this.renderPending())},this._handleInvalid=t=>{this._checking||t.target!==this&&t.target!==this.control||this._showError()},this.constructor.formAssociated&&"u">typeof ElementInternals&&"setFormValue"in ElementInternals.prototype&&"[object ElementInternals]"===Object.prototype.toString.call(ElementInternals.prototype)&&(this._internals=this.attachInternals()),this.addEventListener("invalid",this._handleInvalid,!0),this.addEventListener("focusin",this.syncFromNativeControl)}}function Qo(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}Zo.formAssociated=!0,Zo.styles=[Xo.styles,a`
       .control::placeholder {
         color: var(--_secondary-color);
         opacity: 1;
@@ -2152,34 +940,34 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
           opacity: 1;
         }
       }
-    `],Er([ut({attribute:!1})],Cr.prototype,"value",null),Er([ut({attribute:"value"})],Cr.prototype,"defaultValue",void 0),Er([ut()],Cr.prototype,"placeholder",void 0),Er([ut({reflect:!0})],Cr.prototype,"name",void 0),Er([ut({type:Number})],Cr.prototype,"minlength",void 0),Er([ut({type:Number})],Cr.prototype,"maxlength",void 0),Er([ut()],Cr.prototype,"autocomplete",void 0),Er([ut()],Cr.prototype,"autocapitalize",void 0),Er([ut({type:Boolean})],Cr.prototype,"autofocus",void 0),Er([ut()],Cr.prototype,"enterkeyhint",void 0),Er([ut()],Cr.prototype,"inputmode",void 0),Er([ut({converter:{fromAttribute:t=>null!==t&&"false"!==t}})],Cr.prototype,"spellcheck",void 0),Er([vt(".control")],Cr.prototype,"control",void 0),Er([pt()],Cr.prototype,"_userInvalid",void 0),Er([pt()],Cr.prototype,"_failedConstraint",void 0),Er([pt()],Cr.prototype,"_nativeMessage",void 0),Er([pt()],Cr.prototype,"_customValidity",void 0),Er([pt()],Cr.prototype,"_formDisabled",void 0);class Or extends Cr{showPicker(){this.control?.showPicker?.()}stepUp(){this.renderPending(),this.control?.stepUp(),this.value=this.control?.value}stepDown(){this.renderPending(),this.control?.stepDown(),this.value=this.control?.value}defaultTranslations(){return{...super.defaultTranslations(),clear:"Clear",showPassword:"Show password"}}controlId(){return this.inputId||"input"}formState(t){return"password"===this.type?null:t}extraDescribedByIds(){const t=[];return this.inputPrefix&&t.push("prefix"),this.inputSuffix&&t.push("suffix"),t}hasEndButtons(){return this._showClear||this._showPasswordToggle||super.hasEndButtons()}renderStart(){return V`${super.renderStart()}${this.inputPrefix?V`<span part="prefix" id="prefix" class="affix"
+    `],Go([pt({attribute:!1})],Zo.prototype,"value",null),Go([pt({attribute:"value"})],Zo.prototype,"defaultValue",void 0),Go([pt()],Zo.prototype,"placeholder",void 0),Go([pt({reflect:!0})],Zo.prototype,"name",void 0),Go([pt({type:Number})],Zo.prototype,"minlength",void 0),Go([pt({type:Number})],Zo.prototype,"maxlength",void 0),Go([pt()],Zo.prototype,"autocomplete",void 0),Go([pt()],Zo.prototype,"autocapitalize",void 0),Go([pt({type:Boolean})],Zo.prototype,"autofocus",void 0),Go([pt()],Zo.prototype,"enterkeyhint",void 0),Go([pt()],Zo.prototype,"inputmode",void 0),Go([pt({converter:{fromAttribute:t=>null!==t&&"false"!==t}})],Zo.prototype,"spellcheck",void 0),Go([vt(".control")],Zo.prototype,"control",void 0),Go([ut()],Zo.prototype,"_userInvalid",void 0),Go([ut()],Zo.prototype,"_failedConstraint",void 0),Go([ut()],Zo.prototype,"_nativeMessage",void 0),Go([ut()],Zo.prototype,"_customValidity",void 0),Go([ut()],Zo.prototype,"_formDisabled",void 0);class tr extends Zo{showPicker(){this.control?.showPicker?.()}stepUp(){this.renderPending(),this.control?.stepUp(),this.value=this.control?.value}stepDown(){this.renderPending(),this.control?.stepDown(),this.value=this.control?.value}defaultTranslations(){return{...super.defaultTranslations(),clear:"Clear",showPassword:"Show password"}}controlId(){return this.inputId||"input"}formState(t){return"password"===this.type?null:t}extraDescribedByIds(){const t=[];return this.inputPrefix&&t.push("prefix"),this.inputSuffix&&t.push("suffix"),t}hasEndButtons(){return this._showClear||this._showPasswordToggle||super.hasEndButtons()}renderStart(){return V`${super.renderStart()}${this.inputPrefix?V`<span part="prefix" id="prefix" class="affix"
             >${this.inputPrefix}</span
           >`:W}`}renderControl(){const t=this.describedByIds().join(" "),e=this.placeholder||(this.hideLabel?this.label:void 0),i="password"===this.type;return V`<input
         part="input"
         id=${this.controlId()}
         class="control"
         type=${i&&this.passwordVisible?"text":this.type}
-        name=${kn(this.name)}
-        placeholder=${kn(e||void 0)}
+        name=${Yi(this.name)}
+        placeholder=${Yi(e||void 0)}
         ?disabled=${this.isDisabled()}
         ?readonly=${this.readonly}
         ?required=${this.required}
-        pattern=${kn(this.pattern)}
-        minlength=${kn(this.minlength)}
-        maxlength=${kn(this.maxlength)}
-        min=${kn(this.min)}
-        max=${kn(this.max)}
-        step=${kn(this.step)}
+        pattern=${Yi(this.pattern)}
+        minlength=${Yi(this.minlength)}
+        maxlength=${Yi(this.maxlength)}
+        min=${Yi(this.min)}
+        max=${Yi(this.max)}
+        step=${Yi(this.step)}
         .defaultValue=${this.defaultValue}
-        .value=${yr(this.value)}
-        autocomplete=${kn(this.autocomplete)}
-        autocapitalize=${kn(this.autocapitalize||void 0)}
+        .value=${Vo(this.value)}
+        autocomplete=${Yi(this.autocomplete)}
+        autocapitalize=${Yi(this.autocapitalize||void 0)}
         autocorrect=${this.autocorrect&&!i?"on":"off"}
-        enterkeyhint=${kn(this.enterkeyhint)}
-        inputmode=${kn(this.inputmode)}
+        enterkeyhint=${Yi(this.enterkeyhint)}
+        inputmode=${Yi(this.inputmode)}
         spellcheck=${this.spellcheck&&!i?"true":"false"}
-        aria-label=${kn(this.accessibleLabel||void 0)}
-        aria-describedby=${kn(t||void 0)}
+        aria-label=${Yi(this.accessibleLabel||void 0)}
+        aria-describedby=${Yi(t||void 0)}
         aria-invalid=${this.errorText()?"true":"false"}
         @input=${this.handleInput}
         @change=${this.handleChange}
@@ -2195,7 +983,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
             aria-label=${this.texts.clear}
             @click=${this._handleClear}
           >
-            ${pr("M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z")}
+            ${Lo("M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z")}
           </button>`:W}${this._showPasswordToggle?V`<button
             part="password-toggle-button"
             class="icon-button"
@@ -2204,8 +992,8 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
             aria-pressed=${this.passwordVisible?"true":"false"}
             @click=${this._handlePasswordToggle}
           >
-            ${pr(this.passwordVisible?"M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z":"M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z")}
-          </button>`:W}${super.renderEnd()}`}get _showClear(){return this.withClear&&Boolean(this.value)&&!this.isDisabled()&&!this.readonly}get _showPasswordToggle(){return this.passwordToggle&&"password"===this.type&&!this.isDisabled()}_handleKeyDown(t){"Enter"!==t.key||t.isComposing||229===t.keyCode||t.shiftKey||t.ctrlKey||t.metaKey||t.altKey||(this.syncFromNativeControl(),setTimeout((()=>{const e=this.form;!t.defaultPrevented&&e&&(t=>{const e=Array.from(t.elements),i=Array.from(t.getRootNode().querySelectorAll('input[type="image"]')).filter((e=>e.form===t)),n=[...e.filter((t=>"submit"===t.type)),...i].sort(((t,e)=>t.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1))[0];n?n.matches(":disabled")||n.click():1===e.filter(_r).length&&"requestSubmit"in t&&t.requestSubmit()})(e)})))}_handleClear(){this.value="",this.dirty=!0,this.control&&(this.control.value=""),this.syncValidity(),this.dispatchEvent(new CustomEvent("hac-input-clear",{bubbles:!0,composed:!0})),this.dispatchEvent(new Event("input",{bubbles:!0,composed:!0})),this.dispatchEvent(new Event("change",{bubbles:!0,composed:!0})),this.control?.focus()}_handlePasswordToggle(){this.passwordVisible=!this.passwordVisible}constructor(...t){super(...t),this.type="text",this.withClear=!1,this.passwordToggle=!1,this.passwordVisible=!1,this.withoutSpinButtons=!1,this.autocorrect=!1}}Or.styles=[Cr.styles,a`
+            ${Lo(this.passwordVisible?"M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z":"M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z")}
+          </button>`:W}${super.renderEnd()}`}get _showClear(){return this.withClear&&Boolean(this.value)&&!this.isDisabled()&&!this.readonly}get _showPasswordToggle(){return this.passwordToggle&&"password"===this.type&&!this.isDisabled()}_handleKeyDown(t){"Enter"!==t.key||t.isComposing||229===t.keyCode||t.shiftKey||t.ctrlKey||t.metaKey||t.altKey||(this.syncFromNativeControl(),setTimeout((()=>{const e=this.form;!t.defaultPrevented&&e&&(t=>{const e=Array.from(t.elements),i=Array.from(t.getRootNode().querySelectorAll('input[type="image"]')).filter((e=>e.form===t)),n=[...e.filter((t=>"submit"===t.type)),...i].sort(((t,e)=>t.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1))[0];n?n.matches(":disabled")||n.click():1===e.filter(Wo).length&&"requestSubmit"in t&&t.requestSubmit()})(e)})))}_handleClear(){this.value="",this.dirty=!0,this.control&&(this.control.value=""),this.syncValidity(),this.dispatchEvent(new CustomEvent("hac-input-clear",{bubbles:!0,composed:!0})),this.dispatchEvent(new Event("input",{bubbles:!0,composed:!0})),this.dispatchEvent(new Event("change",{bubbles:!0,composed:!0})),this.control?.focus()}_handlePasswordToggle(){this.passwordVisible=!this.passwordVisible}constructor(...t){super(...t),this.type="text",this.withClear=!1,this.passwordToggle=!1,this.passwordVisible=!1,this.withoutSpinButtons=!1,this.autocorrect=!1}}tr.styles=[Zo.styles,a`
       .control::-webkit-search-cancel-button,
       .control::-webkit-search-decoration {
         -webkit-appearance: none;
@@ -2242,16 +1030,16 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       #suffix {
         margin-inline-start: calc(var(--ha-space-1, 4px) * -1);
       }
-    `],Ar([ut({reflect:!0,converter:{fromAttribute:t=>(t||"text").toLowerCase()}})],Or.prototype,"type",void 0),Ar([ut({type:Boolean,attribute:"with-clear"})],Or.prototype,"withClear",void 0),Ar([ut({type:Boolean,reflect:!0,attribute:"password-toggle"})],Or.prototype,"passwordToggle",void 0),Ar([ut({type:Boolean,attribute:"password-visible"})],Or.prototype,"passwordVisible",void 0),Ar([ut({type:Boolean,reflect:!0,attribute:"without-spin-buttons"})],Or.prototype,"withoutSpinButtons",void 0),Ar([ut({attribute:"input-prefix"})],Or.prototype,"inputPrefix",void 0),Ar([ut({attribute:"input-suffix"})],Or.prototype,"inputSuffix",void 0),Ar([ut({attribute:"input-id"})],Or.prototype,"inputId",void 0),Ar([ut()],Or.prototype,"pattern",void 0),Ar([ut()],Or.prototype,"min",void 0),Ar([ut()],Or.prototype,"max",void 0),Ar([ut()],Or.prototype,"step",void 0),Ar([ut({converter:{fromAttribute:t=>null!==t&&"off"!==t}})],Or.prototype,"autocorrect",void 0);class Pr extends(Tn(Or,[mr])){}const Tr={tagName:"hac-input",element:Pr};let Mr=class extends(Tn(at,[Tr])){constructor(){super(...arguments),this.label="",this.value="",this.withClear=!1}_input(t){t.stopPropagation(),this.value=t.target.value,this.dispatchEvent(new CustomEvent("value-changed",{detail:this.value,bubbles:!0,composed:!0}))}render(){return V`<hac-input
+    `],Qo([pt({reflect:!0,converter:{fromAttribute:t=>(t||"text").toLowerCase()}})],tr.prototype,"type",void 0),Qo([pt({type:Boolean,attribute:"with-clear"})],tr.prototype,"withClear",void 0),Qo([pt({type:Boolean,reflect:!0,attribute:"password-toggle"})],tr.prototype,"passwordToggle",void 0),Qo([pt({type:Boolean,attribute:"password-visible"})],tr.prototype,"passwordVisible",void 0),Qo([pt({type:Boolean,reflect:!0,attribute:"without-spin-buttons"})],tr.prototype,"withoutSpinButtons",void 0),Qo([pt({attribute:"input-prefix"})],tr.prototype,"inputPrefix",void 0),Qo([pt({attribute:"input-suffix"})],tr.prototype,"inputSuffix",void 0),Qo([pt({attribute:"input-id"})],tr.prototype,"inputId",void 0),Qo([pt()],tr.prototype,"pattern",void 0),Qo([pt()],tr.prototype,"min",void 0),Qo([pt()],tr.prototype,"max",void 0),Qo([pt()],tr.prototype,"step",void 0),Qo([pt({converter:{fromAttribute:t=>null!==t&&"off"!==t}})],tr.prototype,"autocorrect",void 0);class er extends(en(tr,[Uo])){}const ir={tagName:"hac-input",element:er};let nr=class extends(en(at,[ir])){constructor(){super(...arguments),this.label="",this.value="",this.withClear=!1}_input(t){t.stopPropagation(),this.value=t.target.value,this.dispatchEvent(new CustomEvent("value-changed",{detail:this.value,bubbles:!0,composed:!0}))}render(){return V`<hac-input
       .label=${this.label}
       .value=${this.value}
-      placeholder=${kn(this.placeholder)}
-      hint=${kn(this.hint)}
+      placeholder=${Yi(this.placeholder)}
+      hint=${Yi(this.hint)}
       ?with-clear=${this.withClear}
       hide-optional
       .translations=${this.translations}
       @input=${this._input}
-    ></hac-input>`}};Mr.styles=a`
+    ></hac-input>`}};nr.styles=a`
     :host {
       display: block;
       --hac-field-background: #17161c;
@@ -2265,91 +1053,48 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
     hac-input {
       width: 100%;
     }
-  `,t([ut({type:String})],Mr.prototype,"label",void 0),t([ut({type:String})],Mr.prototype,"value",void 0),t([ut({type:String})],Mr.prototype,"placeholder",void 0),t([ut({type:String})],Mr.prototype,"hint",void 0),t([ut({type:Boolean,attribute:"with-clear"})],Mr.prototype,"withClear",void 0),t([ut({attribute:!1})],Mr.prototype,"translations",void 0),Mr=t([lt("hd-text-field")],Mr);const zr=["mdi:lightbulb","mdi:lightbulb-outline","mdi:lightbulb-group","mdi:lightbulb-spot","mdi:spotlight","mdi:spotlight-beam","mdi:ceiling-light","mdi:ceiling-light-multiple","mdi:floor-lamp","mdi:desk-lamp","mdi:lamp","mdi:wall-sconce","mdi:led-strip-variant","mdi:string-lights","mdi:pine-tree","mdi:outdoor-lamp","mdi:coach-lamp","mdi:light-recessed","mdi:power-socket-de","mdi:power-plug","mdi:toggle-switch","mdi:fan","mdi:television","mdi:speaker","mdi:coffee-maker","mdi:washing-machine","mdi:dishwasher","mdi:radiator","mdi:air-humidifier","mdi:window-shutter","mdi:window-shutter-open","mdi:blinds","mdi:blinds-horizontal","mdi:roller-shade","mdi:curtains","mdi:awning-outline","mdi:sofa","mdi:bed","mdi:silverware-fork-knife","mdi:shower","mdi:desk","mdi:teddy-bear","mdi:home","mdi:garage","mdi:flower","mdi:star","mdi:heart","mdi:motion-sensor"];let Ir=class extends at{constructor(){super(...arguments),this._name="",this._icon="",this._size=si}async open(t){this._target=t,this._name=t.placement.name??"",this._icon=t.placement.icon??"",this._size=t.placement.size??si,await this.updateComplete,this._modal?.showModal()}close(){this._modal?.hideModal()}_save(){this._target&&(this.dispatchEvent(new CustomEvent("card-settings-save",{detail:{entity:this._target.entity,placement:{size:this._size,name:this._name,icon:this._icon}},bubbles:!0,composed:!0})),this.close())}_reset(){this._target&&(this.dispatchEvent(new CustomEvent("card-settings-reset",{detail:this._target.entity,bubbles:!0,composed:!0})),this.close())}get _iconChoices(){const t=this._icon.trim().toLowerCase().replace(/^mdi:/,"");return!t||zr.includes(this._icon.trim())?zr:zr.filter((e=>e.slice(4).includes(t)))}get _hasPlacement(){const t=this._target?.placement;return!!(t?.name||t?.icon||t?.size&&t.size!==si)}render(){const t=Wt(this.hass),e=this._target,i=this._icon.trim()||e?.defaultIcon||"",n={optional:t("edit.optional"),moreInfo:t("edit.more_info"),clear:t("edit.clear")};return V`<hd-modal .hass=${this.hass} title=${t("edit.card_settings")}>
-      ${e?V`<form
-            class="settings"
-            @submit=${t=>{t.preventDefault(),this._save()}}
-          >
-            <p class="settings__scope">${t("edit.card_settings_scope")}</p>
-
-            <hd-text-field
-              .label=${t("edit.name")}
-              .value=${this._name}
-              .placeholder=${e.defaultName}
-              .translations=${n}
-              with-clear
-              @value-changed=${t=>this._name=t.detail}
-            ></hd-text-field>
-
-            <div class="settings__icon-row">
-              <ha-icon class="settings__preview" .icon=${i}></ha-icon>
-              <hd-text-field
-                .label=${t("edit.icon")}
-                .value=${this._icon}
-                .placeholder=${e.defaultIcon}
-                .hint=${t("edit.icon_hint")}
-                .translations=${n}
-                with-clear
-                @value-changed=${t=>this._icon=t.detail}
-              ></hd-text-field>
-            </div>
-            <div class="settings__icons" role="listbox" aria-label=${t("edit.icon")}>
-              ${ce(this._iconChoices,(t=>t),(t=>V`<button
-                    type="button"
-                    role="option"
-                    class="choice ${this._icon.trim()===t?"choice--selected":""}"
-                    title=${t}
-                    aria-label=${t}
-                    aria-selected=${this._icon.trim()===t?"true":"false"}
-                    @click=${()=>this._icon=t}
-                  >
-                    <ha-icon .icon=${t}></ha-icon>
-                  </button>`))}
-            </div>
-
-            <fieldset class="settings__sizes">
-              <legend>${t("edit.size")}</legend>
-              ${ri.map((t=>V`<button
-                    type="button"
-                    class="size ${this._size===t?"size--selected":""}"
-                    aria-pressed=${this._size===t?"true":"false"}
-                    @click=${()=>this._size=t}
-                  >
-                    ${t.replace("x","×")}
-                  </button>`))}
-            </fieldset>
-          </form>`:W}
-      <div slot="actions">
-        <button class="action" ?disabled=${!this._hasPlacement} @click=${this._reset}>
-          ${t("edit.reset_card")}
-        </button>
-        <button class="action action--primary" @click=${this._save}>${t("edit.apply")}</button>
+  `,t([pt({type:String})],nr.prototype,"label",void 0),t([pt({type:String})],nr.prototype,"value",void 0),t([pt({type:String})],nr.prototype,"placeholder",void 0),t([pt({type:String})],nr.prototype,"hint",void 0),t([pt({type:Boolean,attribute:"with-clear"})],nr.prototype,"withClear",void 0),t([pt({attribute:!1})],nr.prototype,"translations",void 0),nr=t([lt("hd-text-field")],nr);let or=class extends at{constructor(){super(...arguments),this.label="",this.value="",this.placeholder="",this.choices=[]}get _choices(){const t=this.value.trim().toLowerCase().replace(/^mdi:/,"");return!t||this.choices.includes(this.value.trim())?this.choices:this.choices.filter((e=>e.slice(4).includes(t)))}_set(t){this.value=t,this.dispatchEvent(new CustomEvent("value-changed",{detail:t,bubbles:!0,composed:!0}))}render(){const t=this.value.trim();return V`<div class="row">
+        <ha-icon class="preview" .icon=${t||this.placeholder}></ha-icon>
+        <hd-text-field
+          .label=${this.label}
+          .value=${this.value}
+          .placeholder=${this.placeholder}
+          .hint=${this.hint}
+          .translations=${this.translations}
+          with-clear
+          @value-changed=${t=>{t.stopPropagation(),this._set(t.detail)}}
+        ></hd-text-field>
       </div>
-    </hd-modal>`}};Ir.styles=a`
-    .settings {
-      width: 100%;
-      max-width: 520px;
+      <div class="choices" role="listbox" aria-label=${this.label}>
+        ${ni(this._choices,(t=>t),(e=>V`<button
+              type="button"
+              role="option"
+              class="choice ${t===e?"choice--selected":""}"
+              title=${e}
+              aria-label=${e}
+              aria-selected=${t===e?"true":"false"}
+              @click=${()=>this._set(e)}
+            >
+              <ha-icon .icon=${e}></ha-icon>
+            </button>`))}
+      </div>`}};or.styles=a`
+    :host {
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .settings__scope {
-      margin: 0;
-      opacity: 0.7;
-    }
-
-    .settings__icon-row {
+    .row {
       display: flex;
       align-items: flex-start;
       gap: 12px;
     }
 
-    .settings__icon-row hd-text-field {
+    .row hd-text-field {
       flex: 1;
     }
 
-    .settings__preview {
+    .preview {
       flex: none;
       display: flex;
       align-items: center;
@@ -2362,7 +1107,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       --mdc-icon-size: 28px;
     }
 
-    .settings__icons {
+    .choices {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -2387,9 +1132,67 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
     .choice--selected {
       border-color: #ffd300;
     }
+  `,t([pt()],or.prototype,"label",void 0),t([pt()],or.prototype,"hint",void 0),t([pt()],or.prototype,"value",void 0),t([pt()],or.prototype,"placeholder",void 0),t([pt({attribute:!1})],or.prototype,"choices",void 0),t([pt({attribute:!1})],or.prototype,"translations",void 0),or=t([lt("hd-icon-picker")],or);const rr=["mdi:lightbulb","mdi:lightbulb-outline","mdi:lightbulb-group","mdi:lightbulb-spot","mdi:spotlight","mdi:spotlight-beam","mdi:ceiling-light","mdi:ceiling-light-multiple","mdi:floor-lamp","mdi:desk-lamp","mdi:lamp","mdi:wall-sconce","mdi:led-strip-variant","mdi:string-lights","mdi:pine-tree","mdi:outdoor-lamp","mdi:coach-lamp","mdi:light-recessed","mdi:power-socket-de","mdi:power-plug","mdi:toggle-switch","mdi:fan","mdi:television","mdi:speaker","mdi:coffee-maker","mdi:washing-machine","mdi:dishwasher","mdi:radiator","mdi:air-humidifier","mdi:window-shutter","mdi:window-shutter-open","mdi:blinds","mdi:blinds-horizontal","mdi:roller-shade","mdi:curtains","mdi:awning-outline","mdi:sofa","mdi:bed","mdi:silverware-fork-knife","mdi:shower","mdi:desk","mdi:teddy-bear","mdi:home","mdi:garage","mdi:flower","mdi:star","mdi:heart","mdi:motion-sensor"];let sr=class extends at{constructor(){super(...arguments),this._name="",this._icon="",this._size=At}async open(t){this._target=t,this._name=t.placement.name??"",this._icon=t.placement.icon??"",this._size=t.placement.size??At,await this.updateComplete,this._modal?.showModal()}close(){this._modal?.hideModal()}_save(){this._target&&(this.dispatchEvent(new CustomEvent("card-settings-save",{detail:{entity:this._target.entity,placement:{size:this._size,name:this._name,icon:this._icon}},bubbles:!0,composed:!0})),this.close())}_reset(){this._target&&(this.dispatchEvent(new CustomEvent("card-settings-reset",{detail:this._target.entity,bubbles:!0,composed:!0})),this.close())}get _hasPlacement(){const t=this._target?.placement;return!!(t?.name||t?.icon||t?.size&&t.size!==At)}render(){const t=Be(this.hass),e=this._target,i={optional:t("edit.optional"),moreInfo:t("edit.more_info"),clear:t("edit.clear")};return V`<hd-modal .hass=${this.hass} title=${t("edit.card_settings")}>
+      ${e?V`<form
+            class="settings"
+            @submit=${t=>{t.preventDefault(),this._save()}}
+          >
+            <p class="settings__scope">${t("edit.card_settings_scope")}</p>
+
+            <hd-text-field
+              .label=${t("edit.name")}
+              .value=${this._name}
+              .placeholder=${e.defaultName}
+              .translations=${i}
+              with-clear
+              @value-changed=${t=>this._name=t.detail}
+            ></hd-text-field>
+
+            <hd-icon-picker
+              .label=${t("edit.icon")}
+              .hint=${t("edit.icon_hint")}
+              .value=${this._icon}
+              .placeholder=${e.defaultIcon}
+              .choices=${rr}
+              .translations=${i}
+              @value-changed=${t=>this._icon=t.detail}
+            ></hd-icon-picker>
+
+            <fieldset class="settings__sizes">
+              <legend>${t("edit.size")}</legend>
+              ${e.sizes.map((t=>V`<button
+                    type="button"
+                    class="size ${this._size===t?"size--selected":""}"
+                    aria-pressed=${this._size===t?"true":"false"}
+                    @click=${()=>this._size=t}
+                  >
+                    ${t.replace("x","×")}
+                  </button>`))}
+            </fieldset>
+          </form>`:W}
+      <div slot="actions">
+        <button class="action" ?disabled=${!this._hasPlacement} @click=${this._reset}>
+          ${t("edit.reset_card")}
+        </button>
+        <button class="action action--primary" @click=${this._save}>${t("edit.apply")}</button>
+      </div>
+    </hd-modal>`}};function ar(t,e,i,n){const o=new Intl.Collator(i,{numeric:!0,sensitivity:"base"}),r=new Map;for(const i of e){const e=t.entities[i.entity],n=e?de(e,t.devices):void 0,o=n&&t.areas[n]?n:void 0;r.has(o)||r.set(o,[]),r.get(o).push(i)}const s=t=>t&&t===n?0:t?1:2;return[...r].map((([e,i])=>({...e?{areaId:e,name:t.areas[e].name}:{},entities:i.sort(((t,e)=>o.compare(t.name,e.name)||t.entity.localeCompare(e.entity)))}))).sort(((t,e)=>s(t.areaId)-s(e.areaId)||o.compare(t.name??"",e.name??"")||(t.areaId??"").localeCompare(e.areaId??"")))}sr.styles=a`
+    .settings {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .settings__scope {
+      margin: 0;
+      opacity: 0.7;
+    }
 
     .settings__sizes {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin: 0;
       padding: 0;
@@ -2424,7 +1227,77 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       opacity: 0.4;
       cursor: default;
     }
-  `,t([ut({attribute:!1})],Ir.prototype,"hass",void 0),t([pt()],Ir.prototype,"_target",void 0),t([pt()],Ir.prototype,"_name",void 0),t([pt()],Ir.prototype,"_icon",void 0),t([pt()],Ir.prototype,"_size",void 0),t([vt("hd-modal")],Ir.prototype,"_modal",void 0),Ir=t([lt("hd-card-settings")],Ir);let Dr=class extends at{constructor(){super(...arguments),this.iconFor=()=>"",this._groups=[],this._search=""}async open(t){this._groups=t,this._search="",await this.updateComplete,this._modal?.showModal()}close(){this._modal?.hideModal()}_choose(t){this.dispatchEvent(new CustomEvent("add-entity",{detail:t,bubbles:!0,composed:!0})),this.close()}render(){const t=Wt(this.hass),e=function(t,e){const i=e.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return i.length?t.map((t=>({...t,entities:t.entities.filter((e=>{const n=`${e.name} ${e.entity} ${t.name??""}`.toLocaleLowerCase();return i.every((t=>n.includes(t)))}))}))).filter((t=>t.entities.length>0)):[...t]}(this._groups,this._search);return V`<hd-modal .hass=${this.hass} title=${t("edit.add_title")}>
+  `,t([pt({attribute:!1})],sr.prototype,"hass",void 0),t([ut()],sr.prototype,"_target",void 0),t([ut()],sr.prototype,"_name",void 0),t([ut()],sr.prototype,"_icon",void 0),t([ut()],sr.prototype,"_size",void 0),t([vt("hd-modal")],sr.prototype,"_modal",void 0),sr=t([lt("hd-card-settings")],sr);let cr=class extends at{constructor(){super(...arguments),this.label="",this.subline="",this.icon="",this.chevron=!1,this.wide=!1,this.nowrap=!1}render(){return V`
+      <button class="hd-base-button-card">
+        <div class="hd-base-button-card__icon">
+          <ha-icon .icon="${this.icon}"></ha-icon>
+        </div>
+        <div class="hd-base-button-card__inner">
+          <slot>
+            <div class="text-size-base">${this.label}</div>
+            ${this.subline?V`<div class="hd-base-button-card__subline text-size-sm">${this.subline}</div>`:""}
+          </slot>
+        </div>
+        ${this.chevron?V`
+              <div class="button-card__chevron">
+                <ha-icon icon="mdi:chevron-right"></ha-icon>
+              </div>
+            `:""}
+        <md-ripple></md-ripple>
+      </button>
+    `}};cr.styles=a`
+    :host([wide]) {
+      display: block;
+    }
+    :host([wide]) .hd-base-button-card {
+      width: 100%;
+      text-align: left;
+    }
+    .hd-base-button-card {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background-color: #363640;
+      gap: 12px;
+      border-radius: 999px;
+      border: 0;
+      padding: 8px 32px 8px 8px;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .hd-base-button-card__icon {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: #17161c;
+      border-radius: 999px;
+      background-color: #ffd300;
+    }
+    .hd-base-button-card__inner {
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      flex: 1;
+    }
+    :host([nowrap]) .hd-base-button-card__inner > * {
+      max-width: var(--hd-base-button-card-max-text-width, 240px);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .hd-base-button-card__subline {
+      font-size: 0.875rem;
+      opacity: 0.7;
+    }
+    .button-card__chevron {
+      margin-left: 8px;
+      display: flex;
+      align-items: center;
+    }
+  `,t([pt({type:String})],cr.prototype,"label",void 0),t([pt({type:String})],cr.prototype,"subline",void 0),t([pt({type:String})],cr.prototype,"icon",void 0),t([pt({type:Boolean})],cr.prototype,"chevron",void 0),t([pt({type:Boolean,reflect:!0})],cr.prototype,"wide",void 0),t([pt({type:Boolean,reflect:!0})],cr.prototype,"nowrap",void 0),cr=t([lt("hd-base-button-card")],cr);let lr=class extends at{constructor(){super(...arguments),this.iconFor=()=>"",this._groups=[],this._search=""}async open(t){this._groups=t,this._search="",await this.updateComplete,this._modal?.showModal()}close(){this._modal?.hideModal()}_choose(t){this.dispatchEvent(new CustomEvent("add-entity",{detail:t,bubbles:!0,composed:!0})),this.close()}render(){const t=Be(this.hass),e=function(t,e){const i=e.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);return i.length?t.map((t=>({...t,entities:t.entities.filter((e=>{const n=`${e.name} ${e.entity} ${t.name??""}`.toLocaleLowerCase();return i.every((t=>n.includes(t)))}))}))).filter((t=>t.entities.length>0)):[...t]}(this._groups,this._search);return V`<hd-modal .hass=${this.hass} title=${t("edit.add_title")}>
       <div class="add">
         <hd-text-field
           .label=${t("edit.search")}
@@ -2433,10 +1306,10 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
           with-clear
           @value-changed=${t=>this._search=t.detail}
         ></hd-text-field>
-        ${e.length?ce(e,(t=>t.areaId??""),(e=>V`<section class="add__group">
+        ${e.length?ni(e,(t=>t.areaId??""),(e=>V`<section class="add__group">
                   <h3 class="add__room">${e.name??t("edit.no_room")}</h3>
                   <div class="add__list">
-                    ${ce(e.entities,(t=>t.entity),(t=>V`<hd-base-button-card
+                    ${ni(e.entities,(t=>t.entity),(t=>V`<hd-base-button-card
                           wide
                           .icon=${this.iconFor(t.entity)}
                           .label=${t.name}
@@ -2446,7 +1319,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
                   </div>
                 </section>`)):V`<p class="add__empty">${t("edit.add_none")}</p>`}
       </div>
-    </hd-modal>`}};Dr.styles=a`
+    </hd-modal>`}};lr.styles=a`
     .add {
       width: 100%;
       max-width: 960px;
@@ -2470,167 +1343,102 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
     .add__empty {
       opacity: 0.7;
     }
-  `,t([ut({attribute:!1})],Dr.prototype,"hass",void 0),t([ut({attribute:!1})],Dr.prototype,"iconFor",void 0),t([pt()],Dr.prototype,"_groups",void 0),t([pt()],Dr.prototype,"_search",void 0),t([vt("hd-modal")],Dr.prototype,"_modal",void 0),Dr=t([lt("hd-add-entity")],Dr);let Rr=class extends at{renderValue(t,e,i){return i&&this.hass?V`<span class="value" title=${e}>
-      <ha-icon .icon=${t}></ha-icon>${this.hass.formatEntityState(i)}
-    </span>`:W}render(){const t=Wt(this.hass);return V`
-      ${this.renderValue("mdi:thermometer",t("room_view.temperature"),this._temperature)}
-      ${this.renderValue("mdi:water-percent",t("room_view.humidity"),this._humidity)}
-    `}};Rr.styles=a`
-    :host {
-      display: flex;
-      gap: 16px;
-      font-size: 1rem;
-      font-weight: normal;
-    }
-
-    .value {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      opacity: 0.8;
-    }
-
-    ha-icon {
-      --mdc-icon-size: 20px;
-    }
-  `,t([ut({attribute:!1})],Rr.prototype,"hass",void 0),t([ut({attribute:!1})],Rr.prototype,"temperatureEntity",void 0),t([ut({attribute:!1})],Rr.prototype,"humidityEntity",void 0),t([pt(),We({entityIdPath:["temperatureEntity"]})],Rr.prototype,"_temperature",void 0),t([pt(),We({entityIdPath:["humidityEntity"]})],Rr.prototype,"_humidity",void 0),Rr=t([lt("hd-room-header")],Rr);const jr={scenes:"mdi:palette",lights:"mdi:lightbulb-group-outline",covers:"mdi:window-shutter",media:"mdi:music",locks:"mdi:lock"};let Lr=class extends at{constructor(){super(...arguments),this.navigation=[],this.editMode=!1,this._shownNavigation=[],this._cardConfigs=new Map,this._dragMove=t=>{const e=this._drag;if(!e||t.pointerId!==e.pointerId)return;const i=t.clientX-e.startX,n=t.clientY-e.startY;if(!e.active){if(Math.hypot(i,n)<6)return;e.active=!0,e.card.classList.add("dragging")}e.card.style.setProperty("--drag-x",`${i}px`),e.card.style.setProperty("--drag-y",`${n}px`);const o=this.shadowRoot?.elementsFromPoint(t.clientX,t.clientY).map((t=>t.closest(".card"))).find((t=>t&&t!==e.card&&t.dataset.section===e.section.id))??void 0;o!==e.target&&(e.target?.classList.remove("drop-target"),o?.classList.add("drop-target"),e.target=o)},this._dragEnd=t=>{const e=this._drag;if(!e||t.pointerId!==e.pointerId)return;this._drag=void 0;const i=t.currentTarget;i.removeEventListener("pointermove",this._dragMove),i.removeEventListener("pointerup",this._dragEnd),i.removeEventListener("pointercancel",this._dragEnd),i.removeEventListener("lostpointercapture",this._dragEnd),i.hasPointerCapture(t.pointerId)&&i.releasePointerCapture(t.pointerId),e.card.classList.remove("dragging"),e.card.style.removeProperty("--drag-x"),e.card.style.removeProperty("--drag-y"),e.target?.classList.remove("drop-target");const n=e.target?.dataset.entity;var o,r,s,a,c;"pointerup"===t.type&&e.active&&n&&this.areaId&&Lt(this,(o=this.areaId,r=e.section.id,s=e.section.order,a=e.entity,c=n,t=>{const e=ei(s,a,c);if(e===s)return t;const i=Xe(t,o);return Ye(t,o,{...i,order:{...i.order,[r]:ii(e,i.order?.[r])}})}))}}willUpdate(t){if(super.willUpdate(t),t.has("navigation")&&(this._shownNavigation=Mt(this.navigation)),!this.hass||!this.areaId||!this._states)return this._view=void 0,void(this._viewKey=void 0);const e=At(this.registries,this.areaId,this.hass.locale?.language,Xe(this.config,this.areaId)),i=JSON.stringify(e);i!==this._viewKey&&(this._view=e,this._viewKey=i)}get registries(){if(this.hass&&this._states)return{areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states}}cardConfig(t){let e=this._cardConfigs.get(t.entity);return e&&e.name===t.name&&e.icon===t.icon||(e={entity:t.entity,name:t.name,icon:t.icon},this._cardConfigs.set(t.entity,e)),e}cardName(t){return t.name?t.name:this._states?St(t.entity,{entities:this.hass?.entities??{},states:this._states}):t.entity}cardIcon(t){return t.icon||this.stateIcon(t.entity)}stateIcon(t){return an(t,this._states?.get(t),this.hass?.entities[t]?.icon)}renderCard(t){const e=this.cardConfig(t);switch(t.card){case"scene":return V`<hd-scene-card .hass=${this.hass} .config=${e}></hd-scene-card>`;case"light":return V`<hd-light-card .hass=${this.hass} .config=${e}></hd-light-card>`;case"switch":return V`<hd-switch-card .hass=${this.hass} .config=${e}></hd-switch-card>`;case"cover":return V`<hd-cover-card .hass=${this.hass} .config=${e}></hd-cover-card>`;case"media":return V`<hd-media-card .hass=${this.hass} .config=${e}></hd-media-card>`;case"lock":return V`<hd-lock-card .hass=${this.hass} .config=${e}></hd-lock-card>`}}renderSection(t,e,i){const n={heading:i(`room_view.section.${t.id}`),rows:8,columns:$n([...t.cards.map((t=>t.size)),...this.editMode?["1x1"]:[]],8),cards:[]};return V`
-      <hd-container-group .hass=${this.hass} .config=${n}>
-        ${this.editMode?this.renderSectionActions(t,e,i):W}
-        ${ce(t.cards,(t=>t.entity),(e=>V`<div
-              class="card"
-              data-section=${t.id}
-              data-entity=${e.entity}
-              style=${he(this.cardGridStyle(e))}
-            >
-              ${this.renderCard(e)}
-              ${this.editMode?V`<div
-                    class="card-handles"
-                    @pointerdown=${i=>this._dragStart(i,t,e.entity)}
-                  >
-                    <button
-                      class="handle handle--hide"
-                      title=${i(e.added?"edit.remove":"edit.hide")}
-                      aria-label=${i(e.added?"edit.remove":"edit.hide")}
-                      @click=${()=>this._hide(e)}
-                    >
-                      <ha-icon icon="mdi:close"></ha-icon>
-                    </button>
-                    <button
-                      class="handle handle--settings"
-                      title=${i("edit.card_settings")}
-                      aria-label=${i("edit.card_settings")}
-                      @click=${()=>this._openCardSettings(e)}
-                    >
-                      <ha-icon icon="mdi:cog"></ha-icon>
-                    </button>
-                    <button
-                      class="handle handle--size"
-                      title=${i("edit.next_size")}
-                      aria-label=${i("edit.next_size")}
-                      @click=${()=>this._cycleSize(e.entity)}
-                    >
-                      <ha-icon icon="mdi:arrow-top-left-bottom-right"></ha-icon>
-                    </button>
-                  </div>`:W}
-            </div>`))}
-        ${this.editMode?this.renderAddTile(i):W}
-      </hd-container-group>
-    `}renderAddTile(t){const e=t("edit.add");return V`<button class="add-tile" title=${e} aria-label=${e} @click=${this._openAddEntity}>
-      <ha-icon icon="mdi:plus"></ha-icon>
-    </button>`}_openAddEntity(){const t=this.registries;t&&this._view&&this._addEntity?.open(function(t,e,i){const n=new Set(e.sections.flatMap((t=>t.cards.map((t=>t.entity))))),o=Ct(t,e.areaId),r=new Intl.Collator(i,{numeric:!0,sensitivity:"base"}),s=new Map;for(const e of Object.values(t.entities)){if(n.has(e.entity_id))continue;const i=kt(e.entity_id,t.states.get(e.entity_id));if(!i)continue;const r=wt(e,t.devices),a=r&&t.areas[r]?r:void 0;s.has(a)||s.set(a,[]),s.get(a).push({entity:e.entity_id,name:St(e.entity_id,t),section:i.section,automatic:o.has(e.entity_id)})}const a=t=>t===e.areaId?0:t?1:2;return[...s].map((([e,i])=>({...e?{areaId:e,name:t.areas[e].name}:{},entities:i.sort(((t,e)=>r.compare(t.name,e.name)||t.entity.localeCompare(e.entity)))}))).sort(((t,e)=>a(t.areaId)-a(e.areaId)||r.compare(t.name??"",e.name??"")||(t.areaId??"").localeCompare(e.areaId??"")))}(t,this._view,this.hass?.locale?.language))}_add(t){if(!this.areaId)return;const{entity:e,section:i,automatic:n}=t.detail;Lt(this,(n?Je:Qe)(this.areaId,e,i))}renderSectionActions(t,e,i){const n=this._view?.sections??[],o=n[e-1],r=n[e+1],s=(t,e,i,n=!1)=>V`<button
-        class="handle handle--inline"
-        title=${e}
-        aria-label=${e}
-        ?disabled=${n}
-        @click=${i}
-      >
-        <ha-icon icon=${t}></ha-icon>
-      </button>`;return V`<div slot="actions" class="section-actions">
-      ${s("mdi:chevron-left",i("edit.move_left"),(()=>this._moveSection(t.id,o?.id)),!o)}
-      ${s("mdi:chevron-right",i("edit.move_right"),(()=>this._moveSection(t.id,r?.id)),!r)}
-      ${s("mdi:eye-off-outline",i("edit.hide_section"),(()=>this._hideSection(t.id)))}
-    </div>`}_moveSection(t,e){this.areaId&&this._view&&e&&Lt(this,function(t,e,i,n){return o=>{const r=ei(e,i,n);if(r===e)return o;const s=Xe(o,t);return Ye(o,t,{...s,section_order:ii(r,s.section_order)})}}(this.areaId,this._view.sectionOrder,t,e))}_hideSection(t){this.areaId&&Lt(this,function(t,e){return i=>{const n=Xe(i,t);return n.hidden_sections?.includes(e)?i:Ye(i,t,{...n,hidden_sections:[...n.hidden_sections??[],e]})}}(this.areaId,t))}_unhideSection(t){this.areaId&&(1===this.hiddenCount&&this._hiddenModal?.hideModal(),Lt(this,oi(this.areaId,t)))}get hiddenCount(){return(this._view?.hidden.length??0)+(this._view?.hiddenSections.length??0)+this.hiddenChips.length}get hiddenChips(){const t=this.registries;return t&&this.config?.chips?.hidden?.length?Ii(t,this.config.chips).hidden:[]}_unhideChip(t){1===this.hiddenCount&&this._hiddenModal?.hideModal(),Lt(this,function(t){return e=>{const i=e.chips??{};return i.hidden?.includes(t)?hi(e,{...i,hidden:i.hidden.filter((e=>e!==t))}):e}}(t))}_resetOrder(){if(!this.areaId)return;const t=this.areaId;Lt(this,(e=>(t=>ui(t)?hi(t,{...t.chips,order:void 0}):t)(function(t){return e=>{const i=Xe(e,t);return ni(i)?Ye(e,t,{...i,section_order:void 0,order:void 0}):e}}(t)(e))))}_dragStart(t,e,i){if(!t.isPrimary||0!==t.button||this._drag)return;if(t.target.closest("button"))return;const n=t.currentTarget,o=n.parentElement;this._drag={pointerId:t.pointerId,section:e,entity:i,card:o,startX:t.clientX,startY:t.clientY,active:!1},n.setPointerCapture(t.pointerId),n.addEventListener("pointermove",this._dragMove),n.addEventListener("pointerup",this._dragEnd),n.addEventListener("pointercancel",this._dragEnd),n.addEventListener("lostpointercapture",this._dragEnd)}cardGridStyle(t){const e=ai(t.size);return{"grid-column":`span ${e.columns}`,"grid-row":`span ${e.rows}`}}_cycleSize(t){var e,i;this.areaId&&Lt(this,(e=this.areaId,i=t,t=>{const n=Xe(t,e).placements?.[i]??{};return di(e,i,{...n,size:ci(n.size)})(t)}))}_openCardSettings(t){this.areaId&&this._cardSettings?.open({entity:t.entity,placement:Xe(this.config,this.areaId).placements?.[t.entity]??{},defaultName:this._states?St(t.entity,{entities:this.hass?.entities??{},states:this._states}):t.entity,defaultIcon:this.stateIcon(t.entity)})}_saveCardSettings(t){this.areaId&&Lt(this,di(this.areaId,t.detail.entity,t.detail.placement))}_resetCardSettings(t){var e,i;this.areaId&&Lt(this,(e=this.areaId,i=t.detail,di(e,i,{})))}_hide(t){this.areaId&&Lt(this,(t.added?ti:Ge)(this.areaId,t.entity))}_unhide(t){this.areaId&&(1===this.hiddenCount&&this._hiddenModal?.hideModal(),Lt(this,Ze(this.areaId,t)))}updated(t){super.updated(t),t.has("editMode")&&!this.editMode&&(this._hiddenModal?.hideModal(),this._cardSettings?.close(),this._addEntity?.close())}renderEditButton(t){if(!this.hass?.user?.is_admin)return W;const e=t(this.editMode?"edit.done":"edit.edit");return V`<button
-      slot="sidebar-bottom"
-      class="round-button ${this.editMode?"active":""}"
-      title=${e}
-      aria-label=${e}
-      aria-pressed=${this.editMode?"true":"false"}
-      @click=${()=>Nt(this,!this.editMode)}
-    >
-      <ha-icon icon="mdi:pencil"></ha-icon>
-    </button>`}renderEditBar(t){if(!this.editMode)return W;const e=this.hiddenCount,i=!!this.areaId&&(ni(Xe(this.config,this.areaId))||ui(this.config));return V`<div slot="edit-bar" class="edit-bar" role="toolbar" aria-label=${t("edit.title")}>
-      <span class="edit-bar__title">${t("edit.title")}</span>
-      ${e?V`<button class="edit-bar__button" @click=${()=>this._hiddenModal?.showModal()}>
-            ${t(1===e?"edit.hidden_count_one":"edit.hidden_count_other",{count:e})}
-          </button>`:W}
-      <button class="edit-bar__button" ?disabled=${!i} @click=${this._resetOrder}>
-        ${t("edit.reset_order")}
-      </button>
-      <button class="edit-bar__button" @click=${()=>Nt(this,!1)}>${t("edit.done")}</button>
-    </div>`}renderHiddenModal(t){const e=this._view?.hidden??[],i=this._view?.hiddenSections??[];return V`<hd-modal id="hiddenModal" .hass=${this.hass} title=${t("edit.hidden_title")}>
-      <div class="hidden-list">
-        ${ce(i,(t=>t),(e=>V`<hd-base-button-card
-              wide
-              .icon=${jr[e]}
-              .label=${t(`room_view.section.${e}`)}
-              .subline=${t("edit.unhide")}
-              @click=${()=>this._unhideSection(e)}
-            ></hd-base-button-card>`))}
-        ${ce(e,(t=>t.entity),(e=>V`<hd-base-button-card
-              wide
-              .icon=${this.cardIcon(e)}
-              .label=${this.cardName(e)}
-              .subline=${t("edit.unhide")}
-              @click=${()=>this._unhide(e.entity)}
-            ></hd-base-button-card>`))}
-        ${ce(this.hiddenChips,(t=>t.id),(e=>V`<hd-base-button-card
-              wide
-              .icon=${bn(e)}
-              .label=${t(`chip.${e.id}.name`)}
-              .subline=${t("edit.unhide")}
-              @click=${()=>this._unhideChip(e.id)}
-            ></hd-base-button-card>`))}
+  `,t([pt({attribute:!1})],lr.prototype,"hass",void 0),t([pt({attribute:!1})],lr.prototype,"iconFor",void 0),t([ut()],lr.prototype,"_groups",void 0),t([ut()],lr.prototype,"_search",void 0),t([vt("hd-modal")],lr.prototype,"_modal",void 0),lr=t([lt("hd-add-entity")],lr);
+/**
+ * @license
+ * Copyright 2018 Google LLC
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+const dr="important",hr=" !"+dr,pr=Ke(class extends Ye{constructor(t){if(super(t),t.type!==Ve||"style"!==t.name||t.strings?.length>2)throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.")}render(t){return Object.keys(t).reduce(((e,i)=>{const n=t[i];return null==n?e:e+`${i=i.includes("-")?i:i.replace(/(?:^(webkit|moz|ms|o)|)(?=[A-Z])/g,"-$&").toLowerCase()}:${n};`}),"")}update(t,[e]){const{style:i}=t.element;if(void 0===this.ft)return this.ft=new Set(Object.keys(e)),this.render(e);for(const t of this.ft)null==e[t]&&(this.ft.delete(t),t.includes("-")?i.removeProperty(t):i[t]=null);for(const t in e){const n=e[t];if(null!=n){this.ft.add(t);const e="string"==typeof n&&n.endsWith(hr);t.includes("-")||e?i.setProperty(t,e?n.slice(0,-11):n,e?dr:""):i[t]=n}}return H}});function ur(t,e){const i=[],n=(t,e,n,o)=>{for(let r=t;r<t+o;r++)for(let t=e;t<e+n;t++)if(i[r]?.[t])return!1;return!0};let o=0,r=0,s=0;for(const a of t){const t=Ot(a),c=Math.min(t.columns,e);let l=o,d=r;for(;d+c>e||!n(l,d,c,t.rows);)d++,d+c>e&&(l++,d=0);for(let e=l;e<l+t.rows;e++){i[e]??=[];for(let t=d;t<d+c;t++)i[e][t]=!0}o=l,r=d+c,s=Math.max(s,l+t.rows)}return s}function fr(t,e){if(!t.length)return 0;const i=t.map((t=>Ot(t))),n=i.reduce(((t,e)=>t+e.columns*e.rows),0);let o=Math.max(Math.ceil(n/e),...i.map((t=>t.columns)));for(;ur(t,o)>e;)o++;return o}let vr=class extends at{constructor(){super(...arguments),this.cards=[]}async setConfig(t){this.config=t}updated(t){if(!t.has("config"))return;const e=this.renderRoot.querySelector(".container-group__inner");if(!e)return;const i=e.offsetHeight,n=this.config?.rows||4,o=(i-44-(n-1)*(parseFloat(getComputedStyle(e).rowGap)||0))/n;e.style.setProperty("--grid-size",`${o}px`),e.style.setProperty("--grid-rows",`${n}`),e.style.setProperty("--grid-columns",`${this.config?.columns||4}`)}render(){return V`
+      <div class="container-group">
+        <div class="container-group__track">
+          <div class="container-group__headline">
+            <h3 class="text-size-lg">${this.config?.heading||""}</h3>
+            <div class="container-group__actions">
+              <slot name="actions"></slot>
+            </div>
+          </div>
+        </div>
+        <div class="container-group__inner">
+          <slot>
+            ${this.cards?.map(((t,e)=>V`
+                <div
+                  style="
+                            grid-column: span ${this.config.cards?.[e]?.column_span||1};
+                            grid-row: span ${this.config.cards?.[e]?.row_span||1};
+                        "
+                >
+                  ${t}
+                </div>
+              `))}
+          </slot>
+        </div>
       </div>
-    </hd-modal>`}render(){const t=Wt(this.hass),e=this._view;return V`
-      <hd-layout .hass=${this.hass} .heading=${e?.name??""}>
-        <hd-quick-navigation
-          slot="quick-navigation"
-          .navigation=${this._shownNavigation}
-          .activeAreaId=${this.areaId}
-        ></hd-quick-navigation>
-        ${this.renderEditButton(t)} ${this.renderEditBar(t)}
-        <hd-navigation-menu
-          slot="navigation"
-          .hass=${this.hass}
-          .navigation=${this.navigation}
-          .editMode=${this.editMode}
-        ></hd-navigation-menu>
-        ${e?V`<hd-room-header
-              slot="header"
-              .hass=${this.hass}
-              .temperatureEntity=${e.temperatureEntity}
-              .humidityEntity=${e.humidityEntity}
-            ></hd-room-header>`:W}
-        ${e&&e.sections.length?ce(e.sections,(t=>t.id),((e,i)=>this.renderSection(e,i,t))):e&&this.editMode?V`<div class="empty-add">${this.renderAddTile(t)}</div>`:this._states?V`<p class="empty">${t(this.areaId?"room_view.empty":"room_view.no_rooms")}</p>`:W}
-        <hd-status-chips
-          slot="chips"
-          .hass=${this.hass}
-          .config=${this.config}
-          .editMode=${this.editMode}
-        ></hd-status-chips>
-      </hd-layout>
-      ${this.renderHiddenModal(t)}
-      <hd-card-settings
-        .hass=${this.hass}
-        @card-settings-save=${this._saveCardSettings}
-        @card-settings-reset=${this._resetCardSettings}
-      ></hd-card-settings>
-      <hd-add-entity
-        .hass=${this.hass}
-        .iconFor=${t=>this.stateIcon(t)}
-        @add-entity=${this._add}
-      ></hd-add-entity>
-    `}};Lr.styles=[Bt,a`
+    `}static get styles(){return[a`
+        .container-group {
+          display: flex;
+          flex-direction: column;
+          position: relative;
+          color: var(--color-white, #fff);
+          height: 100%;
+          border-radius: 28px;
+        }
+        .container-group__actions {
+          display: inline-flex;
+          gap: 10px;
+          margin-left: 20px;
+        }
+        .container-group__track {
+          display: flex;
+          align-items: center;
+          position: relative;
+          min-height: 52px;
+        }
+        .container-group__headline {
+          left: 0;
+          position: sticky;
+          display: inline-flex;
+          align-items: center;
+          z-index: 1;
+        }
+        .container-group__inner {
+          display: grid;
+          grid-template-columns: repeat(var(--grid-columns), var(--grid-size));
+          grid-template-rows: repeat(var(--grid-rows), var(--grid-size));
+          /* A card dragged larger than the grid gets cells of the same size. */
+          grid-auto-columns: var(--grid-size);
+          height: 100%;
+          gap: 12px;
+        }
+
+        @media (min-width: var(--viewport-md)) {
+          .container-group__inner {
+            gap: 20px;
+          }
+        }
+      `]}};t([pt({attribute:!1})],vr.prototype,"hass",void 0),t([pt({type:Object})],vr.prototype,"config",void 0),t([pt({type:Array,attribute:!1})],vr.prototype,"cards",void 0),vr=t([lt("hd-container-group")],vr);let gr=class extends at{constructor(){super(...arguments),this.heading="",this.cards=[],this.editMode=!1,this._resized=!1,this._cardConfigs=new Map,this._resizeMove=t=>{const e=this._resize;if(!e||t.pointerId!==e.pointerId)return;const i=t.clientX-e.startX,n=t.clientY-e.startY;if(!e.active){if(Math.hypot(i,n)<6)return;e.active=!0,e.element.classList.add("resizing")}const o=function(t,e,i){const n=t=>{const n=Ot(t);return(n.columns-e)**2+(n.rows-i)**2},o=t=>Ot(t).columns*Ot(t).rows;return[...t].sort(((t,e)=>n(t)-n(e)||o(t)-o(e)))[0]}(ne(e.card.card),(e.width+i+e.gap)/e.pitchX,(e.height+n+e.gap)/e.pitchY);o!==e.size&&(e.size=o,this._showSpan(e.element,o))},this._resizeEnd=t=>{const e=this._resize;if(!e||t.pointerId!==e.pointerId)return;this._resize=void 0;const i=t.currentTarget;i.removeEventListener("pointermove",this._resizeMove),i.removeEventListener("pointerup",this._resizeEnd),i.removeEventListener("pointercancel",this._resizeEnd),i.removeEventListener("lostpointercapture",this._resizeEnd),i.hasPointerCapture(t.pointerId)&&i.releasePointerCapture(t.pointerId),e.active&&(e.element.classList.remove("resizing"),this._resized=!0,this._showSpan(e.element,e.card.size),"pointerup"===t.type&&e.size!==(e.card.size??At)&&this._fire("card-resize",{card:e.card,size:e.size}))},this._dragMove=t=>{const e=this._drag;if(!e||t.pointerId!==e.pointerId)return;const i=t.clientX-e.startX,n=t.clientY-e.startY;if(!e.active){if(Math.hypot(i,n)<6)return;e.active=!0,e.card.classList.add("dragging")}e.card.style.setProperty("--drag-x",`${i}px`),e.card.style.setProperty("--drag-y",`${n}px`);const o=this.shadowRoot?.elementsFromPoint(t.clientX,t.clientY).map((t=>t.closest(".card"))).find((t=>t&&t!==e.card))??void 0;o!==e.target&&(e.target?.classList.remove("drop-target"),o?.classList.add("drop-target"),e.target=o)},this._dragEnd=t=>{const e=this._drag;if(!e||t.pointerId!==e.pointerId)return;this._drag=void 0;const i=t.currentTarget;i.removeEventListener("pointermove",this._dragMove),i.removeEventListener("pointerup",this._dragEnd),i.removeEventListener("pointercancel",this._dragEnd),i.removeEventListener("lostpointercapture",this._dragEnd),i.hasPointerCapture(t.pointerId)&&i.releasePointerCapture(t.pointerId),e.card.classList.remove("dragging"),e.card.style.removeProperty("--drag-x"),e.card.style.removeProperty("--drag-y"),e.target?.classList.remove("drop-target");const n=e.target?.dataset.entity;"pointerup"===t.type&&e.active&&n&&this._fire("card-move",{entity:e.entity,target:n})}}cardConfig(t){let e=this._cardConfigs.get(t.entity);const i=t.size??At;return e&&e.name===t.name&&e.icon===t.icon&&e.size===i||(e={entity:t.entity,name:t.name,icon:t.icon,size:i},this._cardConfigs.set(t.entity,e)),e}renderCard(t){const e=this.cardConfig(t);switch(t.card){case"scene":return V`<hd-scene-card .hass=${this.hass} .config=${e}></hd-scene-card>`;case"light":return V`<hd-light-card .hass=${this.hass} .config=${e}></hd-light-card>`;case"switch":return V`<hd-switch-card .hass=${this.hass} .config=${e}></hd-switch-card>`;case"cover":return V`<hd-cover-card .hass=${this.hass} .config=${e}></hd-cover-card>`;case"media":return V`<hd-media-card .hass=${this.hass} .config=${e}></hd-media-card>`;case"lock":return V`<hd-lock-card .hass=${this.hass} .config=${e}></hd-lock-card>`;case"weather":return V`<hd-weather-card .hass=${this.hass} .config=${e}></hd-weather-card>`}}_fire(t,e){this.dispatchEvent(new CustomEvent(t,{detail:e,bubbles:!0,composed:!0}))}renderHandles(t,e){const i=(t,e,i,n)=>V`<button class="handle ${t}" title=${i} aria-label=${i} @click=${n}>
+        <ha-icon icon=${e}></ha-icon>
+      </button>`;return V`<div class="card-handles" @pointerdown=${e=>this._dragStart(e,t.entity)}>
+      ${i("handle--hide","mdi:close",e(t.added?"edit.remove":"edit.hide"),(()=>this._fire("card-remove",t)))}
+      ${i("handle--settings","mdi:cog",e("edit.card_settings"),(()=>this._fire("card-settings",t)))}
+      <button
+        class="handle handle--size"
+        title=${e("edit.next_size")}
+        aria-label=${e("edit.next_size")}
+        @pointerdown=${e=>this._resizeStart(e,t)}
+        @click=${()=>{this._resized?this._resized=!1:this._fire("card-size",t)}}
+      >
+        <ha-icon icon="mdi:arrow-top-left-bottom-right"></ha-icon>
+      </button>
+    </div>`}render(){const t=Be(this.hass),e={heading:this.heading,rows:8,columns:fr([...this.cards.map((t=>t.size)),...this.editMode?["1x1"]:[]],8),cards:[]},i=t("edit.add");return V`<hd-container-group .hass=${this.hass} .config=${e}>
+      <slot name="actions" slot="actions"></slot>
+      ${ni(this.cards,(t=>t.entity),(e=>V`<div class="card" data-entity=${e.entity} style=${pr(this.cardGridStyle(e))}>
+            ${this.renderCard(e)} ${this.editMode?this.renderHandles(e,t):W}
+          </div>`))}
+      ${this.editMode?V`<button class="add-tile" title=${i} aria-label=${i} @click=${()=>this._fire("card-add")}>
+            <ha-icon icon="mdi:plus"></ha-icon>
+          </button>`:W}
+    </hd-container-group>`}cardGridStyle(t){const e=Ot(t.size);return{"grid-column":`span ${e.columns}`,"grid-row":`span ${e.rows}`}}get _gridGap(){const t=this.renderRoot.querySelector("hd-container-group")?.shadowRoot?.querySelector(".container-group__inner");return t&&parseFloat(getComputedStyle(t).columnGap)||0}_showSpan(t,e){const i=Ot(e);t.style.gridColumn=`span ${i.columns}`,t.style.gridRow=`span ${i.rows}`}_resizeStart(t,e){if(!t.isPrimary||0!==t.button||this._resize)return;const i=t.currentTarget,n=i.closest(".card");if(!n)return;const o=n.getBoundingClientRect(),r=Ot(e.size),s=this._gridGap;this._resized=!1,this._resize={pointerId:t.pointerId,card:e,element:n,startX:t.clientX,startY:t.clientY,width:o.width,height:o.height,pitchX:(o.width+s)/r.columns,pitchY:(o.height+s)/r.rows,gap:s,active:!1,size:e.size??At},i.setPointerCapture(t.pointerId),i.addEventListener("pointermove",this._resizeMove),i.addEventListener("pointerup",this._resizeEnd),i.addEventListener("pointercancel",this._resizeEnd),i.addEventListener("lostpointercapture",this._resizeEnd)}_dragStart(t,e){if(!t.isPrimary||0!==t.button||this._drag)return;if(t.target.closest("button"))return;const i=t.currentTarget,n=i.parentElement;this._drag={pointerId:t.pointerId,entity:e,card:n,startX:t.clientX,startY:t.clientY,active:!1},i.setPointerCapture(t.pointerId),i.addEventListener("pointermove",this._dragMove),i.addEventListener("pointerup",this._dragEnd),i.addEventListener("pointercancel",this._dragEnd),i.addEventListener("lostpointercapture",this._dragEnd)}};gr.styles=[De,Re,a`
       :host {
         display: block;
         height: 100%;
@@ -2642,12 +1450,9 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         grid-row: span 1;
       }
 
-      .round-button.active {
-        background-color: #ffd300;
-      }
-
-      .round-button.active ha-icon {
-        color: #17161c;
+      /* The Wetter-Card has no height of its own; here it takes its cell. */
+      .card > hd-weather-card {
+        height: 100%;
       }
 
       /* Bearbeitungsmodus: cards wiggle, and their handles take the taps. */
@@ -2674,32 +1479,13 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         }
       }
 
+      /* Dragging: the handles take the touch, so the page does not scroll under the finger. */
       .card-handles {
         position: absolute;
         inset: 0;
         z-index: 1;
-      }
-
-      .handle {
-        position: absolute;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 32px;
-        height: 32px;
-        padding: 0;
-        border: 0;
-        border-radius: 999px;
-        background-color: #17161c;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-        cursor: pointer;
-      }
-
-      .handle ha-icon {
-        --mdc-icon-size: 18px;
-        width: 18px;
-        height: 18px;
-        color: #ffffff;
+        touch-action: none;
+        cursor: grab;
       }
 
       .handle--hide {
@@ -2717,24 +1503,16 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         right: -8px;
       }
 
-      .handle--inline {
-        position: static;
+      .handle--size {
+        cursor: nwse-resize;
       }
 
-      .handle:disabled {
-        opacity: 0.35;
-        cursor: default;
-      }
-
-      .section-actions {
-        display: flex;
-        gap: 8px;
-      }
-
-      /* Dragging: the handles take the touch, so the page does not scroll under the finger. */
-      .card-handles {
-        touch-action: none;
-        cursor: grab;
+      :host([edit-mode]) .card.resizing {
+        z-index: 3;
+        animation: none;
+        outline: 2px dashed #ffd300;
+        outline-offset: 4px;
+        border-radius: 28px;
       }
 
       :host([edit-mode]) .card.dragging {
@@ -2750,86 +1528,1313 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         outline-offset: 4px;
         border-radius: 28px;
       }
+    `],t([pt({attribute:!1})],gr.prototype,"hass",void 0),t([pt()],gr.prototype,"heading",void 0),t([pt({attribute:!1})],gr.prototype,"cards",void 0),t([pt({type:Boolean,reflect:!0,attribute:"edit-mode"})],gr.prototype,"editMode",void 0),gr=t([lt("hd-card-section")],gr);const mr="unavailable",yr=[mr,"unknown","off"];function br(t){const e=gt(t.entity_id),i=t.state;if(["button","input_button","scene"].includes(e))return i!==mr;if(yr.includes(i))return!1;switch(e){case"cover":case"valve":return!["closed","closing"].includes(i);case"device_tracker":case"person":return"not_home"!==i;case"media_player":return"standby"!==i;case"vacuum":return!["idle","docked","paused"].includes(i);case"plant":return"problem"===i;default:return!0}}function _r(t){return t.state!==mr}const xr=["lights","openings","climate","covers","locks","media","weather"],wr=["door","window","opening","garage_door"];function $r(t){const e=new Set(t.map((t=>t.entity_id)));return t.filter((t=>{const i=t.attributes.entity_id;return!Array.isArray(i)||!i.some((i=>i!==t.entity_id&&e.has(i)))}))}function kr(t,e){return t.filter((t=>gt(t.entity_id)===e))}const Er=t=>({entity:t.entity_id});function Sr(t){const e=$r(kr(t,"light"));if(!e.length)return;const i=e.filter((t=>"on"===t.state));return{id:"lights",count:i.length,reports:i.length>0,entities:i.map(Er)}}function Cr(t){const e=$r(kr(t,"binary_sensor").filter((t=>wr.includes(t.attributes.device_class??""))));if(!e.length)return;const i=e.filter((t=>"on"===t.state));return{id:"openings",count:i.length,reports:i.length>0,entities:i.map(Er)}}function Pr(t,e){if(!t)return;const i=e?t.attributes[e]:t.state;if(null==i||""===i)return;const n=Number(i);return Number.isFinite(n)?n:void 0}function Ar(t,e){const i=$r(kr(e,"climate")),n=function(t,e){const i=Object.values(t.areas).map((e=>({area:e,stateObj:t.states.get(e.temperature_entity_id??"")}))).filter((({stateObj:t})=>void 0!==Pr(t)));if(i.length){const t=i[0].stateObj.attributes.unit_of_measurement??"",e=i.filter((({stateObj:e})=>(e.attributes.unit_of_measurement??"")===t));return{entities:e.map((({area:t,stateObj:e})=>({entity:e.entity_id,label:t.name}))),values:e.map((({stateObj:t})=>Pr(t))),unit:t}}const n=e.filter((t=>void 0!==Pr(t,"current_temperature")));return{entities:n.map(Er),values:n.map((t=>Pr(t,"current_temperature"))),unit:""}}(t,i);if(!i.length&&!n.values.length)return;const o=i.filter((t=>"heating"===t.attributes.hvac_action));return{id:"climate",heating:o.length,...n.values.length?{temperatures:{min:Math.min(...n.values),max:Math.max(...n.values),unit:n.unit}}:{},reports:!0,entities:o.length?o.map(Er):n.entities}}function Or(t){const e=$r(kr(t,"cover").filter((t=>"cover"===pe(t.entity_id,t)?.card)));if(!e.length)return;const i=e.filter((t=>br(t)));return{id:"covers",open:i.length,total:e.length,reports:i.length>0,entities:i.map(Er)}}const Mr=["unlocked","unlocking","open","opening","jammed"];function zr(t){const e=$r(kr(t,"lock"));if(!e.length)return;const i=e.filter((t=>Mr.includes(t.state)));return{id:"locks",count:i.length,reports:i.length>0,entities:i.map(Er)}}function Tr(t){const{media_title:e,app_name:i,friendly_name:n}=t.attributes;return e||i||n||t.entity_id}function Ir(t){const e=$r(kr(t,"media_player"));if(!e.length)return;const i=e.filter((t=>"playing"===t.state));return{id:"media",count:i.length,...1===i.length?{nowPlaying:Tr(i[0])}:{},reports:i.length>0,entities:i.map(Er)}}const Dr=["unavailable","unknown"];function Rr(t){const e=kr(t,"weather").sort(((t,e)=>t.entity_id.localeCompare(e.entity_id))),i=e.find((t=>!Dr.includes(t.state)))??e[0];if(!i)return;const n=Dr.includes(i.state)?void 0:Pr(i,"temperature");return{id:"weather",entity:i.entity_id,condition:i.state,...void 0!==n?{temperature:{value:n,unit:i.attributes.temperature_unit??""}}:{},reports:!0,entities:[Er(i)]}}function jr(t,e={}){const i=function(t){return[...t.states.values()].filter((e=>{const i=t.entities[e.entity_id];return!i||he(i)}))}(t),n={lights:Sr(i),openings:Cr(i),climate:Ar(t,i),covers:Or(i),locks:zr(i),media:Ir(i),weather:Rr(i)},o=function(t=[]){const e=t.filter((t=>xr.includes(t)));return[...new Set([...e,...xr])]}(e.order),r=o.map((t=>n[t])).filter((t=>!!t)),s=new Set(e.hidden??[]);return{shown:r.filter((t=>!s.has(t.id))),hidden:r.filter((t=>s.has(t.id))),order:o}}function Lr({min:t,max:e,unit:i},n){const o=new Intl.NumberFormat(n,{maximumFractionDigits:1}),r=o.format(t)===o.format(e)?o.format(t):`${o.format(t)}–${o.format(e)}`;return i?`${r} ${i}`:r}const Nr=["light","binary_sensor","climate","cover","lock","media_player","sensor","weather"];let Br=class extends at{constructor(){super(...arguments),this.label="",this.subline="",this.text="",this.active=!1,this.unavailable=!1,this.icon="emoji_objects",this.chevron=!1,this.chevronLabel="",this.image="",this.locked=!1,this.editMode=!1,this._hasExtra=!1}handleChevronClick(t){t.stopPropagation(),this.dispatchEvent(new CustomEvent("chevron-click"))}handleClick(t){this.actionRef&&this.actionRef.contains(t.target)||this.baseActionCardRef&&this.labelRef&&this.dispatchEvent(new CustomEvent("click",{detail:t}))}render(){return V`
+      <div
+        class="base-action-card
+          ${this.active&&!this.editMode?"base-action-card--active":""}
+          ${this.chevron?"base-action-card--chevron":""}
+          ${this.editMode?"base-action-card--edit-mode":""}
+          ${this.unavailable&&!this.editMode?"base-action-card--unavailable":""}
+          ${this.image&&!this.editMode?"base-action-card--image":""}
+          ${this._hasExtra?"base-action-card--extra":""}"
+        title=${this.label}
+        @click=${this.handleClick}
+      >
+        ${this.image&&!this.editMode?V`<img class="base-action-card__image" src=${this.image} alt="" draggable="false" />`:null}
+        ${this.locked?V`<div class="base-action-card__locked"><ha-icon icon="mdi:lock"></ha-icon></div>`:null}
 
-      .edit-bar {
-        display: flex;
+        <div class="base-action-card__inner">
+          <div class="base-action-card__content">
+            <slot name="overlay"></slot>
+            <slot name="icon">
+              ${this.icon?V`<ha-icon class="base-action-card__icon" .icon=${this.icon}></ha-icon>`:null}
+            </slot>
+            <div class="base-action-card__labels">
+              <h3 class="base-action-card__headline">${this.label}</h3>
+              <span class="base-action-card__subline">${this.subline}</span>
+              ${this.text?V`<span class="base-action-card__text text-size-sm">${this.text}</span>`:null}
+            </div>
+            <slot name="media"></slot>
+            ${this.editMode?null:V`
+                  <div class="base-action-card__actions">
+                    <slot name="action"></slot>
+                  </div>
+                `}
+          </div>
+          <div class="base-action-card__extra">
+            <slot
+              name="extra"
+              @slotchange=${t=>this._hasExtra=t.target.assignedElements().length>0}
+            ></slot>
+          </div>
+          ${this.chevron||this.editMode?V`
+                <svg class="base-action-card__chevron" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M8,0 C8.55228475,0 9,0.44771525 9,1 L9,8 C9,8.55228475 8.55228475,9 8,9 L1,9 C0.44771525,9 0,8.55228475 0,8 C0,7.44771525 0.44771525,7 1,7 L7,7 L7,1 C7,0.487164161 7.38604019,0.0644928393 7.88337887,0.00672773133 L8,0 Z"
+                    fill="currentColor"
+                    fill-rule="nonzero"
+                  ></path>
+                </svg>
+              `:null}
+          ${this.chevron&&this.chevronLabel&&!this.editMode?V`<button
+                class="base-action-card__chevron-button"
+                title=${this.chevronLabel}
+                aria-label=${this.chevronLabel}
+                @click=${this.handleChevronClick}
+              ></button>`:null}
+        </div>
+      </div>
+    `}};Br.styles=a`
+    .base-action-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--base-action-card-background, #363640);
+      color: var(--base-action-card-color, #fff);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      container-type: size;
+    }
+
+    .base-action-card.base-action-card--active {
+      background-color: var(--base-action-card-active-background, #ffd300);
+      color: var(--base-action-card-active-color, #17161c);
+    }
+
+    .base-action-card--active .base-action-card__subline,
+    .base-action-card--active .base-action-card__text {
+      color: var(--base-action-card-active-color, #23232a);
+    }
+    /* With an image the card keeps light text on a dark veil; active shows as a ring. */
+    .base-action-card__image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    /* Comes after the image, so it lies over it. */
+    .base-action-card--image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(0deg, rgba(23, 22, 28, 0.85) 0%, rgba(23, 22, 28, 0.45) 100%);
+      pointer-events: none;
+    }
+    .base-action-card--image.base-action-card--active {
+      color: var(--base-action-card-color, #fff);
+    }
+    .base-action-card--image.base-action-card--active::after {
+      box-shadow: inset 0 0 0 3px var(--base-action-card-active-background, #ffd300);
+    }
+    .base-action-card--image.base-action-card--active .base-action-card__subline,
+    .base-action-card--image.base-action-card--active .base-action-card__text {
+      color: inherit;
+    }
+    .base-action-card--image .base-action-card__text {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .base-action-card--unavailable {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .base-action-card--chevron {
+      border-radius: 24px 24px 0 24px;
+    }
+    .base-action-card--edit-mode .base-action-card__headline,
+    .base-action-card--edit-mode .base-action-card__icon,
+    .base-action-card--edit-mode .base-action-card__text,
+    .base-action-card--edit-mode .base-action-card__subline {
+      color: #444;
+    }
+    .base-action-card--edit-mode .base-action-card__actions {
+      display: none;
+    }
+    .base-action-card__inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      padding: 12px;
+      z-index: 1;
+    }
+    .base-action-card__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0;
+      z-index: 1;
+    }
+    .base-action-card__labels {
+      z-index: 3;
+    }
+    .base-action-card__icon {
+      width: 48px;
+      height: 48px;
+      font-size: 2rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .base-action-card__headline {
+      font-size: 1rem;
+      line-height: 1rem;
+      margin-top: 0;
+      word-break: break-all;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      margin-block-start: 0;
+      margin-block-end: 0;
+    }
+    .base-action-card__subline {
+      font-size: 0.875rem;
+      opacity: 0.7;
+    }
+    .base-action-card__text {
+      color: #888;
+      font-size: 0.875rem;
+      display: block;
+    }
+    .base-action-card__actions {
+      margin-top: 8px;
+      display: block;
+    }
+    .base-action-card__locked {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+    .base-action-card__chevron {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      left: auto;
+      width: 9px;
+      height: 9px;
+    }
+
+    .base-action-card__chevron-button {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    .base-action-card__extra {
+      display: none;
+    }
+
+    /* With extra content the labels go to the top and the extra content fills the rest. */
+    .base-action-card--extra .base-action-card__inner {
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .base-action-card--extra .base-action-card__extra {
+      display: block;
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    /* A wide, low card (4×2) has the extra content beside the labels. */
+    @container (min-width: 280px) and (max-height: 200px) {
+      .base-action-card--extra .base-action-card__inner {
+        flex-direction: row;
         align-items: center;
+      }
+      .base-action-card--extra .base-action-card__content {
+        flex: none;
+        width: 35%;
+      }
+    }
+
+    /* A large card (4×4) has the icon beside the labels, as at 2×1, so the extra content gets the height. */
+    @container (min-width: 280px) and (min-height: 280px) {
+      .base-action-card--extra .base-action-card__content {
+        flex-direction: row;
         gap: 12px;
-        padding: 6px 6px 6px 18px;
-        border-radius: 999px;
-        background-color: #ffd300;
-        color: #17161c;
-        font-weight: bold;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+        text-align: left;
       }
-
-      .edit-bar__button:disabled {
-        opacity: 0.5;
-        cursor: default;
+      .base-action-card--extra .base-action-card__icon {
+        flex: none;
       }
+    }
 
-      .edit-bar__button {
-        padding: 8px 16px;
-        border: 0;
-        border-radius: 999px;
-        background-color: #17161c;
-        color: #ffffff;
-        font: inherit;
-        cursor: pointer;
+    /* Low cards (2×1): icon beside the labels. */
+    @container (max-height: 120px) {
+      .base-action-card__inner {
+        align-items: flex-start;
+        padding: 8px 12px;
       }
-
-      .hidden-list {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 12px;
+      .base-action-card__content {
+        flex-direction: row;
+        gap: 8px;
+        text-align: left;
       }
-
-      .add-tile {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        grid-column: span 1;
-        grid-row: span 1;
-        padding: 0;
-        border: 2px dashed #4a4a57;
-        border-radius: 28px;
-        background-color: transparent;
-        color: #ffffff;
-        cursor: pointer;
-      }
-
-      .add-tile:hover,
-      .add-tile:focus-visible {
-        border-color: #ffd300;
-      }
-
-      .add-tile ha-icon {
+      .base-action-card__icon {
+        flex: none;
+        width: 32px;
+        height: 32px;
         --mdc-icon-size: 28px;
       }
+      .base-action-card__headline {
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+      }
+      .base-action-card__actions {
+        display: none;
+      }
+    }
 
-      .empty-add .add-tile {
-        width: 96px;
-        height: 96px;
+    /* Small cards (1×1): the icon only; the name stays in the title. */
+    @container (max-width: 120px) and (max-height: 120px) {
+      .base-action-card__inner {
+        align-items: center;
+        padding: 0;
+      }
+      .base-action-card__labels {
+        display: none;
+      }
+    }
+  `,t([pt({type:String})],Br.prototype,"label",void 0),t([pt({type:String})],Br.prototype,"subline",void 0),t([pt({type:String})],Br.prototype,"text",void 0),t([pt({type:Boolean})],Br.prototype,"active",void 0),t([pt({type:Boolean})],Br.prototype,"unavailable",void 0),t([pt({type:String})],Br.prototype,"icon",void 0),t([pt({type:Boolean})],Br.prototype,"chevron",void 0),t([pt({type:String})],Br.prototype,"chevronLabel",void 0),t([pt({type:String})],Br.prototype,"image",void 0),t([pt({type:Boolean})],Br.prototype,"locked",void 0),t([pt({type:Boolean})],Br.prototype,"editMode",void 0),t([ut()],Br.prototype,"_hasExtra",void 0),t([vt(".base-action-card")],Br.prototype,"baseActionCardRef",void 0),t([vt(".base-action-card__actions")],Br.prototype,"actionRef",void 0),t([vt(".base-action-card__headline")],Br.prototype,"labelRef",void 0),Br=t([lt("hd-base-action-card")],Br);const Fr=(t,e)=>Ur(t.attributes,e),Ur=(t,e)=>0!=(t.supported_features&e),Vr=["hs","xy","rgb","rgbw","rgbww","color_temp","brightness","white"];let Hr=class extends at{constructor(){super(...arguments),this.value=0,this.unit="%",this.orientation="horizontal",this.flip=!1,this.min=0,this.max=100,this.size=200,this.height=64,this.step=1,this.tooltip=!1,this.disabled=!1,this.type="dimmable"}_onInput(t){const e=t.target.valueAsNumber;this.value=e,this.dispatchEvent(new CustomEvent("update",{detail:e}))}_onChange(t){const e=t.target.valueAsNumber;this.value=e,this.dispatchEvent(new CustomEvent("drag-end",{detail:e}))}render(){const t=["slider-input__input","vertical"===this.orientation?"slider-input__input--vertical":"",this.type?`slider-input__input--${this.type}`:"",this.flip?"slider-input__input--rtl":""].join(" "),e="vertical"===this.orientation?`height: ${this.size}px;`:`width: ${this.size}px;`;return V`
+      <div class="slider-input">
+        ${this.tooltip?V`<div class="slider-input__tooltip">${this.value}${this.unit}</div>`:null}
+        <input
+          type="range"
+          class="${t}"
+          style="${e}"
+          .value=${String(this.value)}
+          .min=${String(this.min)}
+          .max=${String(this.max)}
+          .step=${String(this.step)}
+          @input=${this._onInput}
+          @change=${this._onChange}
+          ?disabled=${this.disabled}
+        />
+      </div>
+    `}};Hr.styles=a`
+    .slider-input {
+      position: relative;
+      display: inline-block;
+    }
+    .slider-input__tooltip {
+      position: absolute;
+      top: -2.5em;
+      left: 50%;
+      width: 60px;
+      height: 1em;
+      text-align: center;
+      color: #81b5cc;
+      font-weight: bold;
+      white-space: nowrap;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .slider-input__input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      cursor: pointer;
+      outline: none;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #b0b0b0;
+      height: 40px;
+      transition: background 0.2s;
+    }
+    .slider-input__input--vertical {
+      writing-mode: vertical-lr;
+      width: 40px;
+      height: 200px;
+    }
+    .slider-input__input--rtl {
+      direction: rtl;
+    }
+    /* Track */
+    .slider-input__input::-webkit-slider-runnable-track {
+      height: 40px;
+      background: #b0b0b0;
+      border-radius: 20px;
+    }
+    .slider-input__input::-moz-range-track {
+      height: 40px;
+      background: #b0b0b0;
+      border-radius: 20px;
+    }
+    /* Thumb */
+    .slider-input__input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 40px;
+      width: 40px;
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: -420px 0 0 400px #ffd300;
+      transition: box-shadow 0.2s;
+    }
+    .slider-input__input--shutter::-webkit-slider-thumb {
+      box-shadow: -420px 0 0 400px #85b639;
+    }
+    .slider-input__input--heating::-webkit-slider-thumb {
+      box-shadow: -420px 0 0 400px #2d8eff;
+    }
+    .slider-input__input--vertical::-webkit-slider-thumb {
+      box-shadow: 0 -420px 0 400px #85b639;
+    }
+    .slider-input__input::-moz-range-thumb {
+      height: 40px;
+      width: 40px;
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: -420px 0 0 400px #ffd300;
+      transition: box-shadow 0.2s;
+    }
+    .slider-input__input--shutter::-moz-range-thumb {
+      box-shadow: -420px 0 0 400px #85b639;
+    }
+    .slider-input__input--heating::-moz-range-thumb {
+      box-shadow: -420px 0 0 400px #2d8eff;
+    }
+    .slider-input__input--vertical::-moz-range-thumb {
+      box-shadow: 0 -420px 0 400px #85b639;
+    }
+  `,t([pt({type:Number})],Hr.prototype,"value",void 0),t([pt({type:String})],Hr.prototype,"unit",void 0),t([pt({type:String})],Hr.prototype,"orientation",void 0),t([pt({type:Boolean})],Hr.prototype,"flip",void 0),t([pt({type:Number})],Hr.prototype,"min",void 0),t([pt({type:Number})],Hr.prototype,"max",void 0),t([pt({type:Number})],Hr.prototype,"size",void 0),t([pt({type:Number})],Hr.prototype,"height",void 0),t([pt({type:Number})],Hr.prototype,"step",void 0),t([pt({type:Boolean})],Hr.prototype,"tooltip",void 0),t([pt({type:Boolean})],Hr.prototype,"disabled",void 0),t([pt({type:String})],Hr.prototype,"type",void 0),Hr=t([lt("hd-slider-input")],Hr);const Wr=a`
+  .vertical-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .vertical-list__item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+`;let qr=class extends at{constructor(){super(...arguments),this.icon="mdi:lightbulb"}onChange(t){const e=t.detail;this.hass.callService("light","turn_on",{entity_id:this.entity.entity_id,brightness_pct:e/255*100})}colorTemperature(t){this.hass.callService("light","turn_on",{entity_id:this.entity.entity_id,color_temp_kelvin:t})}render(){const t=Be(this.hass),e=this.entity.attributes.brightness||0;return V`
+      <div class="vertical-list">
+        <div class="vertical-list__item">
+            <div class="light-color-temp-controls__label">${t("card.light.brightness")}</div>
+            <div class="light-color-temp-controls__value">
+            <hd-slider-input
+                class="light-color-temp-control"
+                .value=${e}
+                .disabled=${!_r(this.entity)}
+                .inactive=${!br(this.entity)}
+                .min=${0}
+                .max=${255}
+                @drag-end=${this.onChange}
+                .size=${350}
+            />
+            </div>
+        </div>
+        <div class="vertical-list__item">
+            <div class="light-color-temp-controls__label">${t("card.light.color_temp")}</div>
+            <div class="light-color-temp-controls__value">
+            <button class="round-button" style="color: #C1DFF7" @click=${()=>this.colorTemperature(6e3)}>
+                <ha-icon .icon="${this.icon}"></ha-icon>
+            </button>
+            <button class="round-button" style="color: #E4F2FD" @click=${()=>this.colorTemperature(5e3)}>
+                <ha-icon .icon="${this.icon}"></ha-icon>
+            </button>
+            <button class="round-button" style="color: #FAF4C2" @click=${()=>this.colorTemperature(4e3)}>
+                <ha-icon .icon="${this.icon}"></ha-icon>
+            </button>
+            <button class="round-button" style="color: #FBE59C" @click=${()=>this.colorTemperature(3300)}>
+                <ha-icon .icon="${this.icon}"></ha-icon>
+            </button>
+            <button class="round-button" style="color: #F5B549" @click=${()=>this.colorTemperature(2700)}>
+                <ha-icon .icon="${this.icon}"></ha-icon>
+            </button>
+            </div>
+        </div>
+      </div>
+    `}static get styles(){return[Te,Wr,a``]}};function Kr(t){return t&&t.__esModule&&Object.prototype.hasOwnProperty.call(t,"default")?t.default:t}t([pt({attribute:!1})],qr.prototype,"hass",void 0),t([pt({attribute:!1})],qr.prototype,"entity",void 0),t([pt({type:String})],qr.prototype,"icon",void 0),qr=t([lt("hd-light-card-color-temp-controls")],qr);var Yr,Xr={exports:{}};function Gr(){return Yr||(Yr=1,(t=Xr).exports=function(){function e(t,e){var i=Object.keys(t);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(t);e&&(n=n.filter((function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable}))),i.push.apply(i,n)}return i}function i(t){for(var i=1;i<arguments.length;i++){var n=null!=arguments[i]?arguments[i]:{};i%2?e(Object(n),!0).forEach((function(e){a(t,e,n[e])})):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(n)):e(Object(n)).forEach((function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(n,e))}))}return t}function n(t){return n="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},n(t)}function o(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function r(t,e){for(var i=0;i<e.length;i++){var n=e[i];n.enumerable=n.enumerable||!1,n.configurable=!0,"value"in n&&(n.writable=!0),Object.defineProperty(t,f(n.key),n)}}function s(t,e,i){return e&&r(t.prototype,e),Object.defineProperty(t,"prototype",{writable:!1}),t}function a(t,e,i){return(e=f(e))in t?Object.defineProperty(t,e,{value:i,enumerable:!0,configurable:!0,writable:!0}):t[e]=i,t}function c(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function");t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,writable:!0,configurable:!0}}),Object.defineProperty(t,"prototype",{writable:!1}),e&&d(t,e)}function l(t){return l=Object.setPrototypeOf?Object.getPrototypeOf.bind():function(t){return t.__proto__||Object.getPrototypeOf(t)},l(t)}function d(t,e){return d=Object.setPrototypeOf?Object.setPrototypeOf.bind():function(t,e){return t.__proto__=e,t},d(t,e)}function h(t){if(void 0===t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return t}function p(t){var e=function(){if("undefined"==typeof Reflect||!Reflect.construct)return!1;if(Reflect.construct.sham)return!1;if("function"==typeof Proxy)return!0;try{return Boolean.prototype.valueOf.call(Reflect.construct(Boolean,[],(function(){}))),!0}catch(t){return!1}}();return function(){var i,n=l(t);if(e){var o=l(this).constructor;i=Reflect.construct(n,arguments,o)}else i=n.apply(this,arguments);return function(t,e){if(e&&("object"==typeof e||"function"==typeof e))return e;if(void 0!==e)throw new TypeError("Derived constructors may only return object or undefined");return h(t)}(this,i)}}function u(){return u="undefined"!=typeof Reflect&&Reflect.get?Reflect.get.bind():function(t,e,i){var n=function(t,e){for(;!Object.prototype.hasOwnProperty.call(t,e)&&null!==(t=l(t)););return t}(t,e);if(n){var o=Object.getOwnPropertyDescriptor(n,e);return o.get?o.get.call(arguments.length<3?t:i):o.value}},u.apply(this,arguments)}function f(t){var e=function(t,e){if("object"!=typeof t||null===t)return t;var i=t[Symbol.toPrimitive];if(void 0!==i){var n=i.call(t,e);if("object"!=typeof n)return n;throw new TypeError("@@toPrimitive must return a primitive value.")}return String(t)}(t,"string");return"symbol"==typeof e?e:e+""}var v=function(t){return!(!t||!t.Window)&&t instanceof t.Window},g=void 0,m=void 0;function y(t){g=t;var e=t.document.createTextNode("");e.ownerDocument!==t.document&&"function"==typeof t.wrap&&t.wrap(e)===e&&(t=t.wrap(t)),m=t}function b(t){return v(t)?t:(t.ownerDocument||t).defaultView||m.window}"undefined"!=typeof window&&window&&y(window);var _=function(t){return!!t&&"object"===n(t)},x=function(t){return"function"==typeof t},w={window:function(t){return t===m||v(t)},docFrag:function(t){return _(t)&&11===t.nodeType},object:_,func:x,number:function(t){return"number"==typeof t},bool:function(t){return"boolean"==typeof t},string:function(t){return"string"==typeof t},element:function(t){if(!t||"object"!==n(t))return!1;var e=b(t)||m;return/object|function/.test("undefined"==typeof Element?"undefined":n(Element))?t instanceof Element||t instanceof e.Element:1===t.nodeType&&"string"==typeof t.nodeName},plainObject:function(t){return _(t)&&!!t.constructor&&/function Object\b/.test(t.constructor.toString())},array:function(t){return _(t)&&void 0!==t.length&&x(t.splice)}};function $(t){var e=t.interaction;if("drag"===e.prepared.name){var i=e.prepared.axis;"x"===i?(e.coords.cur.page.y=e.coords.start.page.y,e.coords.cur.client.y=e.coords.start.client.y,e.coords.velocity.client.y=0,e.coords.velocity.page.y=0):"y"===i&&(e.coords.cur.page.x=e.coords.start.page.x,e.coords.cur.client.x=e.coords.start.client.x,e.coords.velocity.client.x=0,e.coords.velocity.page.x=0)}}function k(t){var e=t.iEvent,i=t.interaction;if("drag"===i.prepared.name){var n=i.prepared.axis;if("x"===n||"y"===n){var o="x"===n?"y":"x";e.page[o]=i.coords.start.page[o],e.client[o]=i.coords.start.client[o],e.delta[o]=0}}}var E={id:"actions/drag",install:function(t){var e=t.actions,i=t.Interactable,n=t.defaults;i.prototype.draggable=E.draggable,e.map.drag=E,e.methodDict.drag="draggable",n.actions.drag=E.defaults},listeners:{"interactions:before-action-move":$,"interactions:action-resume":$,"interactions:action-move":k,"auto-start:check":function(t){var e=t.interaction,i=t.interactable,n=t.buttons,o=i.options.drag;if(o&&o.enabled&&(!e.pointerIsDown||!/mouse|pointer/.test(e.pointerType)||0!=(n&i.options.drag.mouseButtons)))return t.action={name:"drag",axis:"start"===o.lockAxis?o.startAxis:o.lockAxis},!1}},draggable:function(t){return w.object(t)?(this.options.drag.enabled=!1!==t.enabled,this.setPerAction("drag",t),this.setOnEvents("drag",t),/^(xy|x|y|start)$/.test(t.lockAxis)&&(this.options.drag.lockAxis=t.lockAxis),/^(xy|x|y)$/.test(t.startAxis)&&(this.options.drag.startAxis=t.startAxis),this):w.bool(t)?(this.options.drag.enabled=t,this):this.options.drag},beforeMove:$,move:k,defaults:{startAxis:"xy",lockAxis:"xy"},getCursor:function(){return"move"},filterEventType:function(t){return 0===t.search("drag")}},S=E,C={init:function(t){var e=t;C.document=e.document,C.DocumentFragment=e.DocumentFragment||P,C.SVGElement=e.SVGElement||P,C.SVGSVGElement=e.SVGSVGElement||P,C.SVGElementInstance=e.SVGElementInstance||P,C.Element=e.Element||P,C.HTMLElement=e.HTMLElement||C.Element,C.Event=e.Event,C.Touch=e.Touch||P,C.PointerEvent=e.PointerEvent||e.MSPointerEvent},document:null,DocumentFragment:null,SVGElement:null,SVGSVGElement:null,SVGElementInstance:null,Element:null,HTMLElement:null,Event:null,Touch:null,PointerEvent:null};function P(){}var A=C,O={init:function(t){var e=A.Element,i=t.navigator||{};O.supportsTouch="ontouchstart"in t||w.func(t.DocumentTouch)&&A.document instanceof t.DocumentTouch,O.supportsPointerEvent=!1!==i.pointerEnabled&&!!A.PointerEvent,O.isIOS=/iP(hone|od|ad)/.test(i.platform),O.isIOS7=/iP(hone|od|ad)/.test(i.platform)&&/OS 7[^\d]/.test(i.appVersion),O.isIe9=/MSIE 9/.test(i.userAgent),O.isOperaMobile="Opera"===i.appName&&O.supportsTouch&&/Presto/.test(i.userAgent),O.prefixedMatchesSelector="matches"in e.prototype?"matches":"webkitMatchesSelector"in e.prototype?"webkitMatchesSelector":"mozMatchesSelector"in e.prototype?"mozMatchesSelector":"oMatchesSelector"in e.prototype?"oMatchesSelector":"msMatchesSelector",O.pEventTypes=O.supportsPointerEvent?A.PointerEvent===t.MSPointerEvent?{up:"MSPointerUp",down:"MSPointerDown",over:"mouseover",out:"mouseout",move:"MSPointerMove",cancel:"MSPointerCancel"}:{up:"pointerup",down:"pointerdown",over:"pointerover",out:"pointerout",move:"pointermove",cancel:"pointercancel"}:null,O.wheelEvent=A.document&&"onmousewheel"in A.document?"mousewheel":"wheel"},supportsTouch:null,supportsPointerEvent:null,isIOS7:null,isIOS:null,isIe9:null,isOperaMobile:null,prefixedMatchesSelector:null,pEventTypes:null,wheelEvent:null},M=O;function z(t,e){if(t.contains)return t.contains(e);for(;e;){if(e===t)return!0;e=e.parentNode}return!1}function T(t,e){for(;w.element(t);){if(D(t,e))return t;t=I(t)}return null}function I(t){var e=t.parentNode;if(w.docFrag(e)){for(;(e=e.host)&&w.docFrag(e););return e}return e}function D(t,e){return m!==g&&(e=e.replace(/\/deep\//g," ")),t[M.prefixedMatchesSelector](e)}var R=function(t){return t.parentNode||t.host};function j(t,e){for(var i,n=[],o=t;(i=R(o))&&o!==e&&i!==o.ownerDocument;)n.unshift(o),o=i;return n}function L(t,e,i){for(;w.element(t);){if(D(t,e))return!0;if((t=I(t))===i)return D(t,e)}return!1}function N(t){return t.correspondingUseElement||t}function B(t){var e=t instanceof A.SVGElement?t.getBoundingClientRect():t.getClientRects()[0];return e&&{left:e.left,right:e.right,top:e.top,bottom:e.bottom,width:e.width||e.right-e.left,height:e.height||e.bottom-e.top}}function F(t){var e,i=B(t);if(!M.isIOS7&&i){var n={x:(e=(e=b(t))||m).scrollX||e.document.documentElement.scrollLeft,y:e.scrollY||e.document.documentElement.scrollTop};i.left+=n.x,i.right+=n.x,i.top+=n.y,i.bottom+=n.y}return i}function U(t){for(var e=[];t;)e.push(t),t=I(t);return e}function V(t){return!!w.string(t)&&(A.document.querySelector(t),!0)}function H(t,e){for(var i in e)t[i]=e[i];return t}function W(t,e,i){return"parent"===t?I(i):"self"===t?e.getRect(i):T(i,t)}function q(t,e,i,n){var o=t;return w.string(o)?o=W(o,e,i):w.func(o)&&(o=o.apply(void 0,n)),w.element(o)&&(o=F(o)),o}function K(t){return t&&{x:"x"in t?t.x:t.left,y:"y"in t?t.y:t.top}}function Y(t){return!t||"x"in t&&"y"in t||((t=H({},t)).x=t.left||0,t.y=t.top||0,t.width=t.width||(t.right||0)-t.x,t.height=t.height||(t.bottom||0)-t.y),t}function X(t,e,i){t.left&&(e.left+=i.x),t.right&&(e.right+=i.x),t.top&&(e.top+=i.y),t.bottom&&(e.bottom+=i.y),e.width=e.right-e.left,e.height=e.bottom-e.top}function G(t,e,i){var n=i&&t.options[i];return K(q(n&&n.origin||t.options.origin,t,e,[t&&e]))||{x:0,y:0}}function J(t,e){var i=arguments.length>2&&void 0!==arguments[2]?arguments[2]:function(t){return!0},n=arguments.length>3?arguments[3]:void 0;if(n=n||{},w.string(t)&&-1!==t.search(" ")&&(t=Z(t)),w.array(t))return t.forEach((function(t){return J(t,e,i,n)})),n;if(w.object(t)&&(e=t,t=""),w.func(e)&&i(t))n[t]=n[t]||[],n[t].push(e);else if(w.array(e))for(var o=0,r=e;o<r.length;o++){var s=r[o];J(t,s,i,n)}else if(w.object(e))for(var a in e)J(Z(a).map((function(e){return"".concat(t).concat(e)})),e[a],i,n);return n}function Z(t){return t.trim().split(/ +/)}var Q=function(t,e){return Math.sqrt(t*t+e*e)},tt=["webkit","moz"];function et(t,e){t.__set||(t.__set={});var i=function(i){if(tt.some((function(t){return 0===i.indexOf(t)})))return 1;"function"!=typeof t[i]&&"__set"!==i&&Object.defineProperty(t,i,{get:function(){return i in t.__set?t.__set[i]:t.__set[i]=e[i]},set:function(e){t.__set[i]=e},configurable:!0})};for(var n in e)i(n);return t}function it(t,e){t.page=t.page||{},t.page.x=e.page.x,t.page.y=e.page.y,t.client=t.client||{},t.client.x=e.client.x,t.client.y=e.client.y,t.timeStamp=e.timeStamp}function nt(t){t.page.x=0,t.page.y=0,t.client.x=0,t.client.y=0}function ot(t){return t instanceof A.Event||t instanceof A.Touch}function rt(t,e,i){return t=t||"page",(i=i||{}).x=e[t+"X"],i.y=e[t+"Y"],i}function st(t,e){return e=e||{x:0,y:0},M.isOperaMobile&&ot(t)?(rt("screen",t,e),e.x+=window.scrollX,e.y+=window.scrollY):rt("page",t,e),e}function at(t){return w.number(t.pointerId)?t.pointerId:t.identifier}function ct(t,e,i){var n=e.length>1?dt(e):e[0];st(n,t.page),function(t,e){e=e||{},M.isOperaMobile&&ot(t)?rt("screen",t,e):rt("client",t,e)}(n,t.client),t.timeStamp=i}function lt(t){var e=[];return w.array(t)?(e[0]=t[0],e[1]=t[1]):"touchend"===t.type?1===t.touches.length?(e[0]=t.touches[0],e[1]=t.changedTouches[0]):0===t.touches.length&&(e[0]=t.changedTouches[0],e[1]=t.changedTouches[1]):(e[0]=t.touches[0],e[1]=t.touches[1]),e}function dt(t){for(var e={pageX:0,pageY:0,clientX:0,clientY:0,screenX:0,screenY:0},i=0;i<t.length;i++){var n=t[i];for(var o in e)e[o]+=n[o]}for(var r in e)e[r]/=t.length;return e}function ht(t){if(!t.length)return null;var e=lt(t),i=Math.min(e[0].pageX,e[1].pageX),n=Math.min(e[0].pageY,e[1].pageY),o=Math.max(e[0].pageX,e[1].pageX),r=Math.max(e[0].pageY,e[1].pageY);return{x:i,y:n,left:i,top:n,right:o,bottom:r,width:o-i,height:r-n}}function pt(t,e){var i=e+"X",n=e+"Y",o=lt(t),r=o[0][i]-o[1][i],s=o[0][n]-o[1][n];return Q(r,s)}function ut(t,e){var i=e+"X",n=e+"Y",o=lt(t),r=o[1][i]-o[0][i],s=o[1][n]-o[0][n];return 180*Math.atan2(s,r)/Math.PI}function ft(t){return w.string(t.pointerType)?t.pointerType:w.number(t.pointerType)?[void 0,void 0,"touch","pen","mouse"][t.pointerType]:/touch/.test(t.type||"")||t instanceof A.Touch?"touch":"mouse"}function vt(t){var e=w.func(t.composedPath)?t.composedPath():t.path;return[N(e?e[0]:t.target),N(t.currentTarget)]}var gt=function(){function t(e){o(this,t),this.immediatePropagationStopped=!1,this.propagationStopped=!1,this._interaction=e}return s(t,[{key:"preventDefault",value:function(){}},{key:"stopPropagation",value:function(){this.propagationStopped=!0}},{key:"stopImmediatePropagation",value:function(){this.immediatePropagationStopped=this.propagationStopped=!0}}]),t}();Object.defineProperty(gt.prototype,"interaction",{get:function(){return this._interaction._proxy},set:function(){}});var mt=function(t,e){for(var i=0;i<e.length;i++){var n=e[i];t.push(n)}return t},yt=function(t){return mt([],t)},bt=function(t,e){for(var i=0;i<t.length;i++)if(e(t[i],i,t))return i;return-1},_t=function(t,e){return t[bt(t,e)]},xt=function(t){c(i,t);var e=p(i);function i(t,n,r){var s;o(this,i),(s=e.call(this,n._interaction)).dropzone=void 0,s.dragEvent=void 0,s.relatedTarget=void 0,s.draggable=void 0,s.propagationStopped=!1,s.immediatePropagationStopped=!1;var a="dragleave"===r?t.prev:t.cur,c=a.element,l=a.dropzone;return s.type=r,s.target=c,s.currentTarget=c,s.dropzone=l,s.dragEvent=n,s.relatedTarget=n.target,s.draggable=n.interactable,s.timeStamp=n.timeStamp,s}return s(i,[{key:"reject",value:function(){var t=this,e=this._interaction.dropState;if("dropactivate"===this.type||this.dropzone&&e.cur.dropzone===this.dropzone&&e.cur.element===this.target)if(e.prev.dropzone=this.dropzone,e.prev.element=this.target,e.rejected=!0,e.events.enter=null,this.stopImmediatePropagation(),"dropactivate"===this.type){var n=e.activeDrops,o=bt(n,(function(e){var i=e.dropzone,n=e.element;return i===t.dropzone&&n===t.target}));e.activeDrops.splice(o,1);var r=new i(e,this.dragEvent,"dropdeactivate");r.dropzone=this.dropzone,r.target=this.target,this.dropzone.fire(r)}else this.dropzone.fire(new i(e,this.dragEvent,"dragleave"))}},{key:"preventDefault",value:function(){}},{key:"stopPropagation",value:function(){this.propagationStopped=!0}},{key:"stopImmediatePropagation",value:function(){this.immediatePropagationStopped=this.propagationStopped=!0}}]),i}(gt);function wt(t,e){for(var i=0,n=t.slice();i<n.length;i++){var o=n[i],r=o.dropzone,s=o.element;e.dropzone=r,e.target=s,r.fire(e),e.propagationStopped=e.immediatePropagationStopped=!1}}function $t(t,e){for(var i=function(t,e){for(var i=[],n=0,o=t.interactables.list;n<o.length;n++){var r=o[n];if(r.options.drop.enabled){var s=r.options.drop.accept;if(!(w.element(s)&&s!==e||w.string(s)&&!D(e,s)||w.func(s)&&!s({dropzone:r,draggableElement:e})))for(var a=0,c=r.getAllElements();a<c.length;a++){var l=c[a];l!==e&&i.push({dropzone:r,element:l,rect:r.getRect(l)})}}}return i}(t,e),n=0;n<i.length;n++){var o=i[n];o.rect=o.dropzone.getRect(o.element)}return i}function kt(t,e,i){for(var n=t.dropState,o=t.interactable,r=t.element,s=[],a=0,c=n.activeDrops;a<c.length;a++){var l=c[a],d=l.dropzone,h=l.element,p=l.rect,u=d.dropCheck(e,i,o,r,h,p);s.push(u?h:null)}var f=function(t){for(var e,i,n,o=[],r=0;r<t.length;r++){var s=t[r],a=t[e];if(s&&r!==e)if(a){var c=R(s),l=R(a);if(c!==s.ownerDocument)if(l!==s.ownerDocument)if(c!==l){o=o.length?o:j(a);var d=void 0;if(a instanceof A.HTMLElement&&s instanceof A.SVGElement&&!(s instanceof A.SVGSVGElement)){if(s===l)continue;d=s.ownerSVGElement}else d=s;for(var h=j(d,a.ownerDocument),p=0;h[p]&&h[p]===o[p];)p++;var u=[h[p-1],h[p],o[p]];if(u[0])for(var f=u[0].lastChild;f;){if(f===u[1]){e=r,o=h;break}if(f===u[2])break;f=f.previousSibling}}else n=a,(parseInt(b(i=s).getComputedStyle(i).zIndex,10)||0)>=(parseInt(b(n).getComputedStyle(n).zIndex,10)||0)&&(e=r);else e=r}else e=r}return e}(s);return n.activeDrops[f]||null}function Et(t,e,i){var n=t.dropState,o={enter:null,leave:null,activate:null,deactivate:null,move:null,drop:null};return"dragstart"===i.type&&(o.activate=new xt(n,i,"dropactivate"),o.activate.target=null,o.activate.dropzone=null),"dragend"===i.type&&(o.deactivate=new xt(n,i,"dropdeactivate"),o.deactivate.target=null,o.deactivate.dropzone=null),n.rejected||(n.cur.element!==n.prev.element&&(n.prev.dropzone&&(o.leave=new xt(n,i,"dragleave"),i.dragLeave=o.leave.target=n.prev.element,i.prevDropzone=o.leave.dropzone=n.prev.dropzone),n.cur.dropzone&&(o.enter=new xt(n,i,"dragenter"),i.dragEnter=n.cur.element,i.dropzone=n.cur.dropzone)),"dragend"===i.type&&n.cur.dropzone&&(o.drop=new xt(n,i,"drop"),i.dropzone=n.cur.dropzone,i.relatedTarget=n.cur.element),"dragmove"===i.type&&n.cur.dropzone&&(o.move=new xt(n,i,"dropmove"),i.dropzone=n.cur.dropzone)),o}function St(t,e){var i=t.dropState,n=i.activeDrops,o=i.cur,r=i.prev;e.leave&&r.dropzone.fire(e.leave),e.enter&&o.dropzone.fire(e.enter),e.move&&o.dropzone.fire(e.move),e.drop&&o.dropzone.fire(e.drop),e.deactivate&&wt(n,e.deactivate),i.prev.dropzone=o.dropzone,i.prev.element=o.element}function Ct(t,e){var i=t.interaction,n=t.iEvent,o=t.event;if("dragmove"===n.type||"dragend"===n.type){var r=i.dropState;e.dynamicDrop&&(r.activeDrops=$t(e,i.element));var s=n,a=kt(i,s,o);r.rejected=r.rejected&&!!a&&a.dropzone===r.cur.dropzone&&a.element===r.cur.element,r.cur.dropzone=a&&a.dropzone,r.cur.element=a&&a.element,r.events=Et(i,0,s)}}var Pt={id:"actions/drop",install:function(t){var e=t.actions,i=t.interactStatic,n=t.Interactable,o=t.defaults;t.usePlugin(S),n.prototype.dropzone=function(t){return function(t,e){if(w.object(e)){if(t.options.drop.enabled=!1!==e.enabled,e.listeners){var i=J(e.listeners),n=Object.keys(i).reduce((function(t,e){return t[/^(enter|leave)/.test(e)?"drag".concat(e):/^(activate|deactivate|move)/.test(e)?"drop".concat(e):e]=i[e],t}),{}),o=t.options.drop.listeners;o&&t.off(o),t.on(n),t.options.drop.listeners=n}return w.func(e.ondrop)&&t.on("drop",e.ondrop),w.func(e.ondropactivate)&&t.on("dropactivate",e.ondropactivate),w.func(e.ondropdeactivate)&&t.on("dropdeactivate",e.ondropdeactivate),w.func(e.ondragenter)&&t.on("dragenter",e.ondragenter),w.func(e.ondragleave)&&t.on("dragleave",e.ondragleave),w.func(e.ondropmove)&&t.on("dropmove",e.ondropmove),/^(pointer|center)$/.test(e.overlap)?t.options.drop.overlap=e.overlap:w.number(e.overlap)&&(t.options.drop.overlap=Math.max(Math.min(1,e.overlap),0)),"accept"in e&&(t.options.drop.accept=e.accept),"checker"in e&&(t.options.drop.checker=e.checker),t}return w.bool(e)?(t.options.drop.enabled=e,t):t.options.drop}(this,t)},n.prototype.dropCheck=function(t,e,i,n,o,r){return function(t,e,i,n,o,r,s){var a=!1;if(!(s=s||t.getRect(r)))return!!t.options.drop.checker&&t.options.drop.checker(e,i,a,t,r,n,o);var c=t.options.drop.overlap;if("pointer"===c){var l=G(n,o,"drag"),d=st(e);d.x+=l.x,d.y+=l.y;var h=d.x>s.left&&d.x<s.right,p=d.y>s.top&&d.y<s.bottom;a=h&&p}var u=n.getRect(o);if(u&&"center"===c){var f=u.left+u.width/2,v=u.top+u.height/2;a=f>=s.left&&f<=s.right&&v>=s.top&&v<=s.bottom}return u&&w.number(c)&&(a=Math.max(0,Math.min(s.right,u.right)-Math.max(s.left,u.left))*Math.max(0,Math.min(s.bottom,u.bottom)-Math.max(s.top,u.top))/(u.width*u.height)>=c),t.options.drop.checker&&(a=t.options.drop.checker(e,i,a,t,r,n,o)),a}(this,t,e,i,n,o,r)},i.dynamicDrop=function(e){return w.bool(e)?(t.dynamicDrop=e,i):t.dynamicDrop},H(e.phaselessTypes,{dragenter:!0,dragleave:!0,dropactivate:!0,dropdeactivate:!0,dropmove:!0,drop:!0}),e.methodDict.drop="dropzone",t.dynamicDrop=!1,o.actions.drop=Pt.defaults},listeners:{"interactions:before-action-start":function(t){var e=t.interaction;"drag"===e.prepared.name&&(e.dropState={cur:{dropzone:null,element:null},prev:{dropzone:null,element:null},rejected:null,events:null,activeDrops:[]})},"interactions:after-action-start":function(t,e){var i=t.interaction,n=(t.event,t.iEvent);if("drag"===i.prepared.name){var o=i.dropState;o.activeDrops=[],o.events={},o.activeDrops=$t(e,i.element),o.events=Et(i,0,n),o.events.activate&&(wt(o.activeDrops,o.events.activate),e.fire("actions/drop:start",{interaction:i,dragEvent:n}))}},"interactions:action-move":Ct,"interactions:after-action-move":function(t,e){var i=t.interaction,n=t.iEvent;if("drag"===i.prepared.name){var o=i.dropState;St(i,o.events),e.fire("actions/drop:move",{interaction:i,dragEvent:n}),o.events={}}},"interactions:action-end":function(t,e){if("drag"===t.interaction.prepared.name){var i=t.interaction,n=t.iEvent;Ct(t,e),St(i,i.dropState.events),e.fire("actions/drop:end",{interaction:i,dragEvent:n})}},"interactions:stop":function(t){var e=t.interaction;if("drag"===e.prepared.name){var i=e.dropState;i&&(i.activeDrops=null,i.events=null,i.cur.dropzone=null,i.cur.element=null,i.prev.dropzone=null,i.prev.element=null,i.rejected=!1)}}},getActiveDrops:$t,getDrop:kt,getDropEvents:Et,fireDropEvents:St,filterEventType:function(t){return 0===t.search("drag")||0===t.search("drop")},defaults:{enabled:!1,accept:null,overlap:"pointer"}},At=Pt;function Ot(t){var e=t.interaction,i=t.iEvent,n=t.phase;if("gesture"===e.prepared.name){var o=e.pointers.map((function(t){return t.pointer})),r="start"===n,s="end"===n,a=e.interactable.options.deltaSource;if(i.touches=[o[0],o[1]],r)i.distance=pt(o,a),i.box=ht(o),i.scale=1,i.ds=0,i.angle=ut(o,a),i.da=0,e.gesture.startDistance=i.distance,e.gesture.startAngle=i.angle;else if(s||e.pointers.length<2){var c=e.prevEvent;i.distance=c.distance,i.box=c.box,i.scale=c.scale,i.ds=0,i.angle=c.angle,i.da=0}else i.distance=pt(o,a),i.box=ht(o),i.scale=i.distance/e.gesture.startDistance,i.angle=ut(o,a),i.ds=i.scale-e.gesture.scale,i.da=i.angle-e.gesture.angle;e.gesture.distance=i.distance,e.gesture.angle=i.angle,w.number(i.scale)&&i.scale!==1/0&&!isNaN(i.scale)&&(e.gesture.scale=i.scale)}}var Mt={id:"actions/gesture",before:["actions/drag","actions/resize"],install:function(t){var e=t.actions,i=t.Interactable,n=t.defaults;i.prototype.gesturable=function(t){return w.object(t)?(this.options.gesture.enabled=!1!==t.enabled,this.setPerAction("gesture",t),this.setOnEvents("gesture",t),this):w.bool(t)?(this.options.gesture.enabled=t,this):this.options.gesture},e.map.gesture=Mt,e.methodDict.gesture="gesturable",n.actions.gesture=Mt.defaults},listeners:{"interactions:action-start":Ot,"interactions:action-move":Ot,"interactions:action-end":Ot,"interactions:new":function(t){t.interaction.gesture={angle:0,distance:0,scale:1,startAngle:0,startDistance:0}},"auto-start:check":function(t){if(!(t.interaction.pointers.length<2)){var e=t.interactable.options.gesture;if(e&&e.enabled)return t.action={name:"gesture"},!1}}},defaults:{},getCursor:function(){return""},filterEventType:function(t){return 0===t.search("gesture")}},zt=Mt;function Tt(t,e,i,n,o,r,s){if(!e)return!1;if(!0===e){var a=w.number(r.width)?r.width:r.right-r.left,c=w.number(r.height)?r.height:r.bottom-r.top;if(s=Math.min(s,Math.abs(("left"===t||"right"===t?a:c)/2)),a<0&&("left"===t?t="right":"right"===t&&(t="left")),c<0&&("top"===t?t="bottom":"bottom"===t&&(t="top")),"left"===t){var l=a>=0?r.left:r.right;return i.x<l+s}if("top"===t){var d=c>=0?r.top:r.bottom;return i.y<d+s}if("right"===t)return i.x>(a>=0?r.right:r.left)-s;if("bottom"===t)return i.y>(c>=0?r.bottom:r.top)-s}return!!w.element(n)&&(w.element(e)?e===n:L(n,e,o))}function It(t){var e=t.iEvent,i=t.interaction;if("resize"===i.prepared.name&&i.resizeAxes){var n=e;i.interactable.options.resize.square?("y"===i.resizeAxes?n.delta.x=n.delta.y:n.delta.y=n.delta.x,n.axes="xy"):(n.axes=i.resizeAxes,"x"===i.resizeAxes?n.delta.y=0:"y"===i.resizeAxes&&(n.delta.x=0))}}var Dt,Rt,jt={id:"actions/resize",before:["actions/drag"],install:function(t){var e=t.actions,i=t.browser,n=t.Interactable,o=t.defaults;jt.cursors=function(t){return t.isIe9?{x:"e-resize",y:"s-resize",xy:"se-resize",top:"n-resize",left:"w-resize",bottom:"s-resize",right:"e-resize",topleft:"se-resize",bottomright:"se-resize",topright:"ne-resize",bottomleft:"ne-resize"}:{x:"ew-resize",y:"ns-resize",xy:"nwse-resize",top:"ns-resize",left:"ew-resize",bottom:"ns-resize",right:"ew-resize",topleft:"nwse-resize",bottomright:"nwse-resize",topright:"nesw-resize",bottomleft:"nesw-resize"}}(i),jt.defaultMargin=i.supportsTouch||i.supportsPointerEvent?20:10,n.prototype.resizable=function(e){return function(t,e,i){return w.object(e)?(t.options.resize.enabled=!1!==e.enabled,t.setPerAction("resize",e),t.setOnEvents("resize",e),w.string(e.axis)&&/^x$|^y$|^xy$/.test(e.axis)?t.options.resize.axis=e.axis:null===e.axis&&(t.options.resize.axis=i.defaults.actions.resize.axis),w.bool(e.preserveAspectRatio)?t.options.resize.preserveAspectRatio=e.preserveAspectRatio:w.bool(e.square)&&(t.options.resize.square=e.square),t):w.bool(e)?(t.options.resize.enabled=e,t):t.options.resize}(this,e,t)},e.map.resize=jt,e.methodDict.resize="resizable",o.actions.resize=jt.defaults},listeners:{"interactions:new":function(t){t.interaction.resizeAxes="xy"},"interactions:action-start":function(t){!function(t){var e=t.iEvent,i=t.interaction;if("resize"===i.prepared.name&&i.prepared.edges){var n=e,o=i.rect;i._rects={start:H({},o),corrected:H({},o),previous:H({},o),delta:{left:0,right:0,width:0,top:0,bottom:0,height:0}},n.edges=i.prepared.edges,n.rect=i._rects.corrected,n.deltaRect=i._rects.delta}}(t),It(t)},"interactions:action-move":function(t){!function(t){var e=t.iEvent,i=t.interaction;if("resize"===i.prepared.name&&i.prepared.edges){var n=e,o=i.interactable.options.resize.invert,r="reposition"===o||"negate"===o,s=i.rect,a=i._rects,c=a.start,l=a.corrected,d=a.delta,h=a.previous;if(H(h,l),r){if(H(l,s),"reposition"===o){if(l.top>l.bottom){var p=l.top;l.top=l.bottom,l.bottom=p}if(l.left>l.right){var u=l.left;l.left=l.right,l.right=u}}}else l.top=Math.min(s.top,c.bottom),l.bottom=Math.max(s.bottom,c.top),l.left=Math.min(s.left,c.right),l.right=Math.max(s.right,c.left);for(var f in l.width=l.right-l.left,l.height=l.bottom-l.top,l)d[f]=l[f]-h[f];n.edges=i.prepared.edges,n.rect=l,n.deltaRect=d}}(t),It(t)},"interactions:action-end":function(t){var e=t.iEvent,i=t.interaction;if("resize"===i.prepared.name&&i.prepared.edges){var n=e;n.edges=i.prepared.edges,n.rect=i._rects.corrected,n.deltaRect=i._rects.delta}},"auto-start:check":function(t){var e=t.interaction,i=t.interactable,n=t.element,o=t.rect,r=t.buttons;if(o){var s=H({},e.coords.cur.page),a=i.options.resize;if(a&&a.enabled&&(!e.pointerIsDown||!/mouse|pointer/.test(e.pointerType)||0!=(r&a.mouseButtons))){if(w.object(a.edges)){var c={left:!1,right:!1,top:!1,bottom:!1};for(var l in c)c[l]=Tt(l,a.edges[l],s,e._latestPointer.eventTarget,n,o,a.margin||jt.defaultMargin);c.left=c.left&&!c.right,c.top=c.top&&!c.bottom,(c.left||c.right||c.top||c.bottom)&&(t.action={name:"resize",edges:c})}else{var d="y"!==a.axis&&s.x>o.right-jt.defaultMargin,h="x"!==a.axis&&s.y>o.bottom-jt.defaultMargin;(d||h)&&(t.action={name:"resize",axes:(d?"x":"")+(h?"y":"")})}return!t.action&&void 0}}}},defaults:{square:!1,preserveAspectRatio:!1,axis:"xy",margin:NaN,edges:null,invert:"none"},cursors:null,getCursor:function(t){var e=t.edges,i=t.axis,n=t.name,o=jt.cursors,r=null;if(i)r=o[n+i];else if(e){for(var s="",a=0,c=["top","bottom","left","right"];a<c.length;a++){var l=c[a];e[l]&&(s+=l)}r=o[s]}return r},filterEventType:function(t){return 0===t.search("resize")},defaultMargin:null},Lt=jt,Nt={id:"actions",install:function(t){t.usePlugin(zt),t.usePlugin(Lt),t.usePlugin(S),t.usePlugin(At)}},Bt=0,Ft={request:function(t){return Dt(t)},cancel:function(t){return Rt(t)},init:function(t){if(Dt=t.requestAnimationFrame,Rt=t.cancelAnimationFrame,!Dt)for(var e=["ms","moz","webkit","o"],i=0;i<e.length;i++){var n=e[i];Dt=t["".concat(n,"RequestAnimationFrame")],Rt=t["".concat(n,"CancelAnimationFrame")]||t["".concat(n,"CancelRequestAnimationFrame")]}Dt=Dt&&Dt.bind(t),Rt=Rt&&Rt.bind(t),Dt||(Dt=function(e){var i=Date.now(),n=Math.max(0,16-(i-Bt)),o=t.setTimeout((function(){e(i+n)}),n);return Bt=i+n,o},Rt=function(t){return clearTimeout(t)})}},Ut={defaults:{enabled:!1,margin:60,container:null,speed:300},now:Date.now,interaction:null,i:0,x:0,y:0,isScrolling:!1,prevTime:0,margin:0,speed:0,start:function(t){Ut.isScrolling=!0,Ft.cancel(Ut.i),t.autoScroll=Ut,Ut.interaction=t,Ut.prevTime=Ut.now(),Ut.i=Ft.request(Ut.scroll)},stop:function(){Ut.isScrolling=!1,Ut.interaction&&(Ut.interaction.autoScroll=null),Ft.cancel(Ut.i)},scroll:function(){var t=Ut.interaction,e=t.interactable,i=t.element,n=t.prepared.name,o=e.options[n].autoScroll,r=Vt(o.container,e,i),s=Ut.now(),a=(s-Ut.prevTime)/1e3,c=o.speed*a;if(c>=1){var l={x:Ut.x*c,y:Ut.y*c};if(l.x||l.y){var d=Ht(r);w.window(r)?r.scrollBy(l.x,l.y):r&&(r.scrollLeft+=l.x,r.scrollTop+=l.y);var h=Ht(r),p={x:h.x-d.x,y:h.y-d.y};(p.x||p.y)&&e.fire({type:"autoscroll",target:i,interactable:e,delta:p,interaction:t,container:r})}Ut.prevTime=s}Ut.isScrolling&&(Ft.cancel(Ut.i),Ut.i=Ft.request(Ut.scroll))},check:function(t,e){var i;return null==(i=t.options[e].autoScroll)?void 0:i.enabled},onInteractionMove:function(t){var e=t.interaction,i=t.pointer;if(e.interacting()&&Ut.check(e.interactable,e.prepared.name))if(e.simulation)Ut.x=Ut.y=0;else{var n,o,r,s,a=e.interactable,c=e.element,l=e.prepared.name,d=a.options[l].autoScroll,h=Vt(d.container,a,c);if(w.window(h))s=i.clientX<Ut.margin,n=i.clientY<Ut.margin,o=i.clientX>h.innerWidth-Ut.margin,r=i.clientY>h.innerHeight-Ut.margin;else{var p=B(h);s=i.clientX<p.left+Ut.margin,n=i.clientY<p.top+Ut.margin,o=i.clientX>p.right-Ut.margin,r=i.clientY>p.bottom-Ut.margin}Ut.x=o?1:s?-1:0,Ut.y=r?1:n?-1:0,Ut.isScrolling||(Ut.margin=d.margin,Ut.speed=d.speed,Ut.start(e))}}};function Vt(t,e,i){return(w.string(t)?W(t,e,i):t)||b(i)}function Ht(t){return w.window(t)&&(t=window.document.body),{x:t.scrollLeft,y:t.scrollTop}}var Wt={id:"auto-scroll",install:function(t){var e=t.defaults,i=t.actions;t.autoScroll=Ut,Ut.now=function(){return t.now()},i.phaselessTypes.autoscroll=!0,e.perAction.autoScroll=Ut.defaults},listeners:{"interactions:new":function(t){t.interaction.autoScroll=null},"interactions:destroy":function(t){t.interaction.autoScroll=null,Ut.stop(),Ut.interaction&&(Ut.interaction=null)},"interactions:stop":Ut.stop,"interactions:action-move":function(t){return Ut.onInteractionMove(t)}}},qt=Wt;function Kt(t,e){var i=!1;return function(){return i||(m.console.warn(e),i=!0),t.apply(this,arguments)}}function Yt(t,e){return t.name=e.name,t.axis=e.axis,t.edges=e.edges,t}function Xt(t){return w.bool(t)?(this.options.styleCursor=t,this):null===t?(delete this.options.styleCursor,this):this.options.styleCursor}function Gt(t){return w.func(t)?(this.options.actionChecker=t,this):null===t?(delete this.options.actionChecker,this):this.options.actionChecker}var Jt={id:"auto-start/interactableMethods",install:function(t){var e=t.Interactable;e.prototype.getAction=function(e,i,n,o){var r=function(t,e,i,n,o){var r=t.getRect(n),s={action:null,interactable:t,interaction:i,element:n,rect:r,buttons:e.buttons||{0:1,1:4,3:8,4:16}[e.button]};return o.fire("auto-start:check",s),s.action}(this,i,n,o,t);return this.options.actionChecker?this.options.actionChecker(e,i,r,this,o,n):r},e.prototype.ignoreFrom=Kt((function(t){return this._backCompatOption("ignoreFrom",t)}),"Interactable.ignoreFrom() has been deprecated. Use Interactble.draggable({ignoreFrom: newValue})."),e.prototype.allowFrom=Kt((function(t){return this._backCompatOption("allowFrom",t)}),"Interactable.allowFrom() has been deprecated. Use Interactble.draggable({allowFrom: newValue})."),e.prototype.actionChecker=Gt,e.prototype.styleCursor=Xt}};function Zt(t,e,i,n,o){return e.testIgnoreAllow(e.options[t.name],i,n)&&e.options[t.name].enabled&&ie(e,i,t,o)?t:null}function Qt(t,e,i,n,o,r,s){for(var a=0,c=n.length;a<c;a++){var l=n[a],d=o[a],h=l.getAction(e,i,t,d);if(h){var p=Zt(h,l,d,r,s);if(p)return{action:p,interactable:l,element:d}}}return{action:null,interactable:null,element:null}}function te(t,e,i,n,o){var r=[],s=[],a=n;function c(t){r.push(t),s.push(a)}for(;w.element(a);){r=[],s=[],o.interactables.forEachMatch(a,c);var l=Qt(t,e,i,r,s,n,o);if(l.action&&!l.interactable.options[l.action.name].manualStart)return l;a=I(a)}return{action:null,interactable:null,element:null}}function ee(t,e,i){var n=e.action,o=e.interactable,r=e.element;n=n||{name:null},t.interactable=o,t.element=r,Yt(t.prepared,n),t.rect=o&&n.name?o.getRect(r):null,re(t,i),i.fire("autoStart:prepared",{interaction:t})}function ie(t,e,i,n){var o=t.options,r=o[i.name].max,s=o[i.name].maxPerElement,a=n.autoStart.maxInteractions,c=0,l=0,d=0;if(!(r&&s&&a))return!1;for(var h=0,p=n.interactions.list;h<p.length;h++){var u=p[h],f=u.prepared.name;if(u.interacting()){if(++c>=a)return!1;if(u.interactable===t){if((l+=f===i.name?1:0)>=r)return!1;if(u.element===e&&(d++,f===i.name&&d>=s))return!1}}}return a>0}function ne(t,e){return w.number(t)?(e.autoStart.maxInteractions=t,this):e.autoStart.maxInteractions}function oe(t,e,i){var n=i.autoStart.cursorElement;n&&n!==t&&(n.style.cursor=""),t.ownerDocument.documentElement.style.cursor=e,t.style.cursor=e,i.autoStart.cursorElement=e?t:null}function re(t,e){var i=t.interactable,n=t.element,o=t.prepared;if("mouse"===t.pointerType&&i&&i.options.styleCursor){var r="";if(o.name){var s=i.options[o.name].cursorChecker;r=w.func(s)?s(o,i,n,t._interacting):e.actions.map[o.name].getCursor(o)}oe(t.element,r||"",e)}else e.autoStart.cursorElement&&oe(e.autoStart.cursorElement,"",e)}var se={id:"auto-start/base",before:["actions"],install:function(t){var e=t.interactStatic,i=t.defaults;t.usePlugin(Jt),i.base.actionChecker=null,i.base.styleCursor=!0,H(i.perAction,{manualStart:!1,max:1/0,maxPerElement:1,allowFrom:null,ignoreFrom:null,mouseButtons:1}),e.maxInteractions=function(e){return ne(e,t)},t.autoStart={maxInteractions:1/0,withinInteractionLimit:ie,cursorElement:null}},listeners:{"interactions:down":function(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget;i.interacting()||ee(i,te(i,n,o,r,e),e)},"interactions:move":function(t,e){!function(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget;"mouse"!==i.pointerType||i.pointerIsDown||i.interacting()||ee(i,te(i,n,o,r,e),e)}(t,e),function(t,e){var i=t.interaction;if(i.pointerIsDown&&!i.interacting()&&i.pointerWasMoved&&i.prepared.name){e.fire("autoStart:before-start",t);var n=i.interactable,o=i.prepared.name;o&&n&&(n.options[o].manualStart||!ie(n,i.element,i.prepared,e)?i.stop():(i.start(i.prepared,n,i.element),re(i,e)))}}(t,e)},"interactions:stop":function(t,e){var i=t.interaction,n=i.interactable;n&&n.options.styleCursor&&oe(i.element,"",e)}},maxInteractions:ne,withinInteractionLimit:ie,validateAction:Zt},ae=se,ce={id:"auto-start/dragAxis",listeners:{"autoStart:before-start":function(t,e){var i=t.interaction,n=t.eventTarget,o=t.dx,r=t.dy;if("drag"===i.prepared.name){var s=Math.abs(o),a=Math.abs(r),c=i.interactable.options.drag,l=c.startAxis,d=s>a?"x":s<a?"y":"xy";if(i.prepared.axis="start"===c.lockAxis?d[0]:c.lockAxis,"xy"!==d&&"xy"!==l&&l!==d){i.prepared.name=null;for(var h=n,p=function(t){if(t!==i.interactable){var o=i.interactable.options.drag;if(!o.manualStart&&t.testIgnoreAllow(o,h,n)){var r=t.getAction(i.downPointer,i.downEvent,i,h);if(r&&"drag"===r.name&&function(t,e){if(!e)return!1;var i=e.options.drag.startAxis;return"xy"===t||"xy"===i||i===t}(d,t)&&ae.validateAction(r,t,h,n,e))return t}}};w.element(h);){var u=e.interactables.forEachMatch(h,p);if(u){i.prepared.name="drag",i.interactable=u,i.element=h;break}h=I(h)}}}}}};function le(t){var e=t.prepared&&t.prepared.name;if(!e)return null;var i=t.interactable.options;return i[e].hold||i[e].delay}var de={id:"auto-start/hold",install:function(t){var e=t.defaults;t.usePlugin(ae),e.perAction.hold=0,e.perAction.delay=0},listeners:{"interactions:new":function(t){t.interaction.autoStartHoldTimer=null},"autoStart:prepared":function(t){var e=t.interaction,i=le(e);i>0&&(e.autoStartHoldTimer=setTimeout((function(){e.start(e.prepared,e.interactable,e.element)}),i))},"interactions:move":function(t){var e=t.interaction,i=t.duplicate;e.autoStartHoldTimer&&e.pointerWasMoved&&!i&&(clearTimeout(e.autoStartHoldTimer),e.autoStartHoldTimer=null)},"autoStart:before-start":function(t){var e=t.interaction;le(e)>0&&(e.prepared.name=null)}},getHoldDuration:le},he=de,pe={id:"auto-start",install:function(t){t.usePlugin(ae),t.usePlugin(he),t.usePlugin(ce)}},ue=function(t){return/^(always|never|auto)$/.test(t)?(this.options.preventDefault=t,this):w.bool(t)?(this.options.preventDefault=t?"always":"never",this):this.options.preventDefault};function fe(t){var e=t.interaction,i=t.event;e.interactable&&e.interactable.checkAndPreventDefault(i)}var ve={id:"core/interactablePreventDefault",install:function(t){var e=t.Interactable;e.prototype.preventDefault=ue,e.prototype.checkAndPreventDefault=function(e){return function(t,e,i){var n=t.options.preventDefault;if("never"!==n)if("always"!==n){if(e.events.supportsPassive&&/^touch(start|move)$/.test(i.type)){var o=b(i.target).document,r=e.getDocOptions(o);if(!r||!r.events||!1!==r.events.passive)return}/^(mouse|pointer|touch)*(down|start)/i.test(i.type)||w.element(i.target)&&D(i.target,"input,select,textarea,[contenteditable=true],[contenteditable=true] *")||i.preventDefault()}else i.preventDefault()}(this,t,e)},t.interactions.docEvents.push({type:"dragstart",listener:function(e){for(var i=0,n=t.interactions.list;i<n.length;i++){var o=n[i];if(o.element&&(o.element===e.target||z(o.element,e.target)))return void o.interactable.checkAndPreventDefault(e)}}})},listeners:["down","move","up","cancel"].reduce((function(t,e){return t["interactions:".concat(e)]=fe,t}),{})};function ge(t,e){if(e.phaselessTypes[t])return!0;for(var i in e.map)if(0===t.indexOf(i)&&t.substr(i.length)in e.phases)return!0;return!1}function me(t){var e={};for(var i in t){var n=t[i];w.plainObject(n)?e[i]=me(n):w.array(n)?e[i]=yt(n):e[i]=n}return e}var ye=function(){function t(e){o(this,t),this.states=[],this.startOffset={left:0,right:0,top:0,bottom:0},this.startDelta=void 0,this.result=void 0,this.endResult=void 0,this.startEdges=void 0,this.edges=void 0,this.interaction=void 0,this.interaction=e,this.result=be(),this.edges={left:!1,right:!1,top:!1,bottom:!1}}return s(t,[{key:"start",value:function(t,e){var i,n,o=t.phase,r=this.interaction,s=function(t){var e=t.interactable.options[t.prepared.name],i=e.modifiers;return i&&i.length?i:["snap","snapSize","snapEdges","restrict","restrictEdges","restrictSize"].map((function(t){var i=e[t];return i&&i.enabled&&{options:i,methods:i._methods}})).filter((function(t){return!!t}))}(r);this.prepareStates(s),this.startEdges=H({},r.edges),this.edges=H({},this.startEdges),this.startOffset=(n=e,(i=r.rect)?{left:n.x-i.left,top:n.y-i.top,right:i.right-n.x,bottom:i.bottom-n.y}:{left:0,top:0,right:0,bottom:0}),this.startDelta={x:0,y:0};var a=this.fillArg({phase:o,pageCoords:e,preEnd:!1});return this.result=be(),this.startAll(a),this.result=this.setAll(a)}},{key:"fillArg",value:function(t){var e=this.interaction;return t.interaction=e,t.interactable=e.interactable,t.element=e.element,t.rect||(t.rect=e.rect),t.edges||(t.edges=this.startEdges),t.startOffset=this.startOffset,t}},{key:"startAll",value:function(t){for(var e=0,i=this.states;e<i.length;e++){var n=i[e];n.methods.start&&(t.state=n,n.methods.start(t))}}},{key:"setAll",value:function(t){var e=t.phase,i=t.preEnd,n=t.skipModifiers,o=t.rect,r=t.edges;t.coords=H({},t.pageCoords),t.rect=H({},o),t.edges=H({},r);for(var s=n?this.states.slice(n):this.states,a=be(t.coords,t.rect),c=0;c<s.length;c++){var l,d=s[c],h=d.options,p=H({},t.coords),u=null;null!=(l=d.methods)&&l.set&&this.shouldDo(h,i,e)&&(t.state=d,u=d.methods.set(t),X(t.edges,t.rect,{x:t.coords.x-p.x,y:t.coords.y-p.y})),a.eventProps.push(u)}H(this.edges,t.edges),a.delta.x=t.coords.x-t.pageCoords.x,a.delta.y=t.coords.y-t.pageCoords.y,a.rectDelta.left=t.rect.left-o.left,a.rectDelta.right=t.rect.right-o.right,a.rectDelta.top=t.rect.top-o.top,a.rectDelta.bottom=t.rect.bottom-o.bottom;var f=this.result.coords,v=this.result.rect;if(f&&v){var g=a.rect.left!==v.left||a.rect.right!==v.right||a.rect.top!==v.top||a.rect.bottom!==v.bottom;a.changed=g||f.x!==a.coords.x||f.y!==a.coords.y}return a}},{key:"applyToInteraction",value:function(t){var e=this.interaction,i=t.phase,n=e.coords.cur,o=e.coords.start,r=this.result,s=this.startDelta,a=r.delta;"start"===i&&H(this.startDelta,r.delta);for(var c=0,l=[[o,s],[n,a]];c<l.length;c++){var d=l[c],h=d[0],p=d[1];h.page.x+=p.x,h.page.y+=p.y,h.client.x+=p.x,h.client.y+=p.y}var u=this.result.rectDelta,f=t.rect||e.rect;f.left+=u.left,f.right+=u.right,f.top+=u.top,f.bottom+=u.bottom,f.width=f.right-f.left,f.height=f.bottom-f.top}},{key:"setAndApply",value:function(t){var e=this.interaction,i=t.phase,n=t.preEnd,o=t.skipModifiers,r=this.setAll(this.fillArg({preEnd:n,phase:i,pageCoords:t.modifiedCoords||e.coords.cur.page}));if(this.result=r,!r.changed&&(!o||o<this.states.length)&&e.interacting())return!1;if(t.modifiedCoords){var s=e.coords.cur.page,a={x:t.modifiedCoords.x-s.x,y:t.modifiedCoords.y-s.y};r.coords.x+=a.x,r.coords.y+=a.y,r.delta.x+=a.x,r.delta.y+=a.y}this.applyToInteraction(t)}},{key:"beforeEnd",value:function(t){var e=t.interaction,i=t.event,n=this.states;if(n&&n.length){for(var o=!1,r=0;r<n.length;r++){var s=n[r];t.state=s;var a=s.options,c=s.methods,l=c.beforeEnd&&c.beforeEnd(t);if(l)return this.endResult=l,!1;o=o||!o&&this.shouldDo(a,!0,t.phase,!0)}o&&e.move({event:i,preEnd:!0})}}},{key:"stop",value:function(t){var e=t.interaction;if(this.states&&this.states.length){var i=H({states:this.states,interactable:e.interactable,element:e.element,rect:null},t);this.fillArg(i);for(var n=0,o=this.states;n<o.length;n++){var r=o[n];i.state=r,r.methods.stop&&r.methods.stop(i)}this.states=null,this.endResult=null}}},{key:"prepareStates",value:function(t){this.states=[];for(var e=0;e<t.length;e++){var i=t[e],n=i.options,o=i.methods,r=i.name;this.states.push({options:n,methods:o,index:e,name:r})}return this.states}},{key:"restoreInteractionCoords",value:function(t){var e=t.interaction,i=e.coords,n=e.rect,o=e.modification;if(o.result){for(var r=o.startDelta,s=o.result,a=s.delta,c=s.rectDelta,l=0,d=[[i.start,r],[i.cur,a]];l<d.length;l++){var h=d[l],p=h[0],u=h[1];p.page.x-=u.x,p.page.y-=u.y,p.client.x-=u.x,p.client.y-=u.y}n.left-=c.left,n.right-=c.right,n.top-=c.top,n.bottom-=c.bottom}}},{key:"shouldDo",value:function(t,e,i,n){return!(!t||!1===t.enabled||n&&!t.endOnly||t.endOnly&&!e||"start"===i&&!t.setStart)}},{key:"copyFrom",value:function(t){this.startOffset=t.startOffset,this.startDelta=t.startDelta,this.startEdges=t.startEdges,this.edges=t.edges,this.states=t.states.map((function(t){return me(t)})),this.result=be(H({},t.result.coords),H({},t.result.rect))}},{key:"destroy",value:function(){for(var t in this)this[t]=null}}]),t}();function be(t,e){return{rect:e,coords:t,delta:{x:0,y:0},rectDelta:{left:0,right:0,top:0,bottom:0},eventProps:[],changed:!0}}function _e(t,e){var i=t.defaults,n={start:t.start,set:t.set,beforeEnd:t.beforeEnd,stop:t.stop},o=function(t){var o=t||{};for(var r in o.enabled=!1!==o.enabled,i)r in o||(o[r]=i[r]);var s={options:o,methods:n,name:e,enable:function(){return o.enabled=!0,s},disable:function(){return o.enabled=!1,s}};return s};return e&&"string"==typeof e&&(o._defaults=i,o._methods=n),o}function xe(t){var e=t.iEvent,i=t.interaction.modification.result;i&&(e.modifiers=i.eventProps)}var we={id:"modifiers/base",before:["actions"],install:function(t){t.defaults.perAction.modifiers=[]},listeners:{"interactions:new":function(t){var e=t.interaction;e.modification=new ye(e)},"interactions:before-action-start":function(t){var e=t.interaction,i=t.interaction.modification;i.start(t,e.coords.start.page),e.edges=i.edges,i.applyToInteraction(t)},"interactions:before-action-move":function(t){var e=t.interaction,i=e.modification,n=i.setAndApply(t);return e.edges=i.edges,n},"interactions:before-action-end":function(t){var e=t.interaction,i=e.modification,n=i.beforeEnd(t);return e.edges=i.startEdges,n},"interactions:action-start":xe,"interactions:action-move":xe,"interactions:action-end":xe,"interactions:after-action-start":function(t){return t.interaction.modification.restoreInteractionCoords(t)},"interactions:after-action-move":function(t){return t.interaction.modification.restoreInteractionCoords(t)},"interactions:stop":function(t){return t.interaction.modification.stop(t)}}},$e=we,ke={base:{preventDefault:"auto",deltaSource:"page"},perAction:{enabled:!1,origin:{x:0,y:0}},actions:{}},Ee=function(t){c(i,t);var e=p(i);function i(t,n,r,s,a,c,l){var d;o(this,i),(d=e.call(this,t)).relatedTarget=null,d.screenX=void 0,d.screenY=void 0,d.button=void 0,d.buttons=void 0,d.ctrlKey=void 0,d.shiftKey=void 0,d.altKey=void 0,d.metaKey=void 0,d.page=void 0,d.client=void 0,d.delta=void 0,d.rect=void 0,d.x0=void 0,d.y0=void 0,d.t0=void 0,d.dt=void 0,d.duration=void 0,d.clientX0=void 0,d.clientY0=void 0,d.velocity=void 0,d.speed=void 0,d.swipe=void 0,d.axes=void 0,d.preEnd=void 0,a=a||t.element;var p=t.interactable,u=(p&&p.options||ke).deltaSource,f=G(p,a,r),v="start"===s,g="end"===s,m=v?h(d):t.prevEvent,y=v?t.coords.start:g?{page:m.page,client:m.client,timeStamp:t.coords.cur.timeStamp}:t.coords.cur;return d.page=H({},y.page),d.client=H({},y.client),d.rect=H({},t.rect),d.timeStamp=y.timeStamp,g||(d.page.x-=f.x,d.page.y-=f.y,d.client.x-=f.x,d.client.y-=f.y),d.ctrlKey=n.ctrlKey,d.altKey=n.altKey,d.shiftKey=n.shiftKey,d.metaKey=n.metaKey,d.button=n.button,d.buttons=n.buttons,d.target=a,d.currentTarget=a,d.preEnd=c,d.type=l||r+(s||""),d.interactable=p,d.t0=v?t.pointers[t.pointers.length-1].downTime:m.t0,d.x0=t.coords.start.page.x-f.x,d.y0=t.coords.start.page.y-f.y,d.clientX0=t.coords.start.client.x-f.x,d.clientY0=t.coords.start.client.y-f.y,d.delta=v||g?{x:0,y:0}:{x:d[u].x-m[u].x,y:d[u].y-m[u].y},d.dt=t.coords.delta.timeStamp,d.duration=d.timeStamp-d.t0,d.velocity=H({},t.coords.velocity[u]),d.speed=Q(d.velocity.x,d.velocity.y),d.swipe=g||"inertiastart"===s?d.getSwipe():null,d}return s(i,[{key:"getSwipe",value:function(){var t=this._interaction;if(t.prevEvent.speed<600||this.timeStamp-t.prevEvent.timeStamp>150)return null;var e=180*Math.atan2(t.prevEvent.velocityY,t.prevEvent.velocityX)/Math.PI;e<0&&(e+=360);var i=112.5<=e&&e<247.5,n=202.5<=e&&e<337.5;return{up:n,down:!n&&22.5<=e&&e<157.5,left:i,right:!i&&(292.5<=e||e<67.5),angle:e,speed:t.prevEvent.speed,velocity:{x:t.prevEvent.velocityX,y:t.prevEvent.velocityY}}}},{key:"preventDefault",value:function(){}},{key:"stopImmediatePropagation",value:function(){this.immediatePropagationStopped=this.propagationStopped=!0}},{key:"stopPropagation",value:function(){this.propagationStopped=!0}}]),i}(gt);Object.defineProperties(Ee.prototype,{pageX:{get:function(){return this.page.x},set:function(t){this.page.x=t}},pageY:{get:function(){return this.page.y},set:function(t){this.page.y=t}},clientX:{get:function(){return this.client.x},set:function(t){this.client.x=t}},clientY:{get:function(){return this.client.y},set:function(t){this.client.y=t}},dx:{get:function(){return this.delta.x},set:function(t){this.delta.x=t}},dy:{get:function(){return this.delta.y},set:function(t){this.delta.y=t}},velocityX:{get:function(){return this.velocity.x},set:function(t){this.velocity.x=t}},velocityY:{get:function(){return this.velocity.y},set:function(t){this.velocity.y=t}}});var Se=s((function t(e,i,n,r,s){o(this,t),this.id=void 0,this.pointer=void 0,this.event=void 0,this.downTime=void 0,this.downTarget=void 0,this.id=e,this.pointer=i,this.event=n,this.downTime=r,this.downTarget=s})),Ce=function(t){return t.interactable="",t.element="",t.prepared="",t.pointerIsDown="",t.pointerWasMoved="",t._proxy="",t}({}),Pe=function(t){return t.start="",t.move="",t.end="",t.stop="",t.interacting="",t}({}),Ae=0,Oe=function(){function t(e){var i=this,n=e.pointerType,r=e.scopeFire;o(this,t),this.interactable=null,this.element=null,this.rect=null,this._rects=void 0,this.edges=null,this._scopeFire=void 0,this.prepared={name:null,axis:null,edges:null},this.pointerType=void 0,this.pointers=[],this.downEvent=null,this.downPointer={},this._latestPointer={pointer:null,event:null,eventTarget:null},this.prevEvent=null,this.pointerIsDown=!1,this.pointerWasMoved=!1,this._interacting=!1,this._ending=!1,this._stopped=!0,this._proxy=void 0,this.simulation=null,this.doMove=Kt((function(t){this.move(t)}),"The interaction.doMove() method has been renamed to interaction.move()"),this.coords={start:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0},prev:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0},cur:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0},delta:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0},velocity:{page:{x:0,y:0},client:{x:0,y:0},timeStamp:0}},this._id=Ae++,this._scopeFire=r,this.pointerType=n;var s=this;this._proxy={};var a=function(t){Object.defineProperty(i._proxy,t,{get:function(){return s[t]}})};for(var c in Ce)a(c);var l=function(t){Object.defineProperty(i._proxy,t,{value:function(){return s[t].apply(s,arguments)}})};for(var d in Pe)l(d);this._scopeFire("interactions:new",{interaction:this})}return s(t,[{key:"pointerMoveTolerance",get:function(){return 1}},{key:"pointerDown",value:function(t,e,i){var n=this.updatePointer(t,e,i,!0),o=this.pointers[n];this._scopeFire("interactions:down",{pointer:t,event:e,eventTarget:i,pointerIndex:n,pointerInfo:o,type:"down",interaction:this})}},{key:"start",value:function(t,e,i){return!(this.interacting()||!this.pointerIsDown||this.pointers.length<("gesture"===t.name?2:1)||!e.options[t.name].enabled)&&(Yt(this.prepared,t),this.interactable=e,this.element=i,this.rect=e.getRect(i),this.edges=this.prepared.edges?H({},this.prepared.edges):{left:!0,right:!0,top:!0,bottom:!0},this._stopped=!1,this._interacting=this._doPhase({interaction:this,event:this.downEvent,phase:"start"})&&!this._stopped,this._interacting)}},{key:"pointerMove",value:function(t,e,i){this.simulation||this.modification&&this.modification.endResult||this.updatePointer(t,e,i,!1);var n,o,r=this.coords.cur.page.x===this.coords.prev.page.x&&this.coords.cur.page.y===this.coords.prev.page.y&&this.coords.cur.client.x===this.coords.prev.client.x&&this.coords.cur.client.y===this.coords.prev.client.y;this.pointerIsDown&&!this.pointerWasMoved&&(n=this.coords.cur.client.x-this.coords.start.client.x,o=this.coords.cur.client.y-this.coords.start.client.y,this.pointerWasMoved=Q(n,o)>this.pointerMoveTolerance);var s,a,c,l=this.getPointerIndex(t),d={pointer:t,pointerIndex:l,pointerInfo:this.pointers[l],event:e,type:"move",eventTarget:i,dx:n,dy:o,duplicate:r,interaction:this};r||(s=this.coords.velocity,a=this.coords.delta,c=Math.max(a.timeStamp/1e3,.001),s.page.x=a.page.x/c,s.page.y=a.page.y/c,s.client.x=a.client.x/c,s.client.y=a.client.y/c,s.timeStamp=c),this._scopeFire("interactions:move",d),r||this.simulation||(this.interacting()&&(d.type=null,this.move(d)),this.pointerWasMoved&&it(this.coords.prev,this.coords.cur))}},{key:"move",value:function(t){t&&t.event||nt(this.coords.delta),(t=H({pointer:this._latestPointer.pointer,event:this._latestPointer.event,eventTarget:this._latestPointer.eventTarget,interaction:this},t||{})).phase="move",this._doPhase(t)}},{key:"pointerUp",value:function(t,e,i,n){var o=this.getPointerIndex(t);-1===o&&(o=this.updatePointer(t,e,i,!1));var r=/cancel$/i.test(e.type)?"cancel":"up";this._scopeFire("interactions:".concat(r),{pointer:t,pointerIndex:o,pointerInfo:this.pointers[o],event:e,eventTarget:i,type:r,curEventTarget:n,interaction:this}),this.simulation||this.end(e),this.removePointer(t,e)}},{key:"documentBlur",value:function(t){this.end(t),this._scopeFire("interactions:blur",{event:t,type:"blur",interaction:this})}},{key:"end",value:function(t){var e;this._ending=!0,t=t||this._latestPointer.event,this.interacting()&&(e=this._doPhase({event:t,interaction:this,phase:"end"})),this._ending=!1,!0===e&&this.stop()}},{key:"currentAction",value:function(){return this._interacting?this.prepared.name:null}},{key:"interacting",value:function(){return this._interacting}},{key:"stop",value:function(){this._scopeFire("interactions:stop",{interaction:this}),this.interactable=this.element=null,this._interacting=!1,this._stopped=!0,this.prepared.name=this.prevEvent=null}},{key:"getPointerIndex",value:function(t){var e=at(t);return"mouse"===this.pointerType||"pen"===this.pointerType?this.pointers.length-1:bt(this.pointers,(function(t){return t.id===e}))}},{key:"getPointerInfo",value:function(t){return this.pointers[this.getPointerIndex(t)]}},{key:"updatePointer",value:function(t,e,i,n){var o,r,s,a=at(t),c=this.getPointerIndex(t),l=this.pointers[c];return n=!1!==n&&(n||/(down|start)$/i.test(e.type)),l?l.pointer=t:(l=new Se(a,t,e,null,null),c=this.pointers.length,this.pointers.push(l)),ct(this.coords.cur,this.pointers.map((function(t){return t.pointer})),this._now()),o=this.coords.delta,r=this.coords.prev,s=this.coords.cur,o.page.x=s.page.x-r.page.x,o.page.y=s.page.y-r.page.y,o.client.x=s.client.x-r.client.x,o.client.y=s.client.y-r.client.y,o.timeStamp=s.timeStamp-r.timeStamp,n&&(this.pointerIsDown=!0,l.downTime=this.coords.cur.timeStamp,l.downTarget=i,et(this.downPointer,t),this.interacting()||(it(this.coords.start,this.coords.cur),it(this.coords.prev,this.coords.cur),this.downEvent=e,this.pointerWasMoved=!1)),this._updateLatestPointer(t,e,i),this._scopeFire("interactions:update-pointer",{pointer:t,event:e,eventTarget:i,down:n,pointerInfo:l,pointerIndex:c,interaction:this}),c}},{key:"removePointer",value:function(t,e){var i=this.getPointerIndex(t);if(-1!==i){var n=this.pointers[i];this._scopeFire("interactions:remove-pointer",{pointer:t,event:e,eventTarget:null,pointerIndex:i,pointerInfo:n,interaction:this}),this.pointers.splice(i,1),this.pointerIsDown=!1}}},{key:"_updateLatestPointer",value:function(t,e,i){this._latestPointer.pointer=t,this._latestPointer.event=e,this._latestPointer.eventTarget=i}},{key:"destroy",value:function(){this._latestPointer.pointer=null,this._latestPointer.event=null,this._latestPointer.eventTarget=null}},{key:"_createPreparedEvent",value:function(t,e,i,n){return new Ee(this,t,this.prepared.name,e,this.element,i,n)}},{key:"_fireEvent",value:function(t){var e;null==(e=this.interactable)||e.fire(t),(!this.prevEvent||t.timeStamp>=this.prevEvent.timeStamp)&&(this.prevEvent=t)}},{key:"_doPhase",value:function(t){var e=t.event,i=t.phase,n=t.preEnd,o=t.type,r=this.rect;if(r&&"move"===i&&(X(this.edges,r,this.coords.delta[this.interactable.options.deltaSource]),r.width=r.right-r.left,r.height=r.bottom-r.top),!1===this._scopeFire("interactions:before-action-".concat(i),t))return!1;var s=t.iEvent=this._createPreparedEvent(e,i,n,o);return this._scopeFire("interactions:action-".concat(i),t),"start"===i&&(this.prevEvent=s),this._fireEvent(s),this._scopeFire("interactions:after-action-".concat(i),t),!0}},{key:"_now",value:function(){return Date.now()}}]),t}();function Me(t){ze(t.interaction)}function ze(t){if(!function(t){return!(!t.offset.pending.x&&!t.offset.pending.y)}(t))return!1;var e=t.offset.pending;return Ie(t.coords.cur,e),Ie(t.coords.delta,e),X(t.edges,t.rect,e),e.x=0,e.y=0,!0}function Te(t){var e=t.x,i=t.y;this.offset.pending.x+=e,this.offset.pending.y+=i,this.offset.total.x+=e,this.offset.total.y+=i}function Ie(t,e){var i=t.page,n=t.client,o=e.x,r=e.y;i.x+=o,i.y+=r,n.x+=o,n.y+=r}Pe.offsetBy="";var De={id:"offset",before:["modifiers","pointer-events","actions","inertia"],install:function(t){t.Interaction.prototype.offsetBy=Te},listeners:{"interactions:new":function(t){t.interaction.offset={total:{x:0,y:0},pending:{x:0,y:0}}},"interactions:update-pointer":function(t){return function(t){t.pointerIsDown&&(Ie(t.coords.cur,t.offset.total),t.offset.pending.x=0,t.offset.pending.y=0)}(t.interaction)},"interactions:before-action-start":Me,"interactions:before-action-move":Me,"interactions:before-action-end":function(t){var e=t.interaction;if(ze(e))return e.move({offset:!0}),e.end(),!1},"interactions:stop":function(t){var e=t.interaction;e.offset.total.x=0,e.offset.total.y=0,e.offset.pending.x=0,e.offset.pending.y=0}}},Re=De,je=function(){function t(e){o(this,t),this.active=!1,this.isModified=!1,this.smoothEnd=!1,this.allowResume=!1,this.modification=void 0,this.modifierCount=0,this.modifierArg=void 0,this.startCoords=void 0,this.t0=0,this.v0=0,this.te=0,this.targetOffset=void 0,this.modifiedOffset=void 0,this.currentOffset=void 0,this.lambda_v0=0,this.one_ve_v0=0,this.timeout=void 0,this.interaction=void 0,this.interaction=e}return s(t,[{key:"start",value:function(t){var e=this.interaction,i=Le(e);if(!i||!i.enabled)return!1;var n=e.coords.velocity.client,o=Q(n.x,n.y),r=this.modification||(this.modification=new ye(e));if(r.copyFrom(e.modification),this.t0=e._now(),this.allowResume=i.allowResume,this.v0=o,this.currentOffset={x:0,y:0},this.startCoords=e.coords.cur.page,this.modifierArg=r.fillArg({pageCoords:this.startCoords,preEnd:!0,phase:"inertiastart"}),this.t0-e.coords.cur.timeStamp<50&&o>i.minSpeed&&o>i.endSpeed)this.startInertia();else{if(r.result=r.setAll(this.modifierArg),!r.result.changed)return!1;this.startSmoothEnd()}return e.modification.result.rect=null,e.offsetBy(this.targetOffset),e._doPhase({interaction:e,event:t,phase:"inertiastart"}),e.offsetBy({x:-this.targetOffset.x,y:-this.targetOffset.y}),e.modification.result.rect=null,this.active=!0,e.simulation=this,!0}},{key:"startInertia",value:function(){var t=this,e=this.interaction.coords.velocity.client,i=Le(this.interaction),n=i.resistance,o=-Math.log(i.endSpeed/this.v0)/n;this.targetOffset={x:(e.x-o)/n,y:(e.y-o)/n},this.te=o,this.lambda_v0=n/this.v0,this.one_ve_v0=1-i.endSpeed/this.v0;var r=this.modification,s=this.modifierArg;s.pageCoords={x:this.startCoords.x+this.targetOffset.x,y:this.startCoords.y+this.targetOffset.y},r.result=r.setAll(s),r.result.changed&&(this.isModified=!0,this.modifiedOffset={x:this.targetOffset.x+r.result.delta.x,y:this.targetOffset.y+r.result.delta.y}),this.onNextFrame((function(){return t.inertiaTick()}))}},{key:"startSmoothEnd",value:function(){var t=this;this.smoothEnd=!0,this.isModified=!0,this.targetOffset={x:this.modification.result.delta.x,y:this.modification.result.delta.y},this.onNextFrame((function(){return t.smoothEndTick()}))}},{key:"onNextFrame",value:function(t){var e=this;this.timeout=Ft.request((function(){e.active&&t()}))}},{key:"inertiaTick",value:function(){var t,e,i,n,o,r,s,a=this,c=this.interaction,l=Le(c).resistance,d=(c._now()-this.t0)/1e3;if(d<this.te){var h,p=1-(Math.exp(-l*d)-this.lambda_v0)/this.one_ve_v0;this.isModified?(t=0,e=0,i=this.targetOffset.x,n=this.targetOffset.y,o=this.modifiedOffset.x,r=this.modifiedOffset.y,h={x:Be(s=p,t,i,o),y:Be(s,e,n,r)}):h={x:this.targetOffset.x*p,y:this.targetOffset.y*p};var u={x:h.x-this.currentOffset.x,y:h.y-this.currentOffset.y};this.currentOffset.x+=u.x,this.currentOffset.y+=u.y,c.offsetBy(u),c.move(),this.onNextFrame((function(){return a.inertiaTick()}))}else c.offsetBy({x:this.modifiedOffset.x-this.currentOffset.x,y:this.modifiedOffset.y-this.currentOffset.y}),this.end()}},{key:"smoothEndTick",value:function(){var t=this,e=this.interaction,i=e._now()-this.t0,n=Le(e).smoothEndDuration;if(i<n){var o={x:Fe(i,0,this.targetOffset.x,n),y:Fe(i,0,this.targetOffset.y,n)},r={x:o.x-this.currentOffset.x,y:o.y-this.currentOffset.y};this.currentOffset.x+=r.x,this.currentOffset.y+=r.y,e.offsetBy(r),e.move({skipModifiers:this.modifierCount}),this.onNextFrame((function(){return t.smoothEndTick()}))}else e.offsetBy({x:this.targetOffset.x-this.currentOffset.x,y:this.targetOffset.y-this.currentOffset.y}),this.end()}},{key:"resume",value:function(t){var e=t.pointer,i=t.event,n=t.eventTarget,o=this.interaction;o.offsetBy({x:-this.currentOffset.x,y:-this.currentOffset.y}),o.updatePointer(e,i,n,!0),o._doPhase({interaction:o,event:i,phase:"resume"}),it(o.coords.prev,o.coords.cur),this.stop()}},{key:"end",value:function(){this.interaction.move(),this.interaction.end(),this.stop()}},{key:"stop",value:function(){this.active=this.smoothEnd=!1,this.interaction.simulation=null,Ft.cancel(this.timeout)}}]),t}();function Le(t){var e=t.interactable,i=t.prepared;return e&&e.options&&i.name&&e.options[i.name].inertia}var Ne={id:"inertia",before:["modifiers","actions"],install:function(t){var e=t.defaults;t.usePlugin(Re),t.usePlugin($e),t.actions.phases.inertiastart=!0,t.actions.phases.resume=!0,e.perAction.inertia={enabled:!1,resistance:10,minSpeed:100,endSpeed:10,allowResume:!0,smoothEndDuration:300}},listeners:{"interactions:new":function(t){var e=t.interaction;e.inertia=new je(e)},"interactions:before-action-end":function(t){var e=t.interaction,i=t.event;return(!e._interacting||e.simulation||!e.inertia.start(i))&&null},"interactions:down":function(t){var e=t.interaction,i=t.eventTarget,n=e.inertia;if(n.active)for(var o=i;w.element(o);){if(o===e.element){n.resume(t);break}o=I(o)}},"interactions:stop":function(t){var e=t.interaction.inertia;e.active&&e.stop()},"interactions:before-action-resume":function(t){var e=t.interaction.modification;e.stop(t),e.start(t,t.interaction.coords.cur.page),e.applyToInteraction(t)},"interactions:before-action-inertiastart":function(t){return t.interaction.modification.setAndApply(t)},"interactions:action-resume":xe,"interactions:action-inertiastart":xe,"interactions:after-action-inertiastart":function(t){return t.interaction.modification.restoreInteractionCoords(t)},"interactions:after-action-resume":function(t){return t.interaction.modification.restoreInteractionCoords(t)}}};function Be(t,e,i,n){var o=1-t;return o*o*e+2*o*t*i+t*t*n}function Fe(t,e,i,n){return-i*(t/=n)*(t-2)+e}var Ue=Ne;function Ve(t,e){for(var i=0;i<e.length;i++){var n=e[i];if(t.immediatePropagationStopped)break;n(t)}}var He=function(){function t(e){o(this,t),this.options=void 0,this.types={},this.propagationStopped=!1,this.immediatePropagationStopped=!1,this.global=void 0,this.options=H({},e||{})}return s(t,[{key:"fire",value:function(t){var e,i=this.global;(e=this.types[t.type])&&Ve(t,e),!t.propagationStopped&&i&&(e=i[t.type])&&Ve(t,e)}},{key:"on",value:function(t,e){var i=J(t,e);for(t in i)this.types[t]=mt(this.types[t]||[],i[t])}},{key:"off",value:function(t,e){var i=J(t,e);for(t in i){var n=this.types[t];if(n&&n.length)for(var o=0,r=i[t];o<r.length;o++){var s=r[o],a=n.indexOf(s);-1!==a&&n.splice(a,1)}}}},{key:"getRect",value:function(t){return null}}]),t}(),We=function(){function t(e){o(this,t),this.currentTarget=void 0,this.originalEvent=void 0,this.type=void 0,this.originalEvent=e,et(this,e)}return s(t,[{key:"preventOriginalDefault",value:function(){this.originalEvent.preventDefault()}},{key:"stopPropagation",value:function(){this.originalEvent.stopPropagation()}},{key:"stopImmediatePropagation",value:function(){this.originalEvent.stopImmediatePropagation()}}]),t}();function qe(t){return w.object(t)?{capture:!!t.capture,passive:!!t.passive}:{capture:!!t,passive:!1}}function Ke(t,e){return t===e||("boolean"==typeof t?!!e.capture===t&&0==!!e.passive:!!t.capture==!!e.capture&&!!t.passive==!!e.passive)}var Ye={id:"events",install:function(t){var e,i=[],n={},o=[],r={add:s,remove:a,addDelegate:function(t,e,i,r,a){var d=qe(a);if(!n[i]){n[i]=[];for(var h=0;h<o.length;h++){var p=o[h];s(p,i,c),s(p,i,l,!0)}}var u=n[i],f=_t(u,(function(i){return i.selector===t&&i.context===e}));f||(f={selector:t,context:e,listeners:[]},u.push(f)),f.listeners.push({func:r,options:d})},removeDelegate:function(t,e,i,o,r){var s,d=qe(r),h=n[i],p=!1;if(h)for(s=h.length-1;s>=0;s--){var u=h[s];if(u.selector===t&&u.context===e){for(var f=u.listeners,v=f.length-1;v>=0;v--){var g=f[v];if(g.func===o&&Ke(g.options,d)){f.splice(v,1),f.length||(h.splice(s,1),a(e,i,c),a(e,i,l,!0)),p=!0;break}}if(p)break}}},delegateListener:c,delegateUseCapture:l,delegatedEvents:n,documents:o,targets:i,supportsOptions:!1,supportsPassive:!1};function s(t,e,n,o){if(t.addEventListener){var s=qe(o),a=_t(i,(function(e){return e.eventTarget===t}));a||(a={eventTarget:t,events:{}},i.push(a)),a.events[e]||(a.events[e]=[]),_t(a.events[e],(function(t){return t.func===n&&Ke(t.options,s)}))||(t.addEventListener(e,n,r.supportsOptions?s:s.capture),a.events[e].push({func:n,options:s}))}}function a(t,e,n,o){if(t.addEventListener&&t.removeEventListener){var s=bt(i,(function(e){return e.eventTarget===t})),c=i[s];if(c&&c.events)if("all"!==e){var l=!1,d=c.events[e];if(d){if("all"===n){for(var h=d.length-1;h>=0;h--){var p=d[h];a(t,e,p.func,p.options)}return}for(var u=qe(o),f=0;f<d.length;f++){var v=d[f];if(v.func===n&&Ke(v.options,u)){t.removeEventListener(e,n,r.supportsOptions?u:u.capture),d.splice(f,1),0===d.length&&(delete c.events[e],l=!0);break}}}l&&!Object.keys(c.events).length&&i.splice(s,1)}else for(e in c.events)c.events.hasOwnProperty(e)&&a(t,e,"all")}}function c(t,e){for(var i=qe(e),o=new We(t),r=n[t.type],s=vt(t)[0],a=s;w.element(a);){for(var c=0;c<r.length;c++){var l=r[c],d=l.selector,h=l.context;if(D(a,d)&&z(h,s)&&z(h,a)){var p=l.listeners;o.currentTarget=a;for(var u=0;u<p.length;u++){var f=p[u];Ke(f.options,i)&&f.func(o)}}}a=I(a)}}function l(t){return c(t,!0)}return null==(e=t.document)||e.createElement("div").addEventListener("test",null,{get capture(){return r.supportsOptions=!0},get passive(){return r.supportsPassive=!0}}),t.events=r,r}},Xe={methodOrder:["simulationResume","mouseOrPen","hasPointer","idle"],search:function(t){for(var e=0,i=Xe.methodOrder;e<i.length;e++){var n=i[e],o=Xe[n](t);if(o)return o}return null},simulationResume:function(t){var e=t.pointerType,i=t.eventType,n=t.eventTarget,o=t.scope;if(!/down|start/i.test(i))return null;for(var r=0,s=o.interactions.list;r<s.length;r++){var a=s[r],c=n;if(a.simulation&&a.simulation.allowResume&&a.pointerType===e)for(;c;){if(c===a.element)return a;c=I(c)}}return null},mouseOrPen:function(t){var e,i=t.pointerId,n=t.pointerType,o=t.eventType,r=t.scope;if("mouse"!==n&&"pen"!==n)return null;for(var s=0,a=r.interactions.list;s<a.length;s++){var c=a[s];if(c.pointerType===n){if(c.simulation&&!Ge(c,i))continue;if(c.interacting())return c;e||(e=c)}}if(e)return e;for(var l=0,d=r.interactions.list;l<d.length;l++){var h=d[l];if(!(h.pointerType!==n||/down/i.test(o)&&h.simulation))return h}return null},hasPointer:function(t){for(var e=t.pointerId,i=0,n=t.scope.interactions.list;i<n.length;i++){var o=n[i];if(Ge(o,e))return o}return null},idle:function(t){for(var e=t.pointerType,i=0,n=t.scope.interactions.list;i<n.length;i++){var o=n[i];if(1===o.pointers.length){var r=o.interactable;if(r&&(!r.options.gesture||!r.options.gesture.enabled))continue}else if(o.pointers.length>=2)continue;if(!o.interacting()&&e===o.pointerType)return o}return null}};function Ge(t,e){return t.pointers.some((function(t){return t.id===e}))}var Je=Xe,Ze=["pointerDown","pointerMove","pointerUp","updatePointer","removePointer","windowBlur"];function Qe(t,e){return function(i){var n=e.interactions.list,o=ft(i),r=vt(i),s=r[0],a=r[1],c=[];if(/^touch/.test(i.type)){e.prevTouchTime=e.now();for(var l=0,d=i.changedTouches;l<d.length;l++){var h=d[l],p={pointer:h,pointerId:at(h),pointerType:o,eventType:i.type,eventTarget:s,curEventTarget:a,scope:e},u=ti(p);c.push([p.pointer,p.eventTarget,p.curEventTarget,u])}}else{var f=!1;if(!M.supportsPointerEvent&&/mouse/.test(i.type)){for(var v=0;v<n.length&&!f;v++)f="mouse"!==n[v].pointerType&&n[v].pointerIsDown;f=f||e.now()-e.prevTouchTime<500||0===i.timeStamp}if(!f){var g={pointer:i,pointerId:at(i),pointerType:o,eventType:i.type,curEventTarget:a,eventTarget:s,scope:e},m=ti(g);c.push([g.pointer,g.eventTarget,g.curEventTarget,m])}}for(var y=0;y<c.length;y++){var b=c[y],_=b[0],x=b[1],w=b[2];b[3][t](_,i,x,w)}}}function ti(t){var e=t.pointerType,i=t.scope,n={interaction:Je.search(t),searchDetails:t};return i.fire("interactions:find",n),n.interaction||i.interactions.new({pointerType:e})}function ei(t,e){var i=t.doc,n=t.scope,o=t.options,r=n.interactions.docEvents,s=n.events,a=s[e];for(var c in n.browser.isIOS&&!o.events&&(o.events={passive:!1}),s.delegatedEvents)a(i,c,s.delegateListener),a(i,c,s.delegateUseCapture,!0);for(var l=o&&o.events,d=0;d<r.length;d++){var h=r[d];a(i,h.type,h.listener,l)}}var ii={id:"core/interactions",install:function(t){for(var e={},i=0;i<Ze.length;i++){var n=Ze[i];e[n]=Qe(n,t)}var r,a=M.pEventTypes;function l(){for(var e=0,i=t.interactions.list;e<i.length;e++){var n=i[e];if(n.pointerIsDown&&"touch"===n.pointerType&&!n._interacting)for(var o=function(){var e=s[r];t.documents.some((function(t){return z(t.doc,e.downTarget)}))||n.removePointer(e.pointer,e.event)},r=0,s=n.pointers;r<s.length;r++)o()}}(r=A.PointerEvent?[{type:a.down,listener:l},{type:a.down,listener:e.pointerDown},{type:a.move,listener:e.pointerMove},{type:a.up,listener:e.pointerUp},{type:a.cancel,listener:e.pointerUp}]:[{type:"mousedown",listener:e.pointerDown},{type:"mousemove",listener:e.pointerMove},{type:"mouseup",listener:e.pointerUp},{type:"touchstart",listener:l},{type:"touchstart",listener:e.pointerDown},{type:"touchmove",listener:e.pointerMove},{type:"touchend",listener:e.pointerUp},{type:"touchcancel",listener:e.pointerUp}]).push({type:"blur",listener:function(e){for(var i=0,n=t.interactions.list;i<n.length;i++)n[i].documentBlur(e)}}),t.prevTouchTime=0,t.Interaction=function(e){c(n,e);var i=p(n);function n(){return o(this,n),i.apply(this,arguments)}return s(n,[{key:"pointerMoveTolerance",get:function(){return t.interactions.pointerMoveTolerance},set:function(e){t.interactions.pointerMoveTolerance=e}},{key:"_now",value:function(){return t.now()}}]),n}(Oe),t.interactions={list:[],new:function(e){e.scopeFire=function(e,i){return t.fire(e,i)};var i=new t.Interaction(e);return t.interactions.list.push(i),i},listeners:e,docEvents:r,pointerMoveTolerance:1},t.usePlugin(ve)},listeners:{"scope:add-document":function(t){return ei(t,"add")},"scope:remove-document":function(t){return ei(t,"remove")},"interactable:unset":function(t,e){for(var i=t.interactable,n=e.interactions.list.length-1;n>=0;n--){var o=e.interactions.list[n];o.interactable===i&&(o.stop(),e.fire("interactions:destroy",{interaction:o}),o.destroy(),e.interactions.list.length>2&&e.interactions.list.splice(n,1))}}},onDocSignal:ei,doOnInteractions:Qe,methodNames:Ze},ni=ii,oi=function(t){return t[t.On=0]="On",t[t.Off=1]="Off",t}(oi||{}),ri=function(){function t(e,i,n,r){o(this,t),this.target=void 0,this.options=void 0,this._actions=void 0,this.events=new He,this._context=void 0,this._win=void 0,this._doc=void 0,this._scopeEvents=void 0,this._actions=i.actions,this.target=e,this._context=i.context||n,this._win=b(V(e)?this._context:e),this._doc=this._win.document,this._scopeEvents=r,this.set(i)}return s(t,[{key:"_defaults",get:function(){return{base:{},perAction:{},actions:{}}}},{key:"setOnEvents",value:function(t,e){return w.func(e.onstart)&&this.on("".concat(t,"start"),e.onstart),w.func(e.onmove)&&this.on("".concat(t,"move"),e.onmove),w.func(e.onend)&&this.on("".concat(t,"end"),e.onend),w.func(e.oninertiastart)&&this.on("".concat(t,"inertiastart"),e.oninertiastart),this}},{key:"updatePerActionListeners",value:function(t,e,i){var n,o=this,r=null==(n=this._actions.map[t])?void 0:n.filterEventType,s=function(t){return(null==r||r(t))&&ge(t,o._actions)};(w.array(e)||w.object(e))&&this._onOff(oi.Off,t,e,void 0,s),(w.array(i)||w.object(i))&&this._onOff(oi.On,t,i,void 0,s)}},{key:"setPerAction",value:function(t,e){var i=this._defaults;for(var n in e){var o=n,r=this.options[t],s=e[o];"listeners"===o&&this.updatePerActionListeners(t,r.listeners,s),w.array(s)?r[o]=yt(s):w.plainObject(s)?(r[o]=H(r[o]||{},me(s)),w.object(i.perAction[o])&&"enabled"in i.perAction[o]&&(r[o].enabled=!1!==s.enabled)):w.bool(s)&&w.object(i.perAction[o])?r[o].enabled=s:r[o]=s}}},{key:"getRect",value:function(t){return t=t||(w.element(this.target)?this.target:null),w.string(this.target)&&(t=t||this._context.querySelector(this.target)),F(t)}},{key:"rectChecker",value:function(t){var e=this;return w.func(t)?(this.getRect=function(i){var n=H({},t.apply(e,i));return"width"in n||(n.width=n.right-n.left,n.height=n.bottom-n.top),n},this):null===t?(delete this.getRect,this):this.getRect}},{key:"_backCompatOption",value:function(t,e){if(V(e)||w.object(e)){for(var i in this.options[t]=e,this._actions.map)this.options[i][t]=e;return this}return this.options[t]}},{key:"origin",value:function(t){return this._backCompatOption("origin",t)}},{key:"deltaSource",value:function(t){return"page"===t||"client"===t?(this.options.deltaSource=t,this):this.options.deltaSource}},{key:"getAllElements",value:function(){var t=this.target;return w.string(t)?Array.from(this._context.querySelectorAll(t)):w.func(t)&&t.getAllElements?t.getAllElements():w.element(t)?[t]:[]}},{key:"context",value:function(){return this._context}},{key:"inContext",value:function(t){return this._context===t.ownerDocument||z(this._context,t)}},{key:"testIgnoreAllow",value:function(t,e,i){return!this.testIgnore(t.ignoreFrom,e,i)&&this.testAllow(t.allowFrom,e,i)}},{key:"testAllow",value:function(t,e,i){return!t||!!w.element(i)&&(w.string(t)?L(i,t,e):!!w.element(t)&&z(t,i))}},{key:"testIgnore",value:function(t,e,i){return!(!t||!w.element(i))&&(w.string(t)?L(i,t,e):!!w.element(t)&&z(t,i))}},{key:"fire",value:function(t){return this.events.fire(t),this}},{key:"_onOff",value:function(t,e,i,n,o){w.object(e)&&!w.array(e)&&(n=i,i=null);var r=J(e,i,o);for(var s in r){"wheel"===s&&(s=M.wheelEvent);for(var a=0,c=r[s];a<c.length;a++){var l=c[a];ge(s,this._actions)?this.events[t===oi.On?"on":"off"](s,l):w.string(this.target)?this._scopeEvents[t===oi.On?"addDelegate":"removeDelegate"](this.target,this._context,s,l,n):this._scopeEvents[t===oi.On?"add":"remove"](this.target,s,l,n)}}return this}},{key:"on",value:function(t,e,i){return this._onOff(oi.On,t,e,i)}},{key:"off",value:function(t,e,i){return this._onOff(oi.Off,t,e,i)}},{key:"set",value:function(t){var e=this._defaults;for(var i in w.object(t)||(t={}),this.options=me(e.base),this._actions.methodDict){var n=i,o=this._actions.methodDict[n];this.options[n]={},this.setPerAction(n,H(H({},e.perAction),e.actions[n])),this[o](t[n])}for(var r in t)"getRect"!==r?w.func(this[r])&&this[r](t[r]):this.rectChecker(t.getRect);return this}},{key:"unset",value:function(){if(w.string(this.target))for(var t in this._scopeEvents.delegatedEvents)for(var e=this._scopeEvents.delegatedEvents[t],i=e.length-1;i>=0;i--){var n=e[i],o=n.selector,r=n.context,s=n.listeners;o===this.target&&r===this._context&&e.splice(i,1);for(var a=s.length-1;a>=0;a--)this._scopeEvents.removeDelegate(this.target,this._context,t,s[a][0],s[a][1])}else this._scopeEvents.remove(this.target,"all")}}]),t}(),si=function(){function t(e){var i=this;o(this,t),this.list=[],this.selectorMap={},this.scope=void 0,this.scope=e,e.addListeners({"interactable:unset":function(t){var e=t.interactable,n=e.target,o=w.string(n)?i.selectorMap[n]:n[i.scope.id],r=bt(o,(function(t){return t===e}));o.splice(r,1)}})}return s(t,[{key:"new",value:function(t,e){e=H(e||{},{actions:this.scope.actions});var i=new this.scope.Interactable(t,e,this.scope.document,this.scope.events);return this.scope.addDocument(i._doc),this.list.push(i),w.string(t)?(this.selectorMap[t]||(this.selectorMap[t]=[]),this.selectorMap[t].push(i)):(i.target[this.scope.id]||Object.defineProperty(t,this.scope.id,{value:[],configurable:!0}),t[this.scope.id].push(i)),this.scope.fire("interactable:new",{target:t,options:e,interactable:i,win:this.scope._win}),i}},{key:"getExisting",value:function(t,e){var i=e&&e.context||this.scope.document,n=w.string(t),o=n?this.selectorMap[t]:t[this.scope.id];if(o)return _t(o,(function(e){return e._context===i&&(n||e.inContext(t))}))}},{key:"forEachMatch",value:function(t,e){for(var i=0,n=this.list;i<n.length;i++){var o=n[i],r=void 0;if((w.string(o.target)?w.element(t)&&D(t,o.target):t===o.target)&&o.inContext(t)&&(r=e(o)),void 0!==r)return r}}}]),t}(),ai=function(){function t(){var e=this;o(this,t),this.id="__interact_scope_".concat(Math.floor(100*Math.random())),this.isInitialized=!1,this.listenerMaps=[],this.browser=M,this.defaults=me(ke),this.Eventable=He,this.actions={map:{},phases:{start:!0,move:!0,end:!0},methodDict:{},phaselessTypes:{}},this.interactStatic=function(t){var e=function e(i,n){var o=t.interactables.getExisting(i,n);return o||((o=t.interactables.new(i,n)).events.global=e.globalEvents),o};return e.getPointerAverage=dt,e.getTouchBBox=ht,e.getTouchDistance=pt,e.getTouchAngle=ut,e.getElementRect=F,e.getElementClientRect=B,e.matchesSelector=D,e.closest=T,e.globalEvents={},e.version="1.10.27",e.scope=t,e.use=function(t,e){return this.scope.usePlugin(t,e),this},e.isSet=function(t,e){return!!this.scope.interactables.get(t,e&&e.context)},e.on=Kt((function(t,e,i){if(w.string(t)&&-1!==t.search(" ")&&(t=t.trim().split(/ +/)),w.array(t)){for(var n=0,o=t;n<o.length;n++){var r=o[n];this.on(r,e,i)}return this}if(w.object(t)){for(var s in t)this.on(s,t[s],e);return this}return ge(t,this.scope.actions)?this.globalEvents[t]?this.globalEvents[t].push(e):this.globalEvents[t]=[e]:this.scope.events.add(this.scope.document,t,e,{options:i}),this}),"The interact.on() method is being deprecated"),e.off=Kt((function(t,e,i){if(w.string(t)&&-1!==t.search(" ")&&(t=t.trim().split(/ +/)),w.array(t)){for(var n=0,o=t;n<o.length;n++){var r=o[n];this.off(r,e,i)}return this}if(w.object(t)){for(var s in t)this.off(s,t[s],e);return this}var a;return ge(t,this.scope.actions)?t in this.globalEvents&&-1!==(a=this.globalEvents[t].indexOf(e))&&this.globalEvents[t].splice(a,1):this.scope.events.remove(this.scope.document,t,e,i),this}),"The interact.off() method is being deprecated"),e.debug=function(){return this.scope},e.supportsTouch=function(){return M.supportsTouch},e.supportsPointerEvent=function(){return M.supportsPointerEvent},e.stop=function(){for(var t=0,e=this.scope.interactions.list;t<e.length;t++)e[t].stop();return this},e.pointerMoveTolerance=function(t){return w.number(t)?(this.scope.interactions.pointerMoveTolerance=t,this):this.scope.interactions.pointerMoveTolerance},e.addDocument=function(t,e){this.scope.addDocument(t,e)},e.removeDocument=function(t){this.scope.removeDocument(t)},e}(this),this.InteractEvent=Ee,this.Interactable=void 0,this.interactables=new si(this),this._win=void 0,this.document=void 0,this.window=void 0,this.documents=[],this._plugins={list:[],map:{}},this.onWindowUnload=function(t){return e.removeDocument(t.target)};var i=this;this.Interactable=function(t){c(n,t);var e=p(n);function n(){return o(this,n),e.apply(this,arguments)}return s(n,[{key:"_defaults",get:function(){return i.defaults}},{key:"set",value:function(t){return u(l(n.prototype),"set",this).call(this,t),i.fire("interactable:set",{options:t,interactable:this}),this}},{key:"unset",value:function(){u(l(n.prototype),"unset",this).call(this);var t=i.interactables.list.indexOf(this);t<0||(i.interactables.list.splice(t,1),i.fire("interactable:unset",{interactable:this}))}}]),n}(ri)}return s(t,[{key:"addListeners",value:function(t,e){this.listenerMaps.push({id:e,map:t})}},{key:"fire",value:function(t,e){for(var i=0,n=this.listenerMaps;i<n.length;i++){var o=n[i].map[t];if(o&&!1===o(e,this,t))return!1}}},{key:"init",value:function(t){return this.isInitialized?this:function(t,e){return t.isInitialized=!0,w.window(e)&&y(e),A.init(e),M.init(e),Ft.init(e),t.window=e,t.document=e.document,t.usePlugin(ni),t.usePlugin(Ye),t}(this,t)}},{key:"pluginIsInstalled",value:function(t){var e=t.id;return e?!!this._plugins.map[e]:-1!==this._plugins.list.indexOf(t)}},{key:"usePlugin",value:function(t,e){if(!this.isInitialized)return this;if(this.pluginIsInstalled(t))return this;if(t.id&&(this._plugins.map[t.id]=t),this._plugins.list.push(t),t.install&&t.install(this,e),t.listeners&&t.before){for(var i=0,n=this.listenerMaps.length,o=t.before.reduce((function(t,e){return t[e]=!0,t[ci(e)]=!0,t}),{});i<n;i++){var r=this.listenerMaps[i].id;if(r&&(o[r]||o[ci(r)]))break}this.listenerMaps.splice(i,0,{id:t.id,map:t.listeners})}else t.listeners&&this.listenerMaps.push({id:t.id,map:t.listeners});return this}},{key:"addDocument",value:function(t,e){if(-1!==this.getDocIndex(t))return!1;var i=b(t);e=e?H({},e):{},this.documents.push({doc:t,options:e}),this.events.documents.push(t),t!==this.document&&this.events.add(i,"unload",this.onWindowUnload),this.fire("scope:add-document",{doc:t,window:i,scope:this,options:e})}},{key:"removeDocument",value:function(t){var e=this.getDocIndex(t),i=b(t),n=this.documents[e].options;this.events.remove(i,"unload",this.onWindowUnload),this.documents.splice(e,1),this.events.documents.splice(e,1),this.fire("scope:remove-document",{doc:t,window:i,scope:this,options:n})}},{key:"getDocIndex",value:function(t){for(var e=0;e<this.documents.length;e++)if(this.documents[e].doc===t)return e;return-1}},{key:"getDocOptions",value:function(t){var e=this.getDocIndex(t);return-1===e?null:this.documents[e].options}},{key:"now",value:function(){return(this.window.Date||Date).now()}}]),t}();function ci(t){return t&&t.replace(/\/.*$/,"")}var li=new ai,di=li.interactStatic,hi="undefined"!=typeof globalThis?globalThis:window;li.init(hi);var pi=Object.freeze({__proto__:null,edgeTarget:function(){},elements:function(){},grid:function(t){var e=[["x","y"],["left","top"],["right","bottom"],["width","height"]].filter((function(e){var i=e[0],n=e[1];return i in t||n in t})),i=function(i,n){for(var o=t.range,r=t.limits,s=void 0===r?{left:-1/0,right:1/0,top:-1/0,bottom:1/0}:r,a=t.offset,c=void 0===a?{x:0,y:0}:a,l={range:o,grid:t,x:null,y:null},d=0;d<e.length;d++){var h=e[d],p=h[0],u=h[1],f=Math.round((i-c.x)/t[p]),v=Math.round((n-c.y)/t[u]);l[p]=Math.max(s.left,Math.min(s.right,f*t[p]+c.x)),l[u]=Math.max(s.top,Math.min(s.bottom,v*t[u]+c.y))}return l};return i.grid=t,i.coordFields=e,i}}),ui={id:"snappers",install:function(t){var e=t.interactStatic;e.snappers=H(e.snappers||{},pi),e.createSnapGrid=e.snappers.grid}},fi=ui,vi={start:function(t){var e=t.state,n=t.rect,o=t.edges,r=t.pageCoords,s=e.options,a=s.ratio,c=s.enabled,l=e.options,d=l.equalDelta,h=l.modifiers;"preserve"===a&&(a=n.width/n.height),e.startCoords=H({},r),e.startRect=H({},n),e.ratio=a,e.equalDelta=d;var p=e.linkedEdges={top:o.top||o.left&&!o.bottom,left:o.left||o.top&&!o.right,bottom:o.bottom||o.right&&!o.top,right:o.right||o.bottom&&!o.left};if(e.xIsPrimaryAxis=!(!o.left&&!o.right),e.equalDelta){var u=(p.left?1:-1)*(p.top?1:-1);e.edgeSign={x:u,y:u}}else e.edgeSign={x:p.left?-1:1,y:p.top?-1:1};if(!1!==c&&H(o,p),null!=h&&h.length){var f=new ye(t.interaction);f.copyFrom(t.interaction.modification),f.prepareStates(h),e.subModification=f,f.startAll(i({},t))}},set:function(t){var e=t.state,n=t.rect,o=t.coords,r=e.linkedEdges,s=H({},o),a=e.equalDelta?gi:mi;if(H(t.edges,r),a(e,e.xIsPrimaryAxis,o,n),!e.subModification)return null;var c=H({},n);X(r,c,{x:o.x-s.x,y:o.y-s.y});var l=e.subModification.setAll(i(i({},t),{},{rect:c,edges:r,pageCoords:o,prevCoords:o,prevRect:c})),d=l.delta;return l.changed&&(a(e,Math.abs(d.x)>Math.abs(d.y),l.coords,l.rect),H(o,l.coords)),l.eventProps},defaults:{ratio:"preserve",equalDelta:!1,modifiers:[],enabled:!1}};function gi(t,e,i){var n=t.startCoords,o=t.edgeSign;e?i.y=n.y+(i.x-n.x)*o.y:i.x=n.x+(i.y-n.y)*o.x}function mi(t,e,i,n){var o=t.startRect,r=t.startCoords,s=t.ratio,a=t.edgeSign;if(e){var c=n.width/s;i.y=r.y+(c-o.height)*a.y}else{var l=n.height*s;i.x=r.x+(l-o.width)*a.x}}var yi=_e(vi,"aspectRatio"),bi=function(){};bi._defaults={};var _i=bi;function xi(t,e,i){return w.func(t)?q(t,e.interactable,e.element,[i.x,i.y,e]):q(t,e.interactable,e.element)}var wi={start:function(t){var e=t.rect,i=t.startOffset,n=t.state,o=t.interaction,r=t.pageCoords,s=n.options,a=s.elementRect,c=H({left:0,top:0,right:0,bottom:0},s.offset||{});if(e&&a){var l=xi(s.restriction,o,r);if(l){var d=l.right-l.left-e.width,h=l.bottom-l.top-e.height;d<0&&(c.left+=d,c.right+=d),h<0&&(c.top+=h,c.bottom+=h)}c.left+=i.left-e.width*a.left,c.top+=i.top-e.height*a.top,c.right+=i.right-e.width*(1-a.right),c.bottom+=i.bottom-e.height*(1-a.bottom)}n.offset=c},set:function(t){var e=t.coords,i=t.interaction,n=t.state,o=n.options,r=n.offset,s=xi(o.restriction,i,e);if(s){var a=function(t){return!t||"left"in t&&"top"in t||((t=H({},t)).left=t.x||0,t.top=t.y||0,t.right=t.right||t.left+t.width,t.bottom=t.bottom||t.top+t.height),t}(s);e.x=Math.max(Math.min(a.right-r.right,e.x),a.left+r.left),e.y=Math.max(Math.min(a.bottom-r.bottom,e.y),a.top+r.top)}},defaults:{restriction:null,elementRect:null,offset:null,endOnly:!1,enabled:!1}},$i=_e(wi,"restrict"),ki={top:1/0,left:1/0,bottom:-1/0,right:-1/0},Ei={top:-1/0,left:-1/0,bottom:1/0,right:1/0};function Si(t,e){for(var i=0,n=["top","left","bottom","right"];i<n.length;i++){var o=n[i];o in t||(t[o]=e[o])}return t}var Ci={noInner:ki,noOuter:Ei,start:function(t){var e,i=t.interaction,n=t.startOffset,o=t.state,r=o.options;r&&(e=K(xi(r.offset,i,i.coords.start.page))),e=e||{x:0,y:0},o.offset={top:e.y+n.top,left:e.x+n.left,bottom:e.y-n.bottom,right:e.x-n.right}},set:function(t){var e=t.coords,i=t.edges,n=t.interaction,o=t.state,r=o.offset,s=o.options;if(i){var a=H({},e),c=xi(s.inner,n,a)||{},l=xi(s.outer,n,a)||{};Si(c,ki),Si(l,Ei),i.top?e.y=Math.min(Math.max(l.top+r.top,a.y),c.top+r.top):i.bottom&&(e.y=Math.max(Math.min(l.bottom+r.bottom,a.y),c.bottom+r.bottom)),i.left?e.x=Math.min(Math.max(l.left+r.left,a.x),c.left+r.left):i.right&&(e.x=Math.max(Math.min(l.right+r.right,a.x),c.right+r.right))}},defaults:{inner:null,outer:null,offset:null,endOnly:!1,enabled:!1}},Pi=_e(Ci,"restrictEdges"),Ai=H({get elementRect(){return{top:0,left:0,bottom:1,right:1}},set elementRect(t){}},wi.defaults),Oi=_e({start:wi.start,set:wi.set,defaults:Ai},"restrictRect"),Mi={width:-1/0,height:-1/0},zi={width:1/0,height:1/0},Ti=_e({start:function(t){return Ci.start(t)},set:function(t){var e=t.interaction,i=t.state,n=t.rect,o=t.edges,r=i.options;if(o){var s=Y(xi(r.min,e,t.coords))||Mi,a=Y(xi(r.max,e,t.coords))||zi;i.options={endOnly:r.endOnly,inner:H({},Ci.noInner),outer:H({},Ci.noOuter)},o.top?(i.options.inner.top=n.bottom-s.height,i.options.outer.top=n.bottom-a.height):o.bottom&&(i.options.inner.bottom=n.top+s.height,i.options.outer.bottom=n.top+a.height),o.left?(i.options.inner.left=n.right-s.width,i.options.outer.left=n.right-a.width):o.right&&(i.options.inner.right=n.left+s.width,i.options.outer.right=n.left+a.width),Ci.set(t),i.options=r}},defaults:{min:null,max:null,endOnly:!1,enabled:!1}},"restrictSize"),Ii={start:function(t){var e,i=t.interaction,n=t.interactable,o=t.element,r=t.rect,s=t.state,a=t.startOffset,c=s.options,l=c.offsetWithOrigin?function(t){var e=t.interaction.element;return K(q(t.state.options.origin,null,null,[e]))||G(t.interactable,e,t.interaction.prepared.name)}(t):{x:0,y:0};if("startCoords"===c.offset)e={x:i.coords.start.page.x,y:i.coords.start.page.y};else{var d=q(c.offset,n,o,[i]);(e=K(d)||{x:0,y:0}).x+=l.x,e.y+=l.y}var h=c.relativePoints;s.offsets=r&&h&&h.length?h.map((function(t,i){return{index:i,relativePoint:t,x:a.left-r.width*t.x+e.x,y:a.top-r.height*t.y+e.y}})):[{index:0,relativePoint:null,x:e.x,y:e.y}]},set:function(t){var e=t.interaction,i=t.coords,n=t.state,o=n.options,r=n.offsets,s=G(e.interactable,e.element,e.prepared.name),a=H({},i),c=[];o.offsetWithOrigin||(a.x-=s.x,a.y-=s.y);for(var l=0,d=r;l<d.length;l++)for(var h=d[l],p=a.x-h.x,u=a.y-h.y,f=0,v=o.targets.length;f<v;f++){var g=o.targets[f],m=void 0;(m=w.func(g)?g(p,u,e._proxy,h,f):g)&&c.push({x:(w.number(m.x)?m.x:p)+h.x,y:(w.number(m.y)?m.y:u)+h.y,range:w.number(m.range)?m.range:o.range,source:g,index:f,offset:h})}for(var y={target:null,inRange:!1,distance:0,range:0,delta:{x:0,y:0}},b=0;b<c.length;b++){var _=c[b],x=_.range,$=_.x-a.x,k=_.y-a.y,E=Q($,k),S=E<=x;x===1/0&&y.inRange&&y.range!==1/0&&(S=!1),y.target&&!(S?y.inRange&&x!==1/0?E/x<y.distance/y.range:x===1/0&&y.range!==1/0||E<y.distance:!y.inRange&&E<y.distance)||(y.target=_,y.distance=E,y.range=x,y.inRange=S,y.delta.x=$,y.delta.y=k)}return y.inRange&&(i.x=y.target.x,i.y=y.target.y),n.closest=y,y},defaults:{range:1/0,targets:null,offset:null,offsetWithOrigin:!0,origin:null,relativePoints:null,endOnly:!1,enabled:!1}},Di=_e(Ii,"snap"),Ri={start:function(t){var e=t.state,i=t.edges,n=e.options;if(!i)return null;t.state={options:{targets:null,relativePoints:[{x:i.left?0:1,y:i.top?0:1}],offset:n.offset||"self",origin:{x:0,y:0},range:n.range}},e.targetFields=e.targetFields||[["width","height"],["x","y"]],Ii.start(t),e.offsets=t.state.offsets,t.state=e},set:function(t){var e=t.interaction,i=t.state,n=t.coords,o=i.options,r=i.offsets,s={x:n.x-r[0].x,y:n.y-r[0].y};i.options=H({},o),i.options.targets=[];for(var a=0,c=o.targets||[];a<c.length;a++){var l=c[a],d=void 0;if(d=w.func(l)?l(s.x,s.y,e):l){for(var h=0,p=i.targetFields;h<p.length;h++){var u=p[h],f=u[0],v=u[1];if(f in d||v in d){d.x=d[f],d.y=d[v];break}}i.options.targets.push(d)}}var g=Ii.set(t);return i.options=o,g},defaults:{range:1/0,targets:null,offset:null,endOnly:!1,enabled:!1}},ji=_e(Ri,"snapSize"),Li={aspectRatio:yi,restrictEdges:Pi,restrict:$i,restrictRect:Oi,restrictSize:Ti,snapEdges:_e({start:function(t){var e=t.edges;return e?(t.state.targetFields=t.state.targetFields||[[e.left?"left":"right",e.top?"top":"bottom"]],Ri.start(t)):null},set:Ri.set,defaults:H(me(Ri.defaults),{targets:void 0,range:void 0,offset:{x:0,y:0}})},"snapEdges"),snap:Di,snapSize:ji,spring:_i,avoid:_i,transform:_i,rubberband:_i},Ni={id:"modifiers",install:function(t){var e=t.interactStatic;for(var i in t.usePlugin($e),t.usePlugin(fi),e.modifiers=Li,Li){var n=Li[i],o=n._defaults,r=n._methods;o._methods=r,t.defaults.perAction[i]=o}}},Bi=Ni,Fi=function(t){c(i,t);var e=p(i);function i(t,n,r,s,a,c){var l;if(o(this,i),et(h(l=e.call(this,a)),r),r!==n&&et(h(l),n),l.timeStamp=c,l.originalEvent=r,l.type=t,l.pointerId=at(n),l.pointerType=ft(n),l.target=s,l.currentTarget=null,"tap"===t){var d=a.getPointerIndex(n);l.dt=l.timeStamp-a.pointers[d].downTime;var p=l.timeStamp-a.tapTime;l.double=!!a.prevTap&&"doubletap"!==a.prevTap.type&&a.prevTap.target===l.target&&p<500}else"doubletap"===t&&(l.dt=n.timeStamp-a.tapTime,l.double=!0);return l}return s(i,[{key:"_subtractOrigin",value:function(t){var e=t.x,i=t.y;return this.pageX-=e,this.pageY-=i,this.clientX-=e,this.clientY-=i,this}},{key:"_addOrigin",value:function(t){var e=t.x,i=t.y;return this.pageX+=e,this.pageY+=i,this.clientX+=e,this.clientY+=i,this}},{key:"preventDefault",value:function(){this.originalEvent.preventDefault()}}]),i}(gt),Ui={id:"pointer-events/base",before:["inertia","modifiers","auto-start","actions"],install:function(t){t.pointerEvents=Ui,t.defaults.actions.pointerEvents=Ui.defaults,H(t.actions.phaselessTypes,Ui.types)},listeners:{"interactions:new":function(t){var e=t.interaction;e.prevTap=null,e.tapTime=0},"interactions:update-pointer":function(t){var e=t.down,i=t.pointerInfo;!e&&i.hold||(i.hold={duration:1/0,timeout:null})},"interactions:move":function(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget;t.duplicate||i.pointerIsDown&&!i.pointerWasMoved||(i.pointerIsDown&&Wi(t),Vi({interaction:i,pointer:n,event:o,eventTarget:r,type:"move"},e))},"interactions:down":function(t,e){!function(t,e){for(var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget,s=t.pointerIndex,a=i.pointers[s].hold,c=U(r),l={interaction:i,pointer:n,event:o,eventTarget:r,type:"hold",targets:[],path:c,node:null},d=0;d<c.length;d++){var h=c[d];l.node=h,e.fire("pointerEvents:collect-targets",l)}if(l.targets.length){for(var p=1/0,u=0,f=l.targets;u<f.length;u++){var v=f[u].eventable.options.holdDuration;v<p&&(p=v)}a.duration=p,a.timeout=setTimeout((function(){Vi({interaction:i,eventTarget:r,pointer:n,event:o,type:"hold"},e)}),p)}}(t,e),Vi(t,e)},"interactions:up":function(t,e){Wi(t),Vi(t,e),function(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget;i.pointerWasMoved||Vi({interaction:i,eventTarget:r,pointer:n,event:o,type:"tap"},e)}(t,e)},"interactions:cancel":function(t,e){Wi(t),Vi(t,e)}},PointerEvent:Fi,fire:Vi,collectEventTargets:Hi,defaults:{holdDuration:600,ignoreFrom:null,allowFrom:null,origin:{x:0,y:0}},types:{down:!0,move:!0,up:!0,cancel:!0,tap:!0,doubletap:!0,hold:!0}};function Vi(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget,s=t.type,a=t.targets,c=void 0===a?Hi(t,e):a,l=new Fi(s,n,o,r,i,e.now());e.fire("pointerEvents:new",{pointerEvent:l});for(var d={interaction:i,pointer:n,event:o,eventTarget:r,targets:c,type:s,pointerEvent:l},h=0;h<c.length;h++){var p=c[h];for(var u in p.props||{})l[u]=p.props[u];var f=G(p.eventable,p.node);if(l._subtractOrigin(f),l.eventable=p.eventable,l.currentTarget=p.node,p.eventable.fire(l),l._addOrigin(f),l.immediatePropagationStopped||l.propagationStopped&&h+1<c.length&&c[h+1].node!==l.currentTarget)break}if(e.fire("pointerEvents:fired",d),"tap"===s){var v=l.double?Vi({interaction:i,pointer:n,event:o,eventTarget:r,type:"doubletap"},e):l;i.prevTap=v,i.tapTime=v.timeStamp}return l}function Hi(t,e){var i=t.interaction,n=t.pointer,o=t.event,r=t.eventTarget,s=t.type,a=i.getPointerIndex(n),c=i.pointers[a];if("tap"===s&&(i.pointerWasMoved||!c||c.downTarget!==r))return[];for(var l=U(r),d={interaction:i,pointer:n,event:o,eventTarget:r,type:s,path:l,targets:[],node:null},h=0;h<l.length;h++){var p=l[h];d.node=p,e.fire("pointerEvents:collect-targets",d)}return"hold"===s&&(d.targets=d.targets.filter((function(t){var e,n;return t.eventable.options.holdDuration===(null==(e=i.pointers[a])||null==(n=e.hold)?void 0:n.duration)}))),d.targets}function Wi(t){var e=t.interaction,i=t.pointerIndex,n=e.pointers[i].hold;n&&n.timeout&&(clearTimeout(n.timeout),n.timeout=null)}var qi=Object.freeze({__proto__:null,default:Ui});function Ki(t){var e=t.interaction;e.holdIntervalHandle&&(clearInterval(e.holdIntervalHandle),e.holdIntervalHandle=null)}var Yi={id:"pointer-events/holdRepeat",install:function(t){t.usePlugin(Ui);var e=t.pointerEvents;e.defaults.holdRepeatInterval=0,e.types.holdrepeat=t.actions.phaselessTypes.holdrepeat=!0},listeners:["move","up","cancel","endall"].reduce((function(t,e){return t["pointerEvents:".concat(e)]=Ki,t}),{"pointerEvents:new":function(t){var e=t.pointerEvent;"hold"===e.type&&(e.count=(e.count||0)+1)},"pointerEvents:fired":function(t,e){var i=t.interaction,n=t.pointerEvent,o=t.eventTarget,r=t.targets;if("hold"===n.type&&r.length){var s=r[0].eventable.options.holdRepeatInterval;s<=0||(i.holdIntervalHandle=setTimeout((function(){e.pointerEvents.fire({interaction:i,eventTarget:o,type:"hold",pointer:n,event:n},e)}),s))}}})},Xi=Yi,Gi={id:"pointer-events/interactableTargets",install:function(t){var e=t.Interactable;e.prototype.pointerEvents=function(t){return H(this.events.options,t),this};var i=e.prototype._backCompatOption;e.prototype._backCompatOption=function(t,e){var n=i.call(this,t,e);return n===this&&(this.events.options[t]=e),n}},listeners:{"pointerEvents:collect-targets":function(t,e){var i=t.targets,n=t.node,o=t.type,r=t.eventTarget;e.interactables.forEachMatch(n,(function(t){var e=t.events,s=e.options;e.types[o]&&e.types[o].length&&t.testIgnoreAllow(s,n,r)&&i.push({node:n,eventable:e,props:{interactable:t}})}))},"interactable:new":function(t){var e=t.interactable;e.events.getRect=function(t){return e.getRect(t)}},"interactable:set":function(t,e){var i=t.interactable,n=t.options;H(i.events.options,e.pointerEvents.defaults),H(i.events.options,n.pointerEvents||{})}}},Ji=Gi,Zi={id:"pointer-events",install:function(t){t.usePlugin(qi),t.usePlugin(Xi),t.usePlugin(Ji)}},Qi=Zi,tn={id:"reflow",install:function(t){var e=t.Interactable;t.actions.phases.reflow=!0,e.prototype.reflow=function(e){return function(t,e,i){for(var n=t.getAllElements(),o=i.window.Promise,r=o?[]:null,s=function(){var s=n[a],c=t.getRect(s);if(!c)return 1;var l,d=_t(i.interactions.list,(function(i){return i.interacting()&&i.interactable===t&&i.element===s&&i.prepared.name===e.name}));if(d)d.move(),r&&(l=d._reflowPromise||new o((function(t){d._reflowResolve=t})));else{var h=Y(c),p=function(t){return{coords:t,get page(){return this.coords.page},get client(){return this.coords.client},get timeStamp(){return this.coords.timeStamp},get pageX(){return this.coords.page.x},get pageY(){return this.coords.page.y},get clientX(){return this.coords.client.x},get clientY(){return this.coords.client.y},get pointerId(){return this.coords.pointerId},get target(){return this.coords.target},get type(){return this.coords.type},get pointerType(){return this.coords.pointerType},get buttons(){return this.coords.buttons},preventDefault:function(){}}}({page:{x:h.x,y:h.y},client:{x:h.x,y:h.y},timeStamp:i.now()});l=function(t,e,i,n,o){var r=t.interactions.new({pointerType:"reflow"}),s={interaction:r,event:o,pointer:o,eventTarget:i,phase:"reflow"};r.interactable=e,r.element=i,r.prevEvent=o,r.updatePointer(o,o,i,!0),nt(r.coords.delta),Yt(r.prepared,n),r._doPhase(s);var a=t.window.Promise,c=a?new a((function(t){r._reflowResolve=t})):void 0;return r._reflowPromise=c,r.start(n,e,i),r._interacting?(r.move(s),r.end(o)):(r.stop(),r._reflowResolve()),r.removePointer(o,o),c}(i,t,s,e,p)}r&&r.push(l)},a=0;a<n.length&&!s();a++);return r&&o.all(r).then((function(){return t}))}(this,e,t)}},listeners:{"interactions:stop":function(t,e){var i=t.interaction;"reflow"===i.pointerType&&(i._reflowResolve&&i._reflowResolve(),function(t,e){t.splice(t.indexOf(e),1)}(e.interactions.list,i))}}},en=tn;if(di.use(ve),di.use(Re),di.use(Qi),di.use(Ue),di.use(Bi),di.use(pe),di.use(Nt),di.use(qt),di.use(en),di.default=di,"object"===n(t)&&t)try{t.exports=di}catch(e){}return di.default=di,di}()),Xr.exports;var t}var Jr=Kr(Gr());let Zr=class extends at{constructor(){super(...arguments),this.progress=0,this.reverse=!1,this.min=0,this.max=100,this.showStipes=!1,this.tiltProgress=0,this.height=0,this.startY=0,this.currentProgress=0,this.active=!1,this.moved=!1}async updated(t){t.has("progress")&&(this.currentProgress=this.progress,await this.requestUpdate()),t.has("tiltProgress")&&this.targetRef.style.setProperty("--jalousie-stripe-percentage",`${this.tiltProgress}%`)}initComponent(){if(!this.targetRef)return;this.height=this.targetRef.offsetHeight;const t=Jr(this.targetRef);t.draggable({listeners:{onstart:this.onDragStart.bind(this),move:this.onDragMove.bind(this),onend:this.onDragEnd.bind(this)}}),t.on("dragmove",this.onDragMove.bind(this)),t.on("dragend",this.onDragEnd.bind(this)),t.on("dragstart",this.onDragStart.bind(this)),this.targetRef.addEventListener("click",(t=>{this.moved&&(t.preventDefault(),t.stopImmediatePropagation(),this.moved=!1)}),!0)}connectedCallback(){super.connectedCallback(),this.initComponent()}firstUpdated(){this.initComponent()}calculateValue(t){const e=t.pageY-this.startY;Math.abs(e)>5&&(this.moved=!0);const i=(this.reverse?e:-e)/this.height*(this.max-this.min),n=this.progress+i;return Math.min(Math.max(n,this.min),this.max)}onDragStart(t){this.startY=t.page.y,this.active=!0,this.moved=!1}async onDragMove(t){this.currentProgress=this.calculateValue(t),await this.requestUpdate()}async onDragEnd(t){t.stopPropagation(),t.preventDefault(),this.currentProgress=this.calculateValue(t),this.dispatchEvent(new CustomEvent("update",{detail:this.currentProgress})),this.active=!0,await this.requestUpdate()}disconnectedCallback(){super.disconnectedCallback(),this.targetRef&&Jr(this.targetRef).unset()}render(){const t=this.reverse?`bottom: ${100-this.currentProgress}%;`:`top: ${100-this.currentProgress}%;`;return V`
+      <div class="progress-overlay ${this.reverse?"progress-overlay--reverse":""}">
+        <div
+          class="progress-overlay__bar ${this.active?"progress-overlay__bar--active":""} ${this.showStipes&&this.tiltProgress<100?"progress-overlay__bar--tilt":""}"
+          .style="${t}"
+        ></div>
+      </div>
+    `}};Zr.styles=a`
+    .progress-overlay {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      width: 100%;
+      touch-action: none;
+    }
+
+    .progress-overlay__bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(0deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 100%);
+    }
+
+    .progress-overlay__bar--tilt::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg,
+        #FFFFFF22 calc(var(--jalousie-stripe-percentage) / 2),
+          transparent calc(var(--jalousie-stripe-percentage) / 2),
+          transparent 50%,
+        #FFFFFF22 50%,
+        #FFFFFF22 calc(50% + calc(var(--jalousie-stripe-percentage) / 2)),
+          transparent calc(50% + calc(var(--jalousie-stripe-percentage) / 2)),
+          transparent 100%
+      );
+      background-size: 100px 100px; 
+    }
+
+
+    .progress-overlay__bar--active::after {
+      opacity: 1;
+    }
+
+    .progress-overlay__bar::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 4px;
+      background: #18181b;
+      border-radius: 2px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      opacity: 0.3;
+      transition: all 0.25s ease-out;
+    }
+
+    .progress-overlay--reverse .progress-overlay__bar {
+      top: 0;
+      bottom: unset;
+      background: linear-gradient(0deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 100%);
+    }
+
+    .progress-overlay--reverse .progress-overlay__bar::after {
+      bottom: 0;
+      transform: translateX(-50%) translateY(-10px);
+    }
+  `,t([pt({type:Number})],Zr.prototype,"progress",void 0),t([pt({type:Boolean})],Zr.prototype,"reverse",void 0),t([pt({type:Number})],Zr.prototype,"min",void 0),t([pt({type:Number})],Zr.prototype,"max",void 0),t([pt({type:Boolean})],Zr.prototype,"showStipes",void 0),t([pt({type:Number})],Zr.prototype,"tiltProgress",void 0),t([vt(".progress-overlay")],Zr.prototype,"targetRef",void 0),Zr=t([lt("hd-progress-overlay")],Zr);let Qr=class extends at{constructor(){super(...arguments),this.model=!1,this.size="default",this.colored=!1}_toggle(){this.model=!this.model,this.dispatchEvent(new Event("change",{bubbles:!0,composed:!0}))}render(){return V`
+      <button
+        type="button"
+        class="toggle
+          ${this.model?"toggle--active":""}
+          ${this.colored?"toggle--colored":""}"
+        role="switch"
+        aria-checked="${this.model}"
+        @click=${this._toggle}
+      >
+        <span aria-hidden="true" class="toggle__pin"></span>
+      </button>
+    `}};Qr.styles=a`
+    .toggle {
+      display: inline-flex;
+      position: relative;
+      border-radius: 9999px;
+      border-color: transparent;
+      transition: all ease-in-out 200ms;
+      cursor: pointer;
+      background-color: rgba(0, 0, 0, 0.5);
+      height: 40px;
+      width: 80px;
+      border: none;
+      outline: none;
+      padding: 0;
+    }
+    .toggle__pin {
+      display: inline-block;
+      border-radius: 9999px;
+      background-color: #ffffff;
+      transition: all ease-in-out 200ms;
+      pointer-events: none;
+      width: 40px;
+      height: 40px;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    .toggle.toggle--active .toggle__pin {
+      transform: translateX(40px);
+    }
+    .toggle.toggle--active.toggle--colored {
+      background-color: #ffd300;
+    }
+  `,t([pt({type:Boolean,reflect:!0})],Qr.prototype,"model",void 0),t([pt({type:String})],Qr.prototype,"size",void 0),t([pt({type:Boolean})],Qr.prototype,"colored",void 0),Qr=t([lt("hd-toggle-switch")],Qr);class ts extends at{setConfig(t){if(!t.entity)throw new Error("Entity must be specified");this.config=t}get entity(){return this.stateObj??void 0}get displayName(){return this.config.name||this.entity?.attributes.friendly_name||this.hass?.entities?.[this.config.entity]?.name||this.config.entity}get icon(){return this.config.icon||Ki(this.config.entity,this.stateObj,this.hass?.entities?.[this.config.entity]?.icon)}get unavailable(){return void 0===this.stateObj||this.stateObj?.state===mr}get stateText(){return null===this.stateObj?"":this.stateObj?this.hass.formatEntityState(this.stateObj):Be(this.hass)("state.unavailable")}}t([pt({attribute:!1})],ts.prototype,"hass",void 0),t([pt({attribute:!1})],ts.prototype,"config",void 0),t([ut(),ji({entityIdPath:["config","entity"]})],ts.prototype,"stateObj",void 0);let es=class extends ts{constructor(){super(...arguments),this.supportsBrightness=!1,this.supportsColorTemp=!1,this.brightness=0,this.colorTempKelvin=0}get _brightnessPercentage(){return this.brightness/255*100}initComponent(){var t;this.entity&&this.baseActionCardRef&&(this.supportsBrightness=(t=this.entity,t.attributes.supported_color_modes?.some((t=>Vr.includes(t)))||!1),this.supportsColorTemp=((t,e)=>t.attributes.supported_color_modes?.includes(e)||!1)(this.entity,"color_temp"),this.brightness=this.entity.attributes.brightness||0,this.colorTempKelvin=this.entity.attributes.color_temp_kelvin||0)}connectedCallback(){super.connectedCallback(),this.initComponent()}firstUpdated(){this.initComponent()}updated(t){t.has("stateObj")&&(this.brightness=this.entity?.attributes?.brightness||0,this.colorTempKelvin=this.entity?.attributes?.color_temp_kelvin||0)}handleDimmableClick(){this.supportsColorTemp?this.openModal():this.handleClick()}handleCardClick(){this.supportsBrightness||this.handleClick()}handleClick(){const t=this.config.entity.split(".")[0];this.hass.callService(t,"on"===this.entity?.state?"turn_off":"turn_on",{entity_id:this.config.entity})}handleProgressOverlayChange(t){null!==t.detail&&this.updateBrightness(t.detail)}updateBrightness(t){const e=this.config.entity.split(".")[0];this.hass.callService(e,"turn_on",{entity_id:this.config.entity,brightness_pct:t})}openModal(){this.modalRef?.showModal()}render(){if(!this.hass||!this.config)return V``;const t=this.displayName,e=this.icon,i="on"===this.entity?.state;return V`
+      <hd-base-action-card
+        class="light-card"
+        @click="${this.handleCardClick}"
+        .active=${i}
+        .unavailable=${this.unavailable}
+        .icon=${e}
+        .label=${t}
+        .subline=${this.stateText}
+        .chevron=${this.supportsColorTemp}
+      >
+        ${this.config?.quick_action?V` <hd-toggle-switch slot="action" .model="${i}" @change="${this.handleClick}" size="large" /> `:""}
+        ${this.supportsBrightness?V` 
+            <hd-progress-overlay 
+              slot="overlay" 
+              .progress="${this._brightnessPercentage}" 
+              @update="${this.handleProgressOverlayChange}" 
+              @click="${this.handleDimmableClick}"
+            /> `:""}
+      </hd-base-action-card>
+
+      <hd-modal .title=${t} .hass=${this.hass}>
+        ${this.supportsColorTemp?V`
+              <hd-light-card-color-temp-controls
+                .entity=${this.entity}
+                .hass=${this.hass}
+                .icon=${e}
+              />
+            `:""}
+      </hd-modal>
+    `}disconnectedCallback(){super.disconnectedCallback()}};es.styles=a`
+    .light-card {
+      --base-action-card-active-background: #ffd300;
+      --base-action-card-active-color: #17161c;
+    }
+  `,t([vt("hd-base-action-card")],es.prototype,"baseActionCardRef",void 0),t([vt("hd-modal")],es.prototype,"modalRef",void 0),t([ut()],es.prototype,"supportsBrightness",void 0),t([ut()],es.prototype,"supportsColorTemp",void 0),t([ut()],es.prototype,"brightness",void 0),t([ut()],es.prototype,"colorTempKelvin",void 0),es=t([lt("hd-light-card")],es);const is=a`
+  .horizontal-list {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+  }
+
+  .horizontal-list__item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+`;let ns=class extends at{onChange(t){const e=t.detail;this.hass.callService("cover","set_cover_position",{entity_id:this.entity?.entity_id,position:100-e})}onTiltChange(t){const e=t.detail;this.hass.callService("cover","set_cover_tilt_position",{entity_id:this.entity?.entity_id,tilt_position:100-e})}onOpen(t){t.stopPropagation(),this.hass.callService("cover","open_cover",{entity_id:this.entity.entity_id})}onClose(t){t.stopPropagation(),this.hass.callService("cover","close_cover",{entity_id:this.entity.entity_id})}onStop(t){t.stopPropagation(),this.hass.callService("cover","stop_cover",{entity_id:this.entity.entity_id})}render(){const t=Be(this.hass),e=100-(this.entity?.attributes?.current_position||0),i=100-(this.entity?.attributes?.current_tilt_position||0);return V`
+      <div class="vertical-list">
+        <div class="horizontal-list">
+          <div class="horizontal-list__item">
+              <div class="light-color-temp-controls__label">${t("card.cover.position")}</div>
+              <div class="light-color-temp-controls__value">
+                <hd-slider-input
+                    orientation="vertical"
+                    class="light-color-temp-control"
+                    .value=${e}
+                    .disabled=${!_r(this.entity)}
+                    .inactive=${!br(this.entity)}
+                    .min=${0}
+                    .max=${100}
+                    @drag-end=${this.onChange}
+                    .size=${200}
+                />
+              </div>
+          </div>
+          <div class="horizontal-list__item">
+              <div class="light-color-temp-controls__label">${t("card.cover.tilt_position")}</div>
+              <div class="light-color-temp-controls__value">
+                <hd-slider-input
+                    orientation="vertical"
+                    class="light-color-temp-control"
+                    .value=${i}
+                    .disabled=${!_r(this.entity)}
+                    .inactive=${!br(this.entity)}
+                    .min=${0}
+                    .max=${100}
+                    @drag-end=${this.onTiltChange}
+                    .size=${200}
+                />
+              </div>
+          </div>
+        </div>
+        <div class="horizontal-list">
+          <div class="horozonzal-list__item">
+            <button class="round-button" @click=${this.onOpen}>
+                <ha-icon icon="mdi:arrow-up"></ha-icon>
+            </button>
+            <button class="round-button" @click=${this.onStop}>
+                <ha-icon icon="mdi:pause"></ha-icon>
+            </button>
+            <button class="round-button" @click=${this.onClose}>
+                <ha-icon icon="mdi:arrow-down"></ha-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    `}static get styles(){return[Te,is,a``]}};t([pt({attribute:!1})],ns.prototype,"hass",void 0),t([pt({attribute:!1})],ns.prototype,"entity",void 0),ns=t([lt("hd-cover-card-tilt-controls")],ns);let os=class extends ts{constructor(){super(...arguments),this.position=0,this.tiltPosition=0}initComponent(){this.entity&&this.baseActionCardRef&&(this.position=100-this.entity?.attributes?.current_position||0,this.tiltPosition=this.entity?.attributes?.current_tilt_position||0)}get supportsTilt(){return!!this.entity&&(Fr(this.entity,16)||Fr(this.entity,32)||Fr(this.entity,64))}connectedCallback(){super.connectedCallback(),this.initComponent()}firstUpdated(){this.initComponent()}updated(t){if(t.has("stateObj")){const t=this.entity?.attributes?.current_position||0;this.position=100-t,this.tiltPosition=this.entity?.attributes?.current_tilt_position||0}}handleProgressOverlayChange(t){null!==t.detail&&this.updatePosition(100-t.detail)}updatePosition(t){const e=this.config.entity.split(".")[0];this.hass.callService(e,"set_cover_position",{entity_id:this.entity?.entity_id,position:t})}handleDimmableClick(){this.supportsTilt&&this.openModal()}openModal(){this.modalRef?.showModal()}render(){if(!this.hass||!this.config)return V``;const t=Be(this.hass),e=this.displayName,i=this.icon,n=this.config?.min_position||5,o=this.position>n;return V`
+      <hd-base-action-card
+        class="cover-card"
+        .active=${o&&!this.unavailable}
+        .unavailable=${this.unavailable}
+        .icon=${i}
+        .label=${e}
+        .subline=${this.unavailable?this.stateText:o?t("card.cover.closed",{position:this.position}):t("card.cover.open")}
+        .chevron=${this.supportsTilt}
+      >
+        <hd-progress-overlay 
+          slot="overlay" 
+          .progress="${this.position}" 
+          @update="${this.handleProgressOverlayChange}" 
+          @click="${this.handleDimmableClick}"
+          .reverse=${!0}
+          .min=${n}
+          .showStipes="${this.supportsTilt}"
+          .tiltProgress="${this.tiltPosition}"
+        /> 
+      </hd-base-action-card>
+
+      <hd-modal .title=${e} .hass=${this.hass}>
+        ${this.supportsTilt?V` 
+            <hd-cover-card-tilt-controls 
+              .entity=${this.entity}
+              .hass=${this.hass}
+              .icon=${i}
+            /> `:""}
+      </hd-modal>
+    `}disconnectedCallback(){super.disconnectedCallback()}};os.styles=a`
+    .cover-card {
+      --base-action-card-active-background: #85B639;
+      --base-action-card-active-color: #17161c;
+    }
+  `,t([vt("hd-base-action-card")],os.prototype,"baseActionCardRef",void 0),t([vt("hd-modal")],os.prototype,"modalRef",void 0),t([ut()],os.prototype,"position",void 0),t([ut()],os.prototype,"tiltPosition",void 0),os=t([lt("hd-cover-card")],os);const rs=["locked","unlocked","jammed","locking","unlocking","open","opening"],ss=["unlocked","unlocking","open","opening","jammed"];let as=class extends ts{get lockState(){return this.entity?.state}get isLocked(){return"locked"===this.lockState||"locking"===this.lockState}get supportsOpen(){return!!this.entity&&Fr(this.entity,1)}callLock(t){this.hass.callService("lock",t,{entity_id:this.config.entity})}handleClick(){this.isLocked?this.openModal():this.callLock("lock")}openModal(){this._confirm=void 0,this._modal?.showModal()}confirm(){this._confirm&&(this.callLock(this._confirm),this._confirm=void 0,this._modal?.hideModal())}lockFromModal(){this.callLock("lock"),this._modal?.hideModal()}get statusText(){const t=this.lockState;return!this.unavailable&&t&&rs.includes(t)?Be(this.hass)(`card.lock.state.${t}`):this.stateText}renderModalContent(t){const e=Be(this.hass);if(this._confirm)return V`
+        <div class="lock-modal">
+          <ha-icon class="lock-modal__icon" .icon=${this.icon}></ha-icon>
+          <p class="lock-modal__question">${e(`card.lock.confirm_${this._confirm}`,{name:t})}</p>
+          <div class="lock-modal__buttons">
+            <hd-base-button-card
+              wide
+              icon="mdi:close"
+              label=${e("card.lock.cancel")}
+              @click=${()=>this._confirm=void 0}
+            ></hd-base-button-card>
+            <hd-base-button-card
+              wide
+              class="lock-modal__confirm"
+              icon=${"open"===this._confirm?"mdi:door-open":"mdi:lock-open-variant"}
+              label=${e(`card.lock.${this._confirm}`)}
+              @click=${this.confirm}
+            ></hd-base-button-card>
+          </div>
+        </div>
+      `;const i="unlocked"===this.lockState||"open"===this.lockState;return V`
+      <div class="lock-modal">
+        <ha-icon class="lock-modal__icon" .icon=${this.icon}></ha-icon>
+        <p class="lock-modal__status">${this.statusText}</p>
+        <div class="lock-modal__buttons">
+          ${this.isLocked?W:V`<hd-base-button-card
+                wide
+                icon="mdi:lock"
+                label=${e("card.lock.lock")}
+                @click=${this.lockFromModal}
+              ></hd-base-button-card>`}
+          ${i?W:V`<hd-base-button-card
+                wide
+                icon="mdi:lock-open-variant"
+                label=${e("card.lock.unlock")}
+                @click=${()=>this._confirm="unlock"}
+              ></hd-base-button-card>`}
+          ${this.supportsOpen?V`<hd-base-button-card
+                wide
+                icon="mdi:door-open"
+                label=${e("card.lock.open")}
+                @click=${()=>this._confirm="open"}
+              ></hd-base-button-card>`:W}
+        </div>
+      </div>
+    `}render(){if(!this.hass||!this.config)return V``;const t=Be(this.hass),e=this.displayName,i=this.lockState??"";return V`
+      <hd-base-action-card
+        class="lock-card ${"jammed"===i?"lock-card--jammed":""}"
+        @click=${this.handleClick}
+        @chevron-click=${this.openModal}
+        .active=${ss.includes(i)}
+        .unavailable=${this.unavailable}
+        .icon=${this.icon}
+        .label=${e}
+        .subline=${this.statusText}
+        .chevron=${!0}
+        .chevronLabel=${t("edit.more_info")}
+      >
+      </hd-base-action-card>
+
+      <hd-modal .title=${e} .hass=${this.hass} @modal-closed=${()=>this._confirm=void 0}>
+        ${this.renderModalContent(e)}
+      </hd-modal>
+    `}};as.styles=a`
+    .lock-card {
+      --base-action-card-active-background: #ffd300;
+      --base-action-card-active-color: #17161c;
+    }
+    .lock-card--jammed {
+      --base-action-card-active-background: #e45e65;
+      --base-action-card-active-color: #17161c;
+    }
+
+    .lock-modal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+    .lock-modal__icon {
+      --mdc-icon-size: 64px;
+      width: 64px;
+      height: 64px;
+    }
+    .lock-modal__status,
+    .lock-modal__question {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    .lock-modal__buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+  `,t([vt("hd-modal")],as.prototype,"_modal",void 0),t([ut()],as.prototype,"_confirm",void 0),as=t([lt("hd-lock-card")],as);const cs=["off","standby"];let ls=class extends ts{supports(t){return!!this.entity&&Fr(this.entity,t)}get isPlaying(){return"playing"===this.entity?.state}get isOff(){return cs.includes(this.entity?.state??"")}get volume(){const t=this.entity?.attributes.volume_level;return"number"==typeof t?Math.round(100*t):void 0}get dragsVolume(){return!this.isOff&&!this.unavailable&&this.supports(4)}get mediaTitle(){return this.entity?.attributes.media_title||this.entity?.attributes.app_name||void 0}get artist(){const{media_artist:t,media_series_title:e}=this.entity?.attributes??{};return t||e||void 0}get cover(){return!this.entity||this.isOff?"":((t=this.entity).attributes.entity_picture_local||t.attributes.entity_picture)??"";var t}callMediaPlayer(t,e={}){this.hass.callService("media_player",t,{entity_id:this.config.entity,...e})}playPause(){this.isOff?this.supports(128)&&this.callMediaPlayer("turn_on"):this.isPlaying?this.callMediaPlayer(this.supports(1)||!this.supports(4096)?"media_pause":"media_stop"):this.callMediaPlayer("media_play")}handleCardClick(){this.dragsVolume||this.playPause()}setVolume(t){this.callMediaPlayer("volume_set",{volume_level:Math.min(Math.max(t,0),100)/100})}openModal(){this._modal?.showModal()}get subline(){return this.unavailable||this.isOff?this.stateText:this.mediaTitle??this.stateText}renderControls(){const t=Be(this.hass),e=(t,e,i)=>V`<button class="round-button" title=${e} aria-label=${e} @click=${i}>
+        <ha-icon .icon=${t}></ha-icon>
+      </button>`;return V`<div class="media-modal__controls">
+      ${this.supports(16)?e("mdi:skip-previous",t("card.media.previous"),(()=>this.callMediaPlayer("media_previous_track"))):W}
+      ${this.isPlaying?e("mdi:pause",t("card.media.pause"),(()=>this.playPause())):e("mdi:play",t("card.media.play"),(()=>this.playPause()))}
+      ${this.supports(32)?e("mdi:skip-next",t("card.media.next"),(()=>this.callMediaPlayer("media_next_track"))):W}
+    </div>`}renderSources(){const t=this.entity?.attributes.source_list;if(!this.supports(2048)||!t?.length)return W;const e=Be(this.hass),i=this.entity?.attributes.source;return V`<div class="media-modal__item">
+      <div class="media-modal__label">${e("card.media.source")}</div>
+      <div class="media-modal__sources">
+        ${t.map((t=>V`<hd-base-button-card
+              wide
+              icon=${t===i?"mdi:radiobox-marked":"mdi:radiobox-blank"}
+              label=${t}
+              @click=${()=>this.callMediaPlayer("select_source",{source:t})}
+            ></hd-base-button-card>`))}
+      </div>
+    </div>`}renderModalContent(){const t=Be(this.hass),e=this.cover,i=this.volume;return V`<div class="media-modal">
+      <div class="media-modal__now-playing">
+        ${e?V`<img class="media-modal__cover" src=${e} alt="" />`:V`<ha-icon class="media-modal__icon" .icon=${this.icon}></ha-icon>`}
+        <p class="media-modal__title">${this.subline}</p>
+        ${this.artist&&!this.isOff?V`<p class="media-modal__artist">${this.artist}</p>`:W}
+      </div>
+      ${this.isOff?W:this.renderControls()}
+      ${this.dragsVolume?V`<div class="media-modal__item">
+            <div class="media-modal__label">${t("card.media.volume")}</div>
+            <hd-slider-input
+              .value=${i??0}
+              .min=${0}
+              .max=${100}
+              .size=${360}
+              @drag-end=${t=>this.setVolume(t.detail)}
+            ></hd-slider-input>
+          </div>`:W}
+      ${this.renderSources()}
+    </div>`}render(){if(!this.hass||!this.config)return V``;const t=Be(this.hass),e=this.displayName;return V`
+      <hd-base-action-card
+        class="media-card"
+        @click=${this.handleCardClick}
+        @chevron-click=${this.openModal}
+        .active=${this.isPlaying}
+        .unavailable=${this.unavailable}
+        .icon=${this.icon}
+        .label=${e}
+        .subline=${this.subline}
+        .text=${this.isOff?"":this.artist??""}
+        .image=${this.cover}
+        .chevron=${!0}
+        .chevronLabel=${t("edit.more_info")}
+      >
+        ${this.dragsVolume?V`<hd-progress-overlay
+              slot="overlay"
+              .progress=${this.volume??0}
+              @update=${t=>{null!==t.detail&&this.setVolume(t.detail)}}
+              @click=${this.playPause}
+            ></hd-progress-overlay>`:W}
+      </hd-base-action-card>
+
+      <hd-modal .title=${e} .hass=${this.hass}>${this.renderModalContent()}</hd-modal>
+    `}};ls.styles=[Te,a`
+      .media-card {
+        --base-action-card-active-background: #ffd300;
+        --base-action-card-active-color: #17161c;
       }
 
-      .empty {
+      .media-modal {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        width: 100%;
+        max-width: 360px;
+        text-align: center;
+      }
+      .media-modal__now-playing {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .media-modal__cover {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 24px;
+      }
+      .media-modal__icon {
+        --mdc-icon-size: 64px;
+        width: 64px;
+        height: 64px;
+      }
+      .media-modal__title,
+      .media-modal__artist {
+        margin: 0;
+      }
+      .media-modal__title {
+        font-size: 1.25rem;
+      }
+      .media-modal__artist {
         opacity: 0.7;
       }
-    `],t([ut({attribute:!1})],Lr.prototype,"hass",void 0),t([ut({attribute:!1})],Lr.prototype,"areaId",void 0),t([ut({attribute:!1})],Lr.prototype,"navigation",void 0),t([ut({attribute:!1})],Lr.prototype,"config",void 0),t([ut({type:Boolean,reflect:!0,attribute:"edit-mode"})],Lr.prototype,"editMode",void 0),t([vt("#hiddenModal")],Lr.prototype,"_hiddenModal",void 0),t([vt("hd-card-settings")],Lr.prototype,"_cardSettings",void 0),t([vt("hd-add-entity")],Lr.prototype,"_addEntity",void 0),t([qe({shouldUpdate:(t,e)=>e.replace||[...e.changed].some((([e,i])=>function(t,e){return t&&e?bt(e.entity_id,t)!==bt(e.entity_id,e)||Ot.some((i=>JSON.stringify(t.attributes[i])!==JSON.stringify(e.attributes[i]))):t!==e}(i,t?.get(e))))})],Lr.prototype,"_states",void 0),Lr=t([lt("hd-room-view")],Lr);let Nr=class extends at{constructor(){super(...arguments),this.navigation=[]}render(){return this.navigation.map(((t,e)=>V`
-        ${e>0?V`<hr class="divider" />`:W}
-        ${t.rooms.map((t=>V`
-            <button
-              class="round-button ${t.areaId===this.activeAreaId?"active":""}"
-              title=${t.name}
-              aria-label=${t.name}
-              aria-current=${t.areaId===this.activeAreaId?"page":"false"}
-              @click=${()=>It(this,t.areaId)}
-            >
-              <ha-icon .icon=${t.icon}></ha-icon>
-            </button>
-          `))}
-      `))}};Nr.styles=[Bt,a`
+      .media-modal__controls {
+        display: flex;
+        gap: 16px;
+      }
+      .media-modal__item {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        text-align: left;
+      }
+      .media-modal__sources {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+    `],t([vt("hd-modal")],ls.prototype,"_modal",void 0),ls=t([lt("hd-media-card")],ls);function ds(t){const[e,i]=t.split("x").map(Number),n=e>=2&&i>=2;return{details:n,hours:n&&e>=4,days:n&&i>=4}}let hs=class extends ts{constructor(){super(...arguments),this._modalOpen=!1,this._unsubscribe=[]}disconnectedCallback(){super.disconnectedCallback(),this.unsubscribe()}updated(t){super.updated(t),this.subscribe()}subscribe(){const t=this.hass?.connection,e=this.entity;if(!this.isConnected||!t||!e)return;const i=function(t){const e=Fr(t,1)?"daily":Fr(t,4)?"twice_daily":void 0;return{...Fr(t,2)?{hours:"hourly"}:{},...e?{days:e}:{}}}(e),n=this.config?.size&&!this._modalOpen?ds(this.config.size):{hours:!0,days:!0},o={hours:n.hours?i.hours:void 0,days:n.days?i.days:void 0},r=`${e.entity_id}|${o.hours??""}|${o.days??""}`;if(r===this._subscribedKey)return;this.unsubscribe(),this._subscribedKey=r;const s=(i,n)=>{const o=t=>{this._subscribedKey===r&&n(t)},s=function(t,e,i,n){return t.subscribeMessage(n,{type:"weather/subscribe_forecast",entity_id:e,forecast_type:i})}(t,e.entity_id,i,(t=>o(t.forecast??[])));s.catch((()=>o([]))),this._unsubscribe.push(s)};o.hours&&s(o.hours,(t=>this._hours=t)),o.days&&s(o.days,(t=>this._days=t))}unsubscribe(){for(const t of this._unsubscribe)t.then((t=>t())).catch((()=>{}));this._unsubscribe=[],this._subscribedKey=void 0,this._hours&&(this._hours=void 0),this._days&&(this._days=void 0)}get language(){return this.hass?.locale?.language}degrees(t){return null==t?"":`${new Intl.NumberFormat(this.language,{maximumFractionDigits:0}).format(t)}°`}attribute(t){const e=this.entity;return e&&void 0!==e.attributes[t]&&null!==e.attributes[t]?this.hass.formatEntityAttributeValue(e,t):""}renderCurrent(){const t=Be(this.hass),e=this.attribute("wind_speed"),i=this.attribute("humidity");return V`<div class="weather__current">
+      <ha-icon class="weather__icon" .icon=${qi(this.entity?.state)}></ha-icon>
+      <div class="weather__now">
+        <span class="weather__temperature">${this.attribute("temperature")}</span>
+        <span class="weather__condition">${this.stateText}</span>
+      </div>
+      <dl class="weather__details">
+        ${e?V`<div class="weather__detail">
+              <dt><ha-icon icon="mdi:weather-windy" title=${t("card.weather.wind")}></ha-icon></dt>
+              <dd>${e}</dd>
+            </div>`:W}
+        ${i?V`<div class="weather__detail">
+              <dt><ha-icon icon="mdi:water-percent" title=${t("card.weather.humidity")}></ha-icon></dt>
+              <dd>${i}</dd>
+            </div>`:W}
+      </dl>
+    </div>`}renderHours(t,e=!0){const i=this._hours&&function(t,e,i=12){return t.filter((t=>Date.parse(t.datetime)+36e5>e.getTime())).slice(0,i)}(this._hours,t);if(!i?.length)return W;const n=new Intl.DateTimeFormat(this.language,{hour:"2-digit",minute:"2-digit"});return V`<section class="weather__section">
+      ${e?V`<h3 class="weather__heading">${Be(this.hass)("card.weather.hours")}</h3>`:W}
+      <ol class="weather__hours">
+        ${i.map((t=>V`<li class="weather__hour">
+              <span class="weather__label">${n.format(new Date(t.datetime))}</span>
+              <ha-icon .icon=${qi(t.condition)}></ha-icon>
+              <span>${this.degrees(t.temperature)}</span>
+            </li>`))}
+      </ol>
+    </section>`}renderDays(t,e=!0){const i=this._days&&function(t,e,i=5){const n=new Date(e);return n.setHours(0,0,0,0),t.filter((t=>!1!==t.is_daytime&&Date.parse(t.datetime)>=n.getTime())).slice(0,i)}(this._days,t);if(!i?.length)return W;const n=Be(this.hass),o=new Intl.DateTimeFormat(this.language,{weekday:"short"}),r=t.toDateString();return V`<section class="weather__section">
+      ${e?V`<h3 class="weather__heading">${n("card.weather.days")}</h3>`:W}
+      <ol class="weather__days">
+        ${i.map((t=>{const e=new Date(t.datetime);return V`<li class="weather__day">
+            <span class="weather__label">
+              ${e.toDateString()===r?n("card.weather.today"):o.format(e)}
+            </span>
+            <ha-icon .icon=${qi(t.condition)}></ha-icon>
+            <span class="weather__range">
+              <span>${this.degrees(t.temperature)}</span>
+              ${void 0!==t.templow&&null!==t.templow?V`<span class="weather__low">${this.degrees(t.templow)}</span>`:W}
+            </span>
+          </li>`}))}
+      </ol>
+    </section>`}renderCell(t){const e=ds(t),i=new Date,n=[this.attribute("temperature"),this.stateText].filter(Boolean).join(" · "),o=e.details?[this.attribute("wind_speed"),this.attribute("humidity")].filter(Boolean).join(" · "):"",r=!this.unavailable&&(e.hours||e.days);return V`<hd-base-action-card
+        .icon=${qi(this.entity?.state)}
+        .label=${this.displayName}
+        .subline=${n}
+        .text=${o}
+        .unavailable=${this.unavailable}
+        .chevron=${!0}
+        .chevronLabel=${Be(this.hass)("edit.more_info")}
+        @chevron-click=${()=>this._modal?.showModal()}
+      >
+        ${r?V`<div slot="extra" class="weather weather--cell">
+              ${e.hours?this.renderHours(i,!1):W}
+              ${e.days?this.renderDays(i,!1):W}
+            </div>`:W}
+      </hd-base-action-card>
+      <hd-modal
+        .title=${this.displayName}
+        .hass=${this.hass}
+        @modal-opened=${()=>this._modalOpen=!0}
+        @modal-closed=${()=>this._modalOpen=!1}
+      >
+        ${this._modalOpen?this.renderAll(!1):W}
+      </hd-modal>`}render(){return this.hass&&this.config?this.config.size?this.renderCell(this.config.size):this.renderAll():V``}renderAll(t=!0){const e=new Date;return V`<article class="weather ${this.unavailable?"weather--unavailable":""}">
+      ${t?V`<h2 class="weather__name">${this.displayName}</h2>`:W} ${this.renderCurrent()}
+      ${this.unavailable?W:V`${this.renderHours(e)} ${this.renderDays(e)}`}
+    </article>`}};function ps(t){switch(t.id){case"lights":return"mdi:lightbulb-group";case"openings":return"mdi:door-open";case"climate":return t.heating?"mdi:radiator":"mdi:thermometer";case"covers":return"mdi:window-shutter-open";case"locks":return t.count?"mdi:lock-open-variant":"mdi:lock";case"media":return t.count?"mdi:music":"mdi:music-off";case"weather":return qi(t.condition)}}hs.styles=a`
+    :host {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .weather {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-sizing: border-box;
+      height: 100%;
+      padding: 20px;
+      border-radius: 24px;
+      background-color: var(--base-action-card-background, #363640);
+      color: var(--base-action-card-color, #fff);
+    }
+
+    .weather--unavailable {
+      opacity: 0.5;
+    }
+
+    /* The forecasts below or beside the labels of the action card, in a cell of a section. */
+    .weather--cell {
+      gap: 8px;
+      height: auto;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+
+    .weather--cell .weather__hour {
+      padding: 6px 4px;
+    }
+
+    .weather--cell .weather__days {
+      gap: 0;
+    }
+
+    .weather--cell .weather__day {
+      padding: 2px 0;
+    }
+
+    .weather__name,
+    .weather__heading {
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .weather__name {
+      font-size: 1rem;
+      opacity: 0.7;
+    }
+
+    .weather__heading {
+      font-size: 0.875rem;
+      opacity: 0.7;
+      margin-bottom: 12px;
+    }
+
+    .weather__current {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+
+    .weather__icon {
+      --mdc-icon-size: 64px;
+      width: 64px;
+      height: 64px;
+      color: #ffd300;
+    }
+
+    .weather__now {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .weather__temperature {
+      font-size: 2.5rem;
+      line-height: 1.1;
+    }
+
+    .weather__details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0 0 0 auto;
+    }
+
+    .weather__detail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .weather__detail dt {
+      display: flex;
+      opacity: 0.7;
+    }
+
+    .weather__detail dd {
+      margin: 0;
+    }
+
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .weather__hours {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .weather__hour {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 52px;
+      padding: 10px 4px;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .weather__days {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .weather__day {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .weather__label {
+      font-size: 0.875rem;
+      opacity: 0.7;
+    }
+
+    .weather__day .weather__label {
+      font-size: 1rem;
+      opacity: 1;
+    }
+
+    .weather__range {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .weather__low {
+      opacity: 0.6;
+    }
+  `,t([ut()],hs.prototype,"_hours",void 0),t([ut()],hs.prototype,"_days",void 0),t([ut()],hs.prototype,"_modalOpen",void 0),t([vt("hd-modal")],hs.prototype,"_modal",void 0),hs=t([lt("hd-weather-card")],hs);const us={door:"mdi:door-open",window:"mdi:window-open-variant",garage_door:"mdi:garage-open",opening:"mdi:square-outline"};let fs=class extends at{constructor(){super(),this.editMode=!1,this._cardConfigs=new Map,this._resizeObserver=new ResizeObserver((()=>this._updateFades())),this.addEventListener("scroll",(()=>this._updateFades()),{passive:!0}),this.addEventListener("wheel",(t=>this._scrollByWheel(t)))}connectedCallback(){super.connectedCallback(),this._resizeObserver.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._resizeObserver.disconnect()}_updateFades(){const t=this.scrollWidth-this.clientWidth;this.toggleAttribute("fade-start",this.scrollLeft>1),this.toggleAttribute("fade-end",this.scrollLeft<t-1)}_scrollByWheel(t){this.scrollWidth<=this.clientWidth||Math.abs(t.deltaX)>=Math.abs(t.deltaY)||(t.preventDefault(),this.scrollLeft+=t.deltaY)}willUpdate(t){if(super.willUpdate(t),!this.hass||!this._states)return this._chips=void 0,void(this._chipsKey=void 0);const e=jr({areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states},this.config?.chips),i=JSON.stringify(e);i!==this._chipsKey&&(this._chips=e,this._chipsKey=i)}updated(t){super.updated(t),this._updateFades(),this._open&&!this.visibleChips.some((t=>t.id===this._open))&&this._modal?.hideModal(),t.has("editMode")&&this.editMode&&this._modal?.hideModal()}get visibleChips(){const t=this._chips?.shown??[];return this.editMode?t:t.filter((t=>t.reports))}_openChip(t){this.editMode||(this._open=t.id,this._modal?.showModal())}_move(t,e){var i,n,o;e&&this._chips&&Me(this,(i=this._chips.order,n=t.id,o=e.id,t=>{const e=Et(i,n,o);if(e===i)return t;const r=t.chips??{};return Dt(t,{...r,order:St(e,r.order)})}))}_turnLightsOff(t){const e=t.entities.map((t=>t.entity));e.length&&this.hass?.callService("light","turn_off",{entity_id:e}),this._modal?.hideModal()}stateText(t){const e=this._states?.get(t);return e&&this.hass?this.hass.formatEntityState(e):""}cardConfig(t){let e=this._cardConfigs.get(t);return e||(e={entity:t},this._cardConfigs.set(t,e)),e}renderChip(t,e,i,n){const o=(t,e,i,n,o=!1)=>V`<button
+        class="handle ${t}"
+        title=${i}
+        aria-label=${i}
+        ?disabled=${o}
+        @click=${n}
+      >
+        <ha-icon icon=${e}></ha-icon>
+      </button>`,r=i[e-1],s=i[e+1],a=n(`chip.${t.id}.name`),c=function(t,e,i,n=(()=>"")){const o=(i,n)=>e(`chip.${t.id}.${i}_${1===n?"one":"other"}`,{count:n});switch(t.id){case"lights":case"openings":case"locks":return t.count?o("count",t.count):e(`chip.${t.id}.none`);case"climate":return t.heating?o("heating",t.heating):t.temperatures?Lr(t.temperatures,i):e("chip.climate.none");case"covers":return t.open?e("chip.covers.count",{open:t.open,total:t.total}):e("chip.covers.none");case"media":return t.nowPlaying?t.nowPlaying:t.count?o("count",t.count):e("chip.media.none");case"weather":{const{temperature:e}=t;return[e?Lr({min:e.value,max:e.value,unit:e.unit},i):"",n(t.entity)||t.condition].filter(Boolean).join(" · ")}}}(t,n,this.hass?.locale?.language,(t=>this.stateText(t)));return V`<div class="chip" data-chip=${t.id}>
+      <hd-base-button-card
+        nowrap
+        .icon=${ps(t)}
+        .label=${a}
+        .subline=${c}
+        title=${`${a}: ${c}`}
+        @click=${()=>this._openChip(t)}
+      ></hd-base-button-card>
+      ${this.editMode?V`<div class="chip-handles">
+            ${o("handle--hide","mdi:close",n("edit.hide"),(()=>{return Me(this,(e=t.id,t=>{const i=t.chips??{};return i.hidden?.includes(e)?t:Dt(t,{...i,hidden:[...i.hidden??[],e]})}));var e}))}
+            ${o("handle--left","mdi:chevron-left",n("edit.move_left"),(()=>this._move(t,r)),!r)}
+            ${o("handle--right","mdi:chevron-right",n("edit.move_right"),(()=>this._move(t,s)),!s)}
+          </div>`:W}
+    </div>`}renderEntity({entity:t,label:e}){const i=gt(t);if("light"===i)return V`<hd-light-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-light-card>`;if("cover"===i)return V`<hd-cover-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-cover-card>`;if("lock"===i)return V`<hd-lock-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-lock-card>`;if("media_player"===i)return V`<hd-media-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-media-card>`;const n=this._states?.get(t);if(!n||!this.hass)return V``;let o=this.hass.formatEntityState(n);"climate"===i&&null!=n.attributes.current_temperature&&(o+=` · ${this.hass.formatEntityAttributeValue(n,"current_temperature")}`);const r=this.hass.entities[t]?.icon||("binary_sensor"===i?us[n.attributes.device_class??""]??"mdi:door-open":"climate"===i?"mdi:thermostat":"mdi:thermometer");return V`<hd-base-action-card
+      .active=${"binary_sensor"===i||"climate"===i&&br(n)}
+      .icon=${r}
+      .label=${e??n.attributes.friendly_name??t}
+      .subline=${o}
+    ></hd-base-action-card>`}renderModal(t){const e=this._chips?.shown.find((t=>t.id===this._open));return V`<hd-modal
+      .hass=${this.hass}
+      title=${e?t(`chip.${e.id}.title`):""}
+      @modal-closed=${()=>this._open=void 0}
+    >
+      ${"weather"===e?.id?V`<hd-weather-card
+            class="weather"
+            .hass=${this.hass}
+            .config=${this.cardConfig(e.entity)}
+          ></hd-weather-card>`:e?V`<div class="entities">
+              ${ni(e.entities,(t=>t.entity),(t=>this.renderEntity(t)))}
+            </div>`:W}
+      ${"lights"===e?.id?V`<div slot="actions">
+            <hd-base-button-card
+              icon="mdi:light-switch-off"
+              label=${t("chip.lights.all_off")}
+              @click=${()=>this._turnLightsOff(e)}
+            ></hd-base-button-card>
+          </div>`:W}
+    </hd-modal>`}render(){const t=Be(this.hass),e=this.visibleChips;return V`
+      ${ni(e,(t=>t.id),((i,n)=>this.renderChip(i,n,e,t)))}
+      ${this.renderModal(t)}
+    `}};fs.styles=a`
+    :host {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+      /* Room for the handles of the Bearbeitungsmodus, which stick out of the chips. */
+      padding: 10px;
+      margin: -10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      --fade: 48px;
+    }
+
+    :host::-webkit-scrollbar {
+      display: none;
+    }
+
+    :host([fade-start]) {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+    }
+
+    :host([fade-end]) {
+      mask-image: linear-gradient(to left, transparent, #000 var(--fade));
+    }
+
+    :host([fade-start][fade-end]) {
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    }
+
+    .chip {
+      position: relative;
+      flex: none;
+    }
+
+    :host([edit-mode]) .chip {
+      animation: wiggle 0.35s infinite alternate ease-in-out;
+    }
+
+    :host([edit-mode]) .chip:nth-child(even) {
+      animation-delay: -0.17s;
+    }
+
+    @keyframes wiggle {
+      from {
+        transform: rotate(-0.6deg);
+      }
+      to {
+        transform: rotate(0.6deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :host([edit-mode]) .chip {
+        animation: none;
+      }
+    }
+
+    /* In the Bearbeitungsmodus the handles take the taps. */
+    .chip-handles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .handle {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background-color: #17161c;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+    }
+
+    .handle ha-icon {
+      --mdc-icon-size: 16px;
+      width: 16px;
+      height: 16px;
+      color: #ffffff;
+    }
+
+    .handle:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .handle--hide {
+      top: -8px;
+      right: -8px;
+    }
+
+    .handle--left {
+      bottom: -8px;
+      left: -8px;
+    }
+
+    .handle--right {
+      bottom: -8px;
+      right: 24px;
+    }
+
+    .weather {
+      max-width: 640px;
+    }
+
+    .entities {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 160px;
+      width: 100%;
+      gap: 20px;
+    }
+  `,t([pt({attribute:!1})],fs.prototype,"hass",void 0),t([pt({attribute:!1})],fs.prototype,"config",void 0),t([pt({type:Boolean,reflect:!0,attribute:"edit-mode"})],fs.prototype,"editMode",void 0),t([Li({shouldUpdate:(t,e)=>e.replace||[...e.changed.keys()].some((t=>Nr.includes(gt(t))))})],fs.prototype,"_states",void 0),t([ut()],fs.prototype,"_open",void 0),t([vt("hd-modal")],fs.prototype,"_modal",void 0),fs=t([lt("hd-status-chips")],fs);let vs=class extends at{constructor(){super(...arguments),this.navigation=[],this.topicPages=[]}renderButton(t,e,i){const n=function(t,e){return!(!t||!e||t.type!==e.type)&&("room"===t.type?t.areaId===e.areaId:t.pageId===e.pageId)}(t,this.page);return V`<button
+      class="round-button ${n?"active":""}"
+      title=${e}
+      aria-label=${e}
+      aria-current=${n?"page":"false"}
+      @click=${()=>Ce(this,t)}
+    >
+      <ha-icon .icon=${i}></ha-icon>
+    </button>`}renderTopicPage(t){return this.renderButton({type:"topic",pageId:t.id},t.title,t.icon)}render(){const t=this.topicPages.find((t=>t.start)),e=this.topicPages.filter((t=>!t.start)),i=[...t?[[this.renderTopicPage(t)]]:[],...this.navigation.map((t=>t.rooms.map((t=>this.renderButton({type:"room",areaId:t.areaId},t.name,t.icon))))),...e.length?[e.map((t=>this.renderTopicPage(t)))]:[]];return i.map(((t,e)=>V`${e>0?V`<hr class="divider" />`:W}${t}`))}};vs.styles=[Te,a`
       :host {
         display: flex;
         flex-direction: column;
@@ -2855,35 +2860,202 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         border: 0;
         border-top: 1px solid rgba(255, 255, 255, 0.2);
       }
-    `],t([ut({attribute:!1})],Nr.prototype,"navigation",void 0),t([ut({attribute:!1})],Nr.prototype,"activeAreaId",void 0),Nr=t([lt("hd-quick-navigation")],Nr);let Br=class extends at{constructor(){super(...arguments),this.navigation=[],this.editMode=!1,this._shown=[]}willUpdate(t){super.willUpdate(t),t.has("navigation")&&(this._shown=Mt(this.navigation))}_move(t,e,i){if(!i)return;const n=t.rooms.map((t=>t.areaId));Lt(this,function(t,e,i,n){return o=>{const r=ei(e,i,n);if(r===e)return o;const s=o.navigation??{};return pi(o,{...s,room_order:{...s.room_order,[t]:ii(r,s.room_order?.[t])}})}}(Tt(t),n,e.areaId,i.areaId))}renderHandles(t,e,i,n){const o=(t,e,i,n,o=!1)=>V`<button
-        class="handle ${t}"
-        title=${i}
-        aria-label=${i}
-        ?disabled=${o}
-        @click=${n}
-      >
-        <ha-icon icon=${e}></ha-icon>
-      </button>`,r=t.rooms[i-1],s=t.rooms[i+1];return V`<div class="room-handles">
-      ${e.hidden?o("handle--hide","mdi:eye-outline",n("edit.unhide"),(()=>{return Lt(this,(t=e.areaId,e=>{const i=e.navigation??{};return i.hidden_rooms?.includes(t)?pi(e,{...i,hidden_rooms:i.hidden_rooms.filter((e=>e!==t))}):e}));var t})):o("handle--hide","mdi:close",n("edit.hide"),(()=>{return Lt(this,(t=e.areaId,e=>{const i=e.navigation??{};return i.hidden_rooms?.includes(t)?e:pi(e,{...i,hidden_rooms:[...i.hidden_rooms??[],t]})}));var t}))}
+    `],t([pt({attribute:!1})],vs.prototype,"navigation",void 0),t([pt({attribute:!1})],vs.prototype,"topicPages",void 0),t([pt({attribute:!1})],vs.prototype,"page",void 0),vs=t([lt("hd-quick-navigation")],vs);const gs=["mdi:view-dashboard-outline","mdi:home-automation","mdi:auto-mode","mdi:robot-outline","mdi:fan","mdi:air-filter","mdi:radiator","mdi:thermostat","mdi:window-shutter","mdi:blinds","mdi:weather-partly-cloudy","mdi:lightbulb-group","mdi:lightning-bolt","mdi:solar-power","mdi:water","mdi:music","mdi:television","mdi:shield-home","mdi:lock","mdi:cctv","mdi:flower","mdi:sprinkler","mdi:garage","mdi:car","mdi:star","mdi:heart"];let ms=class extends at{constructor(){super(...arguments),this._name="",this._icon="",this._start=!1,this._confirming=!1}async open(t){this._options=t,this._name=t.name,this._icon=t.icon??"",this._start=t.start??!1,this._confirming=!1,await this.updateComplete,this._modal?.showModal()}close(){this._modal?.hideModal()}_save(){const t=this._options;t&&this._name.trim()&&(this.dispatchEvent(new CustomEvent("topic-dialog-save",{detail:{name:this._name.trim(),...void 0!==t.icon?{icon:this._icon.trim()}:{},...void 0!==t.start?{start:this._start}:{}},bubbles:!0,composed:!0})),this.close())}_submitOnEnter(t){"Enter"!==t.key||t.target.closest("button")||(t.preventDefault(),this._save())}_delete(){!this._options?.confirmDelete||this._confirming?(this.dispatchEvent(new CustomEvent("topic-dialog-delete",{bubbles:!0,composed:!0})),this.close()):this._confirming=!0}render(){const t=Be(this.hass),e=this._options,i={optional:t("edit.optional"),moreInfo:t("edit.more_info"),clear:t("edit.clear")};return V`<hd-modal .hass=${this.hass} title=${e?.heading??""}>
+      ${e?V`<form
+            class="settings"
+            @submit=${t=>{t.preventDefault(),this._save()}}
+            @keydown=${this._submitOnEnter}
+          >
+            <hd-text-field
+              .label=${t("edit.name")}
+              .value=${this._name}
+              .translations=${i}
+              with-clear
+              @value-changed=${t=>this._name=t.detail}
+            ></hd-text-field>
+            ${void 0!==e.icon?V`<hd-icon-picker
+                  .label=${t("edit.icon")}
+                  .hint=${t("topic.icon_hint")}
+                  .value=${this._icon}
+                  .placeholder=${gs[0]}
+                  .choices=${gs}
+                  .translations=${i}
+                  @value-changed=${t=>this._icon=t.detail}
+                ></hd-icon-picker>`:W}
+            ${void 0!==e.start?V`<button
+                  type="button"
+                  class="action toggle ${this._start?"action--selected":""}"
+                  aria-pressed=${this._start?"true":"false"}
+                  @click=${()=>this._start=!this._start}
+                >
+                  <ha-icon icon=${this._start?"mdi:home":"mdi:home-outline"}></ha-icon>
+                  ${t("topic.as_start_page")}
+                </button>`:W}
+            ${this._confirming?V`<p class="question" role="alert">${e.confirmDelete}</p>`:W}
+          </form>`:W}
+      <div slot="actions">
+        ${e&&!e.create?V`<button class="action ${this._confirming?"action--danger":""}" @click=${this._delete}>
+              ${t(this._confirming?"topic.delete_confirm":"topic.delete")}
+            </button>`:W}
+        <button class="action action--primary" ?disabled=${!this._name.trim()} @click=${this._save}>
+          ${t(e?.create?"topic.create":"edit.apply")}
+        </button>
+      </div>
+    </hd-modal>`}};ms.styles=a`
+    .settings {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .action {
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 999px;
+      background-color: #363640;
+      color: #ffffff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+    }
+
+    .toggle ha-icon {
+      --mdc-icon-size: 20px;
+    }
+
+    .action--selected,
+    .action--primary {
+      background-color: #ffd300;
+      color: #17161c;
+      font-weight: bold;
+    }
+
+    .action--selected ha-icon {
+      color: #17161c;
+    }
+
+    .action--danger {
+      background-color: #e5484d;
+      font-weight: bold;
+    }
+
+    .action:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .question {
+      margin: 0;
+      font-weight: bold;
+    }
+  `,t([pt({attribute:!1})],ms.prototype,"hass",void 0),t([ut()],ms.prototype,"_options",void 0),t([ut()],ms.prototype,"_name",void 0),t([ut()],ms.prototype,"_icon",void 0),t([ut()],ms.prototype,"_start",void 0),t([ut()],ms.prototype,"_confirming",void 0),t([vt("hd-modal")],ms.prototype,"_modal",void 0),ms=t([lt("hd-topic-dialog")],ms);let ys=class extends at{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shown=[]}willUpdate(t){super.willUpdate(t),t.has("navigation")&&(this._shown=$e(this.navigation))}_move(t,e,i){if(!i)return;const n=t.rooms.map((t=>t.areaId));Me(this,function(t,e,i,n){return o=>{const r=Et(e,i,n);if(r===e)return o;const s=o.navigation??{};return Lt(o,{...s,room_order:{...s.room_order,[t]:St(r,s.room_order?.[t])}})}}(we(t),n,e.areaId,i.areaId))}renderHandle(t,e,i,n,o=!1){return V`<button
+      class="handle ${t}"
+      title=${i}
+      aria-label=${i}
+      ?disabled=${o}
+      @click=${n}
+    >
+      <ha-icon icon=${e}></ha-icon>
+    </button>`}renderHandles(t,e,i,n){const o=this.renderHandle.bind(this),r=t.rooms[i-1],s=t.rooms[i+1];return V`<div class="room-handles">
+      ${e.hidden?o("handle--hide","mdi:eye-outline",n("edit.unhide"),(()=>{return Me(this,(t=e.areaId,e=>{const i=e.navigation??{};return i.hidden_rooms?.includes(t)?Lt(e,{...i,hidden_rooms:i.hidden_rooms.filter((e=>e!==t))}):e}));var t})):o("handle--hide","mdi:close",n("edit.hide"),(()=>{return Me(this,(t=e.areaId,e=>{const i=e.navigation??{};return i.hidden_rooms?.includes(t)?e:Lt(e,{...i,hidden_rooms:[...i.hidden_rooms??[],t]})}));var t}))}
       ${o("handle--previous","mdi:chevron-left",n("edit.move_previous"),(()=>this._move(t,e,r)),!r)}
       ${o("handle--next","mdi:chevron-right",n("edit.move_next"),(()=>this._move(t,e,s)),!s)}
-    </div>`}render(){const t=Wt(this.hass),e=this.hass?function(t,e){const i=e=>{const i=t.entities[e];if(i&&"light"===gt(e)&&$t(i))return wt(i,t.devices)},n={};for(const[t,o]of Object.entries(e)){const e=i(t);if(!e)continue;const r=o.attributes.entity_id;Array.isArray(r)&&r.some((n=>n!==t&&i(n)===e))||(n[e]=(n[e]??0)+1)}return n}(this.hass,this._lightsOn??{}):{},i=this.editMode?this.navigation:this._shown,n=i.length>=2;return i.map((i=>V`
+    </div>`}renderTopicPages(t){if(!this.topicPages.length&&!this.editMode)return W;const e=this.topicPages.map((t=>t.id)),i=(t,i)=>i&&Me(this,function(t,e,i){return n=>{const o=Et(t,e,i);if(o===t)return n;const r=n.navigation??{};return Lt(n,{...r,page_order:St(o,r.page_order)})}}(e,t.id,i.id)),n=t("topic.new_page");return V`<section class="topic-pages">
+      <h3>${t("navigation.topic_pages")}</h3>
+      <div class="grid">
+        ${ni(this.topicPages,(t=>t.id),((e,n)=>{const o=this.topicPages[n-1],r=this.topicPages[n+1];return V`<div class="room" data-page=${e.id}>
+              <hd-base-button-card
+                wide
+                .icon=${e.icon}
+                .label=${e.title}
+                .subline=${e.start?t("navigation.start_page"):""}
+                @click=${()=>!this.editMode&&Ce(this,{type:"topic",pageId:e.id})}
+              ></hd-base-button-card>
+              ${this.editMode?V`<div class="room-handles">
+                    ${this.renderHandle("handle--settings","mdi:cog",t("topic.page_settings"),(()=>this._openPageDialog(e)))}
+                    ${this.renderHandle("handle--previous","mdi:chevron-left",t("edit.move_previous"),(()=>i(e,o)),!o)}
+                    ${this.renderHandle("handle--next","mdi:chevron-right",t("edit.move_next"),(()=>i(e,r)),!r)}
+                  </div>`:W}
+            </div>`}))}
+        ${this.editMode?V`<button class="add-page" @click=${()=>this._openPageDialog()}>
+              <ha-icon icon="mdi:plus"></ha-icon>
+              <span>${n}</span>
+            </button>`:W}
+      </div>
+    </section>`}_openPageDialog(t){const e=Be(this.hass);this._editedPage=t,this._pageDialog?.open({heading:e(t?"topic.page_settings":"topic.new_page"),name:t?.title??"",icon:t&&t.icon!==be?t.icon:"",start:t?.start??!1,create:!t,confirmDelete:t?e("topic.confirm_delete_page",{name:t.title}):void 0})}_savePage(t){const{name:e,icon:i,start:n}=t.detail,o=this._editedPage,r=o?.id??Ft(this.topicPages.map((t=>t.id))),s=[o?Kt(r,{title:e,icon:i}):qt(r,{title:e,icon:i})];n?s.push(Yt(r)):o?.start&&s.push(Yt(void 0)),Me(this,(t=>s.reduce(((t,e)=>e(t)),t))),o||Ce(this,{type:"topic",pageId:r})}_deletePage(){var t;this._editedPage&&Me(this,(t=this._editedPage.id,e=>{if(!Ut(e,t))return e;const i=Vt(e,e.topic_pages.filter((e=>e.id!==t))),n=e.navigation??{},o=Lt(i,{...n,page_order:n.page_order?.filter((e=>e!==t))});return Bt(e)===t?Yt(void 0)(o):o}))}render(){const t=Be(this.hass),e=this.hass?function(t,e){const i=e=>{const i=t.entities[e];if(i&&"light"===gt(e)&&he(i))return de(i,t.devices)},n={};for(const[t,o]of Object.entries(e)){const e=i(t);if(!e)continue;const r=o.attributes.entity_id;Array.isArray(r)&&r.some((n=>n!==t&&i(n)===e))||(n[e]=(n[e]??0)+1)}return n}(this.hass,this._lightsOn??{}):{},i=this.editMode?this.navigation:this._shown,n=i.length>=2;return V`${this.renderFloors(i,n,e,t)} ${this.renderTopicPages(t)}
+      <hd-topic-dialog
+        .hass=${this.hass}
+        @topic-dialog-save=${this._savePage}
+        @topic-dialog-delete=${this._deletePage}
+      ></hd-topic-dialog>`}renderFloors(t,e,i,n){return t.map((t=>V`
         <section>
-          ${n?V`<h3>${i.name??t("navigation.other_rooms")}</h3>`:W}
+          ${e?V`<h3>${t.name??n("navigation.other_rooms")}</h3>`:W}
           <div class="grid">
-            ${ce(i.rooms,(t=>t.areaId),((n,o)=>{const r=e[n.areaId]??0,s=n.hidden?t("navigation.hidden"):0===r?t("navigation.lights_none"):t(1===r?"chip.lights.count_one":"chip.lights.count_other",{count:r});return V`<div class="room ${n.hidden?"room--hidden":""}" data-area=${n.areaId}>
+            ${ni(t.rooms,(t=>t.areaId),((e,o)=>{const r=i[e.areaId]??0,s=e.hidden?n("navigation.hidden"):0===r?n("navigation.lights_none"):n(1===r?"chip.lights.count_one":"chip.lights.count_other",{count:r});return V`<div class="room ${e.hidden?"room--hidden":""}" data-area=${e.areaId}>
                   <hd-base-button-card
                     wide
-                    .icon=${n.icon}
-                    .label=${n.name}
+                    .icon=${e.icon}
+                    .label=${e.name}
                     .subline=${s}
-                    @click=${()=>!this.editMode&&It(this,n.areaId)}
+                    @click=${()=>!this.editMode&&Ce(this,{type:"room",areaId:e.areaId})}
                   ></hd-base-button-card>
-                  ${this.editMode?this.renderHandles(i,n,o,t):W}
+                  ${this.editMode?this.renderHandles(t,e,o,n):W}
                 </div>`}))}
           </div>
         </section>
-      `))}};var Fr;function Ur(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}Br.styles=a`
+      `))}};var bs;function _s(t){const{host:e,hass:i,localize:n,editMode:o}=t;return V`<hd-layout .hass=${i} .heading=${t.heading}>
+    <hd-quick-navigation
+      slot="quick-navigation"
+      .navigation=${t.shownNavigation}
+      .topicPages=${t.topicPages}
+      .page=${t.page}
+    ></hd-quick-navigation>
+    ${i?.user?.is_admin?function(t,e,i){const n=e(i?"edit.done":"edit.edit");return V`<button
+    slot="sidebar-bottom"
+    class="round-button ${i?"active":""}"
+    title=${n}
+    aria-label=${n}
+    aria-pressed=${i?"true":"false"}
+    @click=${()=>ze(t,!i)}
+  >
+    <ha-icon icon="mdi:pencil"></ha-icon>
+  </button>`}(e,n,o):W}
+    ${o?function({host:t,localize:e,hiddenCount:i,onShowHidden:n,canResetOrder:o,onResetOrder:r}){return V`<div slot="edit-bar" class="edit-bar" role="toolbar" aria-label=${e("edit.title")}>
+    <span class="edit-bar__title">${e("edit.title")}</span>
+    ${i?V`<button class="edit-bar__button" @click=${n}>
+          ${e(1===i?"edit.hidden_count_one":"edit.hidden_count_other",{count:i})}
+        </button>`:W}
+    <button class="edit-bar__button" ?disabled=${!o} @click=${r}>
+      ${e("edit.reset_order")}
+    </button>
+    <button class="edit-bar__button" @click=${()=>ze(t,!1)}>${e("edit.done")}</button>
+  </div>`}(t):W}
+    <hd-navigation-menu
+      slot="navigation"
+      .hass=${i}
+      .navigation=${t.navigation}
+      .topicPages=${t.topicPages}
+      .editMode=${o}
+    ></hd-navigation-menu>
+    ${t.header??W} ${t.content}
+    <hd-status-chips slot="chips" .hass=${i} .config=${t.config} .editMode=${o}></hd-status-chips>
+  </hd-layout>`}function xs(t,e){return V`<div class="hidden-list">
+    ${ni(t,(t=>t.key),(t=>V`<hd-base-button-card
+          wide
+          .icon=${t.icon}
+          .label=${t.label}
+          .subline=${e("edit.unhide")}
+          @click=${t.unhide}
+        ></hd-base-button-card>`))}
+  </div>`}ys.styles=a`
     :host {
       display: flex;
       flex-direction: column;
@@ -2982,9 +3154,31 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       cursor: default;
     }
 
-    .handle--hide {
+    .handle--hide,
+    .handle--settings {
       top: -8px;
       right: -8px;
+    }
+
+    .add-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 64px;
+      padding: 12px;
+      border: 2px dashed #4a4a57;
+      border-radius: 28px;
+      background-color: transparent;
+      color: #ffffff;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .add-page:hover,
+    .add-page:focus-visible {
+      border-color: #ffd300;
     }
 
     .handle--previous {
@@ -2996,7 +3190,195 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       bottom: -8px;
       right: 20px;
     }
-  `,t([ut({attribute:!1})],Br.prototype,"hass",void 0),t([ut({attribute:!1})],Br.prototype,"navigation",void 0),t([ut({type:Boolean,reflect:!0,attribute:"edit-mode"})],Br.prototype,"editMode",void 0),t([pt(),(Fr={filter:(t,e)=>t.startsWith("light.")&&"on"===e.state},He({key:t=>Fr.when&&!Fr.when(t)?void 0:(Fr.watch??[]).map((e=>t[e])),sameKey:ue,sameValue:pe,keepValueWithoutKey:!0,subscribe:(t,e,i)=>Ne(t,{filter:(e,i)=>Fr.filter(e,i,t),callback:i})}))],Br.prototype,"_lightsOn",void 0),Br=t([lt("hd-navigation-menu")],Br);class Vr extends at{defaultLabel(){return"Loading"}static get observedAttributes(){return[...super.observedAttributes,"aria-hidden"]}attributeChangedCallback(t,e,i){super.attributeChangedCallback(t,e,i),"aria-hidden"===t&&this.requestUpdate()}render(){return V`
+  `,t([pt({attribute:!1})],ys.prototype,"hass",void 0),t([pt({attribute:!1})],ys.prototype,"navigation",void 0),t([pt({attribute:!1})],ys.prototype,"topicPages",void 0),t([pt({type:Boolean,reflect:!0,attribute:"edit-mode"})],ys.prototype,"editMode",void 0),t([vt("hd-topic-dialog")],ys.prototype,"_pageDialog",void 0),t([ut(),(bs={filter:(t,e)=>t.startsWith("light.")&&"on"===e.state},Ri({key:t=>bs.when&&!bs.when(t)?void 0:(bs.watch??[]).map((e=>t[e])),sameKey:oi,sameValue:ri,keepValueWithoutKey:!0,subscribe:(t,e,i)=>Mi(t,{filter:(e,i)=>bs.filter(e,i,t),callback:i})}))],ys.prototype,"_lightsOn",void 0),ys=t([lt("hd-navigation-menu")],ys);const ws=a`
+  :host {
+    display: block;
+    height: 100%;
+  }
+
+  .round-button.active {
+    background-color: #ffd300;
+  }
+
+  .round-button.active ha-icon {
+    color: #17161c;
+  }
+
+  .edit-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 6px 6px 18px;
+    border-radius: 999px;
+    background-color: #ffd300;
+    color: #17161c;
+    font-weight: bold;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  }
+
+  .edit-bar__button {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background-color: #17161c;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .edit-bar__button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .hidden-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .empty {
+    opacity: 0.7;
+  }
+`;function $s(t,e,i,n){return t&&e?.chips?.hidden?.length?jr(t,e.chips).hidden.map((t=>({key:`chip:${t.id}`,icon:ps(t),label:i(`chip.${t.id}.name`),unhide:()=>{return n((e=t.id,t=>{const i=t.chips??{};return i.hidden?.includes(e)?Dt(t,{...i,hidden:i.hidden.filter((t=>t!==e))}):t}));var e}}))):[]}let ks=class extends at{renderValue(t,e,i){return i&&this.hass?V`<span class="value" title=${e}>
+      <ha-icon .icon=${t}></ha-icon>${this.hass.formatEntityState(i)}
+    </span>`:W}render(){const t=Be(this.hass);return V`
+      ${this.renderValue("mdi:thermometer",t("room_view.temperature"),this._temperature)}
+      ${this.renderValue("mdi:water-percent",t("room_view.humidity"),this._humidity)}
+    `}};ks.styles=a`
+    :host {
+      display: flex;
+      gap: 16px;
+      font-size: 1rem;
+      font-weight: normal;
+    }
+
+    .value {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.8;
+    }
+
+    ha-icon {
+      --mdc-icon-size: 20px;
+    }
+  `,t([pt({attribute:!1})],ks.prototype,"hass",void 0),t([pt({attribute:!1})],ks.prototype,"temperatureEntity",void 0),t([pt({attribute:!1})],ks.prototype,"humidityEntity",void 0),t([ut(),ji({entityIdPath:["temperatureEntity"]})],ks.prototype,"_temperature",void 0),t([ut(),ji({entityIdPath:["humidityEntity"]})],ks.prototype,"_humidity",void 0),ks=t([lt("hd-room-header")],ks);const Es={scenes:"mdi:palette",lights:"mdi:lightbulb-group-outline",covers:"mdi:window-shutter",media:"mdi:music",locks:"mdi:lock"};let Ss=class extends at{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shownNavigation=[]}willUpdate(t){if(super.willUpdate(t),t.has("navigation")&&(this._shownNavigation=$e(this.navigation)),!this.hass||!this.areaId||!this._states)return this._view=void 0,void(this._viewKey=void 0);const e=ge(this.registries,this.areaId,this.hass.locale?.language,bt(this.config,this.areaId)),i=JSON.stringify(e);i!==this._viewKey&&(this._view=e,this._viewKey=i)}get registries(){if(this.hass&&this._states)return{areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states}}cardName(t){return t.name||this.defaultName(t.entity)}defaultName(t){return this._states?fe(t,{entities:this.hass?.entities??{},states:this._states}):t}cardIcon(t){return t.icon||this.stateIcon(t.entity)}stateIcon(t){return Ki(t,this._states?.get(t),this.hass?.entities[t]?.icon)}_update(t){this.areaId&&Me(this,t(this.areaId))}renderSection(t,e,i){return V`<hd-card-section
+      .hass=${this.hass}
+      .heading=${i(`room_view.section.${t.id}`)}
+      .cards=${t.cards}
+      .editMode=${this.editMode}
+      @card-remove=${t=>this._hide(t.detail)}
+      @card-settings=${t=>this._openCardSettings(t.detail)}
+      @card-size=${t=>this._update((e=>function(t,e,i){return n=>{const o=bt(n,t).placements?.[e]??{};return It(t,e,Mt(o.size,i))(n)}}(e,t.detail.entity,ne(t.detail.card))))}
+      @card-resize=${t=>this._update((e=>It(e,t.detail.card.entity,t.detail.size)))}
+      @card-move=${e=>this._update((i=>function(t,e,i,n,o){return r=>{const s=Et(i,n,o);if(s===i)return r;const a=bt(r,t);return yt(r,t,{...a,order:{...a.order,[e]:St(s,a.order?.[e])}})}}(i,t.id,t.order,e.detail.entity,e.detail.target)))}
+      @card-add=${this._openAddEntity}
+    >
+      ${this.editMode?this.renderSectionActions(t,e,i):W}
+    </hd-card-section>`}renderSectionActions(t,e,i){const n=this._view?.sections??[],o=n[e-1],r=n[e+1],s=(t,e,i,n=!1)=>V`<button
+        class="handle handle--inline"
+        title=${e}
+        aria-label=${e}
+        ?disabled=${n}
+        @click=${i}
+      >
+        <ha-icon icon=${t}></ha-icon>
+      </button>`;return V`<div slot="actions" class="section-actions">
+      ${s("mdi:chevron-left",i("edit.move_left"),(()=>this._moveSection(t.id,o?.id)),!o)}
+      ${s("mdi:chevron-right",i("edit.move_right"),(()=>this._moveSection(t.id,r?.id)),!r)}
+      ${s("mdi:eye-off-outline",i("edit.hide_section"),(()=>this._update((e=>function(t,e){return i=>{const n=bt(i,t);return n.hidden_sections?.includes(e)?i:yt(i,t,{...n,hidden_sections:[...n.hidden_sections??[],e]})}}(e,t.id)))))}
+    </div>`}_moveSection(t,e){const i=this._view?.sectionOrder;i&&e&&this._update((n=>function(t,e,i,n){return o=>{const r=Et(e,i,n);if(r===e)return o;const s=bt(o,t);return yt(o,t,{...s,section_order:St(r,s.section_order)})}}(n,i,t,e)))}renderAddTile(t){const e=t("edit.add");return V`<button class="add-tile" title=${e} aria-label=${e} @click=${this._openAddEntity}>
+      <ha-icon icon="mdi:plus"></ha-icon>
+    </button>`}_openAddEntity(){const t=this.registries;t&&this._view&&this._addEntity?.open(function(t,e,i){const n=new Set(e.sections.flatMap((t=>t.cards.map((t=>t.entity))))),o=ve(t,e.areaId),r=[];for(const e of Object.values(t.entities)){if(n.has(e.entity_id))continue;const i=pe(e.entity_id,t.states.get(e.entity_id));i&&r.push({entity:e.entity_id,name:fe(e.entity_id,t),section:i.section,automatic:o.has(e.entity_id)})}return ar(t,r,i,e.areaId)}(t,this._view,this.hass?.locale?.language))}_add(t){const{entity:e,section:i,automatic:n}=t.detail;i&&this._update((t=>(n?wt:$t)(t,e,i)))}_hide(t){this._update((e=>(t.added?kt:_t)(e,t.entity)))}_openCardSettings(t){this.areaId&&this._cardSettings?.open({entity:t.entity,placement:bt(this.config,this.areaId).placements?.[t.entity]??{},defaultName:this.defaultName(t.entity),defaultIcon:this.stateIcon(t.entity),sizes:ne(t.card)})}hiddenEntries(t){const e=this._view,i=t=>{1===n.length&&this._hiddenModal?.hideModal(),Me(this,t)},n=[...(e?.hiddenSections??[]).map((n=>({key:`section:${n}`,icon:Es[n],label:t(`room_view.section.${n}`),unhide:()=>i(Pt(e.areaId,n))}))),...(e?.hidden??[]).map((t=>({key:`card:${t.entity}`,icon:this.cardIcon(t),label:this.cardName(t),unhide:()=>i(xt(e.areaId,t.entity))}))),...$s(this.registries,this.config,t,i)];return n}updated(t){super.updated(t),t.has("editMode")&&!this.editMode&&(this._hiddenModal?.hideModal(),this._cardSettings?.close(),this._addEntity?.close())}render(){const t=Be(this.hass),e=this._view,i=this.hiddenEntries(t),n=e&&e.sections.length?ni(e.sections,(t=>t.id),((e,i)=>this.renderSection(e,i,t))):e&&this.editMode?V`<div class="empty-add">${this.renderAddTile(t)}</div>`:this._states?V`<p class="empty">${t(this.areaId?"room_view.empty":"room_view.no_rooms")}</p>`:W;return V`
+      ${_s({host:this,hass:this.hass,localize:t,heading:e?.name??"",page:this.areaId?{type:"room",areaId:this.areaId}:void 0,navigation:this.navigation,shownNavigation:this._shownNavigation,topicPages:this.topicPages,config:this.config,editMode:this.editMode,header:e?V`<hd-room-header
+              slot="header"
+              .hass=${this.hass}
+              .temperatureEntity=${e.temperatureEntity}
+              .humidityEntity=${e.humidityEntity}
+            ></hd-room-header>`:W,content:n,hiddenCount:i.length,onShowHidden:()=>this._hiddenModal?.showModal(),canResetOrder:!!this.areaId&&(Ct(bt(this.config,this.areaId))||Rt(this.config)),onResetOrder:()=>this._update((t=>e=>jt()(function(t){return e=>{const i=bt(e,t);return Ct(i)?yt(e,t,{...i,section_order:void 0,order:void 0}):e}}(t)(e))))})}
+      <hd-modal id="hiddenModal" .hass=${this.hass} title=${t("edit.hidden_title")}>
+        ${xs(i,t)}
+      </hd-modal>
+      <hd-card-settings
+        .hass=${this.hass}
+        @card-settings-save=${t=>this._update((e=>Tt(e,t.detail.entity,t.detail.placement)))}
+        @card-settings-reset=${t=>this._update((e=>function(t,e){return Tt(t,e,{})}(e,t.detail)))}
+      ></hd-card-settings>
+      <hd-add-entity
+        .hass=${this.hass}
+        .iconFor=${t=>this.stateIcon(t)}
+        @add-entity=${this._add}
+      ></hd-add-entity>
+    `}};Ss.styles=[Te,De,Re,ws,a`
+      .empty-add .add-tile {
+        width: 96px;
+        height: 96px;
+      }
+    `],t([pt({attribute:!1})],Ss.prototype,"hass",void 0),t([pt({attribute:!1})],Ss.prototype,"areaId",void 0),t([pt({attribute:!1})],Ss.prototype,"navigation",void 0),t([pt({attribute:!1})],Ss.prototype,"topicPages",void 0),t([pt({attribute:!1})],Ss.prototype,"config",void 0),t([pt({type:Boolean,reflect:!0,attribute:"edit-mode"})],Ss.prototype,"editMode",void 0),t([vt("#hiddenModal")],Ss.prototype,"_hiddenModal",void 0),t([vt("hd-card-settings")],Ss.prototype,"_cardSettings",void 0),t([vt("hd-add-entity")],Ss.prototype,"_addEntity",void 0),t([Li({shouldUpdate:(t,e)=>e.replace||[...e.changed].some((([e,i])=>ye(i,t?.get(e))))})],Ss.prototype,"_states",void 0),Ss=t([lt("hd-room-view")],Ss);let Cs=class extends at{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shownNavigation=[]}willUpdate(t){super.willUpdate(t),t.has("navigation")&&(this._shownNavigation=$e(this.navigation));const e=this.pageId?Ut(this.config,this.pageId):void 0,i=this.registries;if(!e||!i)return this._view=void 0,void(this._viewKey=void 0);const n=function(t,e){return{id:e.id,title:e.title,icon:e.icon||be,sections:(e.sections??[]).map((e=>({id:e.id,title:e.title,cards:(e.items??[]).flatMap((e=>{const i=t.states.get(e.entity);if(!t.entities[e.entity]&&!i)return[];if(ae(e.entity,i))return[];const n=_e(e.entity,i);return n?[{entity:e.entity,card:n,...oe(n,e.size)?{size:e.size}:{},...e.name?{name:e.name}:{},...e.icon?{icon:e.icon}:{},added:!0}]:[]}))})))}}(i,e),o=JSON.stringify(n);o!==this._viewKey&&(this._view=n,this._viewKey=o)}get registries(){if(this.hass&&this._states)return{areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states}}stateIcon(t){return Ki(t,this._states?.get(t),this.hass?.entities[t]?.icon)}_update(t){this.pageId&&Me(this,t(this.pageId))}renderSection(t,e,i){const n=this._view?.sections??[];return V`<hd-card-section
+      .hass=${this.hass}
+      .heading=${t.title}
+      .cards=${t.cards}
+      .editMode=${this.editMode}
+      @card-remove=${t=>this._update((e=>function(t,e){return i=>{const n=Jt(i,t,e);return n?Gt(i,t,n.id,(t=>t.filter((t=>t.entity!==e)))):i}}(e,t.detail.entity)))}
+      @card-settings=${t=>this._openCardSettings(t.detail)}
+      @card-size=${t=>this._update((e=>function(t,e,i){return n=>{const o=Zt(n,t,e);return te(t,e,Mt(o.size,i))(n)}}(e,t.detail.entity,ne(t.detail.card))))}
+      @card-resize=${t=>this._update((e=>te(e,t.detail.card.entity,t.detail.size)))}
+      @card-move=${t=>this._update((e=>function(t,e,i){return n=>{const o=Jt(n,t,e);return o?Gt(n,t,o.id,(t=>{const n=t.map((t=>t.entity)),o=Et(n,e,i);return o===n?t:o.map((e=>t.find((t=>t.entity===e))))})):n}}(e,t.detail.entity,t.detail.target)))}
+      @card-add=${()=>this._openAddEntity(t.id)}
+    >
+      ${this.editMode?this.renderSectionActions(t,n[e-1],n[e+1],i):W}
+    </hd-card-section>`}renderSectionActions(t,e,i,n){const o=(t,e,i,n=!1)=>V`<button
+        class="handle handle--inline"
+        title=${e}
+        aria-label=${e}
+        ?disabled=${n}
+        @click=${i}
+      >
+        <ha-icon icon=${t}></ha-icon>
+      </button>`,r=e=>e&&this._update((i=>function(t,e,i){return n=>Xt(n,t,(t=>{const n=t.map((t=>t.id)),o=Et(n,e,i);return o===n?t:o.map((e=>t.find((t=>t.id===e))))}))}(i,t.id,e.id)));return V`<div slot="actions" class="section-actions">
+      ${o("mdi:chevron-left",n("edit.move_left"),(()=>r(e)),!e)}
+      ${o("mdi:chevron-right",n("edit.move_right"),(()=>r(i)),!i)}
+      ${o("mdi:cog",n("topic.section_settings"),(()=>this._openSectionDialog(t)))}
+    </div>`}renderNewSection(t){const e=t("topic.new_section");return V`<div class="new-section">
+      <button class="add-tile" title=${e} @click=${()=>this._openSectionDialog()}>
+        <ha-icon icon="mdi:plus"></ha-icon>
+        <span>${t("topic.section")}</span>
+      </button>
+    </div>`}_openSectionDialog(t){const e=Be(this.hass);this._editedSection=t?.id,this._sectionDialog?.open({heading:e(t?"topic.section_settings":"topic.new_section"),name:t?.title??"",create:!t,confirmDelete:t?.cards.length?e("topic.confirm_delete_section",{name:t.title}):void 0})}_saveSection(t){const e=this._editedSection,{name:i}=t.detail;if(e)return void this._update((t=>function(t,e,i){return n=>Xt(n,t,(t=>{const n=i.trim(),o=t.find((t=>t.id===e));return o&&o.title!==n?t.map((t=>t.id===e?{...t,title:n}:t)):t}))}(t,e,i)));const n=(this._view?.sections??[]).map((t=>t.id));this._update((t=>function(t,e,i){return n=>Xt(n,t,(t=>t.some((t=>t.id===e))?t:[...t,{id:e,title:i.trim()}]))}(t,Ft(n),i)))}_deleteSection(){const t=this._editedSection;t&&this._update((e=>function(t,e){return i=>Xt(i,t,(t=>t.some((t=>t.id===e))?t.filter((t=>t.id!==e)):t))}(e,t)))}_openAddEntity(t){const e=this.registries;var i;e&&this._view&&(this._addTo=t,this._addEntity?.open(function(t,e,i){const n=[];for(const i of Object.values(t.entities))e.has(i.entity_id)||_e(i.entity_id,t.states.get(i.entity_id))&&n.push({entity:i.entity_id,name:fe(i.entity_id,t)});return ar(t,n,i)}(e,(i=this._view,new Set(i.sections.flatMap((t=>t.cards.map((t=>t.entity)))))),this.hass?.locale?.language)))}_add(t){const e=this._addTo;e&&this._update((i=>function(t,e,i){return n=>Jt(n,t,i)?n:Gt(n,t,e,(t=>[...t,{entity:i}]))}(i,e,t.detail.entity)))}_openCardSettings(t){this.pageId&&this._cardSettings?.open({entity:t.entity,placement:Zt(this.config,this.pageId,t.entity),defaultName:this._states?fe(t.entity,{entities:this.hass?.entities??{},states:this._states}):t.entity,defaultIcon:this.stateIcon(t.entity),sizes:ne(t.card)})}updated(t){super.updated(t),(t.has("editMode")&&!this.editMode||t.has("pageId"))&&(this._hiddenModal?.hideModal(),this._cardSettings?.close(),this._addEntity?.close(),this._sectionDialog?.close())}render(){const t=Be(this.hass),e=this._view,i=$s(this.registries,this.config,t,(t=>{1===i.length&&this._hiddenModal?.hideModal(),Me(this,t)})),n=(e?.sections??[]).filter((t=>this.editMode||t.cards.length)),o=e?V`${ni(n,(t=>t.id),((e,i)=>this.renderSection(e,i,t)))}
+        ${this.editMode?this.renderNewSection(t):n.length?W:V`<p class="empty">${t("topic.empty")}</p>`}`:W;return V`
+      ${_s({host:this,hass:this.hass,localize:t,heading:e?.title??"",page:this.pageId?{type:"topic",pageId:this.pageId}:void 0,navigation:this.navigation,shownNavigation:this._shownNavigation,topicPages:this.topicPages,config:this.config,editMode:this.editMode,content:o,hiddenCount:i.length,onShowHidden:()=>this._hiddenModal?.showModal(),canResetOrder:Rt(this.config),onResetOrder:()=>Me(this,jt())})}
+      <hd-modal id="hiddenModal" .hass=${this.hass} title=${t("edit.hidden_title")}>
+        ${xs(i,t)}
+      </hd-modal>
+      <hd-card-settings
+        .hass=${this.hass}
+        @card-settings-save=${t=>this._update((e=>Qt(e,t.detail.entity,t.detail.placement)))}
+        @card-settings-reset=${t=>this._update((e=>Qt(e,t.detail,{})))}
+      ></hd-card-settings>
+      <hd-add-entity
+        .hass=${this.hass}
+        .iconFor=${t=>this.stateIcon(t)}
+        @add-entity=${this._add}
+      ></hd-add-entity>
+      <hd-topic-dialog
+        .hass=${this.hass}
+        @topic-dialog-save=${this._saveSection}
+        @topic-dialog-delete=${this._deleteSection}
+      ></hd-topic-dialog>
+    `}};function Ps(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}Cs.styles=[Te,De,Re,ws,a`
+      /* Lines up with the cards of a section, below the height of its heading. */
+      .new-section {
+        flex: none;
+        padding-top: 52px;
+      }
+
+      .new-section .add-tile {
+        width: 120px;
+        height: 120px;
+      }
+    `],t([pt({attribute:!1})],Cs.prototype,"hass",void 0),t([pt({attribute:!1})],Cs.prototype,"pageId",void 0),t([pt({attribute:!1})],Cs.prototype,"navigation",void 0),t([pt({attribute:!1})],Cs.prototype,"topicPages",void 0),t([pt({attribute:!1})],Cs.prototype,"config",void 0),t([pt({type:Boolean,reflect:!0,attribute:"edit-mode"})],Cs.prototype,"editMode",void 0),t([vt("#hiddenModal")],Cs.prototype,"_hiddenModal",void 0),t([vt("hd-card-settings")],Cs.prototype,"_cardSettings",void 0),t([vt("hd-add-entity")],Cs.prototype,"_addEntity",void 0),t([vt("hd-topic-dialog")],Cs.prototype,"_sectionDialog",void 0),t([Li({shouldUpdate:(t,e)=>e.replace||[...e.changed].some((([e,i])=>ye(i,t?.get(e))))})],Cs.prototype,"_states",void 0),Cs=t([lt("hd-topic-page")],Cs);class As extends at{defaultLabel(){return"Loading"}static get observedAttributes(){return[...super.observedAttributes,"aria-hidden"]}attributeChangedCallback(t,e,i){super.attributeChangedCallback(t,e,i),"aria-hidden"===t&&this.requestUpdate()}render(){return V`
       <svg
         part="spinner"
         role="progressbar"
@@ -3008,7 +3390,7 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         <circle class="track" />
         <circle class="indicator" />
       </svg>
-    `}}Vr.styles=a`
+    `}}As.styles=a`
     :host {
       --indicator-color: var(
         --ha-spinner-indicator-color,
@@ -3132,18 +3514,18 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         stroke-dashoffset: calc(-0.987 * var(--_circumference));
       }
     }
-  `,Ur([ut({reflect:!0})],Vr.prototype,"size",void 0),Ur([ut({attribute:"accessible-label"})],Vr.prototype,"accessibleLabel",void 0);const Hr={tagName:"hac-spinner",element:Vr};let Wr=class extends(Tn(at,[Hr])){constructor(){super(...arguments),this.size="medium"}render(){return V`<hac-spinner .size=${this.size}></hac-spinner>`}};Wr.styles=a`
+  `,Ps([pt({reflect:!0})],As.prototype,"size",void 0),Ps([pt({attribute:"accessible-label"})],As.prototype,"accessibleLabel",void 0);const Os={tagName:"hac-spinner",element:As};let Ms=class extends(en(at,[Os])){constructor(){super(...arguments),this.size="medium"}render(){return V`<hac-spinner .size=${this.size}></hac-spinner>`}};Ms.styles=a`
     :host {
       display: inline-flex;
     }
-  `,t([ut({type:String})],Wr.prototype,"size",void 0),Wr=t([lt("hd-spinner")],Wr);let qr=class extends at{setConfig(t){if(!t)throw new Error("No config provided");this.config=t}_handleClick(){const t=this.config.tap_action;if(t)switch(t.action){case"navigate":if(t.navigation_path){history.pushState(null,"",t.navigation_path);const e=new Event("location-changed",{bubbles:!0,composed:!0});window.dispatchEvent(e)}break;case"toggle":this.hass&&(t.entity||this.config.entity)&&this.hass.callService("homeassistant","toggle",{entity_id:t.entity??this.config.entity});break;case"call-service":if(this.hass&&t.service){const[e,i]=t.service.split(".");this.hass.callService(e,i,t.service_data||{})}break;default:console.warn("Unsupported tap_action",t)}}render(){return V`
+  `,t([pt({type:String})],Ms.prototype,"size",void 0),Ms=t([lt("hd-spinner")],Ms);let zs=class extends at{setConfig(t){if(!t)throw new Error("No config provided");this.config=t}_handleClick(){const t=this.config.tap_action;if(t)switch(t.action){case"navigate":if(t.navigation_path){history.pushState(null,"",t.navigation_path);const e=new Event("location-changed",{bubbles:!0,composed:!0});window.dispatchEvent(e)}break;case"toggle":this.hass&&(t.entity||this.config.entity)&&this.hass.callService("homeassistant","toggle",{entity_id:t.entity??this.config.entity});break;case"call-service":if(this.hass&&t.service){const[e,i]=t.service.split(".");this.hass.callService(e,i,t.service_data||{})}break;default:console.warn("Unsupported tap_action",t)}}render(){return V`
       <div class="button-card" @click=${this._handleClick}>
         <div class="button-card__img">
           ${this.config.icon?V`<ha-icon .icon=${this.config.icon}></ha-icon>`:""}
         </div>
         ${this.config.name?V`<div class="button-card__name">${this.config.name}</div>`:""}
       </div>
-    `}};qr.styles=a`
+    `}};zs.styles=a`
     :host {
       display: block;
     }
@@ -3206,76 +3588,11 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       color: #ffffff;
       padding-left: 8px;
     }
-  `,t([ut({attribute:!1})],qr.prototype,"hass",void 0),t([ut({type:Object})],qr.prototype,"config",void 0),qr=t([lt("hd-button-card")],qr);let Kr=class extends at{constructor(){super(...arguments),this.cards=[]}async setConfig(t){this.config=t}updated(t){if(!t.has("config"))return;const e=this.renderRoot.querySelector(".container-group__inner");if(!e)return;const i=e.offsetHeight,n=this.config?.rows||4,o=(i-44-(n-1)*(parseFloat(getComputedStyle(e).rowGap)||0))/n;e.style.setProperty("--grid-size",`${o}px`),e.style.setProperty("--grid-rows",`${n}`),e.style.setProperty("--grid-columns",`${this.config?.columns||4}`)}render(){return V`
-      <div class="container-group">
-        <div class="container-group__track">
-          <div class="container-group__headline">
-            <h3 class="text-size-lg">${this.config?.heading||""}</h3>
-            <div class="container-group__actions">
-              <slot name="actions"></slot>
-            </div>
-          </div>
-        </div>
-        <div class="container-group__inner">
-          <slot>
-            ${this.cards?.map(((t,e)=>V`
-                <div
-                  style="
-                            grid-column: span ${this.config.cards?.[e]?.column_span||1};
-                            grid-row: span ${this.config.cards?.[e]?.row_span||1};
-                        "
-                >
-                  ${t}
-                </div>
-              `))}
-          </slot>
-        </div>
-      </div>
-    `}static get styles(){return[a`
-        .container-group {
-          display: flex;
-          flex-direction: column;
-          position: relative;
-          color: var(--color-white, #fff);
-          height: 100%;
-          border-radius: 28px;
-        }
-        .container-group__actions {
-          display: inline-flex;
-          gap: 10px;
-          margin-left: 20px;
-        }
-        .container-group__track {
-          display: flex;
-          align-items: center;
-          position: relative;
-          min-height: 52px;
-        }
-        .container-group__headline {
-          left: 0;
-          position: sticky;
-          display: inline-flex;
-          align-items: center;
-          z-index: 1;
-        }
-        .container-group__inner {
-          display: grid;
-          grid-template-columns: repeat(var(--grid-columns), var(--grid-size));
-          grid-template-rows: repeat(var(--grid-rows), var(--grid-size));
-          height: 100%;
-          gap: 12px;
-        }
-
-        @media (min-width: var(--viewport-md)) {
-          .container-group__inner {
-            gap: 20px;
-          }
-        }
-      `]}};t([ut({attribute:!1})],Kr.prototype,"hass",void 0),t([ut({type:Object})],Kr.prototype,"config",void 0),t([ut({type:Array,attribute:!1})],Kr.prototype,"cards",void 0),Kr=t([lt("hd-container-group")],Kr);let Yr=class extends at{setConfig(t){if(!t)throw new Error("No config provided");this.config=t}_handleClick(){const t=this.config.tap_action;if(t)switch(t.action){case"navigate":if(t.navigation_path){history.pushState(null,"",t.navigation_path);const e=new Event("location-changed",{bubbles:!0,composed:!0});window.dispatchEvent(e)}break;case"toggle":this.hass&&(t.entity||this.config.entity)&&this.hass.callService("homeassistant","toggle",{entity_id:t.entity??this.config.entity});break;case"call-service":if(this.hass&&t.service){const[e,i]=t.service.split(".");this.hass.callService(e,i,t.service_data||{})}break;default:console.warn("Unsupported tap_action",t)}}render(){return V`
+  `,t([pt({attribute:!1})],zs.prototype,"hass",void 0),t([pt({type:Object})],zs.prototype,"config",void 0),zs=t([lt("hd-button-card")],zs);let Ts=class extends at{setConfig(t){if(!t)throw new Error("No config provided");this.config=t}_handleClick(){const t=this.config.tap_action;if(t)switch(t.action){case"navigate":if(t.navigation_path){history.pushState(null,"",t.navigation_path);const e=new Event("location-changed",{bubbles:!0,composed:!0});window.dispatchEvent(e)}break;case"toggle":this.hass&&(t.entity||this.config.entity)&&this.hass.callService("homeassistant","toggle",{entity_id:t.entity??this.config.entity});break;case"call-service":if(this.hass&&t.service){const[e,i]=t.service.split(".");this.hass.callService(e,i,t.service_data||{})}break;default:console.warn("Unsupported tap_action",t)}}render(){return V`
       <button class="round-button" @click=${this._handleClick}>
         ${this.config.icon?V`<ha-icon .icon=${this.config.icon}></ha-icon>`:""}
       </button>
-    `}static get styles(){return[Bt,a``]}};t([ut({attribute:!1})],Yr.prototype,"hass",void 0),t([ut({type:Object})],Yr.prototype,"config",void 0),Yr=t([lt("hd-round-button")],Yr);let Xr=class extends cn{constructor(){super(...arguments),this._activated=!1}handleClick(){this.hass.callService("scene","turn_on",{entity_id:this.config.entity}),this._activated=!0,clearTimeout(this._feedbackTimer),this._feedbackTimer=setTimeout((()=>{this._activated=!1}),2e3)}render(){if(!this.hass||!this.config)return V``;const t=Wt(this.hass),e=this._activated?t("state.activated"):this.unavailable?this.stateText:"";return V`
+    `}static get styles(){return[Te,a``]}};t([pt({attribute:!1})],Ts.prototype,"hass",void 0),t([pt({type:Object})],Ts.prototype,"config",void 0),Ts=t([lt("hd-round-button")],Ts);let Is=class extends ts{constructor(){super(...arguments),this._activated=!1}handleClick(){this.hass.callService("scene","turn_on",{entity_id:this.config.entity}),this._activated=!0,clearTimeout(this._feedbackTimer),this._feedbackTimer=setTimeout((()=>{this._activated=!1}),2e3)}render(){if(!this.hass||!this.config)return V``;const t=Be(this.hass),e=this._activated?t("state.activated"):this.unavailable?this.stateText:"";return V`
       <hd-base-action-card
         class="scene-card"
         @click="${this.handleClick}"
@@ -3286,12 +3603,12 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         .subline=${e}
       >
       </hd-base-action-card>
-    `}disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._feedbackTimer),this._activated=!1}};Xr.styles=a`
+    `}disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._feedbackTimer),this._activated=!1}};Is.styles=a`
     .scene-card {
       --base-action-card-active-background: #ffd300;
       --base-action-card-active-color: #17161c;
     }
-  `,t([pt()],Xr.prototype,"_activated",void 0),Xr=t([lt("hd-scene-card")],Xr);let Gr=class extends cn{handleClick(){const t=this.config.entity.split(".")[0];this.hass.callService(t,"on"===this.entity?.state?"turn_off":"turn_on",{entity_id:this.config.entity})}render(){if(!this.hass||!this.config)return V``;const t="on"===this.entity?.state,e=(t?this.config.textOn:this.config.textOff)||this.stateText;return V`
+  `,t([ut()],Is.prototype,"_activated",void 0),Is=t([lt("hd-scene-card")],Is);let Ds=class extends ts{handleClick(){const t=this.config.entity.split(".")[0];this.hass.callService(t,"on"===this.entity?.state?"turn_off":"turn_on",{entity_id:this.config.entity})}render(){if(!this.hass||!this.config)return V``;const t="on"===this.entity?.state,e=(t?this.config.textOn:this.config.textOff)||this.stateText;return V`
       <hd-base-action-card
         class="switch-card"
         @click="${this.handleClick}"
@@ -3302,18 +3619,26 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
         .subline=${e}
       >
       </hd-base-action-card>
-    `}disconnectedCallback(){super.disconnectedCallback()}};Gr.styles=a`
+    `}disconnectedCallback(){super.disconnectedCallback()}};Ds.styles=a`
     .switch-card {
       --base-action-card-active-background: #ffd300;
       --base-action-card-active-color: #17161c;
     }
-  `,Gr=t([lt("hd-switch-card")],Gr);let Zr=class extends at{constructor(){super(),this.narrow=!1,this._iconsReady=!!customElements.get("ha-icon"),this._editMode=!1,this._navigation=[],this.addEventListener(zt,(t=>this._navigate(t.detail))),this.addEventListener(Rt,(t=>{this._isAdmin&&this._configSync?.update(t.detail)})),this.addEventListener(jt,(t=>{this._editMode=t.detail&&this._isAdmin}))}get _isAdmin(){return!!this.hass?.user?.is_admin}connectedCallback(){super.connectedCallback(),this.hass&&this._connectConfig(),this._iconsReady||customElements.whenDefined("ha-icon").then((()=>{this._iconsReady=!0}))}disconnectedCallback(){super.disconnectedCallback(),this._configSync?.disconnect()}_connectConfig(){var t;this._configSync??=new Dt((t=this.hass,{subscribe:e=>t.connection.subscribeMessage((t=>e(t.config)),{type:"hub_dashboard/config/subscribe"}),save:(e,i)=>t.callWS({type:"hub_dashboard/config/save",revision:e,config:i})}),(t=>{this._config=t})),this._configSync.connect()}willUpdate(t){super.willUpdate(t),t.has("hass")&&this.hass&&this.isConnected&&this._connectConfig(),this._editMode&&!this._isAdmin&&(this._editMode=!1);const e=[this.hass?.areas,this.hass?.floors,this.hass?.locale?.language,this._config?.navigation];this._navigationSource&&!e.some(((t,e)=>t!==this._navigationSource[e]))||(this._navigationSource=e,this._navigation=function(t,e,i,n={}){const o=new Map;for(const t of Object.values(e))o.set(t.floor_id,{floorId:t.floor_id,name:t.name,rooms:[]});o.set(null,{floorId:null,rooms:[]});const r=new Set(n.hidden_rooms);for(const e of Object.values(t)){const t=e.floor_id&&o.has(e.floor_id)?e.floor_id:null;o.get(t).rooms.push({areaId:e.area_id,name:e.name,icon:e.icon||"mdi:home-outline",hidden:r.has(e.area_id)})}const s=new Intl.Collator(i,{numeric:!0,sensitivity:"base"});return[...o.values()].filter((t=>t.rooms.length>0)).map((t=>{const e=new Map(t.rooms.map((t=>[t.areaId,t]))),i=t.rooms.sort(((t,e)=>s.compare(t.name,e.name)||t.areaId.localeCompare(e.areaId))).map((t=>t.areaId)),o=xt(i,n.room_order?.[Tt(t)]);return{...t,rooms:o.map((t=>e.get(t)))}}))}(this.hass?.areas??{},this.hass?.floors??{},this.hass?.locale?.language,this._config?.navigation))}_navigate({areaId:t}){const e=function(t,e){return`${t.replace(/\/$/,"")}/${encodeURIComponent(e)}`}(this.route?.prefix??`/${this.hass?.panelUrl??"hub-dashboard"}`,t);e!==window.location.pathname&&(history.pushState(null,"",e),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}})))}render(){if(!this._iconsReady)return V`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;const t=function(t,e){const i=t?.split("/").filter(Boolean)[0],n=i?decodeURIComponent(i):void 0,o=e.some((t=>t.rooms.some((t=>t.areaId===n))));return o?n:function(t){const e=t.flatMap((t=>t.rooms));return(e.find((t=>!t.hidden))??e[0])?.areaId}(e)}(this.route?.path,this._navigation);return V`<hd-room-view
+  `,Ds=t([lt("hd-switch-card")],Ds);let Rs=class extends at{constructor(){super(),this.narrow=!1,this._iconsReady=!!customElements.get("ha-icon"),this._editMode=!1,this._navigation=[],this._topicPages=[],this.addEventListener(Se,(t=>this._navigate(t.detail))),this.addEventListener(Ae,(t=>{this._isAdmin&&this._configSync?.update(t.detail)})),this.addEventListener(Oe,(t=>{this._editMode=t.detail&&this._isAdmin}))}get _isAdmin(){return!!this.hass?.user?.is_admin}connectedCallback(){super.connectedCallback(),this.hass&&this._connectConfig(),this._iconsReady||customElements.whenDefined("ha-icon").then((()=>{this._iconsReady=!0}))}disconnectedCallback(){super.disconnectedCallback(),this._configSync?.disconnect()}_connectConfig(){var t;this._configSync??=new Pe((t=this.hass,{subscribe:e=>t.connection.subscribeMessage((t=>e(t.config)),{type:"hub_dashboard/config/subscribe"}),save:(e,i)=>t.callWS({type:"hub_dashboard/config/save",revision:e,config:i})}),(t=>{this._config=t})),this._configSync.connect()}willUpdate(t){super.willUpdate(t),t.has("hass")&&this.hass&&this.isConnected&&this._connectConfig(),this._editMode&&!this._isAdmin&&(this._editMode=!1);const e=[this.hass?.areas,this.hass?.floors,this.hass?.locale?.language,this._config?.navigation];this._navigationSource&&!e.some(((t,e)=>t!==this._navigationSource[e]))||(this._navigationSource=e,this._navigation=function(t,e,i,n={}){const o=new Map;for(const t of Object.values(e))o.set(t.floor_id,{floorId:t.floor_id,name:t.name,rooms:[]});o.set(null,{floorId:null,rooms:[]});const r=new Set(n.hidden_rooms);for(const e of Object.values(t)){const t=e.floor_id&&o.has(e.floor_id)?e.floor_id:null;o.get(t).rooms.push({areaId:e.area_id,name:e.name,icon:e.icon||"mdi:home-outline",hidden:r.has(e.area_id)})}const s=new Intl.Collator(i,{numeric:!0,sensitivity:"base"});return[...o.values()].filter((t=>t.rooms.length>0)).map((t=>{const e=new Map(t.rooms.map((t=>[t.areaId,t]))),i=t.rooms.sort(((t,e)=>s.compare(t.name,e.name)||t.areaId.localeCompare(e.areaId))).map((t=>t.areaId)),o=le(i,n.room_order?.[we(t)]);return{...t,rooms:o.map((t=>e.get(t)))}}))}(this.hass?.areas??{},this.hass?.floors??{},this.hass?.locale?.language,this._config?.navigation));const i=[this._config?.topic_pages,this._config?.navigation?.page_order,this._config?.start_page];this._topicPagesSource&&!i.some(((t,e)=>t!==this._topicPagesSource[e]))||(this._topicPagesSource=i,this._topicPages=function(t){const e=t?.topic_pages??[],i=Bt(t);return le(e.map((t=>t.id)),t?.navigation?.page_order).map((t=>{const n=e.find((e=>e.id===t));return{id:t,title:n.title,icon:n.icon||be,start:t===i}}))}(this._config))}_navigate(t){const e=function(t,e){const i=t.replace(/\/$/,"");return"room"===e.type?`${i}/${encodeURIComponent(e.areaId)}`:`${i}/${ke}/${encodeURIComponent(e.pageId)}`}(this.route?.prefix??`/${this.hass?.panelUrl??"hub-dashboard"}`,t);e!==window.location.pathname&&(history.pushState(null,"",e),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}})))}render(){if(!this._iconsReady)return V`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;if(!this._config)return V`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;const t=Ee(this.route?.path,this._navigation,this._topicPages);return"topic"===t?.type?V`<hd-topic-page
+        .hass=${this.hass}
+        .pageId=${t.pageId}
+        .navigation=${this._navigation}
+        .topicPages=${this._topicPages}
+        .config=${this._config}
+        .editMode=${this._editMode}
+      ></hd-topic-page>`:V`<hd-room-view
       .hass=${this.hass}
-      .areaId=${t}
+      .areaId=${t?.areaId}
       .navigation=${this._navigation}
+      .topicPages=${this._topicPages}
       .config=${this._config}
       .editMode=${this._editMode}
-    ></hd-room-view>`}};Zr.styles=a`
+    ></hd-room-view>`}};Rs.styles=a`
     :host {
       display: block;
       /* ha-panel-custom has no height of its own. */
@@ -3328,4 +3653,4 @@ const Yt=1,Xt=2,Gt=3,Zt=4,Jt=t=>(...e)=>({_$litDirective$:t,values:e});let Qt=cl
       justify-content: center;
       height: 100%;
     }
-  `,t([ut({attribute:!1})],Zr.prototype,"hass",void 0),t([ut({type:Boolean,reflect:!0})],Zr.prototype,"narrow",void 0),t([ut({attribute:!1})],Zr.prototype,"route",void 0),t([ut({attribute:!1})],Zr.prototype,"panel",void 0),t([pt()],Zr.prototype,"_iconsReady",void 0),t([pt()],Zr.prototype,"_config",void 0),t([pt()],Zr.prototype,"_editMode",void 0),Zr=t([lt("hd-panel")],Zr),console.info("%c Hub Dashboard panel - 0.0.2","color:rgb(0, 99, 198); font-weight: 700;");export{Zr as HdPanel};
+  `,t([pt({attribute:!1})],Rs.prototype,"hass",void 0),t([pt({type:Boolean,reflect:!0})],Rs.prototype,"narrow",void 0),t([pt({attribute:!1})],Rs.prototype,"route",void 0),t([pt({attribute:!1})],Rs.prototype,"panel",void 0),t([ut()],Rs.prototype,"_iconsReady",void 0),t([ut()],Rs.prototype,"_config",void 0),t([ut()],Rs.prototype,"_editMode",void 0),Rs=t([lt("hd-panel")],Rs),console.info("%c Hub Dashboard panel - 0.0.2","color:rgb(0, 99, 198); font-weight: 700;");export{Rs as HdPanel};
