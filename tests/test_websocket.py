@@ -167,7 +167,10 @@ async def test_save_drops_deleted_entities_and_areas(
                 "deleted_room": {"hidden": ["light.ceiling"]},
                 "other": {"hidden": ["light.gone"]},
             },
-            "navigation": {"hidden_rooms": ["deleted_room"]},
+            "navigation": {
+                "menu_hidden_rooms": ["deleted_room"],
+                "quick_hidden": ["room:deleted_room", "page:abc"],
+            },
         },
     )
     assert result["success"]
@@ -176,6 +179,8 @@ async def test_save_drops_deleted_entities_and_areas(
     assert await _next_config(ws) == {
         "revision": 1,
         "room_views": {"wohnzimmer": {"hidden": ["light.ceiling", "light.yaml_only"]}},
+        # Themenseiten are the configuration's own, so only the Raum goes.
+        "navigation": {"quick_hidden": ["page:abc"]},
     }
 
 
@@ -274,14 +279,16 @@ async def test_export_then_import(hass: HomeAssistant, hass_ws_client: WebSocket
     dry = await _import(ws, document, dry_run=True)
     assert dry["success"]
     assert dry["result"] == {"config": config}
-    await _subscribe(ws)
+
+    other = await hass_ws_client(hass)
+    await _subscribe(other)
     # The dry run saved nothing.
-    assert await _next_config(ws) == {"revision": 2}
+    assert await _next_config(other) == {"revision": 2}
 
     result = await _import(ws, document)
     assert result["success"]
     assert result["result"] == {"revision": 3}
-    assert await _next_config(ws) == {**config, "revision": 3}
+    assert await _next_config(other) == {**config, "revision": 3}
 
 
 @pytest.mark.usefixtures("loaded")
