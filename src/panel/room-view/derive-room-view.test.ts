@@ -52,7 +52,7 @@ describe("deriveRoomView", () => {
           order: ["media_player.living_room_tv"],
         },
       ],
-      sectionOrder: ["scenes", "lights", "covers", "media", "locks"],
+      sectionOrder: ["scenes", "lights", "covers", "climate", "media", "locks"],
       hiddenSections: [],
       hidden: [],
     });
@@ -166,12 +166,12 @@ describe("deriveRoomView", () => {
   it("orders sections as the user sorted them", () => {
     const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers", "lights", "scenes"] });
     expect(view?.sections.map((section) => section.id)).toEqual(["covers", "lights", "scenes", "media"]);
-    expect(view?.sectionOrder).toEqual(["covers", "lights", "scenes", "media", "locks"]);
+    expect(view?.sectionOrder).toEqual(["covers", "lights", "scenes", "climate", "media", "locks"]);
   });
 
   it("puts sections the stored order does not name after the named ones", () => {
     const view = deriveRoomView(house(), "living_room", "de", { section_order: ["covers"] });
-    expect(view?.sectionOrder).toEqual(["covers", "scenes", "lights", "media", "locks"]);
+    expect(view?.sectionOrder).toEqual(["covers", "scenes", "lights", "climate", "media", "locks"]);
   });
 
   it("moves hidden sections out of the Raumansicht, with their hidden cards", () => {
@@ -241,6 +241,7 @@ describe("deriveRoomView", () => {
     expect(cards(view)).toEqual({
       lights: ["input_boolean.office_presence", "light.unassigned_lamp", "light.office_desk"],
       covers: ["cover.living_room_shutter_1"],
+      climate: ["climate.office_thermostat"],
     });
     expect(view?.sections[1].cards).toEqual([{ entity: "cover.living_room_shutter_1", card: "cover", added: true }]);
   });
@@ -294,6 +295,7 @@ describe("deriveRoomView", () => {
   it("never shows entities hidden in HA or with an entity category", () => {
     expect(cards(deriveRoomView(house(), "office"))).toEqual({
       lights: ["input_boolean.office_presence", "light.office_desk"],
+      climate: ["climate.office_thermostat"],
     });
   });
 
@@ -337,6 +339,17 @@ describe("deriveRoomView", () => {
     });
   });
 
+  it("puts thermostats into the section Klima, between Rollos and Medien", () => {
+    const office = deriveRoomView(house(), "office", "de");
+    expect(office?.sections.map((section) => section.id)).toEqual(["lights", "climate"]);
+    expect(office?.sections[1]).toEqual({
+      id: "climate",
+      cards: [{ entity: "climate.office_thermostat", card: "climate" }],
+      order: ["climate.office_thermostat"],
+    });
+    expect(office?.sectionOrder).toEqual(["scenes", "lights", "covers", "climate", "media", "locks"]);
+  });
+
   it("leaves out media players that are unavailable or have no state, even added ones", () => {
     const registries = house();
     registries.entities["media_player.gone"] = { entity_id: "media_player.gone", area_id: "living_room" };
@@ -367,7 +380,7 @@ describe("deriveRoomView", () => {
 
   it("leaves out empty sections", () => {
     expect(deriveRoomView(house(), "basement")?.sections).toEqual([]);
-    expect(Object.keys(cards(deriveRoomView(house(), "office")))).toEqual(["lights"]);
+    expect(Object.keys(cards(deriveRoomView(house(), "office")))).toEqual(["lights", "climate"]);
   });
 
   it("has no temperature or humidity when the area settings have none", () => {

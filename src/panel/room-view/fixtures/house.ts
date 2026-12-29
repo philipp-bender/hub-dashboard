@@ -242,6 +242,38 @@ const entities: Record<string, EntitySpec> = {
     attributes: { friendly_name: "Luftfeuchte Keller", unit_of_measurement: "%" },
   },
 
+  // Thermostats: one in the Bad that is heating, one in the Büro that is off.
+  "climate.bathroom_radiator": {
+    area_id: "bathroom",
+    state: "heat",
+    attributes: {
+      friendly_name: "Heizkörper",
+      hvac_modes: ["off", "heat"],
+      hvac_action: "heating",
+      current_temperature: 20.5,
+      temperature: 22,
+      min_temp: 7,
+      max_temp: 30,
+      target_temp_step: 0.5,
+      // ClimateEntityFeature.TARGET_TEMPERATURE
+      supported_features: 1,
+    },
+  },
+  "climate.office_thermostat": {
+    area_id: "office",
+    state: "off",
+    attributes: {
+      friendly_name: "Thermostat",
+      hvac_modes: ["off", "heat"],
+      hvac_action: "off",
+      current_temperature: 19,
+      temperature: 21,
+      min_temp: 7,
+      max_temp: 30,
+      supported_features: 1,
+    },
+  },
+
   // Außen: a garage door, an awning and two locks, one of them unlocked.
   "cover.garage_door": {
     device_id: "dev_garage_door",

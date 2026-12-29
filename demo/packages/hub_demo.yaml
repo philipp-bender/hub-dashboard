@@ -107,6 +107,17 @@ template:
         unique_id: hub_demo_buero_drucker
         turn_on: *noop
         turn_off: *noop
+      # Ventile der beiden Thermostate; sie haben keinen Raum und keine Karte.
+      - name: Ventil Fußbodenheizung
+        default_entity_id: switch.demo_wohnzimmer_heizungsventil
+        unique_id: hub_demo_wohnzimmer_heizungsventil
+        turn_on: *noop
+        turn_off: *noop
+      - name: Ventil Heizkörper
+        default_entity_id: switch.demo_schlafzimmer_heizungsventil
+        unique_id: hub_demo_schlafzimmer_heizungsventil
+        turn_on: *noop
+        turn_off: *noop
       - name: Brunnen
         default_entity_id: switch.demo_garten_brunnen
         unique_id: hub_demo_garten_brunnen
@@ -321,6 +332,30 @@ template:
               'condition': condition, 'temperature': temperature, 'is_daytime': day}] %}
           {% endfor %}
           {{ ns.steps }}
+
+# Klima: Die Fußbodenheizung im Wohnzimmer heizt (21,4 °C, Soll 22 °C), der
+# Heizkörper im Schlafzimmer wartet (18,9 °C, Soll 18 °C).
+climate:
+  - platform: generic_thermostat
+    name: Fußbodenheizung
+    unique_id: hub_demo_wohnzimmer_fussbodenheizung
+    heater: switch.demo_wohnzimmer_heizungsventil
+    target_sensor: sensor.demo_wohnzimmer_temperatur
+    min_temp: 7
+    max_temp: 30
+    target_temp: 22
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
+  - platform: generic_thermostat
+    name: Heizkörper
+    unique_id: hub_demo_schlafzimmer_heizkoerper
+    heater: switch.demo_schlafzimmer_heizungsventil
+    target_sensor: sensor.demo_schlafzimmer_temperatur
+    min_temp: 7
+    max_temp: 30
+    target_temp: 18
+    target_temp_step: 0.5
+    initial_hvac_mode: heat
 
 light:
   - platform: group

@@ -64,6 +64,7 @@ const SECTION_ICONS: Record<SectionId, string> = {
   scenes: "mdi:palette",
   lights: "mdi:lightbulb-group-outline",
   covers: "mdi:window-shutter",
+  climate: "mdi:thermostat",
   media: "mdi:music",
   locks: "mdi:lock",
 };

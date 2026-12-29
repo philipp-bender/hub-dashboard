@@ -5,7 +5,6 @@ import { consumeAllEntityStates } from "@home-assistant/frontend-sdk/lit";
 import type { EntityStates } from "@home-assistant/frontend-sdk";
 import type { HomeAssistant } from "../ha";
 import { computeDomain } from "../ha/common/entity/compute_domain";
-import { isActive } from "../ha/data/entity";
 import type { HdCardConfig } from "../cards/base-card/base-card";
 import { hideChip, moveChip, type HubConfig } from "../config/hub-config";
 import { fireConfigUpdate } from "../config/events";
@@ -25,6 +24,7 @@ import "../shared/base-button-card/base-button-card";
 import "../shared/modal/modal";
 import "../cards/light-card/light-card";
 import "../cards/cover-card/cover-card";
+import "../cards/climate-card/climate-card";
 import "../cards/lock-card/lock-card";
 import "../cards/media-card/media-card";
 import "../cards/weather-card/weather-card";
@@ -271,7 +271,7 @@ export class HdStatusChips extends LitElement {
     </div>`;
   }
 
-  /** A card for an entity: lights, covers, locks and media players get their own, anything else a card with its state. */
+  /** A card for an entity: lights, covers, thermostats, locks and media players get their own, anything else a card with its state. */
   private renderEntity({ entity, label }: ChipEntity): TemplateResult {
     const domain = computeDomain(entity);
     if (domain === "light") {
@@ -279,6 +279,9 @@ export class HdStatusChips extends LitElement {
     }
     if (domain === "cover") {
       return html`<hd-cover-card .hass=${this.hass} .config=${this.cardConfig(entity)}></hd-cover-card>`;
+    }
+    if (domain === "climate") {
+      return html`<hd-climate-card .hass=${this.hass} .config=${this.cardConfig(entity)}></hd-climate-card>`;
     }
     if (domain === "lock") {
       return html`<hd-lock-card .hass=${this.hass} .config=${this.cardConfig(entity)}></hd-lock-card>`;
@@ -288,19 +291,14 @@ export class HdStatusChips extends LitElement {
     }
     const stateObj = this._states?.get(entity);
     if (!stateObj || !this.hass) return html``;
-    let subline = this.hass.formatEntityState(stateObj);
-    if (domain === "climate" && stateObj.attributes.current_temperature != null) {
-      subline += ` · ${this.hass.formatEntityAttributeValue(stateObj, "current_temperature")}`;
-    }
+    const subline = this.hass.formatEntityState(stateObj);
     const icon =
       this.hass.entities[entity]?.icon ||
       (domain === "binary_sensor"
         ? (OPENING_ICONS[stateObj.attributes.device_class ?? ""] ?? "mdi:door-open")
-        : domain === "climate"
-          ? "mdi:thermostat"
-          : "mdi:thermometer");
+        : "mdi:thermometer");
     return html`<hd-base-action-card
-      .active=${domain === "binary_sensor" || (domain === "climate" && isActive(stateObj))}
+      .active=${domain === "binary_sensor"}
       .icon=${icon}
       .label=${label ?? stateObj.attributes.friendly_name ?? entity}
       .subline=${subline}

@@ -14,10 +14,10 @@ export interface Registries {
 }
 
 /** Section ids, also the keys stored in the configuration (spec section 10). */
-export type SectionId = "scenes" | "lights" | "covers" | "media" | "locks";
+export type SectionId = "scenes" | "lights" | "covers" | "climate" | "media" | "locks";
 
 /** The cards there are; `weather` only on free Themenseiten (spec section 8). */
-export type CardType = "scene" | "light" | "switch" | "cover" | "media" | "lock" | "weather";
+export type CardType = "scene" | "light" | "switch" | "cover" | "climate" | "media" | "lock" | "weather";
 
 /** A card in a section of a Raumansicht or a free Themenseite. */
 export interface PageCard {
@@ -56,7 +56,7 @@ export interface RoomView {
   hidden: PageCard[];
 }
 
-const SECTION_ORDER: SectionId[] = ["scenes", "lights", "covers", "media", "locks"];
+const SECTION_ORDER: SectionId[] = ["scenes", "lights", "covers", "climate", "media", "locks"];
 
 type CardTarget = { section: SectionId; card: CardType };
 
@@ -67,6 +67,7 @@ const CARD_BY_DOMAIN: Record<string, CardTarget> = {
   input_boolean: { section: "lights", card: "switch" },
   fan: { section: "lights", card: "switch" },
   cover: { section: "covers", card: "cover" },
+  climate: { section: "climate", card: "climate" },
   media_player: { section: "media", card: "media" },
   lock: { section: "locks", card: "lock" },
 };

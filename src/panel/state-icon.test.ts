@@ -50,6 +50,11 @@ describe("stateIcon", () => {
     expect(stateIcon("lock.a", entity("lock.a", "unavailable"))).toBe("mdi:lock");
   });
 
+  it("gives thermostats the thermostat icon, on or off", () => {
+    expect(stateIcon("climate.a", entity("climate.a", "heat"))).toBe("mdi:thermostat");
+    expect(stateIcon("climate.a", entity("climate.a", "off"))).toBe("mdi:thermostat");
+  });
+
   it("follows the condition of weather entities", () => {
     expect(stateIcon("weather.home", entity("weather.home", "sunny"))).toBe("mdi:weather-sunny");
     expect(stateIcon("weather.home", entity("weather.home", "clear-night"))).toBe("mdi:weather-night");

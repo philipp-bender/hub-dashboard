@@ -21,6 +21,14 @@
       "open": "Open",
       "closed": "Closed - {position}%"
     },
+    "climate": {
+      "target": "Target {temperature}",
+      "current": "Now {temperature}",
+      "target_temperature": "Target temperature",
+      "decrease": "Lower",
+      "increase": "Raise",
+      "mode": "Mode"
+    },
     "media": {
       "previous": "Previous",
       "next": "Next",
@@ -114,6 +122,7 @@
       "scenes": "Scenes",
       "lights": "Lights & switches",
       "covers": "Shades",
+      "climate": "Climate",
       "media": "Media",
       "locks": "Locks"
     },
