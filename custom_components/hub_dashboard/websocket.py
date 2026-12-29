@@ -64,6 +64,7 @@ CONFIG_SCHEMA = vol.Schema(
         vol.Optional("energy_page"): {vol.Optional("hidden"): bool},
         vol.Optional("navigation"): {
             vol.Optional("menu_hidden_rooms"): _STRINGS,
+            vol.Optional("floor_order"): _STRINGS,
             vol.Optional("room_order"): {str: _STRINGS},
             vol.Optional("page_order"): _STRINGS,
             vol.Optional("quick_order"): _STRINGS,

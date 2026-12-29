@@ -38,11 +38,13 @@ export function floorKey(floor: Pick<NavigationFloor, "floorId">): string {
 }
 
 /**
- * Every Raumansicht in the order of the Navigationsmenü (spec section 6): floors in Home Assistant's order, Räume
- * within a floor in the order the user stored, otherwise alphabetically;
- * Räume the stored order does not name yet come after it, alphabetically.
- * Räume without a floor, or on a floor HA does not know, come last. Floors
- * without a Raum are left out. Hidden Räume are included and marked.
+ * Every Raumansicht in the order of the Navigationsmenü (spec section 6):
+ * floors in the order the user stored, otherwise in Home Assistant's order
+ * with the Räume without a floor (or on a floor HA does not know) last; Räume
+ * within a floor in the order the user stored, otherwise alphabetically.
+ * Floors and Räume the stored order does not name yet come after it, in
+ * their default order. Floors without a Raum are left out. Hidden Räume are
+ * included and marked.
  */
 export function deriveNavigation(
   areas: Record<string, AreaRegistryEntry>,
@@ -68,8 +70,13 @@ export function deriveNavigation(
   }
 
   const collator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
-  return [...groups.values()]
-    .filter((group) => group.rooms.length > 0)
+  const filled = [...groups.values()].filter((group) => group.rooms.length > 0);
+  const byKey = new Map(filled.map((group) => [floorKey(group), group]));
+  return sortByStoredOrder(
+    filled.map((group) => floorKey(group)),
+    customization.floor_order,
+  )
+    .map((key) => byKey.get(key)!)
     .map((group) => {
       const byId = new Map(group.rooms.map((room) => [room.areaId, room]));
       const alphabetical = group.rooms

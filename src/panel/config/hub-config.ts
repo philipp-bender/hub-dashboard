@@ -54,6 +54,8 @@ export interface TopicPage {
 export interface NavigationConfig {
   /** Area ids of the Raumansichten left out of the Navigationsmenü. */
   menu_hidden_rooms?: string[];
+  /** The Navigationsmenü's floors in the order the user gave them, as `floorKey` names them; `_none` for the Räume without a floor. */
+  floor_order?: string[];
   /** The Navigationsmenü's area ids per floor, keyed by floor id, `_none` for the Räume without a floor. */
   room_order?: Record<string, string[]>;
   /** The Navigationsmenü's ids of the Themenseiten in the order the user gave them; `energy` stands for the built-in one. */
@@ -463,8 +465,24 @@ export function resetQuickOrder(): ConfigUpdate {
 }
 
 /**
+ * Moves a floor of the Navigationsmenü to the place of another one.
+ *
+ * `order` is the current order of the floors, as `floorKey` names them and
+ * `deriveNavigation` gives them. Stored floors it does not name, such as one
+ * without a Raum for now, are kept.
+ */
+export function moveFloor(order: readonly string[], key: string, targetKey: string): ConfigUpdate {
+  return (config) => {
+    const moved = moveItem(order, key, targetKey);
+    if (moved === order) return config;
+    const navigation = config.navigation ?? {};
+    return setNavigation(config, { ...navigation, floor_order: keepAbsent(moved, navigation.floor_order) });
+  };
+}
+
+/**
  * Moves a Raumansicht to the place of another one of the same floor; the
- * order of the floors comes from HA.
+ * floors are sorted by `moveFloor`.
  *
  * `floor` is the key of the floor, as `floorKey` gives it, and `order` the
  * floor's current order, hidden Räume included, as `NavigationFloor.rooms`

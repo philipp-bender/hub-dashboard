@@ -16,6 +16,7 @@ import {
   HubConfig,
   moveChip,
   moveQuickEntry,
+  moveFloor,
   moveRoom,
   moveTopicPage,
   newId,
@@ -338,7 +339,8 @@ export class HdSettings extends LitElement {
 
   private renderMenu(localize: LocalizeFunc) {
     const withHeadings = this.navigation.length >= 2;
-    const floors = this.navigation.map((floor) => {
+    const floorOrder = this.navigation.map((floor) => floorKey(floor));
+    const floors = this.navigation.map((floor, floorIndex) => {
       const order = floor.rooms.map((room) => room.areaId);
       const rows = floor.rooms.map(
         (room, index): Row => ({
@@ -350,7 +352,14 @@ export class HdSettings extends LitElement {
           ...this._moves(order, index, (areaId, target) => moveRoom(floorKey(floor), order, areaId, target)),
         }),
       );
-      return html`${withHeadings ? html`<h4>${floor.name ?? localize("navigation.other_rooms")}</h4>` : nothing}
+      const { onUp, onDown } = this._moves(floorOrder, floorIndex, (key, target) => moveFloor(floorOrder, key, target));
+      return html`${withHeadings
+        ? html`<div class="floor">
+            <h4>${floor.name ?? localize("navigation.other_rooms")}</h4>
+            ${this.renderButton("mdi:chevron-up", localize("settings.floor_up"), onUp)}
+            ${this.renderButton("mdi:chevron-down", localize("settings.floor_down"), onDown)}
+          </div>`
+        : nothing}
       ${this.renderRows(rows, localize)}`;
     });
     return this.renderPane(localize("settings.menu"), localize("settings.menu_hint"), floors);
@@ -655,6 +664,18 @@ export class HdSettings extends LitElement {
 
     h3 {
       font-size: 1.25rem;
+    }
+
+    .floor {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .floor h4 {
+      flex: 1;
+      margin-top: 0;
     }
 
     .pane h4 {

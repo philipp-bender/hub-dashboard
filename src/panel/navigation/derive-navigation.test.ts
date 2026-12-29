@@ -20,6 +20,7 @@ import {
   hideMenuRoom,
   hideQuickEntry,
   HubConfig,
+  moveFloor,
   moveQuickEntry,
   moveRoom,
   resetQuickOrder,
@@ -124,6 +125,29 @@ describe("deriveNavigation with the user's changes", () => {
       ["basement", ["basement"]],
       [null, ["outside"]],
     ]);
+  });
+
+  it("sorts the floors as the user stored them, the Räume without a floor among them", () => {
+    const keys = ["first_floor", "ground_floor", "basement", NO_FLOOR];
+    const navigation = after(
+      moveFloor(keys, "ground_floor", "first_floor"),
+      moveFloor(["ground_floor", "first_floor", "basement", NO_FLOOR], NO_FLOOR, "basement"),
+    );
+    expect(navigation.map((floor) => floor.floorId)).toEqual(["ground_floor", "first_floor", null, "basement"]);
+  });
+
+  it("puts a floor the stored order does not know yet after the sorted ones, in HA's order", () => {
+    const navigation = deriveNavigation(areas, floors, "de", { floor_order: ["basement", "ground_floor"] });
+    expect(navigation.map((floor) => floor.floorId)).toEqual(["basement", "ground_floor", "first_floor", null]);
+  });
+
+  it("keeps a stored floor that has no Raum for now", () => {
+    const config = moveFloor(
+      ["first_floor", "ground_floor"],
+      "ground_floor",
+      "first_floor",
+    )({ revision: 1, navigation: { floor_order: ["attic_floor", "first_floor", "ground_floor"] } });
+    expect(config.navigation?.floor_order).toEqual(["ground_floor", "first_floor", "attic_floor"]);
   });
 
   it("does not move a Raum to another floor", () => {

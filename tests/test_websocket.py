@@ -169,6 +169,7 @@ async def test_save_drops_deleted_entities_and_areas(
             },
             "navigation": {
                 "menu_hidden_rooms": ["deleted_room"],
+                "floor_order": ["upstairs", "_none"],
                 "quick_hidden": ["room:deleted_room", "page:abc"],
             },
         },
@@ -180,7 +181,8 @@ async def test_save_drops_deleted_entities_and_areas(
         "revision": 1,
         "room_views": {"wohnzimmer": {"hidden": ["light.ceiling", "light.yaml_only"]}},
         # Themenseiten are the configuration's own, so only the Raum goes.
-        "navigation": {"quick_hidden": ["page:abc"]},
+        # Floors are not pruned: one without a Raum keeps its place for when it has one again.
+        "navigation": {"floor_order": ["upstairs", "_none"], "quick_hidden": ["page:abc"]},
     }
 
 

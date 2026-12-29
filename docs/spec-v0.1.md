@@ -159,10 +159,10 @@ Navigationsmenü und Schnellnavigation werden **getrennt** eingerichtet, im Dial
 ### Navigationsmenü (Modal hinter dem Menü-Button)
 
 - Der Titel ist „Menü“.
-- Es listet **alle Raumansichten als Buttons** mit der Anzahl eingeschalteter Lichter. **Etagen-Überschriften** gibt es erst ab zwei Etagen.
+- Es listet **alle Raumansichten als Buttons** mit der Anzahl eingeschalteter Lichter. **Etagen-Überschriften** gibt es erst ab zwei Etagen. Die Etagen stehen in HAs Reihenfolge, Räume ohne Etage zuletzt, bis der Nutzer sie umsortiert.
 - Darunter stehen die **Themenseiten**.
 - Navigation führt immer zur **ganzen** Seite. Ein Raum-Popup gibt es nicht.
-- Das Menü hat keinen Bearbeitungsmodus. In den Einstellungen werden Raumansichten im Menü ausgeblendet und innerhalb einer Etage umsortiert, Themenseiten umsortiert, angelegt und verwaltet und die Energie-Seite ausgeblendet.
+- Das Menü hat keinen Bearbeitungsmodus. In den Einstellungen werden Raumansichten im Menü ausgeblendet und innerhalb einer Etage umsortiert, Etagen umsortiert, Themenseiten umsortiert, angelegt und verwaltet und die Energie-Seite ausgeblendet.
 
 ## 7. Status-Chips
 
@@ -239,7 +239,7 @@ Der Dialog öffnet sich über ein dezentes ⚙ (`mdi:cog-outline`, gedämpfte Fa
 Der Dialog ist in **Tabs** gegliedert: links eine Liste der Bereiche, gruppiert in „Dieses Dashboard“ und „System“, je mit farbigem Icon und einem Kurzwert (z. B. „7 von 7“, die Version); rechts der gewählte Bereich. Auf schmalen Bildschirmen füllt die Liste den Dialog, ein Tab öffnet seinen Bereich an ihrer Stelle, mit ← zurück. Die Bereiche:
 
 - **Status-Chips:** alle Chips in ihrer Reihenfolge, je mit Ein-/Ausblenden und ▲ ▼; „Standard-Reihenfolge“.
-- **Navigationsmenü:** die Räume nach Etage, je mit Ein-/Ausblenden und ▲ ▼ innerhalb der Etage.
+- **Navigationsmenü:** die Räume nach Etage, je mit Ein-/Ausblenden und ▲ ▼ innerhalb der Etage. Ab zwei Etagen hat jede Überschrift ▲ ▼, um die Etagen zu sortieren.
 - **Schnellnavigation:** die Startseite (fest oben), darunter Räume und Themenseiten, je mit Ein-/Ausblenden und ▲ ▼; „Standard-Reihenfolge“.
 - **Themenseiten:** in der Reihenfolge des Menüs mit ▲ ▼; an jeder freien ⚙ für Name, Icon, „Als Startseite“ und Löschen, an der Energie-Seite Ein-/Ausblenden; „Themenseite anlegen“ fragt nach Name und Icon und öffnet danach die neue Seite.
 - **System:** Export, Import, Zurücksetzen und die installierte Version.
@@ -282,6 +282,7 @@ Die Konfiguration liegt in `helpers.storage.Store`, Version 2, mit einer Migrati
   "energy_page": { "hidden": false },
   "navigation": {
     "menu_hidden_rooms": ["<area_id>"],
+    "floor_order": ["<floor_id>", "_none"],
     "room_order": { "<floor_id>": ["<area_id>"] },
     "page_order": ["energy", "abc"],
     "quick_order": ["page:abc", "room:<area_id>", "page:energy"],
@@ -291,7 +292,7 @@ Die Konfiguration liegt in `helpers.storage.Store`, Version 2, mit einer Migrati
 }
 ```
 
-- `menu_hidden_rooms`, `room_order` und `page_order` gelten für das Navigationsmenü, `quick_order` und `quick_hidden` für die Schnellnavigation. Einträge der Schnellnavigation heißen `room:<area_id>` und `page:<id>` (die Energie-Seite `page:energy`), damit ein Bereich nicht mit einer gleichnamigen Themenseite verwechselt wird.
+- `menu_hidden_rooms`, `floor_order`, `room_order` und `page_order` gelten für das Navigationsmenü, `quick_order` und `quick_hidden` für die Schnellnavigation. Einträge der Schnellnavigation heißen `room:<area_id>` und `page:<id>` (die Energie-Seite `page:energy`), damit ein Bereich nicht mit einer gleichnamigen Themenseite verwechselt wird. `_none` steht in `floor_order` und `room_order` für die Räume ohne Etage.
 - **Migration von Version 1:** `navigation.hidden_rooms` galt für Menü und Schnellnavigation zugleich. Daraus werden `menu_hidden_rooms` und `quick_hidden`, bisher ausgeblendete Räume bleiben also an beiden Stellen ausgeblendet.
 
 ### Timer
