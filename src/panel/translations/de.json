@@ -21,6 +21,14 @@
       "open": "Offen",
       "closed": "Geschlossen - {position}%"
     },
+    "climate": {
+      "target": "Soll {temperature}",
+      "current": "Ist {temperature}",
+      "target_temperature": "Solltemperatur",
+      "decrease": "Kälter",
+      "increase": "Wärmer",
+      "mode": "Betriebsart"
+    },
     "media": {
       "previous": "Zurück",
       "next": "Weiter",
@@ -114,6 +122,7 @@
       "scenes": "Szenen",
       "lights": "Licht & Schalter",
       "covers": "Rollos",
+      "climate": "Klima",
       "media": "Medien",
       "locks": "Schloss"
     },

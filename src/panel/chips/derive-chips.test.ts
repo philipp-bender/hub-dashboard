@@ -33,6 +33,17 @@ function houseWith(extra: Record<string, Extra>, change?: (registries: Registrie
   return result;
 }
 
+/** The house with further entities, but without its own thermostats, so a test sets them. */
+function thermostatHouseWith(extra: Record<string, Extra>, change?: (registries: Registries) => void): Registries {
+  return houseWith(extra, (registries) => {
+    for (const entityId of ["climate.bathroom_radiator", "climate.office_thermostat"]) {
+      (registries.states as Map<string, HassEntity>).delete(entityId);
+      delete registries.entities[entityId];
+    }
+    change?.(registries);
+  });
+}
+
 function chip<T extends StatusChip["id"]>(registries: Registries, id: T) {
   const chips = deriveChips(registries);
   return [...chips.shown, ...chips.hidden].find((candidate) => candidate.id === id) as
@@ -143,7 +154,7 @@ describe("deriveChips", () => {
   describe("Klima", () => {
     it("counts the climate entities that are heating", () => {
       const climate = chip(
-        houseWith({
+        thermostatHouseWith({
           "climate.living_room": { state: "heat", attributes: { hvac_action: "heating", current_temperature: 20 } },
           "climate.office": { state: "heat", attributes: { hvac_action: "idle", current_temperature: 22 } },
           "climate.bathroom": { state: "heat", attributes: { hvac_action: "heating" } },
@@ -158,7 +169,7 @@ describe("deriveChips", () => {
     });
 
     it("shows the span of the room temperatures from the area settings, while nothing heats", () => {
-      const registries = houseWith(
+      const registries = thermostatHouseWith(
         {
           "sensor.office_temperature": { state: "19.5", attributes: { unit_of_measurement: "°C" } },
           "sensor.bath_temperature": { state: "unavailable", attributes: { unit_of_measurement: "°C" } },
@@ -182,7 +193,7 @@ describe("deriveChips", () => {
     });
 
     it("falls back to the temperatures of the climate entities", () => {
-      const registries = houseWith(
+      const registries = thermostatHouseWith(
         {
           "climate.office": { state: "heat", attributes: { hvac_action: "idle", current_temperature: 22 } },
           "climate.bathroom": { state: "off", attributes: { current_temperature: 18.5 } },
@@ -195,13 +206,13 @@ describe("deriveChips", () => {
     });
 
     it("is always there with climate entities or room temperatures, even with nothing to say", () => {
-      const registries = houseWith({}, (r) => {
+      const registries = thermostatHouseWith({}, (r) => {
         r.areas.living_room = { ...r.areas.living_room, temperature_entity_id: null };
       });
       expect(chip(registries, "climate")).toBeUndefined();
       expect(
         chip(
-          houseWith({ "climate.office": { state: "off" } }, (r) => {
+          thermostatHouseWith({ "climate.office": { state: "off" } }, (r) => {
             r.areas.living_room = { ...r.areas.living_room, temperature_entity_id: null };
           }),
           "climate",

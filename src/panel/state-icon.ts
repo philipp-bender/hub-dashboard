@@ -11,6 +11,7 @@ const DOMAIN_ICONS: Record<string, IconPair> = {
   fan: ["mdi:fan", "mdi:fan-off"],
   cover: ["mdi:window-open", "mdi:window-closed"],
   scene: ["mdi:palette", "mdi:palette"],
+  climate: ["mdi:thermostat", "mdi:thermostat"],
   media_player: ["mdi:cast-connected", "mdi:cast-off"],
 };
 

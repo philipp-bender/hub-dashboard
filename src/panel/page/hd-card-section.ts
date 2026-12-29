@@ -116,6 +116,8 @@ export class HdCardSection extends LitElement {
         return html`<hd-switch-card .hass=${this.hass} .config=${config}></hd-switch-card>`;
       case "cover":
         return html`<hd-cover-card .hass=${this.hass} .config=${config}></hd-cover-card>`;
+      case "climate":
+        return html`<hd-climate-card .hass=${this.hass} .config=${config}></hd-climate-card>`;
       case "media":
         return html`<hd-media-card .hass=${this.hass} .config=${config}></hd-media-card>`;
       case "lock":

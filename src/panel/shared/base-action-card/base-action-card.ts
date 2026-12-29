@@ -212,6 +212,8 @@ export class HdBaseActionCard extends LitElement {
     }
     .base-action-card__labels {
       z-index: 3;
+      /* A card with something around its labels, such as the ring of the Klima-Card, keeps them narrower. */
+      max-width: var(--base-action-card-labels-max-width, none);
     }
     .base-action-card__icon {
       width: 48px;

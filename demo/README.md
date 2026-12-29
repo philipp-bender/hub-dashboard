@@ -2,8 +2,8 @@
 
 Ein erfundenes Haus für die Dev-Instanz, damit Raumansichten, Schnellnavigation
 und Navigationsmenü echte Daten zeigen: drei Etagen, neun Räume, Szenen, Lichter,
-Schalter, Rollos, Schlösser, Medienplayer, Sensoren und ein Wetter. Alle Entitäten sind Template-Entitäten,
-die optimistisch schalten; Hardware braucht es nicht.
+Schalter, Rollos, Thermostate, Schlösser, Medienplayer, Sensoren und ein Wetter. Fast alle Entitäten sind Template-Entitäten,
+die optimistisch schalten, die Thermostate `generic_thermostat`; Hardware braucht es nicht.
 
 | Etage        | Räume                                     |
 | ------------ | ----------------------------------------- |
@@ -23,12 +23,15 @@ Was es zeigt:
 - Ein Garagentor im Garten, das keine Karte bekommt
 - Schlösser: die Haustür im Flur (verriegelt, mit Türöffner) und das Gartentor
   (entriegelt, ohne Türöffner)
+- Klima: die Fußbodenheizung im Wohnzimmer heizt, der Heizkörper im
+  Schlafzimmer wartet; beide stellt man in der Section „Klima“ mit dem
+  Kreis-Slider ein
 - Medien: der Fernseher im Wohnzimmer (pausiert, mit Quellen, Zurück und Weiter)
   und das Radio in der Küche (spielt, mit Cover). Schaltet man die
   Radio-Steckdose aus, wird das Radio nicht verfügbar und seine Karte
   verschwindet, bis die Steckdose wieder an ist
 - Status-Chips im Footer: Licht, Offen (Haustür offen, Badfenster zu), Klima
-  mit der Spanne der Raumtemperaturen, Rollos, Schloss (Gartentor entriegelt),
+  („1 heizt“: die Fußbodenheizung; heizt nichts, die Spanne der Raumtemperaturen), Rollos, Schloss (Gartentor entriegelt),
   Medien (das Radio), Wetter
 - Wetter: Der Wetterdienst hat Wind und eine Vorhersage für 24 Stunden und 7
   Tage, die Wetterstation keinen Wind und nur eine Vorhersage für Tag und
