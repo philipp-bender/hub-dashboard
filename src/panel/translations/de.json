@@ -209,7 +209,6 @@
     "topic_pages": "Themenseiten",
     "topic_pages_hint": "Reihenfolge im Navigationsmenü. Die Energie-Seite lässt sich ausblenden.",
     "new_page": "Themenseite anlegen",
-    "config": "Konfiguration",
     "config_hint": "Als Datei sichern, aus einer Datei wiederherstellen oder alle Anpassungen verwerfen.",
     "export": "Exportieren",
     "import": "Importieren",
@@ -228,6 +227,12 @@
       "other": "Der Import ist fehlgeschlagen."
     },
     "export_error": "Der Export ist fehlgeschlagen.",
-    "reset_error": "Das Zurücksetzen ist fehlgeschlagen."
+    "reset_error": "Das Zurücksetzen ist fehlgeschlagen.",
+    "subtitle": "Was das ganze Dashboard betrifft, für alle, die es nutzen. Cards ordnest du im Bearbeitungsmodus.",
+    "group_dashboard": "Dieses Dashboard",
+    "group_system": "System",
+    "system": "System",
+    "count": "{shown} von {total}",
+    "back": "Zurück"
   }
 }

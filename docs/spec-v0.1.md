@@ -234,13 +234,15 @@ Entschieden wurde Variante A, der Wackel-Modus direkt auf der Seite. Den Prototy
 
 ### Dialog „Einstellungen“
 
-Der Dialog öffnet sich über ein dezentes ⚙ (`mdi:cog-outline`, gedämpfte Farbe, kein Rahmen) oben rechts im Kopf jeder Seite, nur für Admins. Jede Änderung wird sofort gespeichert. Er hat diese Abschnitte:
+Der Dialog öffnet sich über ein dezentes ⚙ (`mdi:cog-outline`, gedämpfte Farbe, kein Rahmen) oben rechts im Kopf jeder Seite, nur für Admins. Jede Änderung wird sofort gespeichert.
+
+Der Dialog ist in **Tabs** gegliedert: links eine Liste der Bereiche, gruppiert in „Dieses Dashboard“ und „System“, je mit farbigem Icon und einem Kurzwert (z. B. „7 von 7“, die Version); rechts der gewählte Bereich. Auf schmalen Bildschirmen füllt die Liste den Dialog, ein Tab öffnet seinen Bereich an ihrer Stelle, mit ← zurück. Die Bereiche:
 
 - **Status-Chips:** alle Chips in ihrer Reihenfolge, je mit Ein-/Ausblenden und ▲ ▼; „Standard-Reihenfolge“.
 - **Navigationsmenü:** die Räume nach Etage, je mit Ein-/Ausblenden und ▲ ▼ innerhalb der Etage.
 - **Schnellnavigation:** die Startseite (fest oben), darunter Räume und Themenseiten, je mit Ein-/Ausblenden und ▲ ▼; „Standard-Reihenfolge“.
 - **Themenseiten:** in der Reihenfolge des Menüs mit ▲ ▼; an jeder freien ⚙ für Name, Icon, „Als Startseite“ und Löschen, an der Energie-Seite Ein-/Ausblenden; „Themenseite anlegen“ fragt nach Name und Icon und öffnet danach die neue Seite.
-- **Konfiguration:** Export, Import, Zurücksetzen und die installierte Version.
+- **System:** Export, Import, Zurücksetzen und die installierte Version.
 
 Zur Konfiguration:
 

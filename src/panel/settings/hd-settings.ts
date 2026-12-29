@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing, PropertyValues, TemplateResult } from "lit";
-import { customElement, property, query } from "lit/decorators.js";
+import { customElement, property, query, state } from "lit/decorators.js";
+import { version } from "../../../package.json";
 import { repeat } from "lit/directives/repeat.js";
 import type { HomeAssistant } from "../ha";
 import { setupLocalize, type LocalizeFunc } from "../localize";
@@ -62,12 +63,28 @@ interface Row {
   onSettings?: () => void;
 }
 
+/** The parts of the dialog, each a tab in the list on the left. */
+type TabId = "chips" | "menu" | "quick" | "pages" | "system";
+
+/** A tab in the list on the left: an icon on a coloured tile, its name and a short value. */
+interface Tab {
+  id: TabId;
+  icon: string;
+  color: string;
+  label: string;
+  value?: string;
+}
+
 /**
  * ⚙ at the top right and the dialog „Einstellungen“ behind it (spec
  * section 9), for admins: what holds for the whole dashboard rather than
  * for one page. The Status-Chips, the Räume of the Navigationsmenü, the
  * Schnellnavigation, the Themenseiten, and export, import and reset of the
  * configuration. Every change is saved at once.
+ *
+ * The parts are tabs: a list on the left, the chosen part on the right. On a
+ * narrow screen the list fills the dialog, and a tab opens its part in its
+ * place, with ← back to the list.
  */
 @customElement("hd-settings")
 export class HdSettings extends LitElement {
@@ -87,7 +104,12 @@ export class HdSettings extends LitElement {
 
   private _quick: QuickNavigation = { entries: [] };
 
+  @state() private _tab: TabId = "chips";
+  /** On a narrow screen: whether the chosen part shows instead of the list. */
+  @state() private _showPane = false;
+
   public open() {
+    this._showPane = false;
     this._modal?.showModal();
   }
 
@@ -161,12 +183,129 @@ export class HdSettings extends LitElement {
     </ul>`;
   }
 
-  private renderSection(title: string, hint: string, content: unknown, footer: unknown = nothing) {
-    return html`<section class="section">
-      <h3>${title}</h3>
+  private renderPane(title: string, hint: string, content: unknown, footer: unknown = nothing) {
+    const localize = setupLocalize(this.hass);
+    return html`<section class="pane" aria-label=${title}>
+      <div class="pane__heading">
+        <button
+          class="back"
+          title=${localize("settings.back")}
+          aria-label=${localize("settings.back")}
+          @click=${() => (this._showPane = false)}
+        >
+          <ha-icon icon="mdi:chevron-left"></ha-icon>
+        </button>
+        <h3>${title}</h3>
+      </div>
       <p class="hint">${hint}</p>
       ${content} ${footer}
     </section>`;
+  }
+
+  private tabs(localize: LocalizeFunc): { group: string; tabs: Tab[] }[] {
+    const count = (shown: number, total: number) => localize("settings.count", { shown, total });
+    const chips = chipOrder(this.config?.chips?.order);
+    const hiddenChips = new Set(this.config?.chips?.hidden);
+    const rooms = this.navigation.flatMap((floor) => floor.rooms);
+    const quick = this._quick.entries;
+    return [
+      {
+        group: localize("settings.group_dashboard"),
+        tabs: [
+          {
+            id: "chips",
+            icon: "mdi:chip",
+            color: "#e0a800",
+            label: localize("settings.chips"),
+            value: count(chips.filter((id) => !hiddenChips.has(id)).length, chips.length),
+          },
+          {
+            id: "menu",
+            icon: "mdi:menu",
+            color: "#7c5cdb",
+            label: localize("settings.menu"),
+            value: count(rooms.filter((room) => !room.hidden).length, rooms.length),
+          },
+          {
+            id: "quick",
+            icon: "mdi:dock-left",
+            color: "#3d7be0",
+            label: localize("settings.quick"),
+            value: count(quick.filter((entry) => !entry.hidden).length, quick.length),
+          },
+          {
+            id: "pages",
+            icon: "mdi:view-dashboard-outline",
+            color: "#2fa37a",
+            label: localize("settings.topic_pages"),
+            value: String(this.topicPages.length),
+          },
+        ],
+      },
+      {
+        group: localize("settings.group_system"),
+        tabs: [
+          {
+            id: "system",
+            icon: "mdi:cog-outline",
+            color: "#6b6b7a",
+            label: localize("settings.system"),
+            value: version,
+          },
+        ],
+      },
+    ];
+  }
+
+  private renderTabs(localize: LocalizeFunc) {
+    return html`<nav class="tabs" aria-label=${localize("settings.title")}>
+      ${this.tabs(localize).map(
+        ({ group, tabs }) =>
+          html`<h4 class="tabs__group">${group}</h4>
+            <ul class="tabs__list" role="tablist">
+              ${tabs.map(
+                (tab) =>
+                  html`<li>
+                    <button
+                      class="tab ${tab.id === this._tab ? "tab--active" : ""}"
+                      role="tab"
+                      aria-selected=${tab.id === this._tab ? "true" : "false"}
+                      @click=${() => {
+                        this._tab = tab.id;
+                        this._showPane = true;
+                      }}
+                    >
+                      <span class="tab__icon" style="background-color: ${tab.color}">
+                        <ha-icon .icon=${tab.icon}></ha-icon>
+                      </span>
+                      <span class="tab__label">${tab.label}</span>
+                      ${tab.value ? html`<span class="tab__value">${tab.value}</span>` : nothing}
+                      <ha-icon class="tab__chevron" icon="mdi:chevron-right"></ha-icon>
+                    </button>
+                  </li>`,
+              )}
+            </ul>`,
+      )}
+    </nav>`;
+  }
+
+  private renderActivePane(localize: LocalizeFunc) {
+    switch (this._tab) {
+      case "chips":
+        return this.renderChips(localize);
+      case "menu":
+        return this.renderMenu(localize);
+      case "quick":
+        return this.renderQuickNavigation(localize);
+      case "pages":
+        return this.renderTopicPages(localize);
+      case "system":
+        return this.renderPane(
+          localize("settings.system"),
+          localize("settings.config_hint"),
+          html`<hd-config-transfer .hass=${this.hass}></hd-config-transfer>`,
+        );
+    }
   }
 
   private renderResetOrder(enabled: boolean, onClick: () => void, localize: LocalizeFunc) {
@@ -189,7 +328,7 @@ export class HdSettings extends LitElement {
         ...this._moves(order, index, (chipId, target) => moveChip(order, chipId, target)),
       };
     });
-    return this.renderSection(
+    return this.renderPane(
       localize("settings.chips"),
       localize("settings.chips_hint"),
       this.renderRows(rows, localize),
@@ -214,7 +353,7 @@ export class HdSettings extends LitElement {
       return html`${withHeadings ? html`<h4>${floor.name ?? localize("navigation.other_rooms")}</h4>` : nothing}
       ${this.renderRows(rows, localize)}`;
     });
-    return this.renderSection(localize("settings.menu"), localize("settings.menu_hint"), floors);
+    return this.renderPane(localize("settings.menu"), localize("settings.menu_hint"), floors);
   }
 
   private renderQuickNavigation(localize: LocalizeFunc) {
@@ -235,7 +374,7 @@ export class HdSettings extends LitElement {
         }),
       ),
     ];
-    return this.renderSection(
+    return this.renderPane(
       localize("settings.quick"),
       localize("settings.quick_hint"),
       this.renderRows(rows, localize),
@@ -259,7 +398,7 @@ export class HdSettings extends LitElement {
         ...this._moves(order, index, (pageId, target) => moveTopicPage(order, pageId, target)),
       }),
     );
-    return this.renderSection(
+    return this.renderPane(
       localize("settings.topic_pages"),
       localize("settings.topic_pages_hint"),
       rows.length ? this.renderRows(rows, localize) : nothing,
@@ -310,14 +449,9 @@ export class HdSettings extends LitElement {
         <ha-icon icon="mdi:cog-outline"></ha-icon>
       </button>
       <hd-modal id="settingsModal" .hass=${this.hass} title=${title} @modal-closed=${() => this._transfer?.clear()}>
-        <div class="sections">
-          ${this.renderChips(localize)} ${this.renderMenu(localize)} ${this.renderQuickNavigation(localize)}
-          ${this.renderTopicPages(localize)}
-          ${this.renderSection(
-            localize("settings.config"),
-            localize("settings.config_hint"),
-            html`<hd-config-transfer .hass=${this.hass}></hd-config-transfer>`,
-          )}
+        <div class="settings ${this._showPane ? "settings--pane" : ""}">
+          <p class="subtitle">${localize("settings.subtitle")}</p>
+          ${this.renderTabs(localize)} ${this.renderActivePane(localize)}
         </div>
       </hd-modal>
       <hd-topic-dialog
@@ -360,19 +494,158 @@ export class HdSettings extends LitElement {
       color: #ffffff;
     }
 
-    .sections {
+    .settings {
       width: 100%;
-      max-width: 640px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 40px;
+      row-gap: 16px;
+      align-items: start;
     }
 
-    .section {
+    .subtitle {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 0.875rem;
+      opacity: 0.6;
+    }
+
+    /* The list stays in place while a long part scrolls. */
+    .tabs {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tabs__group {
+      margin: 8px 0 0 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    .tabs__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-radius: 20px;
+      background-color: #26252c;
+      overflow: hidden;
+    }
+
+    .tabs__list li + li .tab {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tab {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 60px;
+      padding: 10px 12px 10px 14px;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .tab:hover,
+    .tab--active {
+      background-color: #33323a;
+    }
+
+    .tab__icon {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    .tab__icon ha-icon {
+      --mdc-icon-size: 20px;
+      color: #ffffff;
+    }
+
+    .tab__label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tab__value {
+      flex: none;
+      font-size: 0.875rem;
+      opacity: 0.55;
+    }
+
+    .tab__chevron {
+      flex: none;
+      --mdc-icon-size: 20px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .pane {
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 12px;
+    }
+
+    .pane__heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ← back to the list only where the list and the part do not fit side by side. */
+    .back {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-left: -8px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .back ha-icon {
+      --mdc-icon-size: 24px;
+      color: #ffffff;
+    }
+
+    @media (max-width: 767px) {
+      .settings {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .settings:not(.settings--pane) .pane,
+      .settings--pane .tabs,
+      .settings--pane .subtitle {
+        display: none;
+      }
+
+      .back {
+        display: inline-flex;
+      }
     }
 
     h3,
@@ -381,10 +654,11 @@ export class HdSettings extends LitElement {
     }
 
     h3 {
-      font-size: 1.125rem;
+      font-size: 1.25rem;
     }
 
-    h4 {
+    .pane h4 {
+      margin-top: 8px;
       font-size: 0.875rem;
       font-weight: 600;
       opacity: 0.7;
