@@ -196,5 +196,38 @@
     "today_toGrid": "Exported",
     "today_solar": "Solar yield",
     "today_consumption": "Consumption"
+  },
+  "settings": {
+    "title": "Settings",
+    "chips": "Status chips",
+    "chips_hint": "Which chips the footer shows, and in which order. A chip only appears when there are matching entities.",
+    "menu": "Navigation menu",
+    "menu_hint": "Which rooms the menu shows. Rooms are sorted within their floor.",
+    "quick": "Quick navigation",
+    "quick_hint": "The bar on the left, set up apart from the menu. The start page always comes first.",
+    "always_first": "Start page · always first",
+    "topic_pages": "Topic pages",
+    "topic_pages_hint": "Order in the navigation menu. The energy page can be hidden.",
+    "new_page": "Create topic page",
+    "config": "Configuration",
+    "config_hint": "Save it as a file, restore it from a file, or discard every change.",
+    "export": "Export",
+    "import": "Import",
+    "reset": "Reset",
+    "cancel": "Cancel",
+    "confirm_import": "Replace the whole configuration with the file? It holds {summary}.",
+    "confirm_reset": "Discard every change and go back to the automatically built dashboard?",
+    "version": "Version {version}",
+    "summary_pages_one": "1 topic page",
+    "summary_pages_other": "{count} topic pages",
+    "summary_rooms_one": "changes in 1 room",
+    "summary_rooms_other": "changes in {count} rooms",
+    "import_error": {
+      "invalid_format": "The file is not a Hub Dashboard configuration.",
+      "unsupported_version": "The file comes from a newer or unknown version of Hub Dashboard.",
+      "other": "The import failed."
+    },
+    "export_error": "The export failed.",
+    "reset_error": "The reset failed."
   }
 }

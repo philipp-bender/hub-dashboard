@@ -21,12 +21,16 @@ The free Themenseite the user has marked to open first.
 _Avoid_: Home, Übersicht, Dashboard (for this page)
 
 **Schnellnavigation** (quick navigation):
-The row of room buttons in the sidebar that jumps straight to a Raumansicht.
+The row of buttons in the sidebar that jumps straight to a Raumansicht or Themenseite. It is set up apart from the Navigationsmenü.
 _Avoid_: Quick-Nav, Sidebar-Navigation
 
 **Navigationsmenü** (navigation menu):
-The menu opened from the sidebar's menu button, listing every Raumansicht by floor and every Themenseite.
+The menu opened from the sidebar's menu button, listing the Raumansichten by floor and the Themenseiten.
 _Avoid_: Navigations-Modal, Menü-Modal
+
+**Einstellungen** (settings):
+The dialog behind ⚙ at the top right where an admin sets up what holds for the whole dashboard rather than for one page: Status-Chips, Navigationsmenü, Schnellnavigation, Themenseiten, and export, import and reset.
+_Avoid_: Optionen, Konfigurationsdialog, Einstellungsmodus
 
 **Status-Chip** (status chip):
 A small summary of one state of the whole house, such as lights on or windows open, shown in the footer.

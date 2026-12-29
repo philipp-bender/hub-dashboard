@@ -196,5 +196,38 @@
     "today_toGrid": "Einspeisung",
     "today_solar": "PV-Ertrag",
     "today_consumption": "Verbrauch"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "chips": "Status-Chips",
+    "chips_hint": "Welche Chips im Footer stehen und in welcher Reihenfolge. Ein Chip erscheint nur, wenn es passende Entitäten gibt.",
+    "menu": "Navigationsmenü",
+    "menu_hint": "Welche Räume das Menü zeigt. Sortiert wird innerhalb einer Etage.",
+    "quick": "Schnellnavigation",
+    "quick_hint": "Die Leiste links, unabhängig vom Menü. Die Startseite steht immer oben.",
+    "always_first": "Startseite · immer oben",
+    "topic_pages": "Themenseiten",
+    "topic_pages_hint": "Reihenfolge im Navigationsmenü. Die Energie-Seite lässt sich ausblenden.",
+    "new_page": "Themenseite anlegen",
+    "config": "Konfiguration",
+    "config_hint": "Als Datei sichern, aus einer Datei wiederherstellen oder alle Anpassungen verwerfen.",
+    "export": "Exportieren",
+    "import": "Importieren",
+    "reset": "Zurücksetzen",
+    "cancel": "Abbrechen",
+    "confirm_import": "Die ganze Konfiguration durch die Datei ersetzen? Sie enthält {summary}.",
+    "confirm_reset": "Alle Anpassungen verwerfen und zum automatisch erzeugten Dashboard zurückkehren?",
+    "version": "Version {version}",
+    "summary_pages_one": "1 Themenseite",
+    "summary_pages_other": "{count} Themenseiten",
+    "summary_rooms_one": "Anpassungen in 1 Raum",
+    "summary_rooms_other": "Anpassungen in {count} Räumen",
+    "import_error": {
+      "invalid_format": "Die Datei ist keine Konfiguration von Hub Dashboard.",
+      "unsupported_version": "Die Datei stammt aus einer neueren oder unbekannten Version von Hub Dashboard.",
+      "other": "Der Import ist fehlgeschlagen."
+    },
+    "export_error": "Der Export ist fehlgeschlagen.",
+    "reset_error": "Das Zurücksetzen ist fehlgeschlagen."
   }
 }

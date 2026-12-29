@@ -1,7 +1,13 @@
 import type { HassEntity } from "home-assistant-js-websocket";
 import type { AreaRegistryEntry, FloorRegistryEntry } from "../ha/types";
 import { entityAreaId, isShownAutomatically, Registries, sortByStoredOrder } from "../room-view/derive-room-view";
-import { ENERGY_PAGE_ID, startTopicId, type HubConfig, type NavigationConfig } from "../config/hub-config";
+import {
+  ENERGY_PAGE_ID,
+  quickNavigationKey,
+  startTopicId,
+  type HubConfig,
+  type NavigationConfig,
+} from "../config/hub-config";
 import { DEFAULT_TOPIC_ICON } from "../topic-page/derive-topic-page";
 import { computeDomain } from "../ha/common/entity/compute_domain";
 
@@ -12,7 +18,7 @@ export interface NavigationRoom {
   areaId: string;
   name: string;
   icon: string;
-  /** Hidden by the user: left out of the Schnellnavigation and the Navigationsmenü. */
+  /** Hidden by the user: left out of the Navigationsmenü. */
   hidden: boolean;
 }
 
@@ -32,8 +38,7 @@ export function floorKey(floor: Pick<NavigationFloor, "floorId">): string {
 }
 
 /**
- * Every Raumansicht in the order of the Schnellnavigation and the
- * Navigationsmenü (spec section 6): floors in Home Assistant's order, Räume
+ * Every Raumansicht in the order of the Navigationsmenü (spec section 6): floors in Home Assistant's order, Räume
  * within a floor in the order the user stored, otherwise alphabetically;
  * Räume the stored order does not name yet come after it, alphabetically.
  * Räume without a floor, or on a floor HA does not know, come last. Floors
@@ -51,7 +56,7 @@ export function deriveNavigation(
   }
   groups.set(null, { floorId: null, rooms: [] });
 
-  const hidden = new Set(customization.hidden_rooms);
+  const hidden = new Set(customization.menu_hidden_rooms);
   for (const area of Object.values(areas)) {
     const floorId = area.floor_id && groups.has(area.floor_id) ? area.floor_id : null;
     groups.get(floorId)!.rooms.push({
@@ -76,9 +81,8 @@ export function deriveNavigation(
 }
 
 /**
- * The navigation as the Schnellnavigation and the Navigationsmenü show it
- * outside the Bearbeitungsmodus: without hidden Räume, and without floors
- * that have none left.
+ * The Räume as the Navigationsmenü shows them: without hidden ones, and
+ * without floors that have none left.
  */
 export function shownNavigation(navigation: NavigationFloor[]): NavigationFloor[] {
   return navigation
@@ -88,7 +92,7 @@ export function shownNavigation(navigation: NavigationFloor[]): NavigationFloor[
 
 /**
  * The Raumansicht opened while there is no Startseite: the first one the
- * navigation shows, or, with every Raum hidden, the first one at all.
+ * Navigationsmenü shows, or, with every Raum hidden, the first one at all.
  */
 export function firstRoom(navigation: NavigationFloor[]): string | undefined {
   const rooms = navigation.flatMap((floor) => floor.rooms);
@@ -146,9 +150,78 @@ export function deriveTopicNavigation(config: HubConfig | undefined, energyTitle
   ).map((id) => byId.get(id)!);
 }
 
-/** The Themenseiten as the Schnellnavigation and the Navigationsmenü show them outside the Bearbeitungsmodus. */
+/** The Themenseiten the navigation shows: all but a hidden Energie-Themenseite. */
 export function shownTopicPages(pages: NavigationTopicPage[]): NavigationTopicPage[] {
   return pages.filter((page) => !page.hidden);
+}
+
+/** An entry of the Schnellnavigation: a Raumansicht or a Themenseite. */
+export type QuickNavigationEntry = {
+  /** How `quick_order` and `quick_hidden` name it. */
+  key: string;
+  name: string;
+  icon: string;
+  /** Left out of the Schnellnavigation by the user. */
+  hidden: boolean;
+} & ({ type: "room"; areaId: string } | { type: "page"; page: NavigationTopicPage });
+
+/** The Schnellnavigation: the Startseite, pinned to the top, and the other entries in order. */
+export interface QuickNavigation {
+  start?: QuickNavigationEntry;
+  /** Hidden entries included and marked. */
+  entries: QuickNavigationEntry[];
+}
+
+/**
+ * The Schnellnavigation (spec section 6), set up apart from the
+ * Navigationsmenü: the Startseite, if a free Themenseite is marked as one,
+ * stays on top. The other entries, Raumansichten and Themenseiten alike,
+ * follow in the order the user gave them; entries the stored order does not
+ * name come after it, in the order of the Navigationsmenü, Räume first. A
+ * hidden Energie-Themenseite is hidden everywhere, so it is left out.
+ *
+ * `navigation` and `topicPages` are every Raumansicht and Themenseite in the
+ * order of the Navigationsmenü, hidden ones included, as `deriveNavigation`
+ * and `deriveTopicNavigation` give them.
+ */
+export function deriveQuickNavigation(
+  navigation: NavigationFloor[],
+  topicPages: NavigationTopicPage[],
+  customization: NavigationConfig = {},
+): QuickNavigation {
+  const hidden = new Set(customization.quick_hidden);
+  const rooms: QuickNavigationEntry[] = navigation.flatMap((floor) =>
+    floor.rooms.map((room) => {
+      const key = quickNavigationKey({ type: "room", areaId: room.areaId });
+      return {
+        key,
+        type: "room" as const,
+        areaId: room.areaId,
+        name: room.name,
+        icon: room.icon,
+        hidden: hidden.has(key),
+      };
+    }),
+  );
+  const pages: QuickNavigationEntry[] = shownTopicPages(topicPages).map((page) => {
+    const key = quickNavigationKey({ type: "page", pageId: page.id });
+    return { key, type: "page" as const, page, name: page.title, icon: page.icon, hidden: hidden.has(key) };
+  });
+  const startIndex = pages.findIndex((entry) => entry.type === "page" && entry.page.start);
+  // The Startseite is always there.
+  const start = startIndex < 0 ? undefined : { ...pages.splice(startIndex, 1)[0], hidden: false };
+  const others = [...rooms, ...pages];
+  const byKey = new Map(others.map((entry) => [entry.key, entry]));
+  const entries = sortByStoredOrder(
+    others.map((entry) => entry.key),
+    customization.quick_order,
+  ).map((key) => byKey.get(key)!);
+  return { start, entries };
+}
+
+/** The entries the Schnellnavigation shows, the Startseite first. */
+export function shownQuickNavigation({ start, entries }: QuickNavigation): QuickNavigationEntry[] {
+  return [...(start ? [start] : []), ...entries.filter((entry) => !entry.hidden)];
 }
 
 /**

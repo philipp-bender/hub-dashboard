@@ -5,7 +5,7 @@ import { consumeAllEntityStates } from "@home-assistant/frontend-sdk/lit";
 import type { EntityStates } from "@home-assistant/frontend-sdk";
 import type { HomeAssistant } from "../ha";
 import { setupLocalize, type LocalizeFunc } from "../localize";
-import { shownNavigation, type NavigationFloor, type NavigationTopicPage } from "../navigation/derive-navigation";
+import type { NavigationFloor, NavigationTopicPage } from "../navigation/derive-navigation";
 import {
   affectsRoomView,
   deriveRoomView,
@@ -21,7 +21,6 @@ import {
   ConfigUpdate,
   cycleCardSize,
   resizeCard,
-  hasCustomChipOrder,
   hasCustomOrder,
   hideCard,
   hideSection,
@@ -29,7 +28,6 @@ import {
   moveCard,
   moveSection,
   removeAddedCard,
-  resetChipOrder,
   resetOrder,
   resetPlacement,
   roomViewConfig,
@@ -51,13 +49,7 @@ import "./hd-add-entity";
 import "../shared/modal/modal";
 import "../page/hd-card-section";
 import type { CardMove, CardResizeDetail } from "../page/hd-card-section";
-import {
-  hiddenChipEntries,
-  pageFrameStyles,
-  renderHiddenList,
-  renderPageFrame,
-  type HiddenEntry,
-} from "../page/page-frame";
+import { pageFrameStyles, renderHiddenList, renderPageFrame, type HiddenEntry } from "../page/page-frame";
 import "./hd-room-header";
 
 const SECTION_ICONS: Record<SectionId, string> = {
@@ -76,7 +68,7 @@ export class HdRoomView extends LitElement {
   @property({ attribute: false }) public areaId?: string;
   /** Every Raumansicht, hidden ones included. */
   @property({ attribute: false }) public navigation: NavigationFloor[] = [];
-  /** The free Themenseiten, in the order of the navigation. */
+  /** The Themenseiten, in the order of the Navigationsmenü. */
   @property({ attribute: false }) public topicPages: NavigationTopicPage[] = [];
   /** The stored configuration; the Raumansicht applies the changes made to its Raum. */
   @property({ attribute: false }) public config?: HubConfig;
@@ -96,12 +88,8 @@ export class HdRoomView extends LitElement {
   private _view?: RoomView;
   private _viewKey?: string;
 
-  /** The Schnellnavigation, without hidden Räume. */
-  private _shownNavigation: NavigationFloor[] = [];
-
   protected willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
-    if (changed.has("navigation")) this._shownNavigation = shownNavigation(this.navigation);
     if (!this.hass || !this.areaId || !this._states) {
       this._view = undefined;
       this._viewKey = undefined;
@@ -245,7 +233,7 @@ export class HdRoomView extends LitElement {
     });
   }
 
-  /** Hidden cards and sections, and the hidden Status-Chips, as „n ausgeblendet“ lists them. */
+  /** Hidden cards and sections, as „n ausgeblendet“ lists them. */
   private hiddenEntries(localize: LocalizeFunc): HiddenEntry[] {
     const view = this._view;
     const bringBack = (update: ConfigUpdate) => {
@@ -265,7 +253,6 @@ export class HdRoomView extends LitElement {
         label: this.cardName(card),
         unhide: () => bringBack(unhideCard(view!.areaId, card.entity)),
       })),
-      ...hiddenChipEntries(this.registries, this.config, localize, bringBack),
     ];
     return entries;
   }
@@ -305,7 +292,6 @@ export class HdRoomView extends LitElement {
         heading: view?.name ?? "",
         page: this.areaId ? { type: "room", areaId: this.areaId } : undefined,
         navigation: this.navigation,
-        shownNavigation: this._shownNavigation,
         topicPages: this.topicPages,
         config: this.config,
         editMode: this.editMode,
@@ -320,11 +306,8 @@ export class HdRoomView extends LitElement {
         content,
         hiddenCount: hidden.length,
         onShowHidden: () => this._hiddenModal?.showModal(),
-        canResetOrder:
-          !!this.areaId &&
-          (hasCustomOrder(roomViewConfig(this.config, this.areaId)) || hasCustomChipOrder(this.config)),
-        // „Standard-Reihenfolge“ resets the order of this Raumansicht and of the Status-Chips it shows.
-        onResetOrder: () => this._update((areaId) => (config) => resetChipOrder()(resetOrder(areaId)(config))),
+        canResetOrder: !!this.areaId && hasCustomOrder(roomViewConfig(this.config, this.areaId)),
+        onResetOrder: () => this._update((areaId) => resetOrder(areaId)),
       })}
       <hd-modal id="hiddenModal" .hass=${this.hass} title=${localize("edit.hidden_title")}>
         ${renderHiddenList(hidden, localize)}

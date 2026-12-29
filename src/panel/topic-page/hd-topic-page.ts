@@ -5,7 +5,7 @@ import { consumeAllEntityStates } from "@home-assistant/frontend-sdk/lit";
 import type { EntityStates } from "@home-assistant/frontend-sdk";
 import type { HomeAssistant } from "../ha";
 import { setupLocalize, type LocalizeFunc } from "../localize";
-import { shownNavigation, type NavigationFloor, type NavigationTopicPage } from "../navigation/derive-navigation";
+import type { NavigationFloor, NavigationTopicPage } from "../navigation/derive-navigation";
 import { affectsRoomView, displayName, type PageCard, type Registries } from "../room-view/derive-room-view";
 import {
   addTopicItem,
@@ -14,14 +14,12 @@ import {
   cycleTopicCardSize,
   resizeTopicCard,
   deleteTopicSection,
-  hasCustomChipOrder,
   HubConfig,
   moveTopicItem,
   moveTopicSection,
   newId,
   removeTopicItem,
   renameTopicSection,
-  resetChipOrder,
   setTopicPlacement,
   topicPage,
   topicPlacement,
@@ -39,7 +37,7 @@ import "../room-view/hd-add-entity";
 import "../shared/modal/modal";
 import "../page/hd-card-section";
 import type { CardMove, CardResizeDetail } from "../page/hd-card-section";
-import { hiddenChipEntries, pageFrameStyles, renderHiddenList, renderPageFrame } from "../page/page-frame";
+import { pageFrameStyles, renderPageFrame } from "../page/page-frame";
 import { deriveTopicPage, topicEntities, type TopicPageSection, type TopicPageView } from "./derive-topic-page";
 import type { HdTopicDialog, TopicDialogSave } from "./hd-topic-dialog";
 import "./hd-topic-dialog";
@@ -59,12 +57,11 @@ export class HdTopicPage extends LitElement {
   @property({ attribute: false }) public pageId?: string;
   /** Every Raumansicht, hidden ones included. */
   @property({ attribute: false }) public navigation: NavigationFloor[] = [];
-  /** The free Themenseiten, in the order of the navigation. */
+  /** The Themenseiten, in the order of the Navigationsmenü. */
   @property({ attribute: false }) public topicPages: NavigationTopicPage[] = [];
   @property({ attribute: false }) public config?: HubConfig;
   @property({ type: Boolean, reflect: true, attribute: "edit-mode" }) public editMode = false;
 
-  @query("#hiddenModal") private _hiddenModal?: HdModal;
   @query("hd-card-settings") private _cardSettings?: HdCardSettings;
   @query("hd-add-entity") private _addEntity?: HdAddEntity;
   @query("hd-topic-dialog") private _sectionDialog?: HdTopicDialog;
@@ -77,7 +74,6 @@ export class HdTopicPage extends LitElement {
 
   private _view?: TopicPageView;
   private _viewKey?: string;
-  private _shownNavigation: NavigationFloor[] = [];
 
   /** The section the ＋ dialog adds to. */
   private _addTo?: string;
@@ -86,7 +82,6 @@ export class HdTopicPage extends LitElement {
 
   protected willUpdate(changed: PropertyValues<this>) {
     super.willUpdate(changed);
-    if (changed.has("navigation")) this._shownNavigation = shownNavigation(this.navigation);
     const page = this.pageId ? topicPage(this.config, this.pageId) : undefined;
     const registries = this.registries;
     if (!page || !registries) {
@@ -234,7 +229,6 @@ export class HdTopicPage extends LitElement {
   protected updated(changed: PropertyValues<this>) {
     super.updated(changed);
     if ((changed.has("editMode") && !this.editMode) || changed.has("pageId")) {
-      this._hiddenModal?.hideModal();
       this._cardSettings?.close();
       this._addEntity?.close();
       this._sectionDialog?.close();
@@ -244,10 +238,6 @@ export class HdTopicPage extends LitElement {
   protected render() {
     const localize = setupLocalize(this.hass);
     const view = this._view;
-    const hidden = hiddenChipEntries(this.registries, this.config, localize, (update) => {
-      if (hidden.length === 1) this._hiddenModal?.hideModal();
-      fireConfigUpdate(this, update);
-    });
     // Outside the Bearbeitungsmodus a section without cards has nothing to show.
     const sections = (view?.sections ?? []).filter((section) => this.editMode || section.cards.length);
 
@@ -272,20 +262,12 @@ export class HdTopicPage extends LitElement {
         heading: view?.title ?? "",
         page: this.pageId ? { type: "topic", pageId: this.pageId } : undefined,
         navigation: this.navigation,
-        shownNavigation: this._shownNavigation,
         topicPages: this.topicPages,
         config: this.config,
         editMode: this.editMode,
+        // A free Themenseite hides nothing and has no order of its own to go back to.
         content,
-        hiddenCount: hidden.length,
-        onShowHidden: () => this._hiddenModal?.showModal(),
-        // A free Themenseite has no order of its own to go back to, only the Status-Chips have.
-        canResetOrder: hasCustomChipOrder(this.config),
-        onResetOrder: () => fireConfigUpdate(this, resetChipOrder()),
       })}
-      <hd-modal id="hiddenModal" .hass=${this.hass} title=${localize("edit.hidden_title")}>
-        ${renderHiddenList(hidden, localize)}
-      </hd-modal>
       <hd-card-settings
         .hass=${this.hass}
         @card-settings-save=${(ev: CustomEvent<CardSettingsSave>) =>

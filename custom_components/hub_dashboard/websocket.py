@@ -9,10 +9,12 @@ import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 
-from .const import DATA_CONFIG_STORE
-from .store import ConfigStore, HubConfig, RevisionConflict
+from .const import CONFIG_STORAGE_VERSION, DATA_CONFIG_STORE, EXPORT_FORMAT
+from .store import ConfigStore, HubConfig, RevisionConflict, UnsupportedVersion, migrate_config
 
 ERR_REVISION_CONFLICT = "revision_conflict"
+ERR_INVALID_FORMAT = "invalid_format"
+ERR_UNSUPPORTED_VERSION = "unsupported_version"
 
 # Cells wide by high. Which sizes a card offers depends on its kind and is up
 # to the panel, so a new card size needs no change here.
@@ -61,9 +63,11 @@ CONFIG_SCHEMA = vol.Schema(
         vol.Optional("topic_pages"): [_TOPIC_PAGE],
         vol.Optional("energy_page"): {vol.Optional("hidden"): bool},
         vol.Optional("navigation"): {
-            vol.Optional("hidden_rooms"): _STRINGS,
+            vol.Optional("menu_hidden_rooms"): _STRINGS,
             vol.Optional("room_order"): {str: _STRINGS},
             vol.Optional("page_order"): _STRINGS,
+            vol.Optional("quick_order"): _STRINGS,
+            vol.Optional("quick_hidden"): _STRINGS,
         },
         vol.Optional("chips"): {
             vol.Optional("order"): _STRINGS,
@@ -79,6 +83,8 @@ def async_register_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, ws_config_subscribe)
     websocket_api.async_register_command(hass, ws_config_save)
     websocket_api.async_register_command(hass, ws_config_reset)
+    websocket_api.async_register_command(hass, ws_config_export)
+    websocket_api.async_register_command(hass, ws_config_import)
 
 
 def _store(hass: HomeAssistant) -> ConfigStore:
@@ -134,3 +140,59 @@ async def ws_config_reset(
     """Go back to the configuration before the user changed anything."""
     config = await _store(hass).async_reset()
     connection.send_result(msg["id"], {"revision": config["revision"]})
+
+
+@websocket_api.websocket_command({vol.Required("type"): "hub_dashboard/config/export"})
+@websocket_api.require_admin
+@callback
+def ws_config_export(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Send the stored document as a file to download: marked, with its schema version."""
+    config = {key: value for key, value in _store(hass).config.items() if key != "revision"}
+    connection.send_result(
+        msg["id"], {"format": EXPORT_FORMAT, "version": CONFIG_STORAGE_VERSION, "config": config}
+    )
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): "hub_dashboard/config/import",
+        vol.Required("document"): dict,
+        vol.Optional("dry_run", default=False): bool,
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_config_import(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Replace the whole configuration with an exported one (spec section 9).
+
+    The format and schema version are checked first: an older version is
+    migrated, an unknown or newer one rejected. With `dry_run` nothing is
+    saved; the answer holds the configuration the import would store, so the
+    panel can sum it up before the user confirms.
+    """
+    document = msg["document"]
+    if document.get("format") != EXPORT_FORMAT or not isinstance(document.get("config"), dict):
+        connection.send_error(msg["id"], ERR_INVALID_FORMAT, "This is not a Hub Dashboard configuration")
+        return
+    try:
+        migrated = migrate_config(document.get("version"), document["config"])
+    except UnsupportedVersion:
+        connection.send_error(
+            msg["id"], ERR_UNSUPPORTED_VERSION, "The configuration comes from an unknown or newer version"
+        )
+        return
+    try:
+        config = CONFIG_SCHEMA({key: value for key, value in migrated.items() if key != "revision"})
+    except vol.Invalid as err:
+        connection.send_error(msg["id"], ERR_INVALID_FORMAT, f"The configuration is not valid: {err}")
+        return
+    store = _store(hass)
+    if msg["dry_run"]:
+        connection.send_result(msg["id"], {"config": store.prune(config)})
+        return
+    imported = await store.async_import(config)
+    connection.send_result(msg["id"], {"revision": imported["revision"]})

@@ -34,14 +34,39 @@ def default_config() -> HubConfig:
     return {"revision": 0}
 
 
+def _migrate_1_to_2(data: HubConfig) -> HubConfig:
+    """Set up the Navigationsmenü and the Schnellnavigation apart.
+
+    Version 1 had one `hidden_rooms` for both. A Raum hidden there stays
+    hidden in both.
+    """
+    navigation = data.get("navigation")
+    if not isinstance(navigation, dict) or "hidden_rooms" not in navigation:
+        return data
+    navigation = dict(navigation)
+    hidden = [area_id for area_id in navigation.pop("hidden_rooms") or [] if isinstance(area_id, str)]
+    if hidden:
+        navigation["menu_hidden_rooms"] = hidden
+        navigation["quick_hidden"] = [f"room:{area_id}" for area_id in hidden]
+    return {**data, "navigation": navigation}
+
+
+_MIGRATIONS: dict[int, Callable[[HubConfig], HubConfig]] = {1: _migrate_1_to_2}
+
+
 def migrate_config(version: int, data: HubConfig) -> HubConfig:
     """Bring a document of an older schema version up to the current one.
 
-    Version 1 is the first one, so there is nothing to convert yet. A newer
-    or unknown version is rejected rather than guessed at.
+    A newer or unknown version is rejected rather than guessed at.
     """
-    if not isinstance(version, int) or not 1 <= version <= CONFIG_STORAGE_VERSION:
+    if (
+        isinstance(version, bool)
+        or not isinstance(version, int)
+        or not 1 <= version <= CONFIG_STORAGE_VERSION
+    ):
         raise UnsupportedVersion(f"Unsupported configuration version {version}")
+    for step in range(version, CONFIG_STORAGE_VERSION):
+        data = _MIGRATIONS[step](data)
     return data
 
 
@@ -112,10 +137,17 @@ def prune_config(
             else:
                 section.pop("items", None)
 
+    def quick_entry_exists(key: str) -> bool:
+        # Themenseiten are the configuration's own; only Räume can go away in HA.
+        return not key.startswith("room:") or area_exists(key.removeprefix("room:"))
+
     navigation = config.get("navigation")
     if isinstance(navigation, dict):
-        if "hidden_rooms" in navigation:
-            navigation["hidden_rooms"] = _prune_list(navigation["hidden_rooms"], area_exists)
+        if "menu_hidden_rooms" in navigation:
+            navigation["menu_hidden_rooms"] = _prune_list(navigation["menu_hidden_rooms"], area_exists)
+        for key in ("quick_order", "quick_hidden"):
+            if key in navigation:
+                navigation[key] = _prune_list(navigation[key], quick_entry_exists)
         if "room_order" in navigation:
             navigation["room_order"] = {
                 floor_id: _prune_list(area_ids, area_exists)
@@ -161,15 +193,22 @@ class ConfigStore:
         """
         if revision != self._config["revision"]:
             raise RevisionConflict
+        return await self._async_replace({**self.prune(config), "revision": revision + 1})
+
+    def prune(self, config: HubConfig) -> HubConfig:
+        """`config` without entries for entities and areas HA does not know."""
         entities = er.async_get(self._hass)
         areas = ar.async_get(self._hass)
-        pruned = prune_config(
+        return prune_config(
             config,
             entity_exists=lambda entity_id: entity_id in entities.entities
             or self._hass.states.get(entity_id) is not None,
             area_exists=lambda area_id: areas.async_get_area(area_id) is not None,
         )
-        return await self._async_replace({**pruned, "revision": revision + 1})
+
+    async def async_import(self, config: HubConfig) -> HubConfig:
+        """Replace the whole document with an imported one, whatever the revision."""
+        return await self._async_replace({**self.prune(config), "revision": self._config["revision"] + 1})
 
     async def async_reset(self) -> HubConfig:
         """Go back to the configuration before the user changed anything."""

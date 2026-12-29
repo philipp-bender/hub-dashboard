@@ -133,23 +133,26 @@ Eine **Themenseite** behandelt ein Thema über mehrere Räume hinweg.
 
 ### Freie Themenseiten
 
-- **Anlegen und verwalten:** Der Nutzer legt sie an, benennt sie, gibt ihr ein Icon und löscht sie. Heutige Beispiele: Automation, Lüftung, Heizung, Beschattung.
+- **Anlegen und verwalten:** Der Nutzer legt sie im Dialog „Einstellungen“ an, benennt sie, gibt ihr ein Icon und löscht sie. Heutige Beispiele: Automation, Lüftung, Heizung, Beschattung.
 - **Sections:** eigene, benannte Sections, die der Nutzer anlegt, umbenennt, umsortiert und löscht. Beim Hinzufügen einer Entität wählt er die Section.
 - **Hinzufügbar** sind alle Domains mit Card, auch die Wetter-, Medien-, Auswahl- und Wert-Card. Beliebige HA-Cards (`tile`, `thermostat` …) gibt es nicht.
 - **Anpassungen:** Größe, Reihenfolge, Name und Icon pro Platzierung, wie in Raumansichten.
 
 ### Startseite
 
-- Eine freie Themenseite lässt sich als **Startseite** markieren. Sie öffnet sich zuerst und steht oben in der Schnellnavigation.
+- Eine freie Themenseite lässt sich als **Startseite** markieren. Sie öffnet sich zuerst und steht immer oben in der Schnellnavigation.
 - Ist keine markiert, oder wurde die markierte gelöscht, ist die erste Raumansicht in der Reihenfolge des Navigationsmenüs die Startseite.
 
 ## 6. Navigation
 
+Navigationsmenü und Schnellnavigation werden **getrennt** eingerichtet, im Dialog „Einstellungen“ ([Abschnitt 9](#dialog-einstellungen)). Ein Raum kann z. B. im Menü bleiben, aber aus der Schnellnavigation verschwinden.
+
 ### Schnellnavigation (Sidebar)
 
 - Zuoberst steht der Menü-Button, er öffnet das Navigationsmenü.
-- Darunter die Startseite, dann **alle Raumansichten**: sortiert nach Etage (HA-Reihenfolge der Etagen), innerhalb einer Etage alphabetisch, mit kleinen Trennern zwischen den Etagen.
-- Danach, durch einen Trenner abgesetzt, die **Themenseiten**.
+- Darunter die Startseite, durch einen Trenner abgesetzt. Sie steht immer oben und lässt sich weder ausblenden noch verschieben.
+- Danach **Raumansichten und Themenseiten in einer Liste**, ohne Etagen-Trenner. Ohne eigene Reihenfolge folgt sie dem Navigationsmenü: erst die Räume, dann die Themenseiten. Einträge, die die gespeicherte Reihenfolge noch nicht kennt (ein neuer Raum, eine neue Themenseite), kommen danach, in der Reihenfolge des Menüs.
+- In den Einstellungen lassen sich Einträge **ausblenden** und die **Reihenfolge** frei ändern, unabhängig vom Navigationsmenü.
 - Die Schnellnavigation ist scrollbar.
 - **Icons der Räume** kommen aus dem Icon-Feld des HA-Bereichs, ersatzweise `mdi:home-outline`. Im Dashboard lassen sie sich nicht überschreiben.
 
@@ -159,12 +162,7 @@ Eine **Themenseite** behandelt ein Thema über mehrere Räume hinweg.
 - Es listet **alle Raumansichten als Buttons** mit der Anzahl eingeschalteter Lichter. **Etagen-Überschriften** gibt es erst ab zwei Etagen.
 - Darunter stehen die **Themenseiten**.
 - Navigation führt immer zur **ganzen** Seite. Ein Raum-Popup gibt es nicht.
-- **Im Bearbeitungsmodus:**
-  - Raumansichten ausblenden (sie verschwinden aus Schnellnavigation und Menü) und innerhalb einer Etage umsortieren
-  - Themenseiten umsortieren
-  - die Energie-Seite ausblenden
-  - eine ＋-Kachel „Themenseite“ zum Anlegen
-  - ⚙ an jeder Themenseite für Name, Icon, „Als Startseite“ und Löschen
+- Das Menü hat keinen Bearbeitungsmodus. In den Einstellungen werden Raumansichten im Menü ausgeblendet und innerhalb einer Etage umsortiert, Themenseiten umsortiert, angelegt und verwaltet und die Energie-Seite ausgeblendet.
 
 ## 7. Status-Chips
 
@@ -183,7 +181,7 @@ Die Status-Chips stehen im Footer und gelten **nur hausweit**. Pro Raum oder Eta
 - **Sichtbarkeit:** Ein Chip existiert nur, wenn es passende Entitäten gibt. Hat er nichts zu melden, wird er ausgeblendet, außer Wetter und Klima.
 - **Antippen** öffnet ein Modal mit den betroffenen Entitäten als Cards. Beim Wetter-Chip zeigt es die **Wetter-Card** mit Vorhersage.
 - **Zählung:** Chips zählen alles in HA außer in HA ausgeblendeten Entitäten und Entitäten mit `entity_category`. Ausblendungen im Dashboard betreffen nur die Darstellung, nicht die Zählung.
-- **Im Bearbeitungsmodus:** Chips ausblenden und umsortieren. Die Standard-Reihenfolge ist die der Tabelle.
+- **In den Einstellungen:** Chips ausblenden und umsortieren. Die Standard-Reihenfolge ist die der Tabelle. Im Bearbeitungsmodus haben die Chips keine Griffe.
 
 ## 8. Cards
 
@@ -223,7 +221,8 @@ Entschieden wurde Variante A, der Wackel-Modus direkt auf der Seite. Den Prototy
 - **Betreten und Verlassen:**
   - ✏️-Button unten in der Sidebar, nur für Admins sichtbar.
   - Im Bearbeitungsmodus wackeln die Cards.
-  - Oben erscheint eine Leiste mit „n ausgeblendet“, „Standard-Reihenfolge“, ⚙ (Einstellungen) und „Fertig“.
+  - Oben erscheint eine Leiste mit „n ausgeblendet“, „Standard-Reihenfolge“ (nur auf Seiten mit eigener Reihenfolge) und „Fertig“.
+- Der Bearbeitungsmodus betrifft **nur die Seite selbst**: Raumansichten und Themenseiten, ihre Cards und Sections. Was das ganze Dashboard betrifft, steht im Dialog „Einstellungen“.
 - **Verschieben:** Card direkt ziehen, mit Maus und Touch über Pointer Events, nur innerhalb ihrer Section. Sections verschiebt man mit ◀ ▶ in der Überschrift.
 - **An jeder Card:**
   - ✕ blendet sie aus.
@@ -235,22 +234,29 @@ Entschieden wurde Variante A, der Wackel-Modus direkt auf der Seite. Den Prototy
 
 ### Dialog „Einstellungen“
 
-Der Dialog öffnet sich über ⚙ in der Leiste des Bearbeitungsmodus, nur für Admins.
+Der Dialog öffnet sich über ein dezentes ⚙ (`mdi:cog-outline`, gedämpfte Farbe, kein Rahmen) oben rechts im Kopf jeder Seite, nur für Admins. Jede Änderung wird sofort gespeichert. Er hat diese Abschnitte:
 
-- **Export:** Das gespeicherte Dokument wird als Datei heruntergeladen.
+- **Status-Chips:** alle Chips in ihrer Reihenfolge, je mit Ein-/Ausblenden und ▲ ▼; „Standard-Reihenfolge“.
+- **Navigationsmenü:** die Räume nach Etage, je mit Ein-/Ausblenden und ▲ ▼ innerhalb der Etage.
+- **Schnellnavigation:** die Startseite (fest oben), darunter Räume und Themenseiten, je mit Ein-/Ausblenden und ▲ ▼; „Standard-Reihenfolge“.
+- **Themenseiten:** in der Reihenfolge des Menüs mit ▲ ▼; an jeder freien ⚙ für Name, Icon, „Als Startseite“ und Löschen, an der Energie-Seite Ein-/Ausblenden; „Themenseite anlegen“ fragt nach Name und Icon und öffnet danach die neue Seite.
+- **Konfiguration:** Export, Import, Zurücksetzen und die installierte Version.
+
+Zur Konfiguration:
+
+- **Export:** Das gespeicherte Dokument wird als Datei heruntergeladen (`hub-dashboard-JJJJ-MM-TT.json`), mit Format-Kennung und Schema-Version: `{"format": "hub_dashboard", "version": 2, "config": {…}}`.
 - **Import:**
   - Eine Datei wird hochgeladen und **ersetzt die ganze Konfiguration**.
   - Vorher werden Format und Schema-Version geprüft: Eine ältere Version wird migriert, eine unbekannte oder neuere abgelehnt.
   - Es gibt eine Nachfrage mit Zusammenfassung, z. B. „3 Themenseiten, Anpassungen in 11 Räumen“.
   - Ein Zusammenführen mit der vorhandenen Konfiguration gibt es nicht.
 - **Zurücksetzen:** mit Nachfrage.
-- Außerdem zeigt der Dialog die installierte Version.
 
 ## 10. Datenmodell
 
 ### Konfiguration
 
-Die Konfiguration liegt in `helpers.storage.Store`, Version 1, mit einer Migrationsfunktion für spätere Versionen. Die Schlüssel sind englisch, und gespeichert werden nur Abweichungen.
+Die Konfiguration liegt in `helpers.storage.Store`, Version 2, mit einer Migrationsfunktion für ältere Versionen. Die Schlüssel sind englisch, und gespeichert werden nur Abweichungen.
 
 ```json
 {
@@ -272,10 +278,19 @@ Die Konfiguration liegt in `helpers.storage.Store`, Version 1, mit einer Migrati
         "items": [ { "entity": "switch.x", "size": "2x2", "name": null, "icon": null } ] } ] }
   ],
   "energy_page": { "hidden": false },
-  "navigation": { "hidden_rooms": [], "room_order": { "<floor_id>": ["<area_id>"] }, "page_order": ["energy", "abc"] },
+  "navigation": {
+    "menu_hidden_rooms": ["<area_id>"],
+    "room_order": { "<floor_id>": ["<area_id>"] },
+    "page_order": ["energy", "abc"],
+    "quick_order": ["page:abc", "room:<area_id>", "page:energy"],
+    "quick_hidden": ["room:<area_id>"]
+  },
   "chips": { "order": [], "hidden": [] }
 }
 ```
+
+- `menu_hidden_rooms`, `room_order` und `page_order` gelten für das Navigationsmenü, `quick_order` und `quick_hidden` für die Schnellnavigation. Einträge der Schnellnavigation heißen `room:<area_id>` und `page:<id>` (die Energie-Seite `page:energy`), damit ein Bereich nicht mit einer gleichnamigen Themenseite verwechselt wird.
+- **Migration von Version 1:** `navigation.hidden_rooms` galt für Menü und Schnellnavigation zugleich. Daraus werden `menu_hidden_rooms` und `quick_hidden`, bisher ausgeblendete Räume bleiben also an beiden Stellen ausgeblendet.
 
 ### Timer
 
@@ -288,6 +303,8 @@ Die Timer haben einen eigenen `Store`. Er hält pro Entität die Endzeit.
 | `hub_dashboard/config/subscribe` | alle | sendet sofort die Konfiguration, danach jede Änderung (eigene Subscription, kein Bus-Event) |
 | `hub_dashboard/config/save` | Admins | speichert das ganze Dokument; enthält die Revision, auf der die Änderung beruht. Ist sie veraltet, gibt es einen Fehler, und das Frontend lädt neu. Beim Speichern entfernt das Backend Einträge zu Entitäten und Räumen, die es in HA nicht mehr gibt |
 | `hub_dashboard/config/reset` | Admins | setzt auf den Ausgangszustand zurück |
+| `hub_dashboard/config/export` | Admins | gibt das Dokument mit Format-Kennung und Schema-Version zurück, ohne Revision |
+| `hub_dashboard/config/import` | Admins | prüft eine exportierte Datei (Format, Schema-Version, Schema), migriert eine ältere und ersetzt die ganze Konfiguration. Mit `dry_run` wird nichts gespeichert; die Antwort enthält die Konfiguration, die der Import speichern würde, für die Nachfrage. Fehler: `invalid_format`, `unsupported_version` |
 | `hub_dashboard/timer/set` | alle | Ausschalt-Timer setzen (Entität und Dauer) |
 | `hub_dashboard/timer/cancel` | alle | Ausschalt-Timer abbrechen |
 | `hub_dashboard/timer/subscribe` | alle | laufende Timer und Änderungen |

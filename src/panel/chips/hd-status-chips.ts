@@ -6,8 +6,7 @@ import type { EntityStates } from "@home-assistant/frontend-sdk";
 import type { HomeAssistant } from "../ha";
 import { computeDomain } from "../ha/common/entity/compute_domain";
 import type { HdCardConfig } from "../cards/base-card/base-card";
-import { hideChip, moveChip, type HubConfig } from "../config/hub-config";
-import { fireConfigUpdate } from "../config/events";
+import type { HubConfig } from "../config/hub-config";
 import { setupLocalize, type LocalizeFunc } from "../localize";
 import type { HdModal } from "../shared/modal/modal";
 import {
@@ -30,23 +29,23 @@ import "../cards/media-card/media-card";
 import "../cards/weather-card/weather-card";
 import { weatherIcon } from "../state-icon";
 
-/** The icon of a chip, also in the list of hidden chips. */
-export function chipIcon(chip: StatusChip): string {
+/** The icon of a chip; in the Einstellungen, where it stands for the chip, without a state. */
+export function chipIcon(chip: StatusChip | { id: ChipId }): string {
   switch (chip.id) {
     case "lights":
       return "mdi:lightbulb-group";
     case "openings":
       return "mdi:door-open";
     case "climate":
-      return chip.heating ? "mdi:radiator" : "mdi:thermometer";
+      return "heating" in chip && chip.heating ? "mdi:radiator" : "mdi:thermometer";
     case "covers":
       return "mdi:window-shutter-open";
     case "locks":
-      return chip.count ? "mdi:lock-open-variant" : "mdi:lock";
+      return "count" in chip && chip.count ? "mdi:lock-open-variant" : "mdi:lock";
     case "media":
-      return chip.count ? "mdi:music" : "mdi:music-off";
+      return !("count" in chip) || chip.count ? "mdi:music" : "mdi:music-off";
     case "weather":
-      return weatherIcon(chip.condition);
+      return "condition" in chip ? weatherIcon(chip.condition) : "mdi:weather-partly-cloudy";
   }
 }
 
@@ -96,9 +95,8 @@ const OPENING_ICONS: Record<string, string> = {
 
 /**
  * The Status-Chips in the footer (spec section 7): they hold for the whole
- * house. Tapping one opens a modal with the affected entities as cards. In
- * the Bearbeitungsmodus every chip that exists is shown, with handles to
- * hide it and to move it left or right.
+ * house. Tapping one opens a modal with the affected entities as cards.
+ * Which chips show, and in which order, is set up in the Einstellungen.
  *
  * When the chips do not fit, they scroll sideways, also with the mouse wheel;
  * an edge with chips beyond it fades out.
@@ -107,7 +105,6 @@ const OPENING_ICONS: Record<string, string> = {
 export class HdStatusChips extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
   @property({ attribute: false }) public config?: HubConfig;
-  @property({ type: Boolean, reflect: true, attribute: "edit-mode" }) public editMode = false;
 
   @consumeAllEntityStates({
     shouldUpdate: (_states, change) =>
@@ -182,24 +179,16 @@ export class HdStatusChips extends LitElement {
     this._updateFades();
     // A chip that is gone or hidden takes its modal with it.
     if (this._open && !this.visibleChips.some((chip) => chip.id === this._open)) this._modal?.hideModal();
-    if (changed.has("editMode") && this.editMode) this._modal?.hideModal();
   }
 
-  /** The chips in the footer: in the Bearbeitungsmodus also those with nothing to report. */
+  /** The chips in the footer: those the user did not hide that have something to report. */
   private get visibleChips(): StatusChip[] {
-    const shown = this._chips?.shown ?? [];
-    return this.editMode ? shown : shown.filter((chip) => chip.reports);
+    return (this._chips?.shown ?? []).filter((chip) => chip.reports);
   }
 
   private _openChip(chip: StatusChip) {
-    if (this.editMode) return;
     this._open = chip.id;
     this._modal?.showModal();
-  }
-
-  private _move(chip: StatusChip, target: StatusChip | undefined) {
-    if (!target || !this._chips) return;
-    fireConfigUpdate(this, moveChip(this._chips.order, chip.id, target.id));
   }
 
   private _turnLightsOff(chip: StatusChip) {
@@ -223,52 +212,19 @@ export class HdStatusChips extends LitElement {
     return config;
   }
 
-  private renderChip(chip: StatusChip, index: number, chips: StatusChip[], localize: LocalizeFunc) {
-    const handle = (className: string, icon: string, label: string, onClick: () => void, disabled = false) =>
-      html`<button
-        class="handle ${className}"
-        title=${label}
-        aria-label=${label}
-        ?disabled=${disabled}
-        @click=${onClick}
-      >
-        <ha-icon icon=${icon}></ha-icon>
-      </button>`;
-    const previous = chips[index - 1];
-    const next = chips[index + 1];
+  private renderChip(chip: StatusChip, localize: LocalizeFunc) {
     const name = localize(`chip.${chip.id}.name`);
     const status = chipLabel(chip, localize, this.hass?.locale?.language, (entity) => this.stateText(entity));
-    return html`<div class="chip" data-chip=${chip.id}>
-      <hd-base-button-card
-        nowrap
-        .icon=${chipIcon(chip)}
-        .label=${name}
-        .subline=${status}
-        title=${`${name}: ${status}`}
-        @click=${() => this._openChip(chip)}
-      ></hd-base-button-card>
-      ${this.editMode
-        ? html`<div class="chip-handles">
-            ${handle("handle--hide", "mdi:close", localize("edit.hide"), () =>
-              fireConfigUpdate(this, hideChip(chip.id)),
-            )}
-            ${handle(
-              "handle--left",
-              "mdi:chevron-left",
-              localize("edit.move_left"),
-              () => this._move(chip, previous),
-              !previous,
-            )}
-            ${handle(
-              "handle--right",
-              "mdi:chevron-right",
-              localize("edit.move_right"),
-              () => this._move(chip, next),
-              !next,
-            )}
-          </div>`
-        : nothing}
-    </div>`;
+    return html`<hd-base-button-card
+      class="chip"
+      data-chip=${chip.id}
+      nowrap
+      .icon=${chipIcon(chip)}
+      .label=${name}
+      .subline=${status}
+      title=${`${name}: ${status}`}
+      @click=${() => this._openChip(chip)}
+    ></hd-base-button-card>`;
   }
 
   /** A card for an entity: lights, covers, thermostats, locks and media players get their own, anything else a card with its state. */
@@ -346,7 +302,7 @@ export class HdStatusChips extends LitElement {
       ${repeat(
         chips,
         (chip) => chip.id,
-        (chip, index) => this.renderChip(chip, index, chips, localize),
+        (chip) => this.renderChip(chip, localize),
       )}
       ${this.renderModal(localize)}
     `;
@@ -358,9 +314,6 @@ export class HdStatusChips extends LitElement {
       align-items: center;
       gap: 20px;
       min-width: 0;
-      /* Room for the handles of the Bearbeitungsmodus, which stick out of the chips. */
-      padding: 10px;
-      margin: -10px;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
@@ -385,80 +338,7 @@ export class HdStatusChips extends LitElement {
     }
 
     .chip {
-      position: relative;
       flex: none;
-    }
-
-    :host([edit-mode]) .chip {
-      animation: wiggle 0.35s infinite alternate ease-in-out;
-    }
-
-    :host([edit-mode]) .chip:nth-child(even) {
-      animation-delay: -0.17s;
-    }
-
-    @keyframes wiggle {
-      from {
-        transform: rotate(-0.6deg);
-      }
-      to {
-        transform: rotate(0.6deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      :host([edit-mode]) .chip {
-        animation: none;
-      }
-    }
-
-    /* In the Bearbeitungsmodus the handles take the taps. */
-    .chip-handles {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    .handle {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      border: 0;
-      border-radius: 999px;
-      background-color: #17161c;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-      cursor: pointer;
-    }
-
-    .handle ha-icon {
-      --mdc-icon-size: 16px;
-      width: 16px;
-      height: 16px;
-      color: #ffffff;
-    }
-
-    .handle:disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
-
-    .handle--hide {
-      top: -8px;
-      right: -8px;
-    }
-
-    .handle--left {
-      bottom: -8px;
-      left: -8px;
-    }
-
-    .handle--right {
-      bottom: -8px;
-      right: 24px;
     }
 
     .weather {

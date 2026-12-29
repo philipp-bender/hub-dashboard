@@ -1,10 +1,7 @@
 import { css, html, nothing, TemplateResult } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import type { HomeAssistant } from "../ha";
-import { unhideChip, type ConfigUpdate, type HubConfig } from "../config/hub-config";
-import { deriveChips } from "../chips/derive-chips";
-import { chipIcon } from "../chips/hd-status-chips";
-import type { Registries } from "../room-view/derive-room-view";
+import type { HubConfig } from "../config/hub-config";
 import { fireEditMode } from "../config/events";
 import type { LocalizeFunc } from "../localize";
 import type { NavigationFloor, NavigationTopicPage } from "../navigation/derive-navigation";
@@ -13,6 +10,7 @@ import "../layout/hd-layout";
 import "../navigation/hd-quick-navigation";
 import "../navigation/hd-navigation-menu";
 import "../chips/hd-status-chips";
+import "../settings/hd-settings";
 import "../shared/base-button-card/base-button-card";
 
 /** Something hidden in the Bearbeitungsmodus that the list behind „n ausgeblendet“ brings back. */
@@ -32,10 +30,9 @@ export interface PageFrame {
   heading: string;
   /** The page shown, marked in the Schnellnavigation. */
   page?: PageRef;
-  /** Every Raumansicht, hidden ones included. */
+  /** Every Raumansicht in the order of the Navigationsmenü, hidden ones included. */
   navigation: NavigationFloor[];
-  /** The Raumansichten the navigation shows outside the Bearbeitungsmodus. */
-  shownNavigation: NavigationFloor[];
+  /** Every Themenseite in the order of the Navigationsmenü, a hidden Energie-Themenseite included. */
   topicPages: NavigationTopicPage[];
   config?: HubConfig;
   editMode: boolean;
@@ -44,38 +41,49 @@ export interface PageFrame {
   /** The sections. */
   content: unknown;
   /** „n ausgeblendet“ in the bar of the Bearbeitungsmodus; left out at 0. */
-  hiddenCount: number;
-  onShowHidden: () => void;
+  hiddenCount?: number;
+  onShowHidden?: () => void;
   /** Whether „Standard-Reihenfolge“ has an order to reset. */
-  canResetOrder: boolean;
-  onResetOrder: () => void;
+  canResetOrder?: boolean;
+  /** „Standard-Reihenfolge“ in the bar of the Bearbeitungsmodus; left out on a page without an order of its own. */
+  onResetOrder?: () => void;
 }
 
 /**
  * The frame every page shares (spec sections 6, 7 and 9): the hub layout
  * with the Schnellnavigation, the Navigationsmenü and the Status-Chips, and
- * for admins the ✏️ button and the bar of the Bearbeitungsmodus.
+ * for admins ⚙ for the Einstellungen, the ✏️ button and the bar of the
+ * Bearbeitungsmodus.
  */
 export function renderPageFrame(frame: PageFrame): TemplateResult {
   const { host, hass, localize, editMode } = frame;
+  const admin = !!hass?.user?.is_admin;
   return html`<hd-layout .hass=${hass} .heading=${frame.heading}>
     <hd-quick-navigation
       slot="quick-navigation"
-      .navigation=${frame.shownNavigation}
+      .navigation=${frame.navigation}
       .topicPages=${frame.topicPages}
+      .config=${frame.config}
       .page=${frame.page}
     ></hd-quick-navigation>
-    ${hass?.user?.is_admin ? renderEditButton(host, localize, editMode) : nothing}
-    ${editMode ? renderEditBar(frame) : nothing}
+    ${admin ? renderEditButton(host, localize, editMode) : nothing} ${editMode ? renderEditBar(frame) : nothing}
     <hd-navigation-menu
       slot="navigation"
       .hass=${hass}
       .navigation=${frame.navigation}
       .topicPages=${frame.topicPages}
-      .editMode=${editMode}
     ></hd-navigation-menu>
+    ${admin
+      ? html`<hd-settings
+          slot="header-end"
+          .hass=${hass}
+          .config=${frame.config}
+          .navigation=${frame.navigation}
+          .topicPages=${frame.topicPages}
+        ></hd-settings>`
+      : nothing}
     ${frame.header ?? nothing} ${frame.content}
-    <hd-status-chips slot="chips" .hass=${hass} .config=${frame.config} .editMode=${editMode}></hd-status-chips>
+    <hd-status-chips slot="chips" .hass=${hass} .config=${frame.config}></hd-status-chips>
   </hd-layout>`;
 }
 
@@ -101,9 +109,11 @@ function renderEditBar({ host, localize, hiddenCount, onShowHidden, canResetOrde
           ${localize(hiddenCount === 1 ? "edit.hidden_count_one" : "edit.hidden_count_other", { count: hiddenCount })}
         </button>`
       : nothing}
-    <button class="edit-bar__button" ?disabled=${!canResetOrder} @click=${onResetOrder}>
-      ${localize("edit.reset_order")}
-    </button>
+    ${onResetOrder
+      ? html`<button class="edit-bar__button" ?disabled=${!canResetOrder} @click=${onResetOrder}>
+          ${localize("edit.reset_order")}
+        </button>`
+      : nothing}
     <button class="edit-bar__button" @click=${() => fireEditMode(host, false)}>${localize("edit.done")}</button>
   </div>`;
 }
@@ -178,22 +188,3 @@ export const pageFrameStyles = css`
     opacity: 0.7;
   }
 `;
-
-/**
- * The Status-Chips the user hid, as entries of the list behind „n
- * ausgeblendet“. They hold for every page, so every page can bring them back.
- */
-export function hiddenChipEntries(
-  registries: Registries | undefined,
-  config: HubConfig | undefined,
-  localize: LocalizeFunc,
-  unhide: (update: ConfigUpdate) => void,
-): HiddenEntry[] {
-  if (!registries || !config?.chips?.hidden?.length) return [];
-  return deriveChips(registries, config.chips).hidden.map((chip) => ({
-    key: `chip:${chip.id}`,
-    icon: chipIcon(chip),
-    label: localize(`chip.${chip.id}.name`),
-    unhide: () => unhide(unhideChip(chip.id)),
-  }));
-}

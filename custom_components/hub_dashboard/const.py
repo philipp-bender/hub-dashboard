@@ -22,4 +22,7 @@ def frontend_filename(version: str) -> str:
 DATA_CONFIG_STORE: Final = f"{DOMAIN}_config_store"
 
 CONFIG_STORAGE_KEY: Final = f"{DOMAIN}.config"
-CONFIG_STORAGE_VERSION: Final = 1
+CONFIG_STORAGE_VERSION: Final = 2
+
+# Marks an exported configuration file, so an import can tell it from any other JSON.
+EXPORT_FORMAT: Final = "hub_dashboard"

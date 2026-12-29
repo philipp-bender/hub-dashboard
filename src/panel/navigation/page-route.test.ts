@@ -44,7 +44,7 @@ describe("pageFromRoute", () => {
   });
 
   it("still shows a hidden Raum named in the path, but does not fall back to one", () => {
-    const withHidden = deriveNavigation(house().areas, floors, "de", { hidden_rooms: ["bathroom"] });
+    const withHidden = deriveNavigation(house().areas, floors, "de", { menu_hidden_rooms: ["bathroom"] });
     expect(pageFromRoute("/bathroom", withHidden)).toEqual(room("bathroom"));
     expect(pageFromRoute("", withHidden)).toEqual(room("child_1"));
   });

@@ -78,6 +78,8 @@ async def test_subscribe_is_open_to_non_admins(
     [
         {"type": "hub_dashboard/config/save", "revision": 0, "config": {}},
         {"type": "hub_dashboard/config/reset"},
+        {"type": "hub_dashboard/config/export"},
+        {"type": "hub_dashboard/config/import", "document": {}},
     ],
 )
 async def test_writing_needs_admin(
@@ -241,3 +243,88 @@ async def test_config_survives_restart(
     ws = await hass_ws_client(hass)
     await _subscribe(ws)
     assert (await _next_config(ws))["revision"] == 7
+
+
+async def _import(ws, document: dict[str, Any], dry_run: bool = False) -> dict[str, Any]:
+    await ws.send_json_auto_id(
+        {"type": "hub_dashboard/config/import", "document": document, "dry_run": dry_run}
+    )
+    return await ws.receive_json()
+
+
+@pytest.mark.usefixtures("loaded")
+async def test_export_then_import(hass: HomeAssistant, hass_ws_client: WebSocketGenerator) -> None:
+    """An exported file brings the configuration back, after asking first with a dry run."""
+    ws = await hass_ws_client(hass)
+    config = {
+        "room_views": {"wohnzimmer": {"hidden": ["light.ceiling"]}},
+        "navigation": {"quick_hidden": ["room:wohnzimmer"]},
+    }
+    await _save(ws, 0, config)
+
+    await ws.send_json_auto_id({"type": "hub_dashboard/config/export"})
+    exported = await ws.receive_json()
+    assert exported["success"]
+    document = exported["result"]
+    assert document == {"format": "hub_dashboard", "version": 2, "config": config}
+
+    await ws.send_json_auto_id({"type": "hub_dashboard/config/reset"})
+    assert (await ws.receive_json())["success"]
+
+    dry = await _import(ws, document, dry_run=True)
+    assert dry["success"]
+    assert dry["result"] == {"config": config}
+    await _subscribe(ws)
+    # The dry run saved nothing.
+    assert await _next_config(ws) == {"revision": 2}
+
+    result = await _import(ws, document)
+    assert result["success"]
+    assert result["result"] == {"revision": 3}
+    assert await _next_config(ws) == {**config, "revision": 3}
+
+
+@pytest.mark.usefixtures("loaded")
+async def test_import_migrates_an_older_version(
+    hass: HomeAssistant, hass_ws_client: WebSocketGenerator
+) -> None:
+    """A file of version 1 is migrated, and entries of unknown areas are dropped."""
+    ws = await hass_ws_client(hass)
+    result = await _import(
+        ws,
+        {
+            "format": "hub_dashboard",
+            "version": 1,
+            "config": {"revision": 40, "navigation": {"hidden_rooms": ["wohnzimmer", "gone"]}},
+        },
+        dry_run=True,
+    )
+    assert result["success"]
+    assert result["result"] == {
+        "config": {
+            "navigation": {"menu_hidden_rooms": ["wohnzimmer"], "quick_hidden": ["room:wohnzimmer"]}
+        }
+    }
+
+
+@pytest.mark.usefixtures("loaded")
+@pytest.mark.parametrize(
+    ("document", "code"),
+    [
+        ({"version": 2, "config": {}}, "invalid_format"),
+        ({"format": "hub_dashboard", "version": 2, "config": []}, "invalid_format"),
+        ({"format": "hub_dashboard", "version": 2, "config": {"chips": "lights"}}, "invalid_format"),
+        ({"format": "hub_dashboard", "version": 3, "config": {}}, "unsupported_version"),
+        ({"format": "hub_dashboard", "config": {}}, "unsupported_version"),
+    ],
+)
+async def test_import_rejects_what_it_cannot_read(
+    hass: HomeAssistant, hass_ws_client: WebSocketGenerator, document: dict[str, Any], code: str
+) -> None:
+    """Another format, an invalid document or a newer version changes nothing."""
+    ws = await hass_ws_client(hass)
+    result = await _import(ws, document)
+    assert not result["success"]
+    assert result["error"]["code"] == code
+    await _subscribe(ws)
+    assert await _next_config(ws) == {"revision": 0}

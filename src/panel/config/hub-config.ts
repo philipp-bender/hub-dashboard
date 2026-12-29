@@ -47,14 +47,21 @@ export interface TopicPage {
   sections?: TopicSection[];
 }
 
-/** The user's changes to the navigation (spec section 6). */
+/**
+ * The user's changes to the navigation (spec section 6). The Navigationsmenü
+ * and the Schnellnavigation are set up apart from each other.
+ */
 export interface NavigationConfig {
-  /** Area ids of the Raumansichten left out of the Schnellnavigation and the Navigationsmenü. */
-  hidden_rooms?: string[];
-  /** Area ids per floor, keyed by floor id, `_none` for the Räume without a floor. */
+  /** Area ids of the Raumansichten left out of the Navigationsmenü. */
+  menu_hidden_rooms?: string[];
+  /** The Navigationsmenü's area ids per floor, keyed by floor id, `_none` for the Räume without a floor. */
   room_order?: Record<string, string[]>;
-  /** Ids of the Themenseiten in the order the user gave them; `energy` stands for the built-in one. */
+  /** The Navigationsmenü's ids of the Themenseiten in the order the user gave them; `energy` stands for the built-in one. */
   page_order?: string[];
+  /** Entries of the Schnellnavigation in the order the user gave them, as `quickNavigationKey` names them. */
+  quick_order?: string[];
+  /** Entries left out of the Schnellnavigation, as `quickNavigationKey` names them. */
+  quick_hidden?: string[];
 }
 
 /** The id of the Energie-Themenseite in `NavigationConfig.page_order`; ids of free Themenseiten are hex and never clash. */
@@ -374,24 +381,84 @@ function setNavigation(config: HubConfig, navigation: NavigationConfig): HubConf
   return withoutEmpty({ ...config, navigation: withoutEmpty({ ...navigation, room_order }) }) as HubConfig;
 }
 
-/** Leaves a Raumansicht out of the Schnellnavigation and the Navigationsmenü. */
-export function hideRoom(areaId: string): ConfigUpdate {
+/** Leaves a Raumansicht out of the Navigationsmenü; the Schnellnavigation is set up apart. */
+export function hideMenuRoom(areaId: string): ConfigUpdate {
   return (config) => {
     const navigation = config.navigation ?? {};
-    if (navigation.hidden_rooms?.includes(areaId)) return config;
-    return setNavigation(config, { ...navigation, hidden_rooms: [...(navigation.hidden_rooms ?? []), areaId] });
+    if (navigation.menu_hidden_rooms?.includes(areaId)) return config;
+    return setNavigation(config, {
+      ...navigation,
+      menu_hidden_rooms: [...(navigation.menu_hidden_rooms ?? []), areaId],
+    });
   };
 }
 
-/** Brings a hidden Raumansicht back into the navigation. */
-export function unhideRoom(areaId: string): ConfigUpdate {
+/** Brings a hidden Raumansicht back into the Navigationsmenü. */
+export function unhideMenuRoom(areaId: string): ConfigUpdate {
   return (config) => {
     const navigation = config.navigation ?? {};
-    if (!navigation.hidden_rooms?.includes(areaId)) return config;
+    if (!navigation.menu_hidden_rooms?.includes(areaId)) return config;
     return setNavigation(config, {
       ...navigation,
-      hidden_rooms: navigation.hidden_rooms.filter((id) => id !== areaId),
+      menu_hidden_rooms: navigation.menu_hidden_rooms.filter((id) => id !== areaId),
     });
+  };
+}
+
+/**
+ * How `quick_order` and `quick_hidden` name an entry of the Schnellnavigation:
+ * `room:<area_id>` for a Raumansicht, `page:<id>` for a Themenseite, the
+ * Energie-Themenseite `page:energy`. The prefix keeps an area named like a
+ * Themenseite apart from it.
+ */
+export function quickNavigationKey(entry: { type: "room"; areaId: string } | { type: "page"; pageId: string }): string {
+  return entry.type === "room" ? `room:${entry.areaId}` : `page:${entry.pageId}`;
+}
+
+/** Leaves an entry out of the Schnellnavigation; the Navigationsmenü still lists it. */
+export function hideQuickEntry(key: string): ConfigUpdate {
+  return (config) => {
+    const navigation = config.navigation ?? {};
+    if (navigation.quick_hidden?.includes(key)) return config;
+    return setNavigation(config, { ...navigation, quick_hidden: [...(navigation.quick_hidden ?? []), key] });
+  };
+}
+
+/** Brings an entry back into the Schnellnavigation. */
+export function unhideQuickEntry(key: string): ConfigUpdate {
+  return (config) => {
+    const navigation = config.navigation ?? {};
+    if (!navigation.quick_hidden?.includes(key)) return config;
+    return setNavigation(config, { ...navigation, quick_hidden: navigation.quick_hidden.filter((id) => id !== key) });
+  };
+}
+
+/**
+ * Moves an entry of the Schnellnavigation to the place of another one.
+ *
+ * `order` is the current order of its entries, hidden ones included and the
+ * Startseite left out, as `deriveQuickNavigation` gives it. Entries it does
+ * not name, such as a Raum that is gone for now, are kept.
+ */
+export function moveQuickEntry(order: readonly string[], key: string, targetKey: string): ConfigUpdate {
+  return (config) => {
+    const moved = moveItem(order, key, targetKey);
+    if (moved === order) return config;
+    const navigation = config.navigation ?? {};
+    return setNavigation(config, { ...navigation, quick_order: keepAbsent(moved, navigation.quick_order) });
+  };
+}
+
+/** Whether the Schnellnavigation has an order of its own that „Standard-Reihenfolge“ would reset. */
+export function hasCustomQuickOrder(config: HubConfig | undefined): boolean {
+  return !!config?.navigation?.quick_order?.length;
+}
+
+/** Restores the default order of the Schnellnavigation, that of the Navigationsmenü; hidden entries stay hidden. */
+export function resetQuickOrder(): ConfigUpdate {
+  return (config) => {
+    if (!hasCustomQuickOrder(config)) return config;
+    return setNavigation(config, { ...config.navigation, quick_order: undefined });
   };
 }
 
@@ -489,8 +556,8 @@ export function setTopicPageInfo(pageId: string, info: TopicPageInfo): ConfigUpd
 
 /**
  * Deletes a free Themenseite with its sections and cards. It leaves the
- * order of the Themenseiten, and if it was the Startseite, the first
- * Raumansicht opens first again.
+ * order of the Themenseiten and the Schnellnavigation, and if it was the
+ * Startseite, the first Raumansicht opens first again.
  */
 export function deleteTopicPage(pageId: string): ConfigUpdate {
   return (config) => {
@@ -500,9 +567,12 @@ export function deleteTopicPage(pageId: string): ConfigUpdate {
       config.topic_pages!.filter((page) => page.id !== pageId),
     );
     const navigation = config.navigation ?? {};
+    const key = quickNavigationKey({ type: "page", pageId });
     const withoutOrder = setNavigation(pages, {
       ...navigation,
       page_order: navigation.page_order?.filter((id) => id !== pageId),
+      quick_order: navigation.quick_order?.filter((entry) => entry !== key),
+      quick_hidden: navigation.quick_hidden?.filter((entry) => entry !== key),
     });
     return startTopicId(config) === pageId ? setStartPage(undefined)(withoutOrder) : withoutOrder;
   };
@@ -532,7 +602,7 @@ export function setEnergyPageHidden(hidden: boolean): ConfigUpdate {
 }
 
 /**
- * Moves a Themenseite to the place of another one in the navigation.
+ * Moves a Themenseite to the place of another one in the Navigationsmenü.
  *
  * `order` is the current order of the Themenseiten, as `NavigationTopicPage`
  * lists give it. Ids it does not name, such as that of a page that is not

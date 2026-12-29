@@ -13,6 +13,7 @@ import "../shared/modal/modal";
  * Content comes in through slots:
  * - `quick-navigation`: buttons below the menu button
  * - `header`: shown next to the heading
+ * - `header-end`: at the far right of the header, such as ⚙ for the Einstellungen
  * - default slot: the sections
  * - `chips`: the status chips in the footer
  * - `navigation`: the content of the navigation menu
@@ -96,7 +97,10 @@ export class HdLayout extends LitElement {
           <div class="edit-bar"><slot name="edit-bar"></slot></div>
           <header>
             <div>${this.heading || localize("layout.default_title")}</div>
-            <slot name="header"></slot>
+            <div class="header-end">
+              <slot name="header"></slot>
+              <slot name="header-end"></slot>
+            </div>
           </header>
 
           <main>
@@ -238,6 +242,12 @@ export class HdLayout extends LitElement {
           display: flex;
           justify-content: space-between;
           align-items: center;
+        }
+
+        .header-end {
+          display: flex;
+          align-items: center;
+          gap: 12px;
         }
 
         main {

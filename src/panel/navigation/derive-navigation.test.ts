@@ -2,16 +2,30 @@ import { describe, expect, it } from "vitest";
 import type { HassEntity } from "home-assistant-js-websocket";
 import {
   deriveNavigation,
+  deriveQuickNavigation,
   deriveTopicNavigation,
   firstRoom,
   lightsOnByArea,
   NO_FLOOR,
   ENERGY_PAGE_ICON,
   shownNavigation,
+  shownQuickNavigation,
   shownTopicPages,
 } from "./derive-navigation";
 import { DEFAULT_TOPIC_ICON } from "../topic-page/derive-topic-page";
-import { ConfigUpdate, hideRoom, HubConfig, moveRoom, unhideRoom } from "../config/hub-config";
+import {
+  ConfigUpdate,
+  deleteTopicPage,
+  hasCustomQuickOrder,
+  hideMenuRoom,
+  hideQuickEntry,
+  HubConfig,
+  moveQuickEntry,
+  moveRoom,
+  resetQuickOrder,
+  unhideMenuRoom,
+  unhideQuickEntry,
+} from "../config/hub-config";
 import { floors, house } from "../room-view/fixtures/house";
 
 function order(navigation: ReturnType<typeof deriveNavigation>) {
@@ -83,7 +97,7 @@ describe("deriveNavigation with the user's changes", () => {
   }
 
   it("marks hidden Räume, and leaves them out of what the navigation shows", () => {
-    const navigation = after(hideRoom("office"), hideRoom("basement"));
+    const navigation = after(hideMenuRoom("office"), hideMenuRoom("basement"));
     expect(navigation.flatMap((floor) => floor.rooms.filter((room) => room.hidden).map((room) => room.areaId))).toEqual(
       ["office", "basement"],
     );
@@ -96,7 +110,7 @@ describe("deriveNavigation with the user's changes", () => {
   });
 
   it("shows a Raum again once it is brought back", () => {
-    expect(order(shownNavigation(after(hideRoom("office"), unhideRoom("office"))))).toEqual(
+    expect(order(shownNavigation(after(hideMenuRoom("office"), unhideMenuRoom("office"))))).toEqual(
       order(deriveNavigation(areas, floors, "de")),
     );
   });
@@ -159,15 +173,19 @@ describe("deriveNavigation with the user's changes", () => {
   });
 });
 
-describe("hideRoom, unhideRoom and moveRoom", () => {
+describe("hideMenuRoom, unhideMenuRoom and moveRoom", () => {
   it("store only what deviates and leave the given configuration as it is", () => {
     const config: HubConfig = { revision: 1, chips: { hidden: ["covers"] } };
-    const hidden = hideRoom("office")(config);
-    expect(hidden).toEqual({ revision: 1, chips: { hidden: ["covers"] }, navigation: { hidden_rooms: ["office"] } });
+    const hidden = hideMenuRoom("office")(config);
+    expect(hidden).toEqual({
+      revision: 1,
+      chips: { hidden: ["covers"] },
+      navigation: { menu_hidden_rooms: ["office"] },
+    });
     expect(config).toEqual({ revision: 1, chips: { hidden: ["covers"] } });
-    expect(hideRoom("office")(hidden)).toBe(hidden);
-    expect(unhideRoom("office")(hidden)).toEqual(config);
-    expect(unhideRoom("kitchen")(hidden)).toBe(hidden);
+    expect(hideMenuRoom("office")(hidden)).toBe(hidden);
+    expect(unhideMenuRoom("office")(hidden)).toEqual(config);
+    expect(unhideMenuRoom("kitchen")(hidden)).toBe(hidden);
     expect(moveRoom("ground_floor", ["office", "kitchen"], "office", "office")(config)).toBe(config);
   });
 });
@@ -180,8 +198,10 @@ describe("firstRoom", () => {
 
   it("skips hidden Räume, unless every Raum is hidden", () => {
     const { areas } = house();
-    expect(firstRoom(deriveNavigation(areas, floors, "de", { hidden_rooms: ["bathroom"] }))).toBe("child_1");
-    expect(firstRoom(deriveNavigation(areas, floors, "de", { hidden_rooms: Object.keys(areas) }))).toBe("bathroom");
+    expect(firstRoom(deriveNavigation(areas, floors, "de", { menu_hidden_rooms: ["bathroom"] }))).toBe("child_1");
+    expect(firstRoom(deriveNavigation(areas, floors, "de", { menu_hidden_rooms: Object.keys(areas) }))).toBe(
+      "bathroom",
+    );
   });
 });
 
@@ -255,5 +275,126 @@ describe("deriveTopicNavigation", () => {
   it("leaves the Energie-Themenseite out without energy settings, even where the order names it", () => {
     const config: HubConfig = { revision: 1, navigation: { page_order: ["energy"] } };
     expect(deriveTopicNavigation(config)).toEqual([]);
+  });
+});
+
+describe("deriveQuickNavigation", () => {
+  const { areas } = house();
+  const config: HubConfig = {
+    revision: 1,
+    topic_pages: [
+      { id: "a", title: "Automation" },
+      { id: "b", title: "Heizung" },
+    ],
+  };
+
+  /** The Schnellnavigation for `config`, with the Energie-Themenseite, the way the panel derives it. */
+  function quick(current: HubConfig) {
+    return deriveQuickNavigation(
+      deriveNavigation(areas, floors, "de", current.navigation),
+      deriveTopicNavigation(current, "Energie"),
+      current.navigation,
+    );
+  }
+
+  const keys = (current: HubConfig) => quick(current).entries.map((entry) => entry.key);
+
+  it("follows the Navigationsmenü until the user sorts it: Räume first, then Themenseiten", () => {
+    expect(quick(config).start).toBeUndefined();
+    expect(keys(config)).toEqual([
+      "room:bathroom",
+      "room:child_1",
+      "room:office",
+      "room:kitchen",
+      "room:living_room",
+      "room:basement",
+      "room:outside",
+      "page:energy",
+      "page:a",
+      "page:b",
+    ]);
+    expect(quick(config).entries[0]).toEqual({
+      key: "room:bathroom",
+      type: "room",
+      areaId: "bathroom",
+      name: "Bad",
+      icon: "mdi:home-outline",
+      hidden: false,
+    });
+  });
+
+  it("pins the Startseite to the top, where it cannot be hidden or moved", () => {
+    const marked: HubConfig = {
+      ...config,
+      start_page: "topic:b",
+      navigation: { quick_hidden: ["page:b"], quick_order: ["page:a", "page:b"] },
+    };
+    const navigation = quick(marked);
+    expect(navigation.start).toMatchObject({ key: "page:b", name: "Heizung", hidden: false });
+    expect(navigation.entries.map((entry) => entry.key)).not.toContain("page:b");
+    expect(shownQuickNavigation(navigation)[0].key).toBe("page:b");
+  });
+
+  it("is hidden and sorted apart from the Navigationsmenü", () => {
+    const changed = [
+      hideMenuRoom("office"),
+      hideQuickEntry("room:kitchen"),
+      hideQuickEntry("page:energy"),
+      moveQuickEntry(keys(config), "page:a", "room:bathroom"),
+    ].reduce((current, update) => update(current), config);
+    // Hidden in the Navigationsmenü only, the Büro stays in the Schnellnavigation.
+    expect(shownQuickNavigation(quick(changed)).map((entry) => entry.key)).toEqual([
+      "page:a",
+      "room:bathroom",
+      "room:child_1",
+      "room:office",
+      "room:living_room",
+      "room:basement",
+      "room:outside",
+      "page:b",
+    ]);
+    // Hidden in the Schnellnavigation only, the Küche stays in the Navigationsmenü.
+    const menu = shownNavigation(deriveNavigation(areas, floors, "de", changed.navigation));
+    expect(order(menu)[1]).toEqual(["ground_floor", ["kitchen", "living_room"]]);
+  });
+
+  it("puts entries the stored order does not name after it, in the order of the Navigationsmenü", () => {
+    const sorted: HubConfig = { ...config, navigation: { quick_order: ["page:b", "room:outside", "room:gone"] } };
+    expect(keys(sorted).slice(0, 4)).toEqual(["page:b", "room:outside", "room:bathroom", "room:child_1"]);
+  });
+
+  it("leaves out a hidden Energie-Themenseite, which is hidden everywhere", () => {
+    expect(keys({ ...config, energy_page: { hidden: true } })).not.toContain("page:energy");
+  });
+});
+
+describe("hideQuickEntry, unhideQuickEntry, moveQuickEntry and resetQuickOrder", () => {
+  it("store only what deviates and leave the given configuration as it is", () => {
+    const config: HubConfig = { revision: 1, navigation: { menu_hidden_rooms: ["office"] } };
+    const hidden = hideQuickEntry("room:kitchen")(config);
+    expect(hidden.navigation).toEqual({ menu_hidden_rooms: ["office"], quick_hidden: ["room:kitchen"] });
+    expect(config.navigation).toEqual({ menu_hidden_rooms: ["office"] });
+    expect(hideQuickEntry("room:kitchen")(hidden)).toBe(hidden);
+    expect(unhideQuickEntry("room:kitchen")(hidden)).toEqual(config);
+    expect(unhideQuickEntry("room:office")(hidden)).toBe(hidden);
+  });
+
+  it("keeps the place of entries that are gone for now, and resets the order", () => {
+    const config: HubConfig = { revision: 1, navigation: { quick_order: ["room:a", "room:gone", "room:b"] } };
+    const moved = moveQuickEntry(["room:a", "room:b"], "room:b", "room:a")(config);
+    expect(moved.navigation?.quick_order).toEqual(["room:b", "room:a", "room:gone"]);
+    expect(moveQuickEntry(["room:a", "room:b"], "room:a", "room:a")(config)).toBe(config);
+    expect(hasCustomQuickOrder(moved)).toBe(true);
+    expect(resetQuickOrder()(moved)).toEqual({ revision: 1 });
+    expect(resetQuickOrder()({ revision: 1 })).toEqual({ revision: 1 });
+  });
+
+  it("forgets a deleted Themenseite in the Schnellnavigation too", () => {
+    const config: HubConfig = {
+      revision: 1,
+      topic_pages: [{ id: "a", title: "Automation" }],
+      navigation: { quick_order: ["page:a", "room:x"], quick_hidden: ["page:a"] },
+    };
+    expect(deleteTopicPage("a")(config)).toEqual({ revision: 1, navigation: { quick_order: ["room:x"] } });
   });
 });
