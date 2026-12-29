@@ -2217,8 +2217,8 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       --base-action-card-active-background: #85B639;
       --base-action-card-active-color: #17161c;
     }
-  `,t([vt("hd-base-action-card")],ys.prototype,"baseActionCardRef",void 0),t([vt("hd-modal")],ys.prototype,"modalRef",void 0),t([gt()],ys.prototype,"position",void 0),t([gt()],ys.prototype,"tiltPosition",void 0),ys=t([ht("hd-cover-card")],ys);const bs=270,_s=90+(360-bs)/2,xs=145,ws=t=>t*Math.PI/180;function $s(t,e=xs){const i=ws(_s+bs*t);return{x:e*Math.cos(i),y:e*Math.sin(i)}}function ks(t,e,i){return i<=e?0:Math.min(1,Math.max(0,(t-e)/(i-e)))}function Es(t,e,i,n){const o=n>0?e+Math.round((t-e)/n)*n:t,r=Math.min(i,Math.max(e,o));return Number(r.toFixed(function(t){const[,e=""]=String(t).split(".");return e.length}(n)))}const Ss=t=>String(Number(t.toFixed(2))||0);function Cs(t,e,i=xs){const n=$s(t,i),o=$s(e,i),r=(e-t)*bs>180?1:0;return`M ${Ss(n.x)} ${Ss(n.y)} A ${i} ${i} 0 ${r} 1 ${Ss(o.x)} ${Ss(o.y)}`}const Ps={auto:"full",cool:"end",dry:"full",fan_only:"full",heat:"start",heat_cool:"full",off:"full"};function Ms(t){const e=(t.attributes.hvac_modes??[]).filter((t=>["heat","cool","heat_cool"].includes(t))),i=t.state,n=1===e.length&&["off","auto"].includes(i)?e[0]:i;return Ps[n]??"full"}const Ts=160;let Os=class extends lt{constructor(){super(...arguments),this.value=0,this.min=0,this.max=100,this.step=1,this.mode="full",this.disabled=!1,this.label="",this.valueText="",this._lastFraction=0,this._swallowClick=!1,this._moved=!1,this._onClick=t=>{this._swallowClick&&(this._swallowClick=!1,t.stopPropagation())}}connectedCallback(){super.connectedCallback(),this.addEventListener("click",this._onClick,!0)}disconnectedCallback(){super.disconnectedCallback(),this.removeEventListener("click",this._onClick,!0)}willUpdate(t){t.has("value")&&void 0===this._pointerId&&(this._pending=void 0)}firstUpdated(){this.renderRoot.querySelector(".hit")?.addEventListener("touchstart",(t=>t.cancelable&&t.preventDefault()),{passive:!1})}get shownValue(){return this._pending??Es(this.value,this.min,this.max,this.step)}pointerPoint(t){const e=this._svg?.getBoundingClientRect();if(e?.width&&e.height)return{x:(t.clientX-e.left)/e.width*2*Ts-Ts,y:(t.clientY-e.top)/e.height*2*Ts-Ts}}moveTo(t){const e=this.pointerPoint(t);if(!e)return;let i=function(t,e){const i=((180*Math.atan2(e,t)/Math.PI-_s)%360+360)%360;return i<=bs?i/bs:i<bs+(360-bs)/2?1:0}(e.x,e.y);Math.abs(i-this._lastFraction)>.5&&(i=this._lastFraction>.5?1:0),this._lastFraction=i,this.setPending(function(t,e,i,n){return Es(e+t*(i-e),e,i,n)}(i,this.min,this.max,this.step))}setPending(t){t!==this.shownValue&&(this._pending=t,this._moved=!0,this.fire("value-changing",t))}commit(){this._moved&&(this._moved=!1,this.fire("value-changed",this.shownValue))}fire(t,e){this.dispatchEvent(new CustomEvent(t,{detail:{value:e},bubbles:!0,composed:!0}))}_onPointerDown(t){this.disabled||void 0!==this._pointerId||(t.preventDefault(),t.stopPropagation(),this._swallowClick=!0,this._pointerId=t.pointerId,t.target.setPointerCapture(t.pointerId),this._lastFraction=ks(this.shownValue,this.min,this.max),this.moveTo(t))}_onPointerMove(t){t.pointerId===this._pointerId&&(t.preventDefault(),this.moveTo(t))}_onPointerUp(t){if(t.pointerId!==this._pointerId)return;this._pointerId=void 0;const e=t.target;e.hasPointerCapture?.(t.pointerId)&&e.releasePointerCapture(t.pointerId),this.commit()}_onKeyDown(t){if(this.disabled)return;const e=Math.max(this.step,(this.max-this.min)/10),i={ArrowUp:this.shownValue+this.step,ArrowRight:this.shownValue+this.step,ArrowDown:this.shownValue-this.step,ArrowLeft:this.shownValue-this.step,PageUp:this.shownValue+e,PageDown:this.shownValue-e,Home:this.min,End:this.max};t.key in i&&(t.preventDefault(),this.setPending(Es(i[t.key],this.min,this.max,this.step)))}_onKeyUp(t){"Tab"!==t.key&&this.commit()}render(){const t=this.shownValue,e=ks(t,this.min,this.max),i=$s(e,xs),n="start"===this.mode&&e>0?Cs(0,e):"end"===this.mode&&e<1?Cs(e,1):void 0,o=void 0!==this.current&&Number.isFinite(this.current)?$s(ks(this.current,this.min,this.max),xs):void 0;return H`<svg
-      viewBox="${-160} ${-160} ${320} ${320}"
+  `,t([vt("hd-base-action-card")],ys.prototype,"baseActionCardRef",void 0),t([vt("hd-modal")],ys.prototype,"modalRef",void 0),t([gt()],ys.prototype,"position",void 0),t([gt()],ys.prototype,"tiltPosition",void 0),ys=t([ht("hd-cover-card")],ys);const bs=270,_s=90+(360-bs)/2,xs=145,ws=t=>t*Math.PI/180;function $s(t,e=xs){const i=ws(_s+bs*t);return{x:e*Math.cos(i),y:e*Math.sin(i)}}function ks(t,e,i){return i<=e?0:Math.min(1,Math.max(0,(t-e)/(i-e)))}function Es(t,e,i,n){const o=n>0?e+Math.round((t-e)/n)*n:t,r=Math.min(i,Math.max(e,o));return Number(r.toFixed(function(t){const[,e=""]=String(t).split(".");return e.length}(n)))}const Ss=t=>String(Number(t.toFixed(2))||0);function Cs(t,e,i=xs){const n=$s(t,i),o=$s(e,i),r=(e-t)*bs>180?1:0;return`M ${Ss(n.x)} ${Ss(n.y)} A ${i} ${i} 0 ${r} 1 ${Ss(o.x)} ${Ss(o.y)}`}const Ps={auto:"full",cool:"end",dry:"full",fan_only:"full",heat:"start",heat_cool:"full",off:"full"};function Ms(t){const e=(t.attributes.hvac_modes??[]).filter((t=>["heat","cool","heat_cool"].includes(t))),i=t.state,n=1===e.length&&["off","auto"].includes(i)?e[0]:i;return Ps[n]??"full"}const Ts={heat:"#ff9800",cool:"#2196f3",heat_cool:"#ffc107",dry:"#ffc107",auto:"#4caf50",fan_only:"#00bcd4",off:"#bdbdbd"};const Os=165,As=Math.ceil($s(0,xs).y)+20,zs=Os+As;let Is=class extends lt{constructor(){super(...arguments),this.value=0,this.min=0,this.max=100,this.step=1,this.mode="full",this.disabled=!1,this.label="",this.valueText="",this._lastFraction=0,this._swallowClick=!1,this._moved=!1,this._onClick=t=>{this._swallowClick&&(this._swallowClick=!1,t.stopPropagation())}}connectedCallback(){super.connectedCallback(),this.addEventListener("click",this._onClick,!0)}disconnectedCallback(){super.disconnectedCallback(),this.removeEventListener("click",this._onClick,!0)}willUpdate(t){t.has("value")&&void 0===this._pointerId&&(this._pending=void 0)}firstUpdated(){this.renderRoot.querySelector(".hit")?.addEventListener("touchstart",(t=>t.cancelable&&t.preventDefault()),{passive:!1})}get shownValue(){return this._pending??Es(this.value,this.min,this.max,this.step)}pointerPoint(t){const e=this._svg?.getBoundingClientRect();if(e?.width&&e.height)return{x:(t.clientX-e.left)/e.width*330-Os,y:(t.clientY-e.top)/e.height*zs-Os}}moveTo(t){const e=this.pointerPoint(t);if(!e)return;let i=function(t,e){const i=((180*Math.atan2(e,t)/Math.PI-_s)%360+360)%360;return i<=bs?i/bs:i<bs+(360-bs)/2?1:0}(e.x,e.y);Math.abs(i-this._lastFraction)>.5&&(i=this._lastFraction>.5?1:0),this._lastFraction=i,this.setPending(function(t,e,i,n){return Es(e+t*(i-e),e,i,n)}(i,this.min,this.max,this.step))}setPending(t){t!==this.shownValue&&(this._pending=t,this._moved=!0,this.fire("value-changing",t))}commit(){this._moved&&(this._moved=!1,this.fire("value-changed",this.shownValue))}fire(t,e){this.dispatchEvent(new CustomEvent(t,{detail:{value:e},bubbles:!0,composed:!0}))}_onPointerDown(t){this.disabled||void 0!==this._pointerId||(t.preventDefault(),t.stopPropagation(),this._swallowClick=!0,this._pointerId=t.pointerId,t.target.setPointerCapture(t.pointerId),this._lastFraction=ks(this.shownValue,this.min,this.max),this.moveTo(t))}_onPointerMove(t){t.pointerId===this._pointerId&&(t.preventDefault(),this.moveTo(t))}_onPointerUp(t){if(t.pointerId!==this._pointerId)return;this._pointerId=void 0;const e=t.target;e.hasPointerCapture?.(t.pointerId)&&e.releasePointerCapture(t.pointerId),this.commit()}_onKeyDown(t){if(this.disabled)return;const e=Math.max(this.step,(this.max-this.min)/10),i={ArrowUp:this.shownValue+this.step,ArrowRight:this.shownValue+this.step,ArrowDown:this.shownValue-this.step,ArrowLeft:this.shownValue-this.step,PageUp:this.shownValue+e,PageDown:this.shownValue-e,Home:this.min,End:this.max};t.key in i&&(t.preventDefault(),this.setPending(Es(i[t.key],this.min,this.max,this.step)))}_onKeyUp(t){"Tab"!==t.key&&this.commit()}render(){const t=this.shownValue,e=ks(t,this.min,this.max),i=$s(e,xs),n="start"===this.mode&&e>0?Cs(0,e):"end"===this.mode&&e<1?Cs(e,1):void 0,o=void 0!==this.current&&Number.isFinite(this.current)?$s(ks(this.current,this.min,this.max),xs):void 0;return H`<svg
+      viewBox="${-165} ${-165} ${330} ${zs}"
       role="slider"
       tabindex=${this.disabled?-1:0}
       aria-label=${this.label||K}
@@ -2240,10 +2240,10 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       <circle class="handle-border" cx=${i.x} cy=${i.y} r="16"></circle>
       <circle class="handle" cx=${i.x} cy=${i.y} r="10"></circle>
       <path class="hit" d=${Cs(0,1)}></path>
-    </svg>`}};Os.styles=a`
+    </svg>`}};Is.styles=a`
     :host {
       display: block;
-      aspect-ratio: 1;
+      aspect-ratio: ${s(`330 / ${zs}`)};
       --circular-slider-color: #ff9800;
     }
 
@@ -2312,10 +2312,9 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
     :host([disabled]) .handle-border {
       display: none;
     }
-  `,t([ft({type:Number})],Os.prototype,"value",void 0),t([ft({type:Number})],Os.prototype,"min",void 0),t([ft({type:Number})],Os.prototype,"max",void 0),t([ft({type:Number})],Os.prototype,"step",void 0),t([ft({type:Number})],Os.prototype,"current",void 0),t([ft({type:String})],Os.prototype,"mode",void 0),t([ft({type:Boolean,reflect:!0})],Os.prototype,"disabled",void 0),t([ft({type:String})],Os.prototype,"label",void 0),t([ft({type:String})],Os.prototype,"valueText",void 0),t([gt()],Os.prototype,"_pending",void 0),t([vt("svg")],Os.prototype,"_svg",void 0),Os=t([ht("hd-circular-slider")],Os);const As=["1x1","2x1"],zs={off:"mdi:power",heat:"mdi:fire",cool:"mdi:snowflake",heat_cool:"mdi:sun-snowflake-variant",auto:"mdi:thermostat-auto",dry:"mdi:water-percent",fan_only:"mdi:fan"};let Is=class extends fs{willUpdate(t){if(t.has("stateObj")){const e=t.get("stateObj");e?.attributes.temperature!==this.entity?.attributes.temperature&&(this._target=void 0)}}disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._stepTimer)}get unit(){return this.hass.config?.unit_system?.temperature??"°C"}get step(){return this.entity?(t=this.entity,e=this.unit,t.attributes.target_temp_step||("°F"===e?1:.5)):.5;var t,e}get isOff(){return"off"===this.entity?.state}get target(){return this._target??(this.entity?function(t){const e=t.attributes.temperature;return"number"==typeof e&&Number.isFinite(e)?e:void 0}(this.entity):void 0)}formatTemperature(t,e=!0){if(void 0===t||!Number.isFinite(t))return"–";const[,i=""]=String(this.step).split("."),n=new Intl.NumberFormat(this.hass.locale?.language,{minimumFractionDigits:Math.min(i.length,1),maximumFractionDigits:i.length}).format(t);return e?`${n} ${this.unit}`:n}get activityText(){const t=this.entity;return this.unavailable||!t?this.stateText:t.attributes.hvac_action&&!this.isOff?this.hass.formatEntityAttributeValue(t,"hvac_action"):this.stateText}get rangeText(){const{target_temp_low:t,target_temp_high:e}=this.entity?.attributes??{};if("number"==typeof t&&"number"==typeof e)return`${this.formatTemperature(t,!1)} – ${this.formatTemperature(e)}`}statusText(t){if(this.unavailable)return this.stateText;const e=[this.activityText],i=this.entity?.attributes.current_temperature;if("number"==typeof i&&e.push(this.formatTemperature(i)),t&&!this.isOff){const t=void 0!==this.target?this.formatTemperature(this.target):this.rangeText;t&&e.push(zt(this.hass)("card.climate.target",{temperature:t}))}return e.join(" · ")}setTemperature(t){this._target=t,this.hass.callService("climate","set_temperature",{entity_id:this.config.entity,temperature:t})}stepTemperature(t){const e=this.entity,i=this.target;if(!e||void 0===i)return;const{min_temp:n,max_temp:o}=e.attributes;this._target=Es(i+t*this.step,n,o,this.step),clearTimeout(this._stepTimer),this._stepTimer=setTimeout((()=>{void 0!==this._target&&this.setTemperature(this._target)}),800)}setHvacMode(t){this.hass.callService("climate","set_hvac_mode",{entity_id:this.config.entity,hvac_mode:t})}openModal(){this._modal?.showModal()}renderSlider(t){const e=this.entity,i=this.target;if(!e||void 0===i)return K;const n=zt(this.hass);return H`<hd-circular-slider
+  `,t([ft({type:Number})],Is.prototype,"value",void 0),t([ft({type:Number})],Is.prototype,"min",void 0),t([ft({type:Number})],Is.prototype,"max",void 0),t([ft({type:Number})],Is.prototype,"step",void 0),t([ft({type:Number})],Is.prototype,"current",void 0),t([ft({type:String})],Is.prototype,"mode",void 0),t([ft({type:Boolean,reflect:!0})],Is.prototype,"disabled",void 0),t([ft({type:String})],Is.prototype,"label",void 0),t([ft({type:String})],Is.prototype,"valueText",void 0),t([gt()],Is.prototype,"_pending",void 0),t([vt("svg")],Is.prototype,"_svg",void 0),Is=t([ht("hd-circular-slider")],Is);const Ds=["1x1","2x1"],Rs={off:"mdi:power",heat:"mdi:fire",cool:"mdi:snowflake",heat_cool:"mdi:sun-snowflake-variant",auto:"mdi:thermostat-auto",dry:"mdi:water-percent",fan_only:"mdi:fan"};let js=class extends fs{willUpdate(t){if(t.has("stateObj")){this.entity&&this.style.setProperty("--climate-color","off"===(e=this.entity).state?Ts.off:"end"===Ms(e)?Ts.cool:"start"===Ms(e)?Ts.heat:Ts[e.state]??Ts.off);const i=t.get("stateObj");i?.attributes.temperature!==this.entity?.attributes.temperature&&(this._target=void 0)}var e}disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._stepTimer)}get unit(){return this.hass.config?.unit_system?.temperature??"°C"}get step(){return this.entity?(t=this.entity,e=this.unit,t.attributes.target_temp_step||("°F"===e?1:.5)):.5;var t,e}get isOff(){return"off"===this.entity?.state}get target(){return this._target??(this.entity?function(t){const e=t.attributes.temperature;return"number"==typeof e&&Number.isFinite(e)?e:void 0}(this.entity):void 0)}formatTemperature(t,e=!0){if(void 0===t||!Number.isFinite(t))return"–";const[,i=""]=String(this.step).split("."),n=new Intl.NumberFormat(this.hass.locale?.language,{minimumFractionDigits:Math.min(i.length,1),maximumFractionDigits:i.length}).format(t);return e?`${n} ${this.unit}`:n}get activityText(){const t=this.entity;return this.unavailable||!t?this.stateText:t.attributes.hvac_action&&!this.isOff?this.hass.formatEntityAttributeValue(t,"hvac_action"):this.stateText}get rangeText(){const{target_temp_low:t,target_temp_high:e}=this.entity?.attributes??{};if("number"==typeof t&&"number"==typeof e)return`${this.formatTemperature(t,!1)} – ${this.formatTemperature(e)}`}statusText(t){if(this.unavailable)return this.stateText;const e=[this.activityText],i=this.entity?.attributes.current_temperature;if("number"==typeof i&&e.push(this.formatTemperature(i)),t&&!this.isOff){const t=void 0!==this.target?this.formatTemperature(this.target):this.rangeText;t&&e.push(zt(this.hass)("card.climate.target",{temperature:t}))}return e.join(" · ")}setTemperature(t){this._target=t,this.hass.callService("climate","set_temperature",{entity_id:this.config.entity,temperature:t})}stepTemperature(t){const e=this.entity,i=this.target;if(!e||void 0===i)return;const{min_temp:n,max_temp:o}=e.attributes;this._target=Es(i+t*this.step,n,o,this.step),clearTimeout(this._stepTimer),this._stepTimer=setTimeout((()=>{void 0!==this._target&&this.setTemperature(this._target)}),800)}setHvacMode(t){this.hass.callService("climate","set_hvac_mode",{entity_id:this.config.entity,hvac_mode:t})}openModal(){this._modal?.showModal()}renderSlider(t){const e=this.entity,i=this.target;if(!e||void 0===i)return K;const n=zt(this.hass);return H`<hd-circular-slider
       class=${t?"climate-modal__slider":"climate-card__ring"}
       slot=${t?K:"overlay"}
-      data-mode=${"end"===Ms(e)?"cool":e.state}
       .mode=${Ms(e)}
       .value=${i}
       .min=${e.attributes.min_temp}
@@ -2351,13 +2350,13 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
             <div class="climate-modal__modes">
               ${n.map((t=>H`<hd-base-button-card
                     wide
-                    icon=${t===e?.state?"mdi:radiobox-marked":zs[t]??"mdi:thermostat"}
+                    icon=${t===e?.state?"mdi:radiobox-marked":Rs[t]??"mdi:thermostat"}
                     label=${e?this.hass.formatEntityState(e,t):t}
                     @click=${()=>this.setHvacMode(t)}
                   ></hd-base-button-card>`))}
             </div>
           </div>`:K}
-    </div>`}render(){if(!this.hass||!this.config)return H``;const t=zt(this.hass),e=this.displayName,i=!As.includes(this.config.size??"")&&void 0!==this.target;return H`
+    </div>`}render(){if(!this.hass||!this.config)return H``;const t=zt(this.hass),e=this.displayName,i=!Ds.includes(this.config.size??"")&&void 0!==this.target,n="1x1"===this.config.size&&void 0!==this.target;return H`
       <hd-base-action-card
         class="climate-card ${i?"climate-card--ring":""}"
         @click=${this.openModal}
@@ -2370,21 +2369,21 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         .chevron=${!0}
         .chevronLabel=${t("edit.more_info")}
       >
-        ${i?H`${this.renderSlider(!1)}
-              <span slot="icon" class="climate-card__target"
-                >${this.formatTemperature(this.target,!1)}<small>${this.unit}</small></span
-              >`:K}
+        ${i?this.renderSlider(!1):K}
+        ${i||n?H`<span slot="icon" class="climate-card__target"
+              >${this.formatTemperature(this.target,!1)}<small>${this.unit}</small></span
+            >`:K}
       </hd-base-action-card>
 
       <hd-modal .title=${e} .hass=${this.hass}>${this.renderModalContent()}</hd-modal>
-    `}};Is.styles=[ei,a`
+    `}};js.styles=[ei,a`
       :host {
         display: block;
         height: 100%;
       }
 
       .climate-card {
-        --base-action-card-active-background: #2d8eff;
+        --base-action-card-active-background: var(--climate-color, #ff9800);
         --base-action-card-active-color: #17161c;
       }
 
@@ -2393,8 +2392,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         position: absolute;
         top: 50%;
         left: 50%;
-        height: 92%;
-        max-width: 92%;
+        width: 92%;
         transform: translate(-50%, -50%);
         --circular-slider-color: #17161c;
         --circular-slider-background: #17161c;
@@ -2410,7 +2408,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       }
 
       .climate-card__target {
-        font-size: 2rem;
+        font-size: min(2rem, 22cqw);
         font-weight: 500;
         line-height: 1.2;
       }
@@ -2444,25 +2442,10 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       }
 
       /* In the modal the ring has the colour of the mode, as in HA. */
+      /* In the modal the ring has the colour of the mode, as the card has. */
       .climate-modal__slider {
         width: 100%;
-        --circular-slider-color: #bdbdbd;
-      }
-      .climate-modal__slider[data-mode="heat"] {
-        --circular-slider-color: #ff9800;
-      }
-      .climate-modal__slider[data-mode="cool"] {
-        --circular-slider-color: #2196f3;
-      }
-      .climate-modal__slider[data-mode="heat_cool"],
-      .climate-modal__slider[data-mode="dry"] {
-        --circular-slider-color: #ffc107;
-      }
-      .climate-modal__slider[data-mode="auto"] {
-        --circular-slider-color: #4caf50;
-      }
-      .climate-modal__slider[data-mode="fan_only"] {
-        --circular-slider-color: #00bcd4;
+        --circular-slider-color: var(--climate-color, #ff9800);
       }
 
       .climate-modal__readout {
@@ -2510,7 +2493,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         flex-direction: column;
         gap: 12px;
       }
-    `],t([vt("hd-modal")],Is.prototype,"_modal",void 0),t([gt()],Is.prototype,"_target",void 0),Is=t([ht("hd-climate-card")],Is);const Ds=["locked","unlocked","jammed","locking","unlocking","open","opening"],Rs=["unlocked","unlocking","open","opening","jammed"];let js=class extends fs{get lockState(){return this.entity?.state}get isLocked(){return"locked"===this.lockState||"locking"===this.lockState}get supportsOpen(){return!!this.entity&&yt(this.entity,1)}callLock(t){this.hass.callService("lock",t,{entity_id:this.config.entity})}handleClick(){this.isLocked?this.openModal():this.callLock("lock")}openModal(){this._confirm=void 0,this._modal?.showModal()}confirm(){this._confirm&&(this.callLock(this._confirm),this._confirm=void 0,this._modal?.hideModal())}lockFromModal(){this.callLock("lock"),this._modal?.hideModal()}get statusText(){const t=this.lockState;return!this.unavailable&&t&&Ds.includes(t)?zt(this.hass)(`card.lock.state.${t}`):this.stateText}renderModalContent(t){const e=zt(this.hass);if(this._confirm)return H`
+    `],t([vt("hd-modal")],js.prototype,"_modal",void 0),t([gt()],js.prototype,"_target",void 0),js=t([ht("hd-climate-card")],js);const Ls=["locked","unlocked","jammed","locking","unlocking","open","opening"],Ns=["unlocked","unlocking","open","opening","jammed"];let Fs=class extends fs{get lockState(){return this.entity?.state}get isLocked(){return"locked"===this.lockState||"locking"===this.lockState}get supportsOpen(){return!!this.entity&&yt(this.entity,1)}callLock(t){this.hass.callService("lock",t,{entity_id:this.config.entity})}handleClick(){this.isLocked?this.openModal():this.callLock("lock")}openModal(){this._confirm=void 0,this._modal?.showModal()}confirm(){this._confirm&&(this.callLock(this._confirm),this._confirm=void 0,this._modal?.hideModal())}lockFromModal(){this.callLock("lock"),this._modal?.hideModal()}get statusText(){const t=this.lockState;return!this.unavailable&&t&&Ls.includes(t)?zt(this.hass)(`card.lock.state.${t}`):this.stateText}renderModalContent(t){const e=zt(this.hass);if(this._confirm)return H`
         <div class="lock-modal">
           <ha-icon class="lock-modal__icon" .icon=${this.icon}></ha-icon>
           <p class="lock-modal__question">${e(`card.lock.confirm_${this._confirm}`,{name:t})}</p>
@@ -2560,7 +2543,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         class="lock-card ${"jammed"===i?"lock-card--jammed":""}"
         @click=${this.handleClick}
         @chevron-click=${this.openModal}
-        .active=${Rs.includes(i)}
+        .active=${Ns.includes(i)}
         .unavailable=${this.unavailable}
         .icon=${this.icon}
         .label=${e}
@@ -2573,7 +2556,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       <hd-modal .title=${e} .hass=${this.hass} @modal-closed=${()=>this._confirm=void 0}>
         ${this.renderModalContent(e)}
       </hd-modal>
-    `}};js.styles=a`
+    `}};Fs.styles=a`
     .lock-card {
       --base-action-card-active-background: #ffd300;
       --base-action-card-active-color: #17161c;
@@ -2608,7 +2591,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       gap: 12px;
       width: 100%;
     }
-  `,t([vt("hd-modal")],js.prototype,"_modal",void 0),t([gt()],js.prototype,"_confirm",void 0),js=t([ht("hd-lock-card")],js);const Ls=["off","standby"];let Ns=class extends fs{supports(t){return!!this.entity&&yt(this.entity,t)}get isPlaying(){return"playing"===this.entity?.state}get isOff(){return Ls.includes(this.entity?.state??"")}get volume(){const t=this.entity?.attributes.volume_level;return"number"==typeof t?Math.round(100*t):void 0}get dragsVolume(){return!this.isOff&&!this.unavailable&&this.supports(4)}get mediaTitle(){return this.entity?.attributes.media_title||this.entity?.attributes.app_name||void 0}get artist(){const{media_artist:t,media_series_title:e}=this.entity?.attributes??{};return t||e||void 0}get cover(){return!this.entity||this.isOff?"":((t=this.entity).attributes.entity_picture_local||t.attributes.entity_picture)??"";var t}callMediaPlayer(t,e={}){this.hass.callService("media_player",t,{entity_id:this.config.entity,...e})}playPause(){this.isOff?this.supports(128)&&this.callMediaPlayer("turn_on"):this.isPlaying?this.callMediaPlayer(this.supports(1)||!this.supports(4096)?"media_pause":"media_stop"):this.callMediaPlayer("media_play")}handleCardClick(){this.dragsVolume||this.playPause()}setVolume(t){this.callMediaPlayer("volume_set",{volume_level:Math.min(Math.max(t,0),100)/100})}openModal(){this._modal?.showModal()}get subline(){return this.unavailable||this.isOff?this.stateText:this.mediaTitle??this.stateText}renderControls(){const t=zt(this.hass),e=(t,e,i)=>H`<button class="round-button" title=${e} aria-label=${e} @click=${i}>
+  `,t([vt("hd-modal")],Fs.prototype,"_modal",void 0),t([gt()],Fs.prototype,"_confirm",void 0),Fs=t([ht("hd-lock-card")],Fs);const Bs=["off","standby"];let Us=class extends fs{supports(t){return!!this.entity&&yt(this.entity,t)}get isPlaying(){return"playing"===this.entity?.state}get isOff(){return Bs.includes(this.entity?.state??"")}get volume(){const t=this.entity?.attributes.volume_level;return"number"==typeof t?Math.round(100*t):void 0}get dragsVolume(){return!this.isOff&&!this.unavailable&&this.supports(4)}get mediaTitle(){return this.entity?.attributes.media_title||this.entity?.attributes.app_name||void 0}get artist(){const{media_artist:t,media_series_title:e}=this.entity?.attributes??{};return t||e||void 0}get cover(){return!this.entity||this.isOff?"":((t=this.entity).attributes.entity_picture_local||t.attributes.entity_picture)??"";var t}callMediaPlayer(t,e={}){this.hass.callService("media_player",t,{entity_id:this.config.entity,...e})}playPause(){this.isOff?this.supports(128)&&this.callMediaPlayer("turn_on"):this.isPlaying?this.callMediaPlayer(this.supports(1)||!this.supports(4096)?"media_pause":"media_stop"):this.callMediaPlayer("media_play")}handleCardClick(){this.dragsVolume||this.playPause()}setVolume(t){this.callMediaPlayer("volume_set",{volume_level:Math.min(Math.max(t,0),100)/100})}openModal(){this._modal?.showModal()}get subline(){return this.unavailable||this.isOff?this.stateText:this.mediaTitle??this.stateText}renderControls(){const t=zt(this.hass),e=(t,e,i)=>H`<button class="round-button" title=${e} aria-label=${e} @click=${i}>
         <ha-icon .icon=${t}></ha-icon>
       </button>`;return H`<div class="media-modal__controls">
       ${this.supports(16)?e("mdi:skip-previous",t("card.media.previous"),(()=>this.callMediaPlayer("media_previous_track"))):K}
@@ -2666,7 +2649,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       </hd-base-action-card>
 
       <hd-modal .title=${e} .hass=${this.hass}>${this.renderModalContent()}</hd-modal>
-    `}};Ns.styles=[ei,a`
+    `}};Us.styles=[ei,a`
       .media-card {
         --base-action-card-active-background: #ffd300;
         --base-action-card-active-color: #17161c;
@@ -2724,7 +2707,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         flex-direction: column;
         gap: 12px;
       }
-    `],t([vt("hd-modal")],Ns.prototype,"_modal",void 0),Ns=t([ht("hd-media-card")],Ns);function Fs(t){const[e,i]=t.split("x").map(Number),n=e>=2&&i>=2;return{details:n,hours:n&&e>=4,days:n&&i>=4}}let Bs=class extends fs{constructor(){super(...arguments),this._modalOpen=!1,this._unsubscribe=[]}disconnectedCallback(){super.disconnectedCallback(),this.unsubscribe()}updated(t){super.updated(t),this.subscribe()}subscribe(){const t=this.hass?.connection,e=this.entity;if(!this.isConnected||!t||!e)return;const i=function(t){const e=yt(t,1)?"daily":yt(t,4)?"twice_daily":void 0;return{...yt(t,2)?{hours:"hourly"}:{},...e?{days:e}:{}}}(e),n=this.config?.size&&!this._modalOpen?Fs(this.config.size):{hours:!0,days:!0},o={hours:n.hours?i.hours:void 0,days:n.days?i.days:void 0},r=`${e.entity_id}|${o.hours??""}|${o.days??""}`;if(r===this._subscribedKey)return;this.unsubscribe(),this._subscribedKey=r;const s=(i,n)=>{const o=t=>{this._subscribedKey===r&&n(t)},s=function(t,e,i,n){return t.subscribeMessage(n,{type:"weather/subscribe_forecast",entity_id:e,forecast_type:i})}(t,e.entity_id,i,(t=>o(t.forecast??[])));s.catch((()=>o([]))),this._unsubscribe.push(s)};o.hours&&s(o.hours,(t=>this._hours=t)),o.days&&s(o.days,(t=>this._days=t))}unsubscribe(){for(const t of this._unsubscribe)t.then((t=>t())).catch((()=>{}));this._unsubscribe=[],this._subscribedKey=void 0,this._hours&&(this._hours=void 0),this._days&&(this._days=void 0)}get language(){return this.hass?.locale?.language}degrees(t){return null==t?"":`${new Intl.NumberFormat(this.language,{maximumFractionDigits:0}).format(t)}°`}attribute(t){const e=this.entity;return e&&void 0!==e.attributes[t]&&null!==e.attributes[t]?this.hass.formatEntityAttributeValue(e,t):""}renderCurrent(){const t=zt(this.hass),e=this.attribute("wind_speed"),i=this.attribute("humidity");return H`<div class="weather__current">
+    `],t([vt("hd-modal")],Us.prototype,"_modal",void 0),Us=t([ht("hd-media-card")],Us);function Vs(t){const[e,i]=t.split("x").map(Number),n=e>=2&&i>=2;return{details:n,hours:n&&e>=4,days:n&&i>=4}}let Hs=class extends fs{constructor(){super(...arguments),this._modalOpen=!1,this._unsubscribe=[]}disconnectedCallback(){super.disconnectedCallback(),this.unsubscribe()}updated(t){super.updated(t),this.subscribe()}subscribe(){const t=this.hass?.connection,e=this.entity;if(!this.isConnected||!t||!e)return;const i=function(t){const e=yt(t,1)?"daily":yt(t,4)?"twice_daily":void 0;return{...yt(t,2)?{hours:"hourly"}:{},...e?{days:e}:{}}}(e),n=this.config?.size&&!this._modalOpen?Vs(this.config.size):{hours:!0,days:!0},o={hours:n.hours?i.hours:void 0,days:n.days?i.days:void 0},r=`${e.entity_id}|${o.hours??""}|${o.days??""}`;if(r===this._subscribedKey)return;this.unsubscribe(),this._subscribedKey=r;const s=(i,n)=>{const o=t=>{this._subscribedKey===r&&n(t)},s=function(t,e,i,n){return t.subscribeMessage(n,{type:"weather/subscribe_forecast",entity_id:e,forecast_type:i})}(t,e.entity_id,i,(t=>o(t.forecast??[])));s.catch((()=>o([]))),this._unsubscribe.push(s)};o.hours&&s(o.hours,(t=>this._hours=t)),o.days&&s(o.days,(t=>this._days=t))}unsubscribe(){for(const t of this._unsubscribe)t.then((t=>t())).catch((()=>{}));this._unsubscribe=[],this._subscribedKey=void 0,this._hours&&(this._hours=void 0),this._days&&(this._days=void 0)}get language(){return this.hass?.locale?.language}degrees(t){return null==t?"":`${new Intl.NumberFormat(this.language,{maximumFractionDigits:0}).format(t)}°`}attribute(t){const e=this.entity;return e&&void 0!==e.attributes[t]&&null!==e.attributes[t]?this.hass.formatEntityAttributeValue(e,t):""}renderCurrent(){const t=zt(this.hass),e=this.attribute("wind_speed"),i=this.attribute("humidity");return H`<div class="weather__current">
       <ha-icon class="weather__icon" .icon=${fn(this.entity?.state)}></ha-icon>
       <div class="weather__now">
         <span class="weather__temperature">${this.attribute("temperature")}</span>
@@ -2763,7 +2746,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
             </span>
           </li>`}))}
       </ol>
-    </section>`}renderCell(t){const e=Fs(t),i=new Date,n=[this.attribute("temperature"),this.stateText].filter(Boolean).join(" · "),o=e.details?[this.attribute("wind_speed"),this.attribute("humidity")].filter(Boolean).join(" · "):"",r=!this.unavailable&&(e.hours||e.days);return H`<hd-base-action-card
+    </section>`}renderCell(t){const e=Vs(t),i=new Date,n=[this.attribute("temperature"),this.stateText].filter(Boolean).join(" · "),o=e.details?[this.attribute("wind_speed"),this.attribute("humidity")].filter(Boolean).join(" · "):"",r=!this.unavailable&&(e.hours||e.days);return H`<hd-base-action-card
         .icon=${fn(this.entity?.state)}
         .label=${this.displayName}
         .subline=${n}
@@ -2788,7 +2771,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       </hd-modal>`}render(){return this.hass&&this.config?this.config.size?this.renderCell(this.config.size):this.renderAll():H``}renderAll(t=!0){const e=new Date;return H`<article class="weather ${this.unavailable?"weather--unavailable":""}">
       ${t?H`<h2 class="weather__name">${this.displayName}</h2>`:K} ${this.renderCurrent()}
       ${this.unavailable?K:H`${this.renderHours(e)} ${this.renderDays(e)}`}
-    </article>`}};function Us(t){switch(t.id){case"lights":return"mdi:lightbulb-group";case"openings":return"mdi:door-open";case"climate":return t.heating?"mdi:radiator":"mdi:thermometer";case"covers":return"mdi:window-shutter-open";case"locks":return t.count?"mdi:lock-open-variant":"mdi:lock";case"media":return t.count?"mdi:music":"mdi:music-off";case"weather":return fn(t.condition)}}Bs.styles=a`
+    </article>`}};function Ws(t){switch(t.id){case"lights":return"mdi:lightbulb-group";case"openings":return"mdi:door-open";case"climate":return t.heating?"mdi:radiator":"mdi:thermometer";case"covers":return"mdi:window-shutter-open";case"locks":return t.count?"mdi:lock-open-variant":"mdi:lock";case"media":return t.count?"mdi:music":"mdi:music-off";case"weather":return fn(t.condition)}}Hs.styles=a`
     :host {
       display: block;
       width: 100%;
@@ -2952,7 +2935,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
     .weather__low {
       opacity: 0.6;
     }
-  `,t([gt()],Bs.prototype,"_hours",void 0),t([gt()],Bs.prototype,"_days",void 0),t([gt()],Bs.prototype,"_modalOpen",void 0),t([vt("hd-modal")],Bs.prototype,"_modal",void 0),Bs=t([ht("hd-weather-card")],Bs);const Vs={door:"mdi:door-open",window:"mdi:window-open-variant",garage_door:"mdi:garage-open",opening:"mdi:square-outline"};let Hs=class extends lt{constructor(){super(),this.editMode=!1,this._cardConfigs=new Map,this._resizeObserver=new ResizeObserver((()=>this._updateFades())),this.addEventListener("scroll",(()=>this._updateFades()),{passive:!0}),this.addEventListener("wheel",(t=>this._scrollByWheel(t)))}connectedCallback(){super.connectedCallback(),this._resizeObserver.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._resizeObserver.disconnect()}_updateFades(){const t=this.scrollWidth-this.clientWidth;this.toggleAttribute("fade-start",this.scrollLeft>1),this.toggleAttribute("fade-end",this.scrollLeft<t-1)}_scrollByWheel(t){this.scrollWidth<=this.clientWidth||Math.abs(t.deltaX)>=Math.abs(t.deltaY)||(t.preventDefault(),this.scrollLeft+=t.deltaY)}willUpdate(t){if(super.willUpdate(t),!this.hass||!this._states)return this._chips=void 0,void(this._chipsKey=void 0);const e=ts({areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states},this.config?.chips),i=JSON.stringify(e);i!==this._chipsKey&&(this._chips=e,this._chipsKey=i)}updated(t){super.updated(t),this._updateFades(),this._open&&!this.visibleChips.some((t=>t.id===this._open))&&this._modal?.hideModal(),t.has("editMode")&&this.editMode&&this._modal?.hideModal()}get visibleChips(){const t=this._chips?.shown??[];return this.editMode?t:t.filter((t=>t.reports))}_openChip(t){this.editMode||(this._open=t.id,this._modal?.showModal())}_move(t,e){var i,n,o;e&&this._chips&&Qe(this,(i=this._chips.order,n=t.id,o=e.id,t=>{const e=Vt(i,n,o);if(e===i)return t;const r=t.chips??{};return Qt(t,{...r,order:Ht(e,r.order)})}))}_turnLightsOff(t){const e=t.entities.map((t=>t.entity));e.length&&this.hass?.callService("light","turn_off",{entity_id:e}),this._modal?.hideModal()}stateText(t){const e=this._states?.get(t);return e&&this.hass?this.hass.formatEntityState(e):""}cardConfig(t){let e=this._cardConfigs.get(t);return e||(e={entity:t},this._cardConfigs.set(t,e)),e}renderChip(t,e,i,n){const o=(t,e,i,n,o=!1)=>H`<button
+  `,t([gt()],Hs.prototype,"_hours",void 0),t([gt()],Hs.prototype,"_days",void 0),t([gt()],Hs.prototype,"_modalOpen",void 0),t([vt("hd-modal")],Hs.prototype,"_modal",void 0),Hs=t([ht("hd-weather-card")],Hs);const qs={door:"mdi:door-open",window:"mdi:window-open-variant",garage_door:"mdi:garage-open",opening:"mdi:square-outline"};let Ks=class extends lt{constructor(){super(),this.editMode=!1,this._cardConfigs=new Map,this._resizeObserver=new ResizeObserver((()=>this._updateFades())),this.addEventListener("scroll",(()=>this._updateFades()),{passive:!0}),this.addEventListener("wheel",(t=>this._scrollByWheel(t)))}connectedCallback(){super.connectedCallback(),this._resizeObserver.observe(this)}disconnectedCallback(){super.disconnectedCallback(),this._resizeObserver.disconnect()}_updateFades(){const t=this.scrollWidth-this.clientWidth;this.toggleAttribute("fade-start",this.scrollLeft>1),this.toggleAttribute("fade-end",this.scrollLeft<t-1)}_scrollByWheel(t){this.scrollWidth<=this.clientWidth||Math.abs(t.deltaX)>=Math.abs(t.deltaY)||(t.preventDefault(),this.scrollLeft+=t.deltaY)}willUpdate(t){if(super.willUpdate(t),!this.hass||!this._states)return this._chips=void 0,void(this._chipsKey=void 0);const e=ts({areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states},this.config?.chips),i=JSON.stringify(e);i!==this._chipsKey&&(this._chips=e,this._chipsKey=i)}updated(t){super.updated(t),this._updateFades(),this._open&&!this.visibleChips.some((t=>t.id===this._open))&&this._modal?.hideModal(),t.has("editMode")&&this.editMode&&this._modal?.hideModal()}get visibleChips(){const t=this._chips?.shown??[];return this.editMode?t:t.filter((t=>t.reports))}_openChip(t){this.editMode||(this._open=t.id,this._modal?.showModal())}_move(t,e){var i,n,o;e&&this._chips&&Qe(this,(i=this._chips.order,n=t.id,o=e.id,t=>{const e=Vt(i,n,o);if(e===i)return t;const r=t.chips??{};return Qt(t,{...r,order:Ht(e,r.order)})}))}_turnLightsOff(t){const e=t.entities.map((t=>t.entity));e.length&&this.hass?.callService("light","turn_off",{entity_id:e}),this._modal?.hideModal()}stateText(t){const e=this._states?.get(t);return e&&this.hass?this.hass.formatEntityState(e):""}cardConfig(t){let e=this._cardConfigs.get(t);return e||(e={entity:t},this._cardConfigs.set(t,e)),e}renderChip(t,e,i,n){const o=(t,e,i,n,o=!1)=>H`<button
         class="handle ${t}"
         title=${i}
         aria-label=${i}
@@ -2963,7 +2946,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       </button>`,r=i[e-1],s=i[e+1],a=n(`chip.${t.id}.name`),c=function(t,e,i,n=(()=>"")){const o=(i,n)=>e(`chip.${t.id}.${i}_${1===n?"one":"other"}`,{count:n});switch(t.id){case"lights":case"openings":case"locks":return t.count?o("count",t.count):e(`chip.${t.id}.none`);case"climate":return t.heating?o("heating",t.heating):t.temperatures?es(t.temperatures,i):e("chip.climate.none");case"covers":return t.open?e("chip.covers.count",{open:t.open,total:t.total}):e("chip.covers.none");case"media":return t.nowPlaying?t.nowPlaying:t.count?o("count",t.count):e("chip.media.none");case"weather":{const{temperature:e}=t;return[e?es({min:e.value,max:e.value,unit:e.unit},i):"",n(t.entity)||t.condition].filter(Boolean).join(" · ")}}}(t,n,this.hass?.locale?.language,(t=>this.stateText(t)));return H`<div class="chip" data-chip=${t.id}>
       <hd-base-button-card
         nowrap
-        .icon=${Us(t)}
+        .icon=${Ws(t)}
         .label=${a}
         .subline=${c}
         title=${`${a}: ${c}`}
@@ -2974,7 +2957,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
             ${o("handle--left","mdi:chevron-left",n("edit.move_left"),(()=>this._move(t,r)),!r)}
             ${o("handle--right","mdi:chevron-right",n("edit.move_right"),(()=>this._move(t,s)),!s)}
           </div>`:K}
-    </div>`}renderEntity({entity:t,label:e}){const i=_t(t);if("light"===i)return H`<hd-light-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-light-card>`;if("cover"===i)return H`<hd-cover-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-cover-card>`;if("climate"===i)return H`<hd-climate-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-climate-card>`;if("lock"===i)return H`<hd-lock-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-lock-card>`;if("media_player"===i)return H`<hd-media-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-media-card>`;const n=this._states?.get(t);if(!n||!this.hass)return H``;const o=this.hass.formatEntityState(n),r=this.hass.entities[t]?.icon||("binary_sensor"===i?Vs[n.attributes.device_class??""]??"mdi:door-open":"mdi:thermometer");return H`<hd-base-action-card
+    </div>`}renderEntity({entity:t,label:e}){const i=_t(t);if("light"===i)return H`<hd-light-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-light-card>`;if("cover"===i)return H`<hd-cover-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-cover-card>`;if("climate"===i)return H`<hd-climate-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-climate-card>`;if("lock"===i)return H`<hd-lock-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-lock-card>`;if("media_player"===i)return H`<hd-media-card .hass=${this.hass} .config=${this.cardConfig(t)}></hd-media-card>`;const n=this._states?.get(t);if(!n||!this.hass)return H``;const o=this.hass.formatEntityState(n),r=this.hass.entities[t]?.icon||("binary_sensor"===i?qs[n.attributes.device_class??""]??"mdi:door-open":"mdi:thermometer");return H`<hd-base-action-card
       .active=${"binary_sensor"===i}
       .icon=${r}
       .label=${e??n.attributes.friendly_name??t}
@@ -3001,7 +2984,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
     </hd-modal>`}render(){const t=zt(this.hass),e=this.visibleChips;return H`
       ${xi(e,(t=>t.id),((i,n)=>this.renderChip(i,n,e,t)))}
       ${this.renderModal(t)}
-    `}};Hs.styles=a`
+    `}};Ks.styles=a`
     :host {
       display: flex;
       align-items: center;
@@ -3121,7 +3104,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       width: 100%;
       gap: 20px;
     }
-  `,t([ft({attribute:!1})],Hs.prototype,"hass",void 0),t([ft({attribute:!1})],Hs.prototype,"config",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],Hs.prototype,"editMode",void 0),t([sn({shouldUpdate:(t,e)=>e.replace||[...e.changed.keys()].some((t=>is.includes(_t(t))))})],Hs.prototype,"_states",void 0),t([gt()],Hs.prototype,"_open",void 0),t([vt("hd-modal")],Hs.prototype,"_modal",void 0),Hs=t([ht("hd-status-chips")],Hs);let Ws=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[]}renderButton(t,e,i){const n=function(t,e){if(!t||!e||t.type!==e.type)return!1;switch(t.type){case"room":return t.areaId===e.areaId;case"topic":return t.pageId===e.pageId;case"energy":return!0}}(t,this.page);return H`<button
+  `,t([ft({attribute:!1})],Ks.prototype,"hass",void 0),t([ft({attribute:!1})],Ks.prototype,"config",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],Ks.prototype,"editMode",void 0),t([sn({shouldUpdate:(t,e)=>e.replace||[...e.changed.keys()].some((t=>is.includes(_t(t))))})],Ks.prototype,"_states",void 0),t([gt()],Ks.prototype,"_open",void 0),t([vt("hd-modal")],Ks.prototype,"_modal",void 0),Ks=t([ht("hd-status-chips")],Ks);let Gs=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[]}renderButton(t,e,i){const n=function(t,e){if(!t||!e||t.type!==e.type)return!1;switch(t.type){case"room":return t.areaId===e.areaId;case"topic":return t.pageId===e.pageId;case"energy":return!0}}(t,this.page);return H`<button
       class="round-button ${n?"active":""}"
       title=${e}
       aria-label=${e}
@@ -3129,7 +3112,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       @click=${()=>Ye(this,t)}
     >
       <ha-icon .icon=${i}></ha-icon>
-    </button>`}renderTopicPage(t){return this.renderButton(We(t),t.title,t.icon)}render(){const t=He(this.topicPages),e=t.find((t=>t.start)),i=t.filter((t=>!t.start)),n=[...e?[[this.renderTopicPage(e)]]:[],...this.navigation.map((t=>t.rooms.map((t=>this.renderButton({type:"room",areaId:t.areaId},t.name,t.icon))))),...i.length?[i.map((t=>this.renderTopicPage(t)))]:[]];return n.map(((t,e)=>H`${e>0?H`<hr class="divider" />`:K}${t}`))}};Ws.styles=[ei,a`
+    </button>`}renderTopicPage(t){return this.renderButton(We(t),t.title,t.icon)}render(){const t=He(this.topicPages),e=t.find((t=>t.start)),i=t.filter((t=>!t.start)),n=[...e?[[this.renderTopicPage(e)]]:[],...this.navigation.map((t=>t.rooms.map((t=>this.renderButton({type:"room",areaId:t.areaId},t.name,t.icon))))),...i.length?[i.map((t=>this.renderTopicPage(t)))]:[]];return n.map(((t,e)=>H`${e>0?H`<hr class="divider" />`:K}${t}`))}};Gs.styles=[ei,a`
       :host {
         display: flex;
         flex-direction: column;
@@ -3155,7 +3138,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         border: 0;
         border-top: 1px solid rgba(255, 255, 255, 0.2);
       }
-    `],t([ft({attribute:!1})],Ws.prototype,"navigation",void 0),t([ft({attribute:!1})],Ws.prototype,"topicPages",void 0),t([ft({attribute:!1})],Ws.prototype,"page",void 0),Ws=t([ht("hd-quick-navigation")],Ws);const qs=["mdi:view-dashboard-outline","mdi:home-automation","mdi:auto-mode","mdi:robot-outline","mdi:fan","mdi:air-filter","mdi:radiator","mdi:thermostat","mdi:window-shutter","mdi:blinds","mdi:weather-partly-cloudy","mdi:lightbulb-group","mdi:lightning-bolt","mdi:solar-power","mdi:water","mdi:music","mdi:television","mdi:shield-home","mdi:lock","mdi:cctv","mdi:flower","mdi:sprinkler","mdi:garage","mdi:car","mdi:star","mdi:heart"];let Ks=class extends lt{constructor(){super(...arguments),this._name="",this._icon="",this._start=!1,this._confirming=!1}async open(t){this._options=t,this._name=t.name,this._icon=t.icon??"",this._start=t.start??!1,this._confirming=!1,await this.updateComplete,this._modal?.showModal()}close(){this._modal?.hideModal()}_save(){const t=this._options;t&&this._name.trim()&&(this.dispatchEvent(new CustomEvent("topic-dialog-save",{detail:{name:this._name.trim(),...void 0!==t.icon?{icon:this._icon.trim()}:{},...void 0!==t.start?{start:this._start}:{}},bubbles:!0,composed:!0})),this.close())}_submitOnEnter(t){"Enter"!==t.key||t.target.closest("button")||(t.preventDefault(),this._save())}_delete(){!this._options?.confirmDelete||this._confirming?(this.dispatchEvent(new CustomEvent("topic-dialog-delete",{bubbles:!0,composed:!0})),this.close()):this._confirming=!0}render(){const t=zt(this.hass),e=this._options,i={optional:t("edit.optional"),moreInfo:t("edit.more_info"),clear:t("edit.clear")};return H`<hd-modal .hass=${this.hass} title=${e?.heading??""}>
+    `],t([ft({attribute:!1})],Gs.prototype,"navigation",void 0),t([ft({attribute:!1})],Gs.prototype,"topicPages",void 0),t([ft({attribute:!1})],Gs.prototype,"page",void 0),Gs=t([ht("hd-quick-navigation")],Gs);const Ys=["mdi:view-dashboard-outline","mdi:home-automation","mdi:auto-mode","mdi:robot-outline","mdi:fan","mdi:air-filter","mdi:radiator","mdi:thermostat","mdi:window-shutter","mdi:blinds","mdi:weather-partly-cloudy","mdi:lightbulb-group","mdi:lightning-bolt","mdi:solar-power","mdi:water","mdi:music","mdi:television","mdi:shield-home","mdi:lock","mdi:cctv","mdi:flower","mdi:sprinkler","mdi:garage","mdi:car","mdi:star","mdi:heart"];let Xs=class extends lt{constructor(){super(...arguments),this._name="",this._icon="",this._start=!1,this._confirming=!1}async open(t){this._options=t,this._name=t.name,this._icon=t.icon??"",this._start=t.start??!1,this._confirming=!1,await this.updateComplete,this._modal?.showModal()}close(){this._modal?.hideModal()}_save(){const t=this._options;t&&this._name.trim()&&(this.dispatchEvent(new CustomEvent("topic-dialog-save",{detail:{name:this._name.trim(),...void 0!==t.icon?{icon:this._icon.trim()}:{},...void 0!==t.start?{start:this._start}:{}},bubbles:!0,composed:!0})),this.close())}_submitOnEnter(t){"Enter"!==t.key||t.target.closest("button")||(t.preventDefault(),this._save())}_delete(){!this._options?.confirmDelete||this._confirming?(this.dispatchEvent(new CustomEvent("topic-dialog-delete",{bubbles:!0,composed:!0})),this.close()):this._confirming=!0}render(){const t=zt(this.hass),e=this._options,i={optional:t("edit.optional"),moreInfo:t("edit.more_info"),clear:t("edit.clear")};return H`<hd-modal .hass=${this.hass} title=${e?.heading??""}>
       ${e?H`<form
             class="settings"
             @submit=${t=>{t.preventDefault(),this._save()}}
@@ -3172,8 +3155,8 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
                   .label=${t("edit.icon")}
                   .hint=${t("topic.icon_hint")}
                   .value=${this._icon}
-                  .placeholder=${qs[0]}
-                  .choices=${qs}
+                  .placeholder=${Ys[0]}
+                  .choices=${Ys}
                   .translations=${i}
                   @value-changed=${t=>this._icon=t.detail}
                 ></hd-icon-picker>`:K}
@@ -3196,7 +3179,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
           ${t(e?.create?"topic.create":"edit.apply")}
         </button>
       </div>
-    </hd-modal>`}};Ks.styles=a`
+    </hd-modal>`}};Xs.styles=a`
     .settings {
       width: 100%;
       max-width: 520px;
@@ -3251,7 +3234,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       margin: 0;
       font-weight: bold;
     }
-  `,t([ft({attribute:!1})],Ks.prototype,"hass",void 0),t([gt()],Ks.prototype,"_options",void 0),t([gt()],Ks.prototype,"_name",void 0),t([gt()],Ks.prototype,"_icon",void 0),t([gt()],Ks.prototype,"_start",void 0),t([gt()],Ks.prototype,"_confirming",void 0),t([vt("hd-modal")],Ks.prototype,"_modal",void 0),Ks=t([ht("hd-topic-dialog")],Ks);let Gs=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shown=[]}willUpdate(t){super.willUpdate(t),t.has("navigation")&&(this._shown=Ue(this.navigation))}_move(t,e,i){if(!i)return;const n=t.rooms.map((t=>t.areaId));Qe(this,function(t,e,i,n){return o=>{const r=Vt(e,i,n);if(r===e)return o;const s=o.navigation??{};return ie(o,{...s,room_order:{...s.room_order,[t]:Ht(r,s.room_order?.[t])}})}}(Be(t),n,e.areaId,i.areaId))}renderHandle(t,e,i,n,o=!1){return H`<button
+  `,t([ft({attribute:!1})],Xs.prototype,"hass",void 0),t([gt()],Xs.prototype,"_options",void 0),t([gt()],Xs.prototype,"_name",void 0),t([gt()],Xs.prototype,"_icon",void 0),t([gt()],Xs.prototype,"_start",void 0),t([gt()],Xs.prototype,"_confirming",void 0),t([vt("hd-modal")],Xs.prototype,"_modal",void 0),Xs=t([ht("hd-topic-dialog")],Xs);let Js=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shown=[]}willUpdate(t){super.willUpdate(t),t.has("navigation")&&(this._shown=Ue(this.navigation))}_move(t,e,i){if(!i)return;const n=t.rooms.map((t=>t.areaId));Qe(this,function(t,e,i,n){return o=>{const r=Vt(e,i,n);if(r===e)return o;const s=o.navigation??{};return ie(o,{...s,room_order:{...s.room_order,[t]:Ht(r,s.room_order?.[t])}})}}(Be(t),n,e.areaId,i.areaId))}renderHandle(t,e,i,n,o=!1){return H`<button
       class="handle ${t}"
       title=${i}
       aria-label=${i}
@@ -3306,7 +3289,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
                 </div>`}))}
           </div>
         </section>
-      `))}};var Ys;function Xs(t){const{host:e,hass:i,localize:n,editMode:o}=t;return H`<hd-layout .hass=${i} .heading=${t.heading}>
+      `))}};var Zs;function Qs(t){const{host:e,hass:i,localize:n,editMode:o}=t;return H`<hd-layout .hass=${i} .heading=${t.heading}>
     <hd-quick-navigation
       slot="quick-navigation"
       .navigation=${t.shownNavigation}
@@ -3342,7 +3325,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
     ></hd-navigation-menu>
     ${t.header??K} ${t.content}
     <hd-status-chips slot="chips" .hass=${i} .config=${t.config} .editMode=${o}></hd-status-chips>
-  </hd-layout>`}function Js(t,e){return H`<div class="hidden-list">
+  </hd-layout>`}function ta(t,e){return H`<div class="hidden-list">
     ${xi(t,(t=>t.key),(t=>H`<hd-base-button-card
           wide
           .icon=${t.icon}
@@ -3350,7 +3333,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
           .subline=${e("edit.unhide")}
           @click=${t.unhide}
         ></hd-base-button-card>`))}
-  </div>`}Gs.styles=a`
+  </div>`}Js.styles=a`
     :host {
       display: flex;
       flex-direction: column;
@@ -3485,7 +3468,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       bottom: -8px;
       right: 20px;
     }
-  `,t([ft({attribute:!1})],Gs.prototype,"hass",void 0),t([ft({attribute:!1})],Gs.prototype,"navigation",void 0),t([ft({attribute:!1})],Gs.prototype,"topicPages",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],Gs.prototype,"editMode",void 0),t([vt("hd-topic-dialog")],Gs.prototype,"_pageDialog",void 0),t([gt(),(Ys={filter:(t,e)=>t.startsWith("light.")&&"on"===e.state},on({key:t=>Ys.when&&!Ys.when(t)?void 0:(Ys.watch??[]).map((e=>t[e])),sameKey:wi,sameValue:$i,keepValueWithoutKey:!0,subscribe:(t,e,i)=>Ji(t,{filter:(e,i)=>Ys.filter(e,i,t),callback:i})}))],Gs.prototype,"_lightsOn",void 0),Gs=t([ht("hd-navigation-menu")],Gs);const Zs=a`
+  `,t([ft({attribute:!1})],Js.prototype,"hass",void 0),t([ft({attribute:!1})],Js.prototype,"navigation",void 0),t([ft({attribute:!1})],Js.prototype,"topicPages",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],Js.prototype,"editMode",void 0),t([vt("hd-topic-dialog")],Js.prototype,"_pageDialog",void 0),t([gt(),(Zs={filter:(t,e)=>t.startsWith("light.")&&"on"===e.state},on({key:t=>Zs.when&&!Zs.when(t)?void 0:(Zs.watch??[]).map((e=>t[e])),sameKey:wi,sameValue:$i,keepValueWithoutKey:!0,subscribe:(t,e,i)=>Ji(t,{filter:(e,i)=>Zs.filter(e,i,t),callback:i})}))],Js.prototype,"_lightsOn",void 0),Js=t([ht("hd-navigation-menu")],Js);const ea=a`
   :host {
     display: block;
     height: 100%;
@@ -3536,12 +3519,12 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
   .empty {
     opacity: 0.7;
   }
-`;function Qs(t,e,i,n){return t&&e?.chips?.hidden?.length?ts(t,e.chips).hidden.map((t=>({key:`chip:${t.id}`,icon:Us(t),label:i(`chip.${t.id}.name`),unhide:()=>{return n((e=t.id,t=>{const i=t.chips??{};return i.hidden?.includes(e)?Qt(t,{...i,hidden:i.hidden.filter((t=>t!==e))}):t}));var e}}))):[]}let ta=class extends lt{renderValue(t,e,i){return i&&this.hass?H`<span class="value" title=${e}>
+`;function ia(t,e,i,n){return t&&e?.chips?.hidden?.length?ts(t,e.chips).hidden.map((t=>({key:`chip:${t.id}`,icon:Ws(t),label:i(`chip.${t.id}.name`),unhide:()=>{return n((e=t.id,t=>{const i=t.chips??{};return i.hidden?.includes(e)?Qt(t,{...i,hidden:i.hidden.filter((t=>t!==e))}):t}));var e}}))):[]}let na=class extends lt{renderValue(t,e,i){return i&&this.hass?H`<span class="value" title=${e}>
       <ha-icon .icon=${t}></ha-icon>${this.hass.formatEntityState(i)}
     </span>`:K}render(){const t=zt(this.hass);return H`
       ${this.renderValue("mdi:thermometer",t("room_view.temperature"),this._temperature)}
       ${this.renderValue("mdi:water-percent",t("room_view.humidity"),this._humidity)}
-    `}};ta.styles=a`
+    `}};na.styles=a`
     :host {
       display: flex;
       gap: 16px;
@@ -3559,7 +3542,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
     ha-icon {
       --mdc-icon-size: 20px;
     }
-  `,t([ft({attribute:!1})],ta.prototype,"hass",void 0),t([ft({attribute:!1})],ta.prototype,"temperatureEntity",void 0),t([ft({attribute:!1})],ta.prototype,"humidityEntity",void 0),t([gt(),rn({entityIdPath:["temperatureEntity"]})],ta.prototype,"_temperature",void 0),t([gt(),rn({entityIdPath:["humidityEntity"]})],ta.prototype,"_humidity",void 0),ta=t([ht("hd-room-header")],ta);const ea={scenes:"mdi:palette",lights:"mdi:lightbulb-group-outline",covers:"mdi:window-shutter",climate:"mdi:thermostat",media:"mdi:music",locks:"mdi:lock"};let ia=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shownNavigation=[]}willUpdate(t){if(super.willUpdate(t),t.has("navigation")&&(this._shownNavigation=Ue(this.navigation)),!this.hass||!this.areaId||!this._states)return this._view=void 0,void(this._viewKey=void 0);const e=De(this.registries,this.areaId,this.hass.locale?.language,jt(this.config,this.areaId)),i=JSON.stringify(e);i!==this._viewKey&&(this._view=e,this._viewKey=i)}get registries(){if(this.hass&&this._states)return{areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states}}cardName(t){return t.name||this.defaultName(t.entity)}defaultName(t){return this._states?ze(t,{entities:this.hass?.entities??{},states:this._states}):t}cardIcon(t){return t.icon||this.stateIcon(t.entity)}stateIcon(t){return gn(t,this._states?.get(t),this.hass?.entities[t]?.icon)}_update(t){this.areaId&&Qe(this,t(this.areaId))}renderSection(t,e,i){return H`<hd-card-section
+  `,t([ft({attribute:!1})],na.prototype,"hass",void 0),t([ft({attribute:!1})],na.prototype,"temperatureEntity",void 0),t([ft({attribute:!1})],na.prototype,"humidityEntity",void 0),t([gt(),rn({entityIdPath:["temperatureEntity"]})],na.prototype,"_temperature",void 0),t([gt(),rn({entityIdPath:["humidityEntity"]})],na.prototype,"_humidity",void 0),na=t([ht("hd-room-header")],na);const oa={scenes:"mdi:palette",lights:"mdi:lightbulb-group-outline",covers:"mdi:window-shutter",climate:"mdi:thermostat",media:"mdi:music",locks:"mdi:lock"};let ra=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shownNavigation=[]}willUpdate(t){if(super.willUpdate(t),t.has("navigation")&&(this._shownNavigation=Ue(this.navigation)),!this.hass||!this.areaId||!this._states)return this._view=void 0,void(this._viewKey=void 0);const e=De(this.registries,this.areaId,this.hass.locale?.language,jt(this.config,this.areaId)),i=JSON.stringify(e);i!==this._viewKey&&(this._view=e,this._viewKey=i)}get registries(){if(this.hass&&this._states)return{areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states}}cardName(t){return t.name||this.defaultName(t.entity)}defaultName(t){return this._states?ze(t,{entities:this.hass?.entities??{},states:this._states}):t}cardIcon(t){return t.icon||this.stateIcon(t.entity)}stateIcon(t){return gn(t,this._states?.get(t),this.hass?.entities[t]?.icon)}_update(t){this.areaId&&Qe(this,t(this.areaId))}renderSection(t,e,i){return H`<hd-card-section
       .hass=${this.hass}
       .heading=${i(`room_view.section.${t.id}`)}
       .cards=${t.cards}
@@ -3586,15 +3569,15 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       ${s("mdi:eye-off-outline",i("edit.hide_section"),(()=>this._update((e=>function(t,e){return i=>{const n=jt(i,t);return n.hidden_sections?.includes(e)?i:Rt(i,t,{...n,hidden_sections:[...n.hidden_sections??[],e]})}}(e,t.id)))))}
     </div>`}_moveSection(t,e){const i=this._view?.sectionOrder;i&&e&&this._update((n=>function(t,e,i,n){return o=>{const r=Vt(e,i,n);if(r===e)return o;const s=jt(o,t);return Rt(o,t,{...s,section_order:Ht(r,s.section_order)})}}(n,i,t,e)))}renderAddTile(t){const e=t("edit.add");return H`<button class="add-tile" title=${e} aria-label=${e} @click=${this._openAddEntity}>
       <ha-icon icon="mdi:plus"></ha-icon>
-    </button>`}_openAddEntity(){const t=this.registries;t&&this._view&&this._addEntity?.open(function(t,e,i){const n=new Set(e.sections.flatMap((t=>t.cards.map((t=>t.entity))))),o=Ie(t,e.areaId),r=[];for(const e of Object.values(t.entities)){if(n.has(e.entity_id))continue;const i=Oe(e.entity_id,t.states.get(e.entity_id));i&&r.push({entity:e.entity_id,name:ze(e.entity_id,t),section:i.section,automatic:o.has(e.entity_id)})}return Pr(t,r,i,e.areaId)}(t,this._view,this.hass?.locale?.language))}_add(t){const{entity:e,section:i,automatic:n}=t.detail;i&&this._update((t=>(n?Ft:Bt)(t,e,i)))}_hide(t){this._update((e=>(t.added?Ut:Lt)(e,t.entity)))}_openCardSettings(t){this.areaId&&this._cardSettings?.open({entity:t.entity,placement:jt(this.config,this.areaId).placements?.[t.entity]??{},defaultName:this.defaultName(t.entity),defaultIcon:this.stateIcon(t.entity),sizes:we(t.card)})}hiddenEntries(t){const e=this._view,i=t=>{1===n.length&&this._hiddenModal?.hideModal(),Qe(this,t)},n=[...(e?.hiddenSections??[]).map((n=>({key:`section:${n}`,icon:ea[n],label:t(`room_view.section.${n}`),unhide:()=>i(qt(e.areaId,n))}))),...(e?.hidden??[]).map((t=>({key:`card:${t.entity}`,icon:this.cardIcon(t),label:this.cardName(t),unhide:()=>i(Nt(e.areaId,t.entity))}))),...Qs(this.registries,this.config,t,i)];return n}updated(t){super.updated(t),t.has("editMode")&&!this.editMode&&(this._hiddenModal?.hideModal(),this._cardSettings?.close(),this._addEntity?.close())}render(){const t=zt(this.hass),e=this._view,i=this.hiddenEntries(t),n=e&&e.sections.length?xi(e.sections,(t=>t.id),((e,i)=>this.renderSection(e,i,t))):e&&this.editMode?H`<div class="empty-add">${this.renderAddTile(t)}</div>`:this._states?H`<p class="empty">${t(this.areaId?"room_view.empty":"room_view.no_rooms")}</p>`:K;return H`
-      ${Xs({host:this,hass:this.hass,localize:t,heading:e?.name??"",page:this.areaId?{type:"room",areaId:this.areaId}:void 0,navigation:this.navigation,shownNavigation:this._shownNavigation,topicPages:this.topicPages,config:this.config,editMode:this.editMode,header:e?H`<hd-room-header
+    </button>`}_openAddEntity(){const t=this.registries;t&&this._view&&this._addEntity?.open(function(t,e,i){const n=new Set(e.sections.flatMap((t=>t.cards.map((t=>t.entity))))),o=Ie(t,e.areaId),r=[];for(const e of Object.values(t.entities)){if(n.has(e.entity_id))continue;const i=Oe(e.entity_id,t.states.get(e.entity_id));i&&r.push({entity:e.entity_id,name:ze(e.entity_id,t),section:i.section,automatic:o.has(e.entity_id)})}return Pr(t,r,i,e.areaId)}(t,this._view,this.hass?.locale?.language))}_add(t){const{entity:e,section:i,automatic:n}=t.detail;i&&this._update((t=>(n?Ft:Bt)(t,e,i)))}_hide(t){this._update((e=>(t.added?Ut:Lt)(e,t.entity)))}_openCardSettings(t){this.areaId&&this._cardSettings?.open({entity:t.entity,placement:jt(this.config,this.areaId).placements?.[t.entity]??{},defaultName:this.defaultName(t.entity),defaultIcon:this.stateIcon(t.entity),sizes:we(t.card)})}hiddenEntries(t){const e=this._view,i=t=>{1===n.length&&this._hiddenModal?.hideModal(),Qe(this,t)},n=[...(e?.hiddenSections??[]).map((n=>({key:`section:${n}`,icon:oa[n],label:t(`room_view.section.${n}`),unhide:()=>i(qt(e.areaId,n))}))),...(e?.hidden??[]).map((t=>({key:`card:${t.entity}`,icon:this.cardIcon(t),label:this.cardName(t),unhide:()=>i(Nt(e.areaId,t.entity))}))),...ia(this.registries,this.config,t,i)];return n}updated(t){super.updated(t),t.has("editMode")&&!this.editMode&&(this._hiddenModal?.hideModal(),this._cardSettings?.close(),this._addEntity?.close())}render(){const t=zt(this.hass),e=this._view,i=this.hiddenEntries(t),n=e&&e.sections.length?xi(e.sections,(t=>t.id),((e,i)=>this.renderSection(e,i,t))):e&&this.editMode?H`<div class="empty-add">${this.renderAddTile(t)}</div>`:this._states?H`<p class="empty">${t(this.areaId?"room_view.empty":"room_view.no_rooms")}</p>`:K;return H`
+      ${Qs({host:this,hass:this.hass,localize:t,heading:e?.name??"",page:this.areaId?{type:"room",areaId:this.areaId}:void 0,navigation:this.navigation,shownNavigation:this._shownNavigation,topicPages:this.topicPages,config:this.config,editMode:this.editMode,header:e?H`<hd-room-header
               slot="header"
               .hass=${this.hass}
               .temperatureEntity=${e.temperatureEntity}
               .humidityEntity=${e.humidityEntity}
             ></hd-room-header>`:K,content:n,hiddenCount:i.length,onShowHidden:()=>this._hiddenModal?.showModal(),canResetOrder:!!this.areaId&&(Wt(jt(this.config,this.areaId))||te(this.config)),onResetOrder:()=>this._update((t=>e=>ee()(function(t){return e=>{const i=jt(e,t);return Wt(i)?Rt(e,t,{...i,section_order:void 0,order:void 0}):e}}(t)(e))))})}
       <hd-modal id="hiddenModal" .hass=${this.hass} title=${t("edit.hidden_title")}>
-        ${Js(i,t)}
+        ${ta(i,t)}
       </hd-modal>
       <hd-card-settings
         .hass=${this.hass}
@@ -3606,12 +3589,12 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         .iconFor=${t=>this.stateIcon(t)}
         @add-entity=${this._add}
       ></hd-add-entity>
-    `}};ia.styles=[ei,ni,oi,Zs,a`
+    `}};ra.styles=[ei,ni,oi,ea,a`
       .empty-add .add-tile {
         width: 96px;
         height: 96px;
       }
-    `],t([ft({attribute:!1})],ia.prototype,"hass",void 0),t([ft({attribute:!1})],ia.prototype,"areaId",void 0),t([ft({attribute:!1})],ia.prototype,"navigation",void 0),t([ft({attribute:!1})],ia.prototype,"topicPages",void 0),t([ft({attribute:!1})],ia.prototype,"config",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],ia.prototype,"editMode",void 0),t([vt("#hiddenModal")],ia.prototype,"_hiddenModal",void 0),t([vt("hd-card-settings")],ia.prototype,"_cardSettings",void 0),t([vt("hd-add-entity")],ia.prototype,"_addEntity",void 0),t([sn({shouldUpdate:(t,e)=>e.replace||[...e.changed].some((([e,i])=>je(i,t?.get(e))))})],ia.prototype,"_states",void 0),ia=t([ht("hd-room-view")],ia);let na=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shownNavigation=[]}willUpdate(t){super.willUpdate(t),t.has("navigation")&&(this._shownNavigation=Ue(this.navigation));const e=this.pageId?se(this.config,this.pageId):void 0,i=this.registries;if(!e||!i)return this._view=void 0,void(this._viewKey=void 0);const n=function(t,e){return{id:e.id,title:e.title,icon:e.icon||Le,sections:(e.sections??[]).map((e=>({id:e.id,title:e.title,cards:(e.items??[]).flatMap((e=>{const i=t.states.get(e.entity);if(!t.entities[e.entity]&&!i)return[];if(Se(e.entity,i))return[];const n=Ne(e.entity,i);return n?[{entity:e.entity,card:n,...$e(n,e.size)?{size:e.size}:{},...e.name?{name:e.name}:{},...e.icon?{icon:e.icon}:{},added:!0}]:[]}))})))}}(i,e),o=JSON.stringify(n);o!==this._viewKey&&(this._view=n,this._viewKey=o)}get registries(){if(this.hass&&this._states)return{areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states}}stateIcon(t){return gn(t,this._states?.get(t),this.hass?.entities[t]?.icon)}_update(t){this.pageId&&Qe(this,t(this.pageId))}renderSection(t,e,i){const n=this._view?.sections??[];return H`<hd-card-section
+    `],t([ft({attribute:!1})],ra.prototype,"hass",void 0),t([ft({attribute:!1})],ra.prototype,"areaId",void 0),t([ft({attribute:!1})],ra.prototype,"navigation",void 0),t([ft({attribute:!1})],ra.prototype,"topicPages",void 0),t([ft({attribute:!1})],ra.prototype,"config",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],ra.prototype,"editMode",void 0),t([vt("#hiddenModal")],ra.prototype,"_hiddenModal",void 0),t([vt("hd-card-settings")],ra.prototype,"_cardSettings",void 0),t([vt("hd-add-entity")],ra.prototype,"_addEntity",void 0),t([sn({shouldUpdate:(t,e)=>e.replace||[...e.changed].some((([e,i])=>je(i,t?.get(e))))})],ra.prototype,"_states",void 0),ra=t([ht("hd-room-view")],ra);let sa=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shownNavigation=[]}willUpdate(t){super.willUpdate(t),t.has("navigation")&&(this._shownNavigation=Ue(this.navigation));const e=this.pageId?se(this.config,this.pageId):void 0,i=this.registries;if(!e||!i)return this._view=void 0,void(this._viewKey=void 0);const n=function(t,e){return{id:e.id,title:e.title,icon:e.icon||Le,sections:(e.sections??[]).map((e=>({id:e.id,title:e.title,cards:(e.items??[]).flatMap((e=>{const i=t.states.get(e.entity);if(!t.entities[e.entity]&&!i)return[];if(Se(e.entity,i))return[];const n=Ne(e.entity,i);return n?[{entity:e.entity,card:n,...$e(n,e.size)?{size:e.size}:{},...e.name?{name:e.name}:{},...e.icon?{icon:e.icon}:{},added:!0}]:[]}))})))}}(i,e),o=JSON.stringify(n);o!==this._viewKey&&(this._view=n,this._viewKey=o)}get registries(){if(this.hass&&this._states)return{areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states}}stateIcon(t){return gn(t,this._states?.get(t),this.hass?.entities[t]?.icon)}_update(t){this.pageId&&Qe(this,t(this.pageId))}renderSection(t,e,i){const n=this._view?.sections??[];return H`<hd-card-section
       .hass=${this.hass}
       .heading=${t.title}
       .cards=${t.cards}
@@ -3641,11 +3624,11 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         <ha-icon icon="mdi:plus"></ha-icon>
         <span>${t("topic.section")}</span>
       </button>
-    </div>`}_openSectionDialog(t){const e=zt(this.hass);this._editedSection=t?.id,this._sectionDialog?.open({heading:e(t?"topic.section_settings":"topic.new_section"),name:t?.title??"",create:!t,confirmDelete:t?.cards.length?e("topic.confirm_delete_section",{name:t.title}):void 0})}_saveSection(t){const e=this._editedSection,{name:i}=t.detail;if(e)return void this._update((t=>function(t,e,i){return n=>fe(n,t,(t=>{const n=i.trim(),o=t.find((t=>t.id===e));return o&&o.title!==n?t.map((t=>t.id===e?{...t,title:n}:t)):t}))}(t,e,i)));const n=(this._view?.sections??[]).map((t=>t.id));this._update((t=>function(t,e,i){return n=>fe(n,t,(t=>t.some((t=>t.id===e))?t:[...t,{id:e,title:i.trim()}]))}(t,re(n),i)))}_deleteSection(){const t=this._editedSection;t&&this._update((e=>function(t,e){return i=>fe(i,t,(t=>t.some((t=>t.id===e))?t.filter((t=>t.id!==e)):t))}(e,t)))}_openAddEntity(t){const e=this.registries;var i;e&&this._view&&(this._addTo=t,this._addEntity?.open(function(t,e,i){const n=[];for(const i of Object.values(t.entities))e.has(i.entity_id)||Ne(i.entity_id,t.states.get(i.entity_id))&&n.push({entity:i.entity_id,name:ze(i.entity_id,t)});return Pr(t,n,i)}(e,(i=this._view,new Set(i.sections.flatMap((t=>t.cards.map((t=>t.entity)))))),this.hass?.locale?.language)))}_add(t){const e=this._addTo;e&&this._update((i=>function(t,e,i){return n=>me(n,t,i)?n:ge(n,t,e,(t=>[...t,{entity:i}]))}(i,e,t.detail.entity)))}_openCardSettings(t){this.pageId&&this._cardSettings?.open({entity:t.entity,placement:ve(this.config,this.pageId,t.entity),defaultName:this._states?ze(t.entity,{entities:this.hass?.entities??{},states:this._states}):t.entity,defaultIcon:this.stateIcon(t.entity),sizes:we(t.card)})}updated(t){super.updated(t),(t.has("editMode")&&!this.editMode||t.has("pageId"))&&(this._hiddenModal?.hideModal(),this._cardSettings?.close(),this._addEntity?.close(),this._sectionDialog?.close())}render(){const t=zt(this.hass),e=this._view,i=Qs(this.registries,this.config,t,(t=>{1===i.length&&this._hiddenModal?.hideModal(),Qe(this,t)})),n=(e?.sections??[]).filter((t=>this.editMode||t.cards.length)),o=e?H`${xi(n,(t=>t.id),((e,i)=>this.renderSection(e,i,t)))}
+    </div>`}_openSectionDialog(t){const e=zt(this.hass);this._editedSection=t?.id,this._sectionDialog?.open({heading:e(t?"topic.section_settings":"topic.new_section"),name:t?.title??"",create:!t,confirmDelete:t?.cards.length?e("topic.confirm_delete_section",{name:t.title}):void 0})}_saveSection(t){const e=this._editedSection,{name:i}=t.detail;if(e)return void this._update((t=>function(t,e,i){return n=>fe(n,t,(t=>{const n=i.trim(),o=t.find((t=>t.id===e));return o&&o.title!==n?t.map((t=>t.id===e?{...t,title:n}:t)):t}))}(t,e,i)));const n=(this._view?.sections??[]).map((t=>t.id));this._update((t=>function(t,e,i){return n=>fe(n,t,(t=>t.some((t=>t.id===e))?t:[...t,{id:e,title:i.trim()}]))}(t,re(n),i)))}_deleteSection(){const t=this._editedSection;t&&this._update((e=>function(t,e){return i=>fe(i,t,(t=>t.some((t=>t.id===e))?t.filter((t=>t.id!==e)):t))}(e,t)))}_openAddEntity(t){const e=this.registries;var i;e&&this._view&&(this._addTo=t,this._addEntity?.open(function(t,e,i){const n=[];for(const i of Object.values(t.entities))e.has(i.entity_id)||Ne(i.entity_id,t.states.get(i.entity_id))&&n.push({entity:i.entity_id,name:ze(i.entity_id,t)});return Pr(t,n,i)}(e,(i=this._view,new Set(i.sections.flatMap((t=>t.cards.map((t=>t.entity)))))),this.hass?.locale?.language)))}_add(t){const e=this._addTo;e&&this._update((i=>function(t,e,i){return n=>me(n,t,i)?n:ge(n,t,e,(t=>[...t,{entity:i}]))}(i,e,t.detail.entity)))}_openCardSettings(t){this.pageId&&this._cardSettings?.open({entity:t.entity,placement:ve(this.config,this.pageId,t.entity),defaultName:this._states?ze(t.entity,{entities:this.hass?.entities??{},states:this._states}):t.entity,defaultIcon:this.stateIcon(t.entity),sizes:we(t.card)})}updated(t){super.updated(t),(t.has("editMode")&&!this.editMode||t.has("pageId"))&&(this._hiddenModal?.hideModal(),this._cardSettings?.close(),this._addEntity?.close(),this._sectionDialog?.close())}render(){const t=zt(this.hass),e=this._view,i=ia(this.registries,this.config,t,(t=>{1===i.length&&this._hiddenModal?.hideModal(),Qe(this,t)})),n=(e?.sections??[]).filter((t=>this.editMode||t.cards.length)),o=e?H`${xi(n,(t=>t.id),((e,i)=>this.renderSection(e,i,t)))}
         ${this.editMode?this.renderNewSection(t):n.length?K:H`<p class="empty">${t("topic.empty")}</p>`}`:K;return H`
-      ${Xs({host:this,hass:this.hass,localize:t,heading:e?.title??"",page:this.pageId?{type:"topic",pageId:this.pageId}:void 0,navigation:this.navigation,shownNavigation:this._shownNavigation,topicPages:this.topicPages,config:this.config,editMode:this.editMode,content:o,hiddenCount:i.length,onShowHidden:()=>this._hiddenModal?.showModal(),canResetOrder:te(this.config),onResetOrder:()=>Qe(this,ee())})}
+      ${Qs({host:this,hass:this.hass,localize:t,heading:e?.title??"",page:this.pageId?{type:"topic",pageId:this.pageId}:void 0,navigation:this.navigation,shownNavigation:this._shownNavigation,topicPages:this.topicPages,config:this.config,editMode:this.editMode,content:o,hiddenCount:i.length,onShowHidden:()=>this._hiddenModal?.showModal(),canResetOrder:te(this.config),onResetOrder:()=>Qe(this,ee())})}
       <hd-modal id="hiddenModal" .hass=${this.hass} title=${t("edit.hidden_title")}>
-        ${Js(i,t)}
+        ${ta(i,t)}
       </hd-modal>
       <hd-card-settings
         .hass=${this.hass}
@@ -3662,7 +3645,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         @topic-dialog-save=${this._saveSection}
         @topic-dialog-delete=${this._deleteSection}
       ></hd-topic-dialog>
-    `}};na.styles=[ei,ni,oi,Zs,a`
+    `}};sa.styles=[ei,ni,oi,ea,a`
       /* Lines up with the cards of a section, below the height of its heading. */
       .new-section {
         flex: none;
@@ -3673,7 +3656,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         width: 120px;
         height: 120px;
       }
-    `],t([ft({attribute:!1})],na.prototype,"hass",void 0),t([ft({attribute:!1})],na.prototype,"pageId",void 0),t([ft({attribute:!1})],na.prototype,"navigation",void 0),t([ft({attribute:!1})],na.prototype,"topicPages",void 0),t([ft({attribute:!1})],na.prototype,"config",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],na.prototype,"editMode",void 0),t([vt("#hiddenModal")],na.prototype,"_hiddenModal",void 0),t([vt("hd-card-settings")],na.prototype,"_cardSettings",void 0),t([vt("hd-add-entity")],na.prototype,"_addEntity",void 0),t([vt("hd-topic-dialog")],na.prototype,"_sectionDialog",void 0),t([sn({shouldUpdate:(t,e)=>e.replace||[...e.changed].some((([e,i])=>je(i,t?.get(e))))})],na.prototype,"_states",void 0),na=t([ht("hd-topic-page")],na);const oa={solar:{x:50,y:17},grid:{x:16,y:55},home:{x:50,y:55},battery:{x:84,y:55}},ra={grid:"mdi:transmission-tower",solar:"mdi:solar-power-variant",battery:"mdi:home-battery",home:"mdi:home"},sa={fromGrid:"mdi:transmission-tower-import",toGrid:"mdi:transmission-tower-export",solar:"mdi:solar-power-variant",consumption:"mdi:home-lightning-bolt"};let aa=class extends lt{constructor(){super(...arguments),this._nodes=new Set(["home"]),this._powerIds=[],this._today={}}connectedCallback(){super.connectedCallback(),this._refresh=setInterval((()=>this._fetchToday()),3e5),this._statistics&&this._fetchToday()}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this._refresh)}willUpdate(t){if(super.willUpdate(t),t.has("prefs")){const t=this.prefs??{energy_sources:[]};this._nodes=new Set(["home"]);for(const e of t.energy_sources)"grid"!==e.type&&"solar"!==e.type&&"battery"!==e.type||this._nodes.add(e.type);this._sensors=function(t){const e={grid:[],solar:[],battery:[],home:[]};for(const i of t.energy_sources)St.has(i.type)&&i.stat_rate&&e[i.type].push(i.stat_rate);return e}(t),this._powerIds=(e=this._sensors,[...new Set(Object.values(e).flat())]),this._statistics=function(t){const e={fromGrid:[],toGrid:[],solar:[],batteryOut:[],batteryIn:[],home:[]},i=(t,...i)=>{for(const n of i)n&&e[t].push(n)};for(const e of t.energy_sources)switch(e.type){case"grid":i("fromGrid",e.stat_energy_from),i("toGrid",e.stat_energy_to);break;case"solar":i("solar",e.stat_energy_from);break;case"battery":i("batteryOut",e.stat_energy_from,e.stat_energy_to_home,e.stat_energy_to_grid),i("batteryIn",e.stat_energy_to,e.stat_energy_from_grid,e.stat_energy_from_solar);break;case"home":i("home",e.stat_energy_to)}return e}(t),this._today={}}var e}updated(t){super.updated(t),(t.has("prefs")||t.has("hass")&&!t.get("hass"))&&this._fetchToday()}async _fetchToday(){const t=this.hass,e=this._statistics;if(!t||!e||!this.isConnected)return;const i=function(t){return[...new Set(Object.values(t).flat())]}(e),n=await Promise.allSettled(i.map((e=>async function(t,e){return(await t.callWS({type:"recorder/statistic_during_period",statistic_id:e,calendar:{period:"day"},types:["change"],units:{energy:"kWh"}})).change??null}(t,e))));if(e!==this._statistics)return;const o={};n.forEach(((t,e)=>{"fulfilled"===t.status&&(o[i[e]]=t.value)})),this._today=function(t,e){const i=t=>{if(t.length&&!t.some((t=>!(t in e))))return t.reduce(((t,i)=>t+(e[i]??0)),0)},n={fromGrid:i(t.fromGrid),toGrid:i(t.toGrid),solar:i(t.solar)};if(t.home.length)n.consumption=i(t.home);else if(t.fromGrid.length||t.solar.length){const e=[t.fromGrid,t.solar,t.batteryOut,t.toGrid,t.batteryIn].map((t=>t.length?i(t):0));if(e.every((t=>void 0!==t))){const[t,i,o,r,s]=e;n.consumption=Math.max(0,t+i+o-r-s)}}return Object.fromEntries(Object.entries(n).filter((([,t])=>void 0!==t)))}(e,o)}render(){const t=zt(this.hass),e=this._sensors&&this._power?Pt(this._sensors,this._power):{};return H`
+    `],t([ft({attribute:!1})],sa.prototype,"hass",void 0),t([ft({attribute:!1})],sa.prototype,"pageId",void 0),t([ft({attribute:!1})],sa.prototype,"navigation",void 0),t([ft({attribute:!1})],sa.prototype,"topicPages",void 0),t([ft({attribute:!1})],sa.prototype,"config",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],sa.prototype,"editMode",void 0),t([vt("#hiddenModal")],sa.prototype,"_hiddenModal",void 0),t([vt("hd-card-settings")],sa.prototype,"_cardSettings",void 0),t([vt("hd-add-entity")],sa.prototype,"_addEntity",void 0),t([vt("hd-topic-dialog")],sa.prototype,"_sectionDialog",void 0),t([sn({shouldUpdate:(t,e)=>e.replace||[...e.changed].some((([e,i])=>je(i,t?.get(e))))})],sa.prototype,"_states",void 0),sa=t([ht("hd-topic-page")],sa);const aa={solar:{x:50,y:17},grid:{x:16,y:55},home:{x:50,y:55},battery:{x:84,y:55}},ca={grid:"mdi:transmission-tower",solar:"mdi:solar-power-variant",battery:"mdi:home-battery",home:"mdi:home"},la={fromGrid:"mdi:transmission-tower-import",toGrid:"mdi:transmission-tower-export",solar:"mdi:solar-power-variant",consumption:"mdi:home-lightning-bolt"};let da=class extends lt{constructor(){super(...arguments),this._nodes=new Set(["home"]),this._powerIds=[],this._today={}}connectedCallback(){super.connectedCallback(),this._refresh=setInterval((()=>this._fetchToday()),3e5),this._statistics&&this._fetchToday()}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this._refresh)}willUpdate(t){if(super.willUpdate(t),t.has("prefs")){const t=this.prefs??{energy_sources:[]};this._nodes=new Set(["home"]);for(const e of t.energy_sources)"grid"!==e.type&&"solar"!==e.type&&"battery"!==e.type||this._nodes.add(e.type);this._sensors=function(t){const e={grid:[],solar:[],battery:[],home:[]};for(const i of t.energy_sources)St.has(i.type)&&i.stat_rate&&e[i.type].push(i.stat_rate);return e}(t),this._powerIds=(e=this._sensors,[...new Set(Object.values(e).flat())]),this._statistics=function(t){const e={fromGrid:[],toGrid:[],solar:[],batteryOut:[],batteryIn:[],home:[]},i=(t,...i)=>{for(const n of i)n&&e[t].push(n)};for(const e of t.energy_sources)switch(e.type){case"grid":i("fromGrid",e.stat_energy_from),i("toGrid",e.stat_energy_to);break;case"solar":i("solar",e.stat_energy_from);break;case"battery":i("batteryOut",e.stat_energy_from,e.stat_energy_to_home,e.stat_energy_to_grid),i("batteryIn",e.stat_energy_to,e.stat_energy_from_grid,e.stat_energy_from_solar);break;case"home":i("home",e.stat_energy_to)}return e}(t),this._today={}}var e}updated(t){super.updated(t),(t.has("prefs")||t.has("hass")&&!t.get("hass"))&&this._fetchToday()}async _fetchToday(){const t=this.hass,e=this._statistics;if(!t||!e||!this.isConnected)return;const i=function(t){return[...new Set(Object.values(t).flat())]}(e),n=await Promise.allSettled(i.map((e=>async function(t,e){return(await t.callWS({type:"recorder/statistic_during_period",statistic_id:e,calendar:{period:"day"},types:["change"],units:{energy:"kWh"}})).change??null}(t,e))));if(e!==this._statistics)return;const o={};n.forEach(((t,e)=>{"fulfilled"===t.status&&(o[i[e]]=t.value)})),this._today=function(t,e){const i=t=>{if(t.length&&!t.some((t=>!(t in e))))return t.reduce(((t,i)=>t+(e[i]??0)),0)},n={fromGrid:i(t.fromGrid),toGrid:i(t.toGrid),solar:i(t.solar)};if(t.home.length)n.consumption=i(t.home);else if(t.fromGrid.length||t.solar.length){const e=[t.fromGrid,t.solar,t.batteryOut,t.toGrid,t.batteryIn].map((t=>t.length?i(t):0));if(e.every((t=>void 0!==t))){const[t,i,o,r,s]=e;n.consumption=Math.max(0,t+i+o-r-s)}}return Object.fromEntries(Object.entries(n).filter((([,t])=>void 0!==t)))}(e,o)}render(){const t=zt(this.hass),e=this._sensors&&this._power?Pt(this._sensors,this._power):{};return H`
       <section class="block block--now">
         <h3>${t("energy.now")}</h3>
         <div class="flow">${this.renderFlow(e,t)}</div>
@@ -3684,7 +3667,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       </section>
     `}renderFlow(t,e){const i=["grid","solar","battery"].filter((t=>this._nodes.has(t))),n=this.hass?.locale?.language;return H`
       <svg class="flow__lines" viewBox="0 0 ${100} ${72}" aria-hidden="true">
-        ${i.map((e=>{const i=Mt(t[e]),n=oa[e],o=oa.home,r=Math.hypot(o.x-n.x,o.y-n.y),s=(o.x-n.x)/r,a=(o.y-n.y)/r;return W`<line
+        ${i.map((e=>{const i=Mt(t[e]),n=aa[e],o=aa.home,r=Math.hypot(o.x-n.x,o.y-n.y),s=(o.x-n.x)/r,a=(o.y-n.y)/r;return W`<line
             class="line line--${i}"
             x1=${n.x+13*s}
             y1=${n.y+13*a}
@@ -3692,19 +3675,19 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
             y2=${o.y-13*a}
           ></line>`}))}
       </svg>
-      ${[...i,"home"].map((i=>{const o=t[i],r="home"===i?(o??0)>=1:"none"!==Mt(o),s=oa[i];return H`<div
+      ${[...i,"home"].map((i=>{const o=t[i],r="home"===i?(o??0)>=1:"none"!==Mt(o),s=aa[i];return H`<div
           class="node node--${i} ${r?"node--active":""}"
           style="left: ${s.x/100*100}%; top: ${s.y/72*100}%"
         >
-          <ha-icon .icon=${ra[i]}></ha-icon>
+          <ha-icon .icon=${ca[i]}></ha-icon>
           <span class="node__value">${void 0===o?"–":function(t,e){const i=Math.abs(t);return i<1e3?`${new Intl.NumberFormat(e,{maximumFractionDigits:0}).format(i)} W`:`${new Intl.NumberFormat(e,{minimumFractionDigits:1,maximumFractionDigits:1}).format(i/1e3)} kW`}(o,n)}</span>
           <span class="node__label">${this.flowLabel(i,o,e)}</span>
         </div>`}))}
     `}flowLabel(t,e,i){const n=Mt(e);return i("grid"===t&&"none"!==n?"to-home"===n?"energy.grid_import":"energy.grid_export":"battery"===t&&"none"!==n?"to-home"===n?"energy.battery_discharging":"energy.battery_charging":`energy.${t}`)}renderToday(t){const e=this._statistics;if(!e)return K;const i=this.hass?.locale?.language;return[...e.fromGrid.length?["fromGrid"]:[],...e.toGrid.length?["toGrid"]:[],...e.solar.length?["solar"]:[],"consumption"].map((e=>{const n=this._today[e];return H`<div class="figure">
-        <ha-icon .icon=${sa[e]}></ha-icon>
+        <ha-icon .icon=${la[e]}></ha-icon>
         <span class="figure__value">${void 0===n?"–":function(t,e){return`${new Intl.NumberFormat(e,{minimumFractionDigits:1,maximumFractionDigits:1}).format(t)} kWh`}(n,i)}</span>
         <span class="figure__label">${t(`energy.today_${e}`)}</span>
-      </div>`}))}};aa.styles=a`
+      </div>`}))}};da.styles=a`
     :host {
       display: flex;
       gap: 40px;
@@ -3843,12 +3826,12 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       font-size: 1.4rem;
       font-weight: bold;
     }
-  `,t([ft({attribute:!1})],aa.prototype,"hass",void 0),t([ft({attribute:!1})],aa.prototype,"prefs",void 0),t([gt()],aa.prototype,"_powerIds",void 0),t([gt(),(t=>on({key:e=>{const i=nn(e,t.entityIdPath);if(null!=i)return(Array.isArray(i)?i:[i]).filter((t=>"string"==typeof t))},sameKey:wi,subscribe:Xi}))({entityIdPath:["_powerIds"]})],aa.prototype,"_power",void 0),t([gt()],aa.prototype,"_today",void 0),aa=t([ht("hd-energy-card")],aa);let ca=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shownNavigation=[]}willUpdate(t){super.willUpdate(t),t.has("navigation")&&(this._shownNavigation=Ue(this.navigation))}updated(t){super.updated(t),t.has("editMode")&&!this.editMode&&this._hiddenModal?.hideModal()}get registries(){if(this.hass&&this._states)return{areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states}}render(){const t=zt(this.hass),e=Qs(this.registries,this.config,t,(t=>{1===e.length&&this._hiddenModal?.hideModal(),Qe(this,t)}));return H`
-      ${Xs({host:this,hass:this.hass,localize:t,heading:t("energy.title"),page:{type:"energy"},navigation:this.navigation,shownNavigation:this._shownNavigation,topicPages:this.topicPages,config:this.config,editMode:this.editMode,content:H`<hd-energy-card .hass=${this.hass} .prefs=${this.prefs}></hd-energy-card>`,hiddenCount:e.length,onShowHidden:()=>this._hiddenModal?.showModal(),canResetOrder:te(this.config),onResetOrder:()=>Qe(this,ee())})}
+  `,t([ft({attribute:!1})],da.prototype,"hass",void 0),t([ft({attribute:!1})],da.prototype,"prefs",void 0),t([gt()],da.prototype,"_powerIds",void 0),t([gt(),(t=>on({key:e=>{const i=nn(e,t.entityIdPath);if(null!=i)return(Array.isArray(i)?i:[i]).filter((t=>"string"==typeof t))},sameKey:wi,subscribe:Xi}))({entityIdPath:["_powerIds"]})],da.prototype,"_power",void 0),t([gt()],da.prototype,"_today",void 0),da=t([ht("hd-energy-card")],da);let ha=class extends lt{constructor(){super(...arguments),this.navigation=[],this.topicPages=[],this.editMode=!1,this._shownNavigation=[]}willUpdate(t){super.willUpdate(t),t.has("navigation")&&(this._shownNavigation=Ue(this.navigation))}updated(t){super.updated(t),t.has("editMode")&&!this.editMode&&this._hiddenModal?.hideModal()}get registries(){if(this.hass&&this._states)return{areas:this.hass.areas,devices:this.hass.devices,entities:this.hass.entities,states:this._states}}render(){const t=zt(this.hass),e=ia(this.registries,this.config,t,(t=>{1===e.length&&this._hiddenModal?.hideModal(),Qe(this,t)}));return H`
+      ${Qs({host:this,hass:this.hass,localize:t,heading:t("energy.title"),page:{type:"energy"},navigation:this.navigation,shownNavigation:this._shownNavigation,topicPages:this.topicPages,config:this.config,editMode:this.editMode,content:H`<hd-energy-card .hass=${this.hass} .prefs=${this.prefs}></hd-energy-card>`,hiddenCount:e.length,onShowHidden:()=>this._hiddenModal?.showModal(),canResetOrder:te(this.config),onResetOrder:()=>Qe(this,ee())})}
       <hd-modal id="hiddenModal" .hass=${this.hass} title=${t("edit.hidden_title")}>
-        ${Js(e,t)}
+        ${ta(e,t)}
       </hd-modal>
-    `}};function la(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}ca.styles=[ei,Zs],t([ft({attribute:!1})],ca.prototype,"hass",void 0),t([ft({attribute:!1})],ca.prototype,"prefs",void 0),t([ft({attribute:!1})],ca.prototype,"navigation",void 0),t([ft({attribute:!1})],ca.prototype,"topicPages",void 0),t([ft({attribute:!1})],ca.prototype,"config",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],ca.prototype,"editMode",void 0),t([vt("#hiddenModal")],ca.prototype,"_hiddenModal",void 0),t([sn({shouldUpdate:(t,e)=>e.replace})],ca.prototype,"_states",void 0),ca=t([ht("hd-energy-page")],ca);class da extends lt{defaultLabel(){return"Loading"}static get observedAttributes(){return[...super.observedAttributes,"aria-hidden"]}attributeChangedCallback(t,e,i){super.attributeChangedCallback(t,e,i),"aria-hidden"===t&&this.requestUpdate()}render(){return H`
+    `}};function pa(t,e,i,n){var o,r=arguments.length,s=r<3?e:n;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)s=Reflect.decorate(t,e,i,n);else for(var a=t.length-1;a>=0;a--)(o=t[a])&&(s=(r<3?o(s):r>3?o(e,i,s):o(e,i))||s);return r>3&&s&&Object.defineProperty(e,i,s),s}ha.styles=[ei,ea],t([ft({attribute:!1})],ha.prototype,"hass",void 0),t([ft({attribute:!1})],ha.prototype,"prefs",void 0),t([ft({attribute:!1})],ha.prototype,"navigation",void 0),t([ft({attribute:!1})],ha.prototype,"topicPages",void 0),t([ft({attribute:!1})],ha.prototype,"config",void 0),t([ft({type:Boolean,reflect:!0,attribute:"edit-mode"})],ha.prototype,"editMode",void 0),t([vt("#hiddenModal")],ha.prototype,"_hiddenModal",void 0),t([sn({shouldUpdate:(t,e)=>e.replace})],ha.prototype,"_states",void 0),ha=t([ht("hd-energy-page")],ha);class ua extends lt{defaultLabel(){return"Loading"}static get observedAttributes(){return[...super.observedAttributes,"aria-hidden"]}attributeChangedCallback(t,e,i){super.attributeChangedCallback(t,e,i),"aria-hidden"===t&&this.requestUpdate()}render(){return H`
       <svg
         part="spinner"
         role="progressbar"
@@ -3860,7 +3843,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         <circle class="track" />
         <circle class="indicator" />
       </svg>
-    `}}da.styles=a`
+    `}}ua.styles=a`
     :host {
       --indicator-color: var(
         --ha-spinner-indicator-color,
@@ -3984,18 +3967,18 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         stroke-dashoffset: calc(-0.987 * var(--_circumference));
       }
     }
-  `,la([ft({reflect:!0})],da.prototype,"size",void 0),la([ft({attribute:"accessible-label"})],da.prototype,"accessibleLabel",void 0);const ha={tagName:"hac-spinner",element:da};let pa=class extends($n(lt,[ha])){constructor(){super(...arguments),this.size="medium"}render(){return H`<hac-spinner .size=${this.size}></hac-spinner>`}};pa.styles=a`
+  `,pa([ft({reflect:!0})],ua.prototype,"size",void 0),pa([ft({attribute:"accessible-label"})],ua.prototype,"accessibleLabel",void 0);const fa={tagName:"hac-spinner",element:ua};let ga=class extends($n(lt,[fa])){constructor(){super(...arguments),this.size="medium"}render(){return H`<hac-spinner .size=${this.size}></hac-spinner>`}};ga.styles=a`
     :host {
       display: inline-flex;
     }
-  `,t([ft({type:String})],pa.prototype,"size",void 0),pa=t([ht("hd-spinner")],pa);let ua=class extends lt{setConfig(t){if(!t)throw new Error("No config provided");this.config=t}_handleClick(){const t=this.config.tap_action;if(t)switch(t.action){case"navigate":if(t.navigation_path){history.pushState(null,"",t.navigation_path);const e=new Event("location-changed",{bubbles:!0,composed:!0});window.dispatchEvent(e)}break;case"toggle":this.hass&&(t.entity||this.config.entity)&&this.hass.callService("homeassistant","toggle",{entity_id:t.entity??this.config.entity});break;case"call-service":if(this.hass&&t.service){const[e,i]=t.service.split(".");this.hass.callService(e,i,t.service_data||{})}break;default:console.warn("Unsupported tap_action",t)}}render(){return H`
+  `,t([ft({type:String})],ga.prototype,"size",void 0),ga=t([ht("hd-spinner")],ga);let ma=class extends lt{setConfig(t){if(!t)throw new Error("No config provided");this.config=t}_handleClick(){const t=this.config.tap_action;if(t)switch(t.action){case"navigate":if(t.navigation_path){history.pushState(null,"",t.navigation_path);const e=new Event("location-changed",{bubbles:!0,composed:!0});window.dispatchEvent(e)}break;case"toggle":this.hass&&(t.entity||this.config.entity)&&this.hass.callService("homeassistant","toggle",{entity_id:t.entity??this.config.entity});break;case"call-service":if(this.hass&&t.service){const[e,i]=t.service.split(".");this.hass.callService(e,i,t.service_data||{})}break;default:console.warn("Unsupported tap_action",t)}}render(){return H`
       <div class="button-card" @click=${this._handleClick}>
         <div class="button-card__img">
           ${this.config.icon?H`<ha-icon .icon=${this.config.icon}></ha-icon>`:""}
         </div>
         ${this.config.name?H`<div class="button-card__name">${this.config.name}</div>`:""}
       </div>
-    `}};ua.styles=a`
+    `}};ma.styles=a`
     :host {
       display: block;
     }
@@ -4058,11 +4041,11 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       color: #ffffff;
       padding-left: 8px;
     }
-  `,t([ft({attribute:!1})],ua.prototype,"hass",void 0),t([ft({type:Object})],ua.prototype,"config",void 0),ua=t([ht("hd-button-card")],ua);let fa=class extends lt{setConfig(t){if(!t)throw new Error("No config provided");this.config=t}_handleClick(){const t=this.config.tap_action;if(t)switch(t.action){case"navigate":if(t.navigation_path){history.pushState(null,"",t.navigation_path);const e=new Event("location-changed",{bubbles:!0,composed:!0});window.dispatchEvent(e)}break;case"toggle":this.hass&&(t.entity||this.config.entity)&&this.hass.callService("homeassistant","toggle",{entity_id:t.entity??this.config.entity});break;case"call-service":if(this.hass&&t.service){const[e,i]=t.service.split(".");this.hass.callService(e,i,t.service_data||{})}break;default:console.warn("Unsupported tap_action",t)}}render(){return H`
+  `,t([ft({attribute:!1})],ma.prototype,"hass",void 0),t([ft({type:Object})],ma.prototype,"config",void 0),ma=t([ht("hd-button-card")],ma);let va=class extends lt{setConfig(t){if(!t)throw new Error("No config provided");this.config=t}_handleClick(){const t=this.config.tap_action;if(t)switch(t.action){case"navigate":if(t.navigation_path){history.pushState(null,"",t.navigation_path);const e=new Event("location-changed",{bubbles:!0,composed:!0});window.dispatchEvent(e)}break;case"toggle":this.hass&&(t.entity||this.config.entity)&&this.hass.callService("homeassistant","toggle",{entity_id:t.entity??this.config.entity});break;case"call-service":if(this.hass&&t.service){const[e,i]=t.service.split(".");this.hass.callService(e,i,t.service_data||{})}break;default:console.warn("Unsupported tap_action",t)}}render(){return H`
       <button class="round-button" @click=${this._handleClick}>
         ${this.config.icon?H`<ha-icon .icon=${this.config.icon}></ha-icon>`:""}
       </button>
-    `}static get styles(){return[ei,a``]}};t([ft({attribute:!1})],fa.prototype,"hass",void 0),t([ft({type:Object})],fa.prototype,"config",void 0),fa=t([ht("hd-round-button")],fa);let ga=class extends fs{constructor(){super(...arguments),this._activated=!1}handleClick(){this.hass.callService("scene","turn_on",{entity_id:this.config.entity}),this._activated=!0,clearTimeout(this._feedbackTimer),this._feedbackTimer=setTimeout((()=>{this._activated=!1}),2e3)}render(){if(!this.hass||!this.config)return H``;const t=zt(this.hass),e=this._activated?t("state.activated"):this.unavailable?this.stateText:"";return H`
+    `}static get styles(){return[ei,a``]}};t([ft({attribute:!1})],va.prototype,"hass",void 0),t([ft({type:Object})],va.prototype,"config",void 0),va=t([ht("hd-round-button")],va);let ya=class extends fs{constructor(){super(...arguments),this._activated=!1}handleClick(){this.hass.callService("scene","turn_on",{entity_id:this.config.entity}),this._activated=!0,clearTimeout(this._feedbackTimer),this._feedbackTimer=setTimeout((()=>{this._activated=!1}),2e3)}render(){if(!this.hass||!this.config)return H``;const t=zt(this.hass),e=this._activated?t("state.activated"):this.unavailable?this.stateText:"";return H`
       <hd-base-action-card
         class="scene-card"
         @click="${this.handleClick}"
@@ -4073,12 +4056,12 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         .subline=${e}
       >
       </hd-base-action-card>
-    `}disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._feedbackTimer),this._activated=!1}};ga.styles=a`
+    `}disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._feedbackTimer),this._activated=!1}};ya.styles=a`
     .scene-card {
       --base-action-card-active-background: #ffd300;
       --base-action-card-active-color: #17161c;
     }
-  `,t([gt()],ga.prototype,"_activated",void 0),ga=t([ht("hd-scene-card")],ga);let ma=class extends fs{handleClick(){const t=this.config.entity.split(".")[0];this.hass.callService(t,"on"===this.entity?.state?"turn_off":"turn_on",{entity_id:this.config.entity})}render(){if(!this.hass||!this.config)return H``;const t="on"===this.entity?.state,e=(t?this.config.textOn:this.config.textOff)||this.stateText;return H`
+  `,t([gt()],ya.prototype,"_activated",void 0),ya=t([ht("hd-scene-card")],ya);let ba=class extends fs{handleClick(){const t=this.config.entity.split(".")[0];this.hass.callService(t,"on"===this.entity?.state?"turn_off":"turn_on",{entity_id:this.config.entity})}render(){if(!this.hass||!this.config)return H``;const t="on"===this.entity?.state,e=(t?this.config.textOn:this.config.textOff)||this.stateText;return H`
       <hd-base-action-card
         class="switch-card"
         @click="${this.handleClick}"
@@ -4089,12 +4072,12 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
         .subline=${e}
       >
       </hd-base-action-card>
-    `}disconnectedCallback(){super.disconnectedCallback()}};ma.styles=a`
+    `}disconnectedCallback(){super.disconnectedCallback()}};ba.styles=a`
     .switch-card {
       --base-action-card-active-background: #ffd300;
       --base-action-card-active-color: #17161c;
     }
-  `,ma=t([ht("hd-switch-card")],ma);let va=class extends lt{constructor(){super(),this.narrow=!1,this._iconsReady=!!customElements.get("ha-icon"),this._editMode=!1,this._energyRequested=!1,this._navigation=[],this._topicPages=[],this.addEventListener(Ge,(t=>this._navigate(t.detail))),this.addEventListener(Je,(t=>{this._isAdmin&&this._configSync?.update(t.detail)})),this.addEventListener(Ze,(t=>{this._editMode=t.detail&&this._isAdmin}))}get _isAdmin(){return!!this.hass?.user?.is_admin}connectedCallback(){super.connectedCallback(),this.hass&&this._connectConfig(),this._iconsReady||customElements.whenDefined("ha-icon").then((()=>{this._iconsReady=!0}))}disconnectedCallback(){super.disconnectedCallback(),this._configSync?.disconnect(),this._energyRequested=!1}_connectConfig(){var t;this._configSync??=new Xe((t=this.hass,{subscribe:e=>t.connection.subscribeMessage((t=>e(t.config)),{type:"hub_dashboard/config/subscribe"}),save:(e,i)=>t.callWS({type:"hub_dashboard/config/save",revision:e,config:i})}),(t=>{this._config=t})),this._configSync.connect(),this._fetchEnergyPrefs()}_fetchEnergyPrefs(){this._energyRequested||(this._energyRequested=!0,async function(t){try{return await t.callWS({type:"energy/get_prefs"})}catch{return null}}(this.hass).then((t=>{this._energyPrefs=t})))}willUpdate(t){super.willUpdate(t),t.has("hass")&&this.hass&&this.isConnected&&this._connectConfig(),this._editMode&&!this._isAdmin&&(this._editMode=!1);const e=[this.hass?.areas,this.hass?.floors,this.hass?.locale?.language,this._config?.navigation];this._navigationSource&&!e.some(((t,e)=>t!==this._navigationSource[e]))||(this._navigationSource=e,this._navigation=function(t,e,i,n={}){const o=new Map;for(const t of Object.values(e))o.set(t.floor_id,{floorId:t.floor_id,name:t.name,rooms:[]});o.set(null,{floorId:null,rooms:[]});const r=new Set(n.hidden_rooms);for(const e of Object.values(t)){const t=e.floor_id&&o.has(e.floor_id)?e.floor_id:null;o.get(t).rooms.push({areaId:e.area_id,name:e.name,icon:e.icon||"mdi:home-outline",hidden:r.has(e.area_id)})}const s=new Intl.Collator(i,{numeric:!0,sensitivity:"base"});return[...o.values()].filter((t=>t.rooms.length>0)).map((t=>{const e=new Map(t.rooms.map((t=>[t.areaId,t]))),i=t.rooms.sort(((t,e)=>s.compare(t.name,e.name)||t.areaId.localeCompare(e.areaId))).map((t=>t.areaId)),o=Pe(i,n.room_order?.[Be(t)]);return{...t,rooms:o.map((t=>e.get(t)))}}))}(this.hass?.areas??{},this.hass?.floors??{},this.hass?.locale?.language,this._config?.navigation));const i=[this._config?.topic_pages,this._config?.navigation?.page_order,this._config?.start_page,this._config?.energy_page,this._energyPrefs,this.hass?.locale?.language];if(!this._topicPagesSource||i.some(((t,e)=>t!==this._topicPagesSource[e]))){this._topicPagesSource=i;const t=(n=this._energyPrefs,n?.energy_sources.some((t=>St.has(t.type)))?zt(this.hass)("energy.title"):void 0);this._topicPages=function(t,e){const i=t?.topic_pages??[],n=oe(t),o=i.map((t=>({id:t.id,title:t.title,icon:t.icon||Le,start:t.id===n,hidden:!1})));void 0!==e&&o.unshift({id:It,title:e,icon:"mdi:lightning-bolt",start:!1,hidden:!!t?.energy_page?.hidden});const r=new Map(o.map((t=>[t.id,t])));return Pe(o.map((t=>t.id)),t?.navigation?.page_order).map((t=>r.get(t)))}(this._config,t)}var n}_navigate(t){const e=function(t,e){const i=t.replace(/\/$/,"");switch(e.type){case"room":return`${i}/${encodeURIComponent(e.areaId)}`;case"topic":return`${i}/${qe}/${encodeURIComponent(e.pageId)}`;case"energy":return`${i}/${qe}/${It}`}}(this.route?.prefix??`/${this.hass?.panelUrl??"hub-dashboard"}`,t);e!==window.location.pathname&&(history.pushState(null,"",e),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}})))}render(){if(!this._iconsReady)return H`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;if(!this._config||void 0===this._energyPrefs)return H`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;const t=Ke(this.route?.path,this._navigation,this._topicPages);return"energy"===t?.type&&this._energyPrefs?H`<hd-energy-page
+  `,ba=t([ht("hd-switch-card")],ba);let _a=class extends lt{constructor(){super(),this.narrow=!1,this._iconsReady=!!customElements.get("ha-icon"),this._editMode=!1,this._energyRequested=!1,this._navigation=[],this._topicPages=[],this.addEventListener(Ge,(t=>this._navigate(t.detail))),this.addEventListener(Je,(t=>{this._isAdmin&&this._configSync?.update(t.detail)})),this.addEventListener(Ze,(t=>{this._editMode=t.detail&&this._isAdmin}))}get _isAdmin(){return!!this.hass?.user?.is_admin}connectedCallback(){super.connectedCallback(),this.hass&&this._connectConfig(),this._iconsReady||customElements.whenDefined("ha-icon").then((()=>{this._iconsReady=!0}))}disconnectedCallback(){super.disconnectedCallback(),this._configSync?.disconnect(),this._energyRequested=!1}_connectConfig(){var t;this._configSync??=new Xe((t=this.hass,{subscribe:e=>t.connection.subscribeMessage((t=>e(t.config)),{type:"hub_dashboard/config/subscribe"}),save:(e,i)=>t.callWS({type:"hub_dashboard/config/save",revision:e,config:i})}),(t=>{this._config=t})),this._configSync.connect(),this._fetchEnergyPrefs()}_fetchEnergyPrefs(){this._energyRequested||(this._energyRequested=!0,async function(t){try{return await t.callWS({type:"energy/get_prefs"})}catch{return null}}(this.hass).then((t=>{this._energyPrefs=t})))}willUpdate(t){super.willUpdate(t),t.has("hass")&&this.hass&&this.isConnected&&this._connectConfig(),this._editMode&&!this._isAdmin&&(this._editMode=!1);const e=[this.hass?.areas,this.hass?.floors,this.hass?.locale?.language,this._config?.navigation];this._navigationSource&&!e.some(((t,e)=>t!==this._navigationSource[e]))||(this._navigationSource=e,this._navigation=function(t,e,i,n={}){const o=new Map;for(const t of Object.values(e))o.set(t.floor_id,{floorId:t.floor_id,name:t.name,rooms:[]});o.set(null,{floorId:null,rooms:[]});const r=new Set(n.hidden_rooms);for(const e of Object.values(t)){const t=e.floor_id&&o.has(e.floor_id)?e.floor_id:null;o.get(t).rooms.push({areaId:e.area_id,name:e.name,icon:e.icon||"mdi:home-outline",hidden:r.has(e.area_id)})}const s=new Intl.Collator(i,{numeric:!0,sensitivity:"base"});return[...o.values()].filter((t=>t.rooms.length>0)).map((t=>{const e=new Map(t.rooms.map((t=>[t.areaId,t]))),i=t.rooms.sort(((t,e)=>s.compare(t.name,e.name)||t.areaId.localeCompare(e.areaId))).map((t=>t.areaId)),o=Pe(i,n.room_order?.[Be(t)]);return{...t,rooms:o.map((t=>e.get(t)))}}))}(this.hass?.areas??{},this.hass?.floors??{},this.hass?.locale?.language,this._config?.navigation));const i=[this._config?.topic_pages,this._config?.navigation?.page_order,this._config?.start_page,this._config?.energy_page,this._energyPrefs,this.hass?.locale?.language];if(!this._topicPagesSource||i.some(((t,e)=>t!==this._topicPagesSource[e]))){this._topicPagesSource=i;const t=(n=this._energyPrefs,n?.energy_sources.some((t=>St.has(t.type)))?zt(this.hass)("energy.title"):void 0);this._topicPages=function(t,e){const i=t?.topic_pages??[],n=oe(t),o=i.map((t=>({id:t.id,title:t.title,icon:t.icon||Le,start:t.id===n,hidden:!1})));void 0!==e&&o.unshift({id:It,title:e,icon:"mdi:lightning-bolt",start:!1,hidden:!!t?.energy_page?.hidden});const r=new Map(o.map((t=>[t.id,t])));return Pe(o.map((t=>t.id)),t?.navigation?.page_order).map((t=>r.get(t)))}(this._config,t)}var n}_navigate(t){const e=function(t,e){const i=t.replace(/\/$/,"");switch(e.type){case"room":return`${i}/${encodeURIComponent(e.areaId)}`;case"topic":return`${i}/${qe}/${encodeURIComponent(e.pageId)}`;case"energy":return`${i}/${qe}/${It}`}}(this.route?.prefix??`/${this.hass?.panelUrl??"hub-dashboard"}`,t);e!==window.location.pathname&&(history.pushState(null,"",e),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}})))}render(){if(!this._iconsReady)return H`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;if(!this._config||void 0===this._energyPrefs)return H`<div class="loading"><hd-spinner size="large"></hd-spinner></div>`;const t=Ke(this.route?.path,this._navigation,this._topicPages);return"energy"===t?.type&&this._energyPrefs?H`<hd-energy-page
         .hass=${this.hass}
         .prefs=${this._energyPrefs}
         .navigation=${this._navigation}
@@ -4115,7 +4098,7 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       .topicPages=${this._topicPages}
       .config=${this._config}
       .editMode=${this._editMode}
-    ></hd-room-view>`}};va.styles=a`
+    ></hd-room-view>`}};_a.styles=a`
     :host {
       display: block;
       /* ha-panel-custom has no height of its own. */
@@ -4130,4 +4113,4 @@ const Or="important",Ar=" !"+Or,zr=hi(class extends pi{constructor(t){if(super(t
       justify-content: center;
       height: 100%;
     }
-  `,t([ft({attribute:!1})],va.prototype,"hass",void 0),t([ft({type:Boolean,reflect:!0})],va.prototype,"narrow",void 0),t([ft({attribute:!1})],va.prototype,"route",void 0),t([ft({attribute:!1})],va.prototype,"panel",void 0),t([gt()],va.prototype,"_iconsReady",void 0),t([gt()],va.prototype,"_config",void 0),t([gt()],va.prototype,"_editMode",void 0),t([gt()],va.prototype,"_energyPrefs",void 0),va=t([ht("hd-panel")],va),console.info("%c Hub Dashboard panel - 0.0.2","color:rgb(0, 99, 198); font-weight: 700;");export{va as HdPanel};
+  `,t([ft({attribute:!1})],_a.prototype,"hass",void 0),t([ft({type:Boolean,reflect:!0})],_a.prototype,"narrow",void 0),t([ft({attribute:!1})],_a.prototype,"route",void 0),t([ft({attribute:!1})],_a.prototype,"panel",void 0),t([gt()],_a.prototype,"_iconsReady",void 0),t([gt()],_a.prototype,"_config",void 0),t([gt()],_a.prototype,"_editMode",void 0),t([gt()],_a.prototype,"_energyPrefs",void 0),_a=t([ht("hd-panel")],_a),console.info("%c Hub Dashboard panel - 0.0.2","color:rgb(0, 99, 198); font-weight: 700;");export{_a as HdPanel};

@@ -6,7 +6,7 @@ import { HdBaseCard } from "../base-card/base-card";
 import { setupLocalize } from "../../localize";
 import { roundButtonStyles } from "../../styles/index";
 import { snapToStep } from "../../shared/circular-slider/circular-slider-geometry";
-import { sliderMode, targetTemperature, temperatureStep } from "./climate";
+import { modeColor, sliderMode, targetTemperature, temperatureStep } from "./climate";
 import type { HdModal } from "../../shared/modal/modal";
 import "../../shared/base-action-card/base-action-card";
 import "../../shared/base-button-card/base-button-card";
@@ -50,6 +50,8 @@ export class HdClimateCard extends HdBaseCard<ClimateCardConfig, ClimateEntity> 
   protected willUpdate(changed: PropertyValues): void {
     // A new target from HA replaces the one being set.
     if (changed.has("stateObj")) {
+      // Card, ring and modal take one colour: that of the mode.
+      if (this.entity) this.style.setProperty("--climate-color", modeColor(this.entity));
       const previous = changed.get("stateObj") as ClimateEntity | null | undefined;
       if (previous?.attributes.temperature !== this.entity?.attributes.temperature) this._target = undefined;
     }
@@ -151,7 +153,6 @@ export class HdClimateCard extends HdBaseCard<ClimateCardConfig, ClimateEntity> 
     return html`<hd-circular-slider
       class=${large ? "climate-modal__slider" : "climate-card__ring"}
       slot=${large ? nothing : "overlay"}
-      data-mode=${sliderMode(entity) === "end" ? "cool" : entity.state}
       .mode=${sliderMode(entity)}
       .value=${target}
       .min=${entity.attributes.min_temp}
@@ -226,6 +227,8 @@ export class HdClimateCard extends HdBaseCard<ClimateCardConfig, ClimateEntity> 
     const localize = setupLocalize(this.hass);
     const name = this.displayName;
     const ring = !SIZES_WITHOUT_RING.includes(this.config.size ?? "") && this.target !== undefined;
+    // At 1×1 the card shows the target temperature alone, in place of the icon.
+    const temperatureOnly = this.config.size === "1x1" && this.target !== undefined;
 
     return html`
       <hd-base-action-card
@@ -240,11 +243,11 @@ export class HdClimateCard extends HdBaseCard<ClimateCardConfig, ClimateEntity> 
         .chevron=${true}
         .chevronLabel=${localize("edit.more_info")}
       >
-        ${ring
-          ? html`${this.renderSlider(false)}
-              <span slot="icon" class="climate-card__target"
-                >${this.formatTemperature(this.target, false)}<small>${this.unit}</small></span
-              >`
+        ${ring ? this.renderSlider(false) : nothing}
+        ${ring || temperatureOnly
+          ? html`<span slot="icon" class="climate-card__target"
+              >${this.formatTemperature(this.target, false)}<small>${this.unit}</small></span
+            >`
           : nothing}
       </hd-base-action-card>
 
@@ -261,7 +264,7 @@ export class HdClimateCard extends HdBaseCard<ClimateCardConfig, ClimateEntity> 
       }
 
       .climate-card {
-        --base-action-card-active-background: #2d8eff;
+        --base-action-card-active-background: var(--climate-color, #ff9800);
         --base-action-card-active-color: #17161c;
       }
 
@@ -270,8 +273,7 @@ export class HdClimateCard extends HdBaseCard<ClimateCardConfig, ClimateEntity> 
         position: absolute;
         top: 50%;
         left: 50%;
-        height: 92%;
-        max-width: 92%;
+        width: 92%;
         transform: translate(-50%, -50%);
         --circular-slider-color: #17161c;
         --circular-slider-background: #17161c;
@@ -287,7 +289,7 @@ export class HdClimateCard extends HdBaseCard<ClimateCardConfig, ClimateEntity> 
       }
 
       .climate-card__target {
-        font-size: 2rem;
+        font-size: min(2rem, 22cqw);
         font-weight: 500;
         line-height: 1.2;
       }
@@ -321,25 +323,10 @@ export class HdClimateCard extends HdBaseCard<ClimateCardConfig, ClimateEntity> 
       }
 
       /* In the modal the ring has the colour of the mode, as in HA. */
+      /* In the modal the ring has the colour of the mode, as the card has. */
       .climate-modal__slider {
         width: 100%;
-        --circular-slider-color: #bdbdbd;
-      }
-      .climate-modal__slider[data-mode="heat"] {
-        --circular-slider-color: #ff9800;
-      }
-      .climate-modal__slider[data-mode="cool"] {
-        --circular-slider-color: #2196f3;
-      }
-      .climate-modal__slider[data-mode="heat_cool"],
-      .climate-modal__slider[data-mode="dry"] {
-        --circular-slider-color: #ffc107;
-      }
-      .climate-modal__slider[data-mode="auto"] {
-        --circular-slider-color: #4caf50;
-      }
-      .climate-modal__slider[data-mode="fan_only"] {
-        --circular-slider-color: #00bcd4;
+        --circular-slider-color: var(--climate-color, #ff9800);
       }
 
       .climate-modal__readout {

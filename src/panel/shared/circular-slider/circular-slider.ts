@@ -1,4 +1,4 @@
-import { LitElement, css, html, nothing, PropertyValues, svg } from "lit";
+import { LitElement, css, html, nothing, PropertyValues, svg, unsafeCSS } from "lit";
 import { customElement, property, query, state } from "lit/decorators.js";
 import { arcPath, fractionAt, fractionOf, pointAt, RADIUS, snapToStep, valueAt } from "./circular-slider-geometry";
 
@@ -8,8 +8,16 @@ import { arcPath, fractionAt, fractionOf, pointAt, RADIUS, snapToStep, valueAt }
  */
 export type CircularSliderMode = "start" | "end" | "full";
 
-/** The view box runs from -VIEW to VIEW in both directions. */
-const VIEW = 160;
+/**
+ * The view box holds what is drawn and no more: the ring with its stroke and
+ * the handle (radius 16) all round, and below only down to the ends of the
+ * ring, where the gap leaves nothing. So the ring looks centred wherever the
+ * slider is centred, and nothing reaches past its edge.
+ */
+const VIEW_SIDE = 165;
+const VIEW_BOTTOM = Math.ceil(pointAt(0, RADIUS).y) + 20;
+const VIEW_WIDTH = 2 * VIEW_SIDE;
+const VIEW_HEIGHT = VIEW_SIDE + VIEW_BOTTOM;
 
 /**
  * A ring of 270° with its gap at the bottom, on which a handle sets a value
@@ -90,8 +98,8 @@ export class HdCircularSlider extends LitElement {
     const box = this._svg?.getBoundingClientRect();
     if (!box?.width || !box.height) return undefined;
     return {
-      x: ((ev.clientX - box.left) / box.width) * 2 * VIEW - VIEW,
-      y: ((ev.clientY - box.top) / box.height) * 2 * VIEW - VIEW,
+      x: ((ev.clientX - box.left) / box.width) * VIEW_WIDTH - VIEW_SIDE,
+      y: ((ev.clientY - box.top) / box.height) * VIEW_HEIGHT - VIEW_SIDE,
     };
   }
 
@@ -195,7 +203,7 @@ export class HdCircularSlider extends LitElement {
         : undefined;
 
     return html`<svg
-      viewBox="${-VIEW} ${-VIEW} ${2 * VIEW} ${2 * VIEW}"
+      viewBox="${-VIEW_SIDE} ${-VIEW_SIDE} ${VIEW_WIDTH} ${VIEW_HEIGHT}"
       role="slider"
       tabindex=${this.disabled ? -1 : 0}
       aria-label=${this.label || nothing}
@@ -223,7 +231,7 @@ export class HdCircularSlider extends LitElement {
   static styles = css`
     :host {
       display: block;
-      aspect-ratio: 1;
+      aspect-ratio: ${unsafeCSS(`${VIEW_WIDTH} / ${VIEW_HEIGHT}`)};
       --circular-slider-color: #ff9800;
     }
 

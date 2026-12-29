@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ClimateEntity } from "../../ha";
-import { sliderMode, targetTemperature, temperatureStep } from "./climate";
+import { modeColor, sliderMode, targetTemperature, temperatureStep } from "./climate";
 
 function climate(state: string, attributes: Partial<ClimateEntity["attributes"]> = {}): ClimateEntity {
   return {
@@ -36,5 +36,13 @@ describe("climate card", () => {
     expect(temperatureStep(climate("heat", { target_temp_step: 0.1 }), "°C")).toBe(0.1);
     expect(temperatureStep(climate("heat"), "°C")).toBe(0.5);
     expect(temperatureStep(climate("heat"), "°F")).toBe(1);
+  });
+
+  it("colours card and ring by what the device does, as HA does, and grey while it is off", () => {
+    expect(modeColor(climate("heat"))).toBe("#ff9800");
+    expect(modeColor(climate("cool", { hvac_modes: ["off", "cool"] }))).toBe("#2196f3");
+    expect(modeColor(climate("auto", { hvac_modes: ["off", "auto", "cool"] }))).toBe("#2196f3");
+    expect(modeColor(climate("auto", { hvac_modes: ["auto", "heat", "cool"] }))).toBe("#4caf50");
+    expect(modeColor(climate("off"))).toBe("#bdbdbd");
   });
 });

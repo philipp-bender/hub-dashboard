@@ -35,3 +35,25 @@ export function targetTemperature(entity: ClimateEntity): number | undefined {
 export function temperatureStep(entity: ClimateEntity, unit: string): number {
   return entity.attributes.target_temp_step || (unit === "°F" ? 1 : 0.5);
 }
+
+/** HA's state colours of the HVAC modes. */
+const MODE_COLORS: Record<HvacMode, string> = {
+  heat: "#ff9800",
+  cool: "#2196f3",
+  heat_cool: "#ffc107",
+  dry: "#ffc107",
+  auto: "#4caf50",
+  fan_only: "#00bcd4",
+  off: "#bdbdbd",
+};
+
+/**
+ * The colour of card and ring: that of the mode, a device that can only cool
+ * counting as cooling on auto, as `sliderMode` has it; grey while it is off.
+ */
+export function modeColor(entity: ClimateEntity): string {
+  if (entity.state === "off") return MODE_COLORS.off;
+  if (sliderMode(entity) === "end") return MODE_COLORS.cool;
+  if (sliderMode(entity) === "start") return MODE_COLORS.heat;
+  return MODE_COLORS[entity.state as HvacMode] ?? MODE_COLORS.off;
+}
